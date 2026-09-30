@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-sky="day">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WeatherTwin AI</title>
+    <!-- Theme PrimeReact, được đổi lúc chạy bởi src/theme/ThemeContext.jsx -->
+    <link id="app-theme" rel="stylesheet" href="/themes/lara-light-teal/theme.css" />
+    <script>
+      // Áp theme lần trước ngay khi tải trang để không bị nháy màu.
+      (function () {
+        try {
+          var resolved = localStorage.getItem('wf_theme_resolved') || 'light';
+          var sky = localStorage.getItem('wf_theme_sky') || (resolved === 'dark' ? 'night' : 'day');
+          var root = document.documentElement;
+          root.dataset.theme = resolved;
+          root.dataset.sky = sky;
+          root.style.colorScheme = resolved;
+          if (resolved === 'dark') {
+            document.getElementById('app-theme').href = '/themes/lara-dark-teal/theme.css';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
