@@ -9,7 +9,7 @@ import 'primeicons/primeicons.css';
 import 'primeflex/primeflex.css';
 import '@/styles/theme.css';
 import '@/styles/app.css';
-import '@/styles/pages.css';
+import '@/styles/components.css';
 
 import App from '@/App';
 

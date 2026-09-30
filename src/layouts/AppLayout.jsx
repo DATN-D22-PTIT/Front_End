@@ -4,7 +4,7 @@ import { Sidebar } from 'primereact/sidebar';
 import Topbar from '@/components/layout/Topbar';
 import SidebarNav from '@/components/layout/SidebarNav';
 import { ROUTES } from '@/constants/routes';
-import PageLoader from '@/components/common/PageLoader';
+import PageLoader from '@/components/ui/PageLoader';
 
 // Các trang cần toàn bộ diện tích (bản đồ) không có padding và không cuộn.
 const FLUSH_ROUTES = [ROUTES.MAP];

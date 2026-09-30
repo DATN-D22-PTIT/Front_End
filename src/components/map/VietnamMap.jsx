@@ -3,6 +3,7 @@ import { GeoJSON, MapContainer } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { colorFor } from '@/constants/mapLayers';
 import SovereigntyLabels from '@/components/map/SovereigntyLabels';
+import '@/components/map/map.css';
 
 // Khung nhìn bao cả đất liền, Quần đảo Hoàng Sa và Quần đảo Trường Sa.
 export const VIETNAM_BOUNDS = [

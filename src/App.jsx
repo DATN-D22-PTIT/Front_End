@@ -2,8 +2,8 @@ import { ToastProvider } from '@/context/ToastContext';
 import { AuthProvider } from '@/context/AuthContext';
 import { PreferencesProvider } from '@/context/PreferencesContext';
 import { NotificationProvider } from '@/context/NotificationContext';
-import { ThemeProvider } from '@/theme/ThemeContext';
-import AppRouter from '@/routes/AppRouter';
+import { ThemeProvider } from '@/context/ThemeContext';
+import AppRouter from '@/router/AppRouter';
 
 export default function App() {
   return (

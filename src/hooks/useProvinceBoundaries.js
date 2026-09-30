@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { geoApi } from '@/api/geoApi';
+import { geoApi } from '@/services/geoApi';
 import { toProvince } from '@/utils/province';
 
 /**

@@ -1,0 +1,104 @@
+/* Trang Mô phỏng what-if. */
+
+/* ---------- Mô phỏng ---------- */
+.sim-layout {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 380px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+@media (max-width: 1199px) {
+  .sim-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sim-form__title {
+  margin: 12px 0 4px;
+  font-size: 19px;
+}
+
+.sim-map {
+  position: relative;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.sim-map .vn-map.leaflet-container {
+  position: absolute;
+  inset: 0;
+}
+
+.sim-tools {
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+}
+
+.sim-area {
+  left: 14px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 28px);
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.sim-area__swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #f97316;
+}
+
+.area-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--brand);
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.param {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+.param__label {
+  font-weight: 600;
+}
+
+.param__label .pi {
+  color: var(--brand);
+}
+
+.param__value--up {
+  color: var(--danger);
+}
+
+.param__value--down {
+  color: var(--info);
+}
+
+.param__range {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.timeline {
+  padding: 4px 4px 8px;
+}

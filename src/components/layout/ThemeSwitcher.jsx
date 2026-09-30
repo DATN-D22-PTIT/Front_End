@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import { OverlayPanel } from 'primereact/overlaypanel';
 import { useTheme } from '@/hooks/useTheme';
-import { THEME_MODES } from '@/theme/ThemeContext';
-import { PHASE_INFO } from '@/theme/sun';
+import { THEME_MODES } from '@/context/ThemeContext';
+import { PHASE_INFO } from '@/utils/sun';
 import { formatTime } from '@/utils/format';
 
 const PHASE_ORDER = ['dawn', 'day', 'sunset', 'dusk', 'night'];

@@ -1,0 +1,36 @@
+/* Trang Quản trị. */
+
+/* ---------- Quản trị ---------- */
+.perm-table {
+  overflow-x: auto;
+}
+
+.perm-row {
+  display: grid;
+  grid-template-columns: minmax(240px, 2fr) repeat(4, minmax(100px, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.perm-row > span:not(:first-child) {
+  text-align: center;
+}
+
+.perm-row--head {
+  background: var(--panel-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.perm-group {
+  padding: 10px 20px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand-soft) 60%, transparent);
+}

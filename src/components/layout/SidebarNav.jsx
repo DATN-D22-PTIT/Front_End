@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { NAV_ITEMS, canAccess } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
-import AppLogo from '@/components/common/AppLogo';
+import AppLogo from '@/components/ui/AppLogo';
 
 /** Menu trái. Mục chưa có quyền vẫn hiện (kèm ổ khóa) để người dùng biết hệ thống có gì. */
 export default function SidebarNav({ onNavigate, className = '' }) {

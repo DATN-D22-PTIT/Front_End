@@ -1,5 +1,5 @@
 import { createContext, useCallback, useMemo, useState } from 'react';
-import { DEFAULT_LOCATION } from '@/theme/sun';
+import { DEFAULT_LOCATION } from '@/utils/sun';
 
 /**
  * Tùy chọn cá nhân (UC6.4, UC6.5). Hiện lưu ở localStorage của trình duyệt;

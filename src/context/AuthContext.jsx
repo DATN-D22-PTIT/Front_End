@@ -1,6 +1,6 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
-import { authApi } from '@/api/authApi';
-import { AUTH_LOGOUT_EVENT } from '@/api/axiosClient';
+import { authApi } from '@/services/authApi';
+import { AUTH_LOGOUT_EVENT } from '@/services/axiosClient';
 import { tokenStorage } from '@/services/tokenStorage';
 
 export const AuthContext = createContext(null);

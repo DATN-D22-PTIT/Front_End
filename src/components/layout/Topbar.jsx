@@ -7,7 +7,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/useToast';
 import { ROUTES } from '@/constants/routes';
 import { ROLE_LABELS, primaryRole } from '@/constants/navigation';
-import UserAvatar from '@/components/common/UserAvatar';
+import UserAvatar from '@/components/ui/UserAvatar';
 import ThemeSwitcher from '@/components/layout/ThemeSwitcher';
 import NotificationBell from '@/components/layout/NotificationBell';
 

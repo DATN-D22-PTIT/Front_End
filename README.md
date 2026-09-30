@@ -14,29 +14,41 @@ Khi dev, mọi request `/api/*` đi qua proxy của Vite tới gateway (cấu h�
 
 ## Cấu trúc
 
+Nguyên tắc: **cái gì dùng từ 2 trang trở lên thì nằm ở thư mục dùng chung** (`components/`, `hooks/`, `utils/`...);
+**cái gì chỉ một trang dùng thì nằm trong thư mục của trang đó** (`pages/<tên-trang>/`). Trong một trang, import
+file nội bộ bằng đường dẫn tương đối (`./components/...`), import đồ dùng chung bằng alias `@/`.
+
 ```
 src/
-├── api/            axiosClient (gắn Bearer token, tự refresh khi 401), authApi, geoApi
-├── components/
-│   ├── account/    ProfileTab, PasswordTab, PreferencesTab
-│   ├── admin/      UsersTab, RolesTab, AuditTab
-│   ├── auth/       PasswordLoginForm, PhoneOtpForm, RegisterForm, SocialLoginButtons
-│   ├── common/     WeatherIcon (SVG), LineChart (SVG), Pill, PageHeader, UnderlineTabs...
-│   ├── data/       IngestionTab, ModelsTab, SourcesTab
-│   ├── forecast/   LocationBar, CurrentHero, HourlyTab, DailyTab, CompareTab
-│   ├── layout/     Topbar, SidebarNav, ThemeSwitcher, NotificationBell
-│   ├── map/        VietnamMap, MapLayerPanel, MapLegend, MapControls, ProvincePopup, ProvinceSearch
-│   └── simulation/ ParamSlider, DrawLayer (vẽ vùng), SimulationResult
-├── constants/      routes, navigation (menu + quyền), mapLayers (thang màu)
-├── context/        Auth, Toast, Preferences, Notification
-├── hooks/          useAuth, useTheme, usePreferences, useProvinceBoundaries...
-├── layouts/        AppLayout (topbar + sidebar), AuthLayout
-├── mocks/          weatherData, systemData (dữ liệu giả lập)
-├── pages/          Map, Forecast, Simulation, Data, Notifications, Account, Admin, Login, Register...
-├── routes/         AppRouter, RequireAccess (chặn theo đăng nhập / vai trò), GuestRoute
-├── styles/         theme.css (token màu), app.css (khung), pages.css (theo màn)
-├── theme/          sun.js (vị trí mặt trời), ThemeContext
-└── utils/          format, geo, exportCsv, validators, apiError, jwt
+├── components/            Component DÙNG CHUNG (không chứa logic riêng của trang nào)
+│   ├── ui/                AppLogo, FormField, LineChart, PageHeader, PageLoader, Pill, UnderlineTabs, UserAvatar, WeatherIcon
+│   ├── layout/            Topbar, SidebarNav, ThemeSwitcher, NotificationBell
+│   └── map/               VietnamMap, SovereigntyLabels, map.css (trang Bản đồ + Mô phỏng)
+├── pages/                 Mỗi trang một thư mục: <Tên>Page.jsx + components/ hooks/ utils/ + CSS riêng
+│   ├── map/               MapPage
+│   │   ├── components/    BasemapLayer, ChoroplethLayer, MapLayerPanel, MapLegend, MapControls, MapSearch,
+│   │   │                  MapStatus, MapOverlays, ProvincePopup, PlacePopup, WindArrows
+│   │   ├── hooks/         useMapWeather, useCommuneBoundaries, useCommuneProvinces, useChoroplethStyles,
+│   │   │                  useMapSelection (chọn tỉnh/xã, tìm kiếm, định vị), useSelectionPopup, useRainRadar
+│   │   └── utils/         mapView, popupPlacement, placeInfo, weatherCode
+│   ├── forecast/          ForecastPage + components/ (LocationBar, CurrentHero, HourlyTab, DailyTab, CompareTab)
+│   ├── simulation/        SimulationPage + components/ (ParamSlider, DrawLayer, SimulationResult)
+│   ├── data/              DataPage + components/ (IngestionTab, ModelsTab, SourcesTab)
+│   ├── account/           AccountPage + components/ (ProfileTab, PasswordTab, PreferencesTab)
+│   ├── admin/             AdminPage + components/ (UsersTab, RolesTab, AuditTab)
+│   ├── auth/              LoginPage, RegisterPage, OAuth2CallbackPage + components/ (form đăng nhập/đăng ký, SSO)
+│   ├── notifications/     NotificationsPage
+│   └── not-found/         NotFoundPage
+├── layouts/               AppLayout (topbar + sidebar), AuthLayout
+├── router/                AppRouter, RequireAccess (chặn theo đăng nhập / vai trò), GuestRoute
+├── services/              axiosClient (Bearer token, tự refresh khi 401), authApi, mapApi, geoApi, tokenStorage
+├── context/               Auth, Theme, Toast, Preferences, Notification
+├── hooks/                 Hook dùng chung: useAuth, useTheme, useToast, usePreferences, useProvinceBoundaries, useMapConfig...
+├── constants/             routes, navigation (menu + quyền), mapLayers (thang màu)
+├── config/                env
+├── mocks/                 weatherData, systemData (dữ liệu giả lập cho các module chưa có backend)
+├── styles/                theme.css (token màu), app.css (khung), components.css (thành phần dùng chung)
+└── utils/                 format, geo, sun (vị trí mặt trời), exportCsv, validators, apiError, jwt, province
 ```
 
 ## Giao diện sáng / tối theo mặt trời

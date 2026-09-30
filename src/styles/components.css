@@ -1,0 +1,198 @@
+/* CSS dùng chung toàn ứng dụng: màu trạng thái, bảng chọn giao diện, chuông thông báo, menu người dùng. */
+
+.tone-text-success { color: var(--success); }
+.tone-text-warning { color: var(--warning); }
+.tone-text-danger { color: var(--danger); }
+.tone-text-info { color: var(--info); }
+
+[data-theme='dark'] {
+  --wi-cloud: #cbd5e1;
+  --wi-cloud-dark: #94a3b8;
+}
+
+/* ---------- Topbar phụ ---------- */
+.live-indicator {
+  cursor: default;
+}
+
+.live-dot {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--success);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 60%, transparent);
+  animation: live-pulse 2s infinite;
+}
+
+.live-dot--static {
+  position: static;
+  display: inline-block;
+}
+
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 55%, transparent); }
+  70% { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}
+
+.theme-panel .p-overlaypanel-content,
+.notif-panel .p-overlaypanel-content {
+  padding: 12px;
+}
+
+.theme-panel {
+  width: 300px;
+}
+
+.theme-panel__title {
+  padding: 2px 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-option:hover {
+  background: var(--panel-hover);
+}
+
+.theme-option.active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.theme-panel__sun {
+  margin-top: 10px;
+  padding: 12px 6px 4px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.phase-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  margin-top: 12px;
+}
+
+.phase-strip__item {
+  padding: 6px 2px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  text-align: center;
+  color: #fff;
+  opacity: 0.45;
+}
+
+.phase-strip__item.active {
+  opacity: 1;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--text-2);
+}
+
+.phase-strip__item[data-phase='dawn'] { background: linear-gradient(135deg, #f59e0b, #fcd34d); }
+.phase-strip__item[data-phase='day'] { background: linear-gradient(135deg, #0ea5e9, #14b8a6); }
+.phase-strip__item[data-phase='sunset'] { background: linear-gradient(135deg, #ec4899, #f97316); }
+.phase-strip__item[data-phase='dusk'] { background: linear-gradient(135deg, #7c3aed, #db2777); }
+.phase-strip__item[data-phase='night'] { background: linear-gradient(135deg, #1e3a8a, #4338ca); }
+
+.notif-panel {
+  width: 360px;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notif-item:hover {
+  background: var(--panel-hover);
+}
+
+.notif-item.unread .notif-item__title {
+  font-weight: 700;
+}
+
+.notif-item__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notif-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.tone-danger { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.tone-warning { color: var(--warning); background: color-mix(in srgb, var(--warning) 14%, transparent); }
+.tone-info { color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); }
+.tone-success { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); }
+
+.user-menu {
+  width: 240px;
+}
+
+.user-menu__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.mobile-nav.p-sidebar {
+  width: 260px;
+}
+
+.mobile-nav .p-sidebar-header {
+  display: none;
+}
+
+.mobile-nav .p-sidebar-content {
+  padding: 0;
+}
+
+.mobile-nav .sidebar {
+  height: 100%;
+  border-right: none;
+}

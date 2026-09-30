@@ -1,8 +1,9 @@
 import { Link, Outlet } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { useTheme } from '@/hooks/useTheme';
-import AppLogo from '@/components/common/AppLogo';
+import AppLogo from '@/components/ui/AppLogo';
 import ThemeSwitcher from '@/components/layout/ThemeSwitcher';
+import './AuthLayout.css';
 
 const GREETING = {
   dawn: 'Chào buổi sáng',

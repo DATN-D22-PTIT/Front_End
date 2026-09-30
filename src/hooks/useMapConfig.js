@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { mapApi, resolveApiUrl } from '@/api/mapApi';
+import { mapApi, resolveApiUrl } from '@/services/mapApi';
 import { mergeLayerConfig } from '@/constants/mapLayers';
 
 /** Nhãn chủ quyền mặc định (trùng nội dung backend trả về) khi chưa lấy được cấu hình. */
