@@ -9,7 +9,9 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-Backend cần chạy theo thứ tự: `service-registry` (8761) → `config-service` (8888) → `authen-service` (8084) → `api-gateway` (8080).
+Backend cần chạy theo thứ tự (mỗi service chờ service trước sẵn sàng, xem mục "Chạy" trong README của backend):
+`service-registry` (8761) → `config-service` (8888) → `hazelcast-service` (8083) → `authen-service` (8084) →
+`service1` (8081, bản đồ / địa lý / thời tiết: `/api/v1/map/**`, `/api/v1/geo/**`) → `api-gateway` (8080).
 Khi dev, mọi request `/api/*` đi qua proxy của Vite tới gateway (cấu hình trong `.env`).
 
 ## Cấu trúc
@@ -21,16 +23,19 @@ file nội bộ bằng đường dẫn tương đối (`./components/...`), impo
 ```
 src/
 ├── components/            Component DÙNG CHUNG (không chứa logic riêng của trang nào)
-│   ├── ui/                AppLogo, FormField, LineChart, PageHeader, PageLoader, Pill, UnderlineTabs, UserAvatar, WeatherIcon
-│   ├── layout/            Topbar, SidebarNav, ThemeSwitcher, NotificationBell
-│   └── map/               VietnamMap, SovereigntyLabels, map.css (trang Bản đồ + Mô phỏng)
-├── pages/                 Mỗi trang một thư mục: <Tên>Page.jsx + components/ hooks/ utils/ + CSS riêng
-│   ├── map/               MapPage
-│   │   ├── components/    BasemapLayer, ChoroplethLayer, MapLayerPanel, MapLegend, MapControls, MapSearch,
-│   │   │                  MapStatus, MapOverlays, ProvincePopup, PlacePopup, WindArrows
-│   │   ├── hooks/         useMapWeather, useCommuneBoundaries, useCommuneProvinces, useChoroplethStyles,
-│   │   │                  useMapSelection (chọn tỉnh/xã, tìm kiếm, định vị), useSelectionPopup, useRainRadar
-│   │   └── utils/         mapView, popupPlacement, placeInfo, weatherCode
+│   ├── ui/                AppLogo, BrandMark, FormField, LineChart, PageHeader, PageLoader, Pill, UnderlineTabs, UserAvatar, WeatherIcon
+│   ├── layout/            Topbar, SidebarNav, ThemeSwitcher, LanguageSwitcher, NotificationBell
+│   └── map/               VietnamMap, SovereigntyLabels; VietnamMap.css chỉ chứa phần dùng chung cho trang Bản đồ + Mô phỏng
+│                          (khung .vn-map, bảng nổi .map-float, nhãn chủ quyền, tooltip, chú thích nguồn)
+├── pages/                 Mỗi trang một thư mục: <Tên>Page.jsx + components/ hooks/ utils/ constants/ + CSS riêng
+│   ├── map/               MapPage + MapPage.css (bảng lớp, tìm kiếm, chú giải, popup... của riêng trang Bản đồ)
+│   │   ├── components/    BasemapLayer, ChoroplethLayer, RadarLayer, WindArrows, LocationMarker, PlaceMarker,
+│   │   │                  ViewTracker, MapAttributions, MapLayerPanel, MapLegend, MapControls, MapSearch, MapStatus,
+│   │   │                  ProvincePopup, PlacePopup, PopupHead, WeatherSummary, ObservedLine
+│   │   ├── hooks/         useMapConfig (GET /map/config), useMapWeather, useCommuneBoundaries, useCommuneProvinces,
+│   │   │                  useChoroplethStyles, useMapSelection (chọn tỉnh/xã, tìm kiếm, định vị), useSelectionPopup, useRainRadar
+│   │   ├── constants/     mapPanes (MAP_PANES: pane Leaflet + zIndex), mapConfig (DEFAULT_MAP_CONFIG, MAX_COMMUNE_PROVINCES)
+│   │   └── utils/         mapView, popupPlacement, placeInfo
 │   ├── forecast/          ForecastPage + components/ (LocationBar, CurrentHero, HourlyTab, DailyTab, CompareTab)
 │   ├── simulation/        SimulationPage + components/ (ParamSlider, DrawLayer, SimulationResult)
 │   ├── data/              DataPage + components/ (IngestionTab, ModelsTab, SourcesTab)
@@ -42,14 +47,75 @@ src/
 ├── layouts/               AppLayout (topbar + sidebar), AuthLayout
 ├── router/                AppRouter, RequireAccess (chặn theo đăng nhập / vai trò), GuestRoute
 ├── services/              axiosClient (Bearer token, tự refresh khi 401), authApi, mapApi, geoApi, tokenStorage
-├── context/               Auth, Theme, Toast, Preferences, Notification
-├── hooks/                 Hook dùng chung: useAuth, useTheme, useToast, usePreferences, useProvinceBoundaries, useMapConfig...
-├── constants/             routes, navigation (menu + quyền), mapLayers (thang màu)
+├── context/               Auth, Theme, Toast, Preferences, Notification (mỗi file chỉ gồm context + Provider)
+├── hooks/                 Hook dùng chung: useAuth, useTheme, useToast, usePreferences, useProvinceBoundaries, useLanguage...
+├── constants/             routes (route + QUERY_PARAMS + withRegion/withQuery), storageKeys, navigation (menu + quyền),
+│                          mapLayers (thang màu, đơn vị hiển thị của lớp), mapSources (nguồn, khung Việt Nam, radar,
+│                          nhãn chủ quyền mặc định), theme (THEME_MODES), notifications (SEVERITY_TONE),
+│                          preferences (DEFAULT_PREFS)
 ├── config/                env
 ├── mocks/                 weatherData, systemData (dữ liệu giả lập cho các module chưa có backend)
-├── styles/                theme.css (token màu), app.css (khung), components.css (thành phần dùng chung)
-└── utils/                 format, geo, sun (vị trí mặt trời), exportCsv, validators, apiError, jwt, province
+├── styles/                theme.css (token màu, gồm --map-*, --wi-* của icon thời tiết), app.css (khung),
+│                          components.css (thành phần dùng chung + thành phần nhỏ không có file CSS riêng)
+├── locales/               Đa ngôn ngữ: index.js (danh sách ngôn ngữ), i18n.js (khởi tạo i18next), vi/translation.json, en/translation.json (file dịch)
+└── utils/                 format (ngày giờ, số, đổi đơn vị nhiệt/gió), geo, sun (vị trí mặt trời), weatherCode, exportCsv,
+                           validators (trả khóa lỗi, dịch lúc render), apiError, province, dom (cssVar)
 ```
+
+### Quy ước đặt tên
+
+| Loại | Quy ước | Ví dụ |
+|---|---|---|
+| Component / trang | PascalCase `.jsx`, **một component một file**, `export default` | `PlaceMarker.jsx`, `ForecastPage.jsx` |
+| Hook | `useXxx.js` (`.jsx` nếu trả về JSX), export có tên | `useMapSelection.js`, `useSelectionPopup.jsx` |
+| Context | `XxxContext.jsx` (chỉ context + `XxxProvider`; danh sách hằng số để ở `constants/`) | `ThemeContext.jsx` |
+| Utils / services / constants / config | camelCase `.js`, export có tên (kể cả `axiosClient`) | `format.js`, `authApi.js`, `storageKeys.js` |
+| Hằng số | `UPPER_SNAKE_CASE`, nằm trong `constants/` (dùng chung) hoặc `pages/<trang>/constants/` (riêng một trang), không đặt trong file hook/context | `ROUTES`, `QUERY_PARAMS`, `STORAGE_KEYS`, `MAP_PANES` |
+| CSS | đặt **trùng tên file component/trang sở hữu**, nằm cạnh file đó; class dùng ở nhiều nơi hoặc của thành phần nhỏ không có file CSS riêng → `styles/components.css` | `ForecastPage.css` cạnh `ForecastPage.jsx` |
+
+- **Không viết cứng**: khóa localStorage/sessionStorage → `constants/storageKeys.js` (`STORAGE_KEYS`, không đổi giá trị để
+  người dùng giữ cài đặt; script inline trong `index.html` lặp lại 2 khóa theme vì không import được); tên query param →
+  `QUERY_PARAMS` + `withRegion()`/`withQuery()` trong `constants/routes.js`; tên sự kiện tùy biến → hằng số
+  (`AUTH_LOGOUT_EVENT`); đường dẫn API chỉ nằm trong `services/` (vd. `oauth2AuthorizationPath()` của `authApi`).
+- **Không inline style tĩnh** (`style={{ fontSize: 12 }}`): dùng tiện ích PrimeFlex khi trùng khớp (`flex-wrap`,
+  `justify-content-between`, `m-0`, `min-w-0`...), cỡ chữ lặp lại dùng `text-11 / text-11-5 / text-12 / text-12-5 / text-13`
+  (`styles/components.css`), còn lại đặt class có tên trong file CSS của component sở hữu (hoặc `styles/components.css`
+  nếu component không có file CSS riêng). Chỉ giữ `style` khi giá trị **động** (tính từ dữ liệu/props: màu theo thang,
+  vị trí %, kích thước truyền qua props, zIndex pane lấy từ `MAP_PANES`).
+- **Màu qua token CSS** (`styles/theme.css`, có giá trị sáng + tối): JSX/SVG dùng chuỗi `var(--token, #dự-phòng)`; riêng
+  Leaflet vẽ canvas không hiểu `var()` nên đọc giá trị thật bằng `cssVar('--token', '#dự-phòng')` của `utils/dom`.
+- **Đơn vị theo tùy chọn người dùng** (UC6.4): nhiệt độ / gió luôn hiển thị qua `formatTemp`, `formatWind` hoặc đổi số bằng
+  `toTempUnit`, `toWindUnit` của `utils/format`, không viết cứng `°C`, `km/h`. Giá trị lớp bản đồ (tooltip, chú giải,
+  popup) dùng `formatLayerValue` / `toLayerUnit` / `layerUnit` của `constants/mapLayers`; vị trí mốc chú giải vẫn theo
+  thang màu gốc.
+- **Lỗi validate**: `utils/validators` trả khóa `{ key, options }`; form lưu khóa và dịch lúc render (`FormField` tự dịch,
+  chỗ khác dùng `fieldErrorText(error, t)`), để đổi ngôn ngữ thì thông báo đổi theo. Lỗi tải dữ liệu từ service cũng mang
+  khóa i18n (vd. `err.i18nKey` của ranh giới tỉnh), không hiện `error.message` thô.
+
+## Đa ngôn ngữ (i18n)
+
+Giao diện không viết chữ trực tiếp trong code; mọi chữ nằm trong một file mỗi ngôn ngữ: `src/locales/<ngôn ngữ>/translation.json`,
+chia thành các mục cấp 1 (namespace) theo màn hình
+(react-i18next). Hiện có `vi` (mặc định) và `en`; người dùng đổi ở nút 🌐 trên topbar hoặc Tài khoản → Tùy chọn.
+
+| Mục (namespace) | Dùng cho |
+|---|---|
+| `common` | nút, trạng thái, thời gian tương đối, lỗi chung, toast |
+| `nav`, `layout`, `theme` | menu, vai trò, topbar/sidebar, chế độ sáng tối và pha mặt trời |
+| `auth`, `account`, `validation`, `errors` | đăng nhập/đăng ký, tài khoản, kiểm tra form, lỗi API |
+| `map`, `weather`, `forecast`, `simulation` | bản đồ, mã thời tiết, dự báo, mô phỏng |
+| `admin`, `data`, `notifications` | quản trị, dữ liệu & AI, thông báo |
+| `primereact` | chữ của component PrimeReact (lịch, bảng...); tên khóa phải trùng locale của PrimeReact (`prevMonth`, `aria.prevPageLabel`, `aria.passwordShow`...), khóa thiếu tự lấy mặc định tiếng Anh của PrimeReact |
+
+- Trong component: `const { t } = useTranslation('map'); t('search.placeholder')`, khác namespace: `t('common:actions.save')`.
+- Ngoài component (constants, mocks): lưu **khóa** (`labelKey`) và dịch lúc hiển thị, không dịch ở cấp module.
+- Ngày giờ / số: dùng `utils/format` (theo ngôn ngữ hiện tại), không viết cứng `'vi-VN'`.
+- Mọi request gửi header `Accept-Language`; backend trả `message` đã dịch kèm `code` cố định.
+- **Thêm ngôn ngữ mới**: sao chép `src/locales/vi/translation.json` thành `src/locales/<mã>/translation.json`, dịch nội dung, rồi thêm một dòng vào
+  `LANGUAGES` trong `src/locales/index.js`. Khóa chưa dịch tự lấy tiếng Việt. Phía backend thêm `messages_<mã>.properties`
+  và khai báo `app.i18n.supported-locales`.
+- Không dịch dữ liệu: tên tỉnh/xã/địa danh, tên người, tên đơn vị. Tiếng Anh dùng "East Sea" cho Biển Đông và giữ tên
+  Hoàng Sa, Trường Sa.
 
 ## Giao diện sáng / tối theo mặt trời
 
@@ -74,8 +140,10 @@ Khách xem được Bản đồ và Dự báo. Thông báo, Tài khoản cần �
 hoặc Quản trị viên. Quản trị cần Quản trị viên. Khi chạy `npm run dev`, trang bị chặn có nút **Xem giao diện demo**
 để xem trước (tài khoản mới đăng ký chỉ có vai trò Người dùng).
 
-Dữ liệu thật: đăng nhập, đăng ký, hồ sơ, đổi mật khẩu, ranh giới 34 tỉnh. Dữ liệu giả lập: thời tiết, mô phỏng,
-dữ liệu khí tượng, model AI, người dùng và nhật ký ở màn Quản trị, thông báo.
+Dữ liệu thật: đăng nhập, đăng ký, hồ sơ, đổi mật khẩu; trang Bản đồ (service1): cấu hình bản đồ và basemap, ranh giới
+34 tỉnh / xã, lớp thời tiết và thời tiết hiện tại theo tỉnh, tìm kiếm địa điểm, reverse geocode, vị trí của tôi; radar mưa
+lấy trực tiếp từ RainViewer theo cấu hình service1 trả về.
+Dữ liệu giả lập: trang Dự báo, Mô phỏng, dữ liệu khí tượng, model AI, người dùng và nhật ký ở màn Quản trị, thông báo.
 
 ## Các cách đăng nhập
 

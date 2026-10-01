@@ -1,4 +1,4 @@
-/* Trang Thông báo. */
+/* NotificationsPage.css – style riêng của trang Thông báo (NotificationsPage.jsx). */
 
 /* ---------- Thông báo ---------- */
 .notif-card {
@@ -21,4 +21,16 @@
 .notif-card.unread {
   background: color-mix(in srgb, var(--brand-soft) 55%, transparent);
   box-shadow: inset 3px 0 0 var(--brand);
+}
+
+.page.notifications-page {
+  max-width: 960px;
+}
+
+.notif-card__body {
+  margin: 4px 0 0;
+}
+
+.notif-card__time {
+  margin-top: 6px;
 }

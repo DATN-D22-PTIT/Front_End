@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import { RAIN_RADAR_REFRESH_MS } from '../constants/mapConfig';
 
-const REFRESH_MS = 5 * 60 * 1000;
 
 /**
  * Khung radar mưa mới nhất của RainViewer (khung "past" cuối cùng).
@@ -27,7 +27,7 @@ export function useRainRadar(enabled, radar) {
         .then((meta) => {
           const frames = meta?.radar?.past || [];
           const last = frames[frames.length - 1];
-          if (!meta?.host || !last?.path) throw new Error('Không có khung radar');
+          if (!meta?.host || !last?.path) throw new Error('No radar frame');
           setState({
             tileUrl: `${meta.host}${last.path}/256/{z}/{x}/{y}/${color}/1_1.png`,
             time: last.time ? new Date(last.time * 1000) : null,
@@ -39,7 +39,7 @@ export function useRainRadar(enabled, radar) {
         });
     };
     load();
-    const id = setInterval(load, REFRESH_MS);
+    const id = setInterval(load, RAIN_RADAR_REFRESH_MS);
     return () => {
       clearInterval(id);
       controller?.abort();

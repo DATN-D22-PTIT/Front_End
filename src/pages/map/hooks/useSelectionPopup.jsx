@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Popup } from 'react-leaflet';
-import { ROUTES } from '@/constants/routes';
-import ProvincePopup from '@/pages/map/components/ProvincePopup';
-import PlacePopup from '@/pages/map/components/PlacePopup';
-import { flipBelow, popupPlacement } from '@/pages/map/utils/popupPlacement';
+import { ROUTES, withRegion } from '@/constants/routes';
+import ProvincePopup from '../components/ProvincePopup';
+import PlacePopup from '../components/PlacePopup';
+import { flipBelow, popupPlacement } from '../utils/popupPlacement';
 
 /**
  * Popup của đối tượng đang chọn, được ghi nhớ: react-leaflet gọi popup.update() (kèm autoPan) mỗi khi children đổi,
@@ -15,7 +15,7 @@ export function useSelectionPopup({ map, selection, setSelection, provinceByCode
 
   return useMemo(() => {
     if (!selection) return null;
-    const goForecast = (code) => navigate(`${ROUTES.FORECAST}?region=${code}`);
+    const goForecast = (code) => navigate(withRegion(ROUTES.FORECAST, code));
     const close = () => setSelection(null);
     const place = popupPlacement(map, selection.latlng);
     const anchorY = selection.kind === 'place' ? -30 : 7;
@@ -60,7 +60,7 @@ export function useSelectionPopup({ map, selection, setSelection, provinceByCode
             prefs={prefs}
             onClose={close}
             onForecast={() => goForecast(province.code)}
-            onSimulate={canSimulate ? () => navigate(`${ROUTES.SIMULATION}?region=${province.code}`) : undefined}
+            onSimulate={canSimulate ? () => navigate(withRegion(ROUTES.SIMULATION, province.code)) : undefined}
           />
         </Popup>
       );

@@ -3,6 +3,6 @@ import { NotificationContext } from '@/context/NotificationContext';
 
 export function useNotifications() {
   const ctx = useContext(NotificationContext);
-  if (!ctx) throw new Error('useNotifications phải được dùng bên trong <NotificationProvider>');
+  if (!ctx) throw new Error('useNotifications must be used inside <NotificationProvider>');
   return ctx;
 }

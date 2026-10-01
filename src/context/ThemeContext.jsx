@@ -1,6 +1,9 @@
 import { createContext, useEffect, useMemo, useState } from 'react';
 import { usePreferences } from '@/hooks/usePreferences';
-import { DARK_PHASES, PHASE_INFO, skyPhase, sunTimes } from '@/utils/sun';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
+import { QUERY_PARAMS } from '@/constants/routes';
+import { DARK_PHASES, PHASE_INFO, SKY_PHASES } from '@/constants/theme';
+import { skyPhase, sunTimes } from '@/utils/sun';
 
 /**
  * Chế độ giao diện:
@@ -15,28 +18,19 @@ import { DARK_PHASES, PHASE_INFO, skyPhase, sunTimes } from '@/utils/sun';
  *
  * Xem trước một pha bất kỳ: thêm ?sky=dawn|day|sunset|dusk|night vào URL.
  */
-const MODE_KEY = 'wf_theme_mode';
-const RESOLVED_KEY = 'wf_theme_resolved';
-const SKY_KEY = 'wf_theme_sky';
-const PHASES = Object.keys(PHASE_INFO);
-
-export const THEME_MODES = [
-  { value: 'auto', label: 'Tự động theo mặt trời', icon: 'pi pi-clock' },
-  { value: 'light', label: 'Sáng', icon: 'pi pi-sun' },
-  { value: 'dark', label: 'Tối', icon: 'pi pi-moon' },
-];
+// Danh sách chế độ (nhãn, icon) cho nút chọn: THEME_MODES trong constants/theme.js.
 
 const readMode = () => {
   try {
-    return localStorage.getItem(MODE_KEY) || 'auto';
+    return localStorage.getItem(STORAGE_KEYS.THEME_MODE) || 'auto';
   } catch {
     return 'auto';
   }
 };
 
 const previewPhase = () => {
-  const p = new URLSearchParams(window.location.search).get('sky');
-  return PHASES.includes(p) ? p : null;
+  const p = new URLSearchParams(window.location.search).get(QUERY_PARAMS.SKY);
+  return SKY_PHASES.includes(p) ? p : null;
 };
 
 export const ThemeContext = createContext(null);
@@ -74,8 +68,8 @@ export function ThemeProvider({ children }) {
     const href = `/themes/lara-${resolved}-teal/theme.css`;
     if (link && !link.getAttribute('href').endsWith(href)) link.setAttribute('href', href);
     try {
-      localStorage.setItem(RESOLVED_KEY, resolved);
-      localStorage.setItem(SKY_KEY, sky);
+      localStorage.setItem(STORAGE_KEYS.THEME_RESOLVED, resolved);
+      localStorage.setItem(STORAGE_KEYS.THEME_SKY, sky);
     } catch {
       // bỏ qua
     }
@@ -84,7 +78,7 @@ export function ThemeProvider({ children }) {
   const setMode = (value) => {
     setModeState(value);
     try {
-      localStorage.setItem(MODE_KEY, value);
+      localStorage.setItem(STORAGE_KEYS.THEME_MODE, value);
     } catch {
       // bỏ qua
     }

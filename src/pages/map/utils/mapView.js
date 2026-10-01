@@ -1,13 +1,6 @@
 import L from 'leaflet';
 
-// Khung nhìn bao cả đất liền, Quần đảo Hoàng Sa và Quần đảo Trường Sa.
-export const VIETNAM_BOUNDS = [
-  [6.5, 102.0],
-  [23.5, 117.8],
-];
-
-/** Số tỉnh tối đa được tải lớp xã cùng lúc (theo khung nhìn). */
-export const MAX_COMMUNE_PROVINCES = 6;
+export { VIETNAM_BOUNDS } from '@/constants/mapSources';
 
 /** bbox [minLon, minLat, maxLon, maxLat] -> L.LatLngBounds */
 export const bboxBounds = (b) =>

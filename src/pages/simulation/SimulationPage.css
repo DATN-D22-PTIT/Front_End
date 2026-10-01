@@ -1,4 +1,4 @@
-/* Trang Mô phỏng what-if. */
+/* SimulationPage.css – style riêng của trang Mô phỏng what-if (SimulationPage.jsx). */
 
 /* ---------- Mô phỏng ---------- */
 .sim-layout {
@@ -101,4 +101,8 @@
 
 .timeline {
   padding: 4px 4px 8px;
+}
+
+.p-progressbar.sim-progress {
+  height: 8px;
 }

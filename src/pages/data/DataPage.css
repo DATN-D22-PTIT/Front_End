@@ -1,0 +1,6 @@
+/* DataPage.css – style riêng của trang Dữ liệu & mô hình (DataPage.jsx). */
+
+/* ---------- Mô hình (ModelsTab) ---------- */
+.models-table__changelog {
+  max-width: 280px;
+}

@@ -1,7 +1,7 @@
 /* =====================================================================
    TOKEN MÀU
    <html data-theme="light|dark" data-sky="dawn|day|sunset|dusk|night">
-   (gắn bởi src/theme/ThemeContext.jsx)
+   (gắn bởi src/context/ThemeContext.jsx)
    ===================================================================== */
 
 :root {
@@ -39,6 +39,19 @@
   --map-stroke: rgba(255, 255, 255, 0.85);
   --map-label: #1e3a5f;
   --chart-grid: #e8edf2;
+  --chart-rain: #3b82f6;
+  --sun-rise: #f59e0b;
+  --sun-set: #ec4899;
+  --map-no-data: #9ca3af;
+  --map-muted-fill: #d7dee6;
+  --map-vertex-fill: #ffffff; /* đỉnh vùng đang vẽ (Mô phỏng) */
+  /* Icon thời tiết (WeatherIcon) */
+  --wi-sun: #f59e0b;
+  --wi-rain: #38bdf8;
+  --wi-bolt: #facc15;
+  --wi-moon: #fbbf24;
+  --wi-cloud: #94a3b8;
+  --wi-cloud-dark: #64748b;
 }
 
 [data-theme='dark'] {
@@ -67,6 +80,11 @@
   --map-stroke: rgba(10, 17, 28, 0.9);
   --map-label: #a5c8ec;
   --chart-grid: #1c2939;
+  --chart-rain: #60a5fa;
+  --map-no-data: #4b5563;
+  --map-muted-fill: #27364a;
+  --wi-cloud: #cbd5e1;
+  --wi-cloud-dark: #94a3b8;
 }
 
 /* ---------- 5 pha bầu trời ----------

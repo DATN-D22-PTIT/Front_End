@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { GeoJSON } from 'react-leaflet';
 import L from 'leaflet';
-import { colorFor } from '@/constants/mapLayers';
+import i18n from '@/locales/i18n';
+import { colorFor, layerLabel, layerUnit, toLayerUnit } from '@/constants/mapLayers';
+import { currentIntl } from '@/utils/format';
+import { cssVar } from '@/utils/dom';
 
-export const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmt = (v) => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString(currentIntl());
 
-const fmt = (v) => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString('vi-VN');
-
-/** Nội dung tooltip: tên + giá trị lớp (+ khả năng mưa, hướng gió nếu có). */
-export function tooltipHtml(title, layer, v) {
+/** Nội dung tooltip: tên + giá trị lớp theo đơn vị người dùng chọn (UC6.4) (+ khả năng mưa nếu có). */
+function tooltipHtml(title, layer, v, prefs) {
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let html = `<b>${esc(title)}</b>`;
-  if (v?.value != null) html += `<br/>${esc(layer.label)}: ${fmt(v.value)} ${esc(layer.unit)}`;
-  if (layer.key === 'rain' && v?.probability != null) html += `<br/>Khả năng mưa: ${Math.round(v.probability)}%`;
+  if (v?.value != null) html += `<br/>${esc(layerLabel(layer))}: ${fmt(toLayerUnit(layer, v.value, prefs))} ${esc(layerUnit(layer, prefs))}`;
+  if (layer.key === 'rain' && v?.probability != null) html += `<br/>${esc(i18n.t('weather:metrics.rainChance'))}: ${Math.round(v.probability)}%`;
   return html;
 }
 
@@ -24,6 +25,7 @@ export function tooltipHtml(title, layer, v) {
  * @param getTitle    (feature) => tên hiển thị ở tooltip
  * @param onSelect    (feature, latlng) => void
  * @param styleKey    giá trị bất kỳ; đổi thì vẽ lại màu (vd. zoom, theme, phiên bản dữ liệu)
+ * @param prefs       tùy chọn người dùng (đơn vị nhiệt / gió của tooltip)
  */
 export default function ChoroplethLayer({
   data,
@@ -35,6 +37,7 @@ export default function ChoroplethLayer({
   onSelect,
   styleKey,
   hoverStyle,
+  prefs,
 }) {
   const geoRef = useRef(null);
 
@@ -45,7 +48,7 @@ export default function ChoroplethLayer({
       const hasValue = v?.value != null;
       return {
         ...styleBase(feature, { selected: code === selectedCode, hasValue }),
-        fillColor: hasValue ? colorFor(layer, v.value) : '#9ca3af',
+        fillColor: colorFor(layer, v?.value), // không có giá trị: màu --map-no-data
       };
     },
     // styleKey: vẽ lại khi zoom/theme/dữ liệu thay đổi
@@ -54,13 +57,13 @@ export default function ChoroplethLayer({
   );
 
   const latest = useRef({});
-  latest.current = { styleFn, layer, getValue, getTitle, onSelect, hoverStyle };
+  latest.current = { styleFn, layer, getValue, getTitle, onSelect, hoverStyle, prefs };
 
   const onEachFeature = useCallback((feature, lyr) => {
     lyr.bindTooltip(
       () => {
-        const { layer: l, getValue: gv, getTitle: gt } = latest.current;
-        return tooltipHtml(gt(feature), l, gv(feature.properties.code));
+        const { layer: l, getValue: gv, getTitle: gt, prefs: p } = latest.current;
+        return tooltipHtml(gt(feature), l, gv(feature.properties.code), p);
       },
       { sticky: true, direction: 'top', offset: [0, -10], className: 'province-tooltip' },
     );

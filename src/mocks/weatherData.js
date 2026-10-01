@@ -4,14 +4,15 @@
  * Cấu trúc trả về giống dữ liệu API sau này để thay thế không phải sửa component.
  */
 
+/** Trạng thái thời tiết; nhãn hiển thị theo khóa labelKey (dịch lúc render). */
 export const CONDITIONS = {
-  sunny: { label: 'Nắng' },
-  partly: { label: 'Nắng xen mây' },
-  cloudy: { label: 'Nhiều mây' },
-  rain: { label: 'Có mưa rải rác' },
-  storm: { label: 'Mưa dông' },
-  clear_night: { label: 'Trời quang' },
-  cloudy_night: { label: 'Đêm nhiều mây' },
+  sunny: { labelKey: 'weather:conditions.sunny' },
+  partly: { labelKey: 'weather:conditions.partly' },
+  cloudy: { labelKey: 'weather:conditions.cloudy' },
+  rain: { labelKey: 'weather:conditions.rain' },
+  storm: { labelKey: 'weather:conditions.storm' },
+  clear_night: { labelKey: 'weather:conditions.clear_night' },
+  cloudy_night: { labelKey: 'weather:conditions.cloudy_night' },
 };
 
 // Vùng núi / cao nguyên mát hơn.
@@ -20,8 +21,8 @@ const HIGHLAND_OFFSET = {
   '52': -3, '66': -2, '68': -5,
 };
 
-const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-const WIND_DIRS = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'];
+// Mã hướng gió, nhãn trong weather:windDirections.*
+const WIND_DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
 function rng(seed) {
   let s = seed % 233280;
@@ -97,7 +98,8 @@ export function getProvinceWeather(province) {
     const rainChance = Math.round(r() * 100);
     return {
       date: d,
-      label: i === 0 ? 'Hôm nay' : i === 1 ? 'Ngày mai' : WEEKDAYS[d.getDay()],
+      // 0 = hôm nay, 1 = ngày mai; nhãn thứ do component định dạng theo ngôn ngữ
+      dayOffset: i,
       dateLabel: `${d.getDate()}/${d.getMonth() + 1}`,
       min,
       max: min + Math.round(5 + r() * 5),
@@ -151,15 +153,15 @@ export function getProvinceWeather(province) {
 }
 
 export const CONFIDENCE = {
-  HIGH: { label: 'Cao', tone: 'success' },
-  MEDIUM: { label: 'Trung bình', tone: 'warning' },
-  LOW: { label: 'Thấp', tone: 'danger' },
+  HIGH: { labelKey: 'forecast:confidence.HIGH', tone: 'success' },
+  MEDIUM: { labelKey: 'forecast:confidence.MEDIUM', tone: 'warning' },
+  LOW: { labelKey: 'forecast:confidence.LOW', tone: 'danger' },
 };
 
 export function uvLevel(uv) {
-  if (uv >= 11) return { label: 'Cực cao', tone: 'danger' };
-  if (uv >= 8) return { label: 'Rất cao', tone: 'danger' };
-  if (uv >= 6) return { label: 'Cao', tone: 'warning' };
-  if (uv >= 3) return { label: 'Trung bình', tone: 'warning' };
-  return { label: 'Thấp', tone: 'success' };
+  if (uv >= 11) return { labelKey: 'weather:uv.extreme', tone: 'danger' };
+  if (uv >= 8) return { labelKey: 'weather:uv.veryHigh', tone: 'danger' };
+  if (uv >= 6) return { labelKey: 'weather:uv.high', tone: 'warning' };
+  if (uv >= 3) return { labelKey: 'weather:uv.moderate', tone: 'warning' };
+  return { labelKey: 'weather:uv.low', tone: 'success' };
 }

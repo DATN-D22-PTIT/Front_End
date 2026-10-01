@@ -1,19 +1,24 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MapContainer, Pane } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Button } from 'primereact/button';
 import { Message } from 'primereact/message';
 import { useProvinceBoundaries } from '@/hooks/useProvinceBoundaries';
-import { useMapConfig } from '@/hooks/useMapConfig';
 import { usePreferences } from '@/hooks/usePreferences';
 import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 import { useToast } from '@/hooks/useToast';
 import { DEFAULT_LAYER, getLayer } from '@/constants/mapLayers';
 import { NAV_ITEMS, canAccess } from '@/constants/navigation';
+import { toDate } from '@/utils/weatherCode';
 import PageLoader from '@/components/ui/PageLoader';
 import SovereigntyLabels from '@/components/map/SovereigntyLabels';
-import '@/components/map/map.css';
+// Khung bản đồ dùng chung (.vn-map, .map-float, nhãn, tooltip) trước, CSS riêng của trang sau để ghi đè đúng thứ tự.
+import '@/components/map/VietnamMap.css';
+import './MapPage.css';
+import { MAP_PANES } from './constants/mapPanes';
+import { useMapConfig } from './hooks/useMapConfig';
 import { useAllProvinceWeather, useCommuneLayerWeather, useProvinceLayerWeather } from './hooks/useMapWeather';
 import { useCommuneBoundaries } from './hooks/useCommuneBoundaries';
 import { useCommuneProvinces } from './hooks/useCommuneProvinces';
@@ -24,14 +29,17 @@ import { useSelectionPopup } from './hooks/useSelectionPopup';
 import BasemapLayer from './components/BasemapLayer';
 import ChoroplethLayer from './components/ChoroplethLayer';
 import WindArrows from './components/WindArrows';
-import { LocationMarker, MapAttributions, PlaceMarker, RadarLayer, ViewTracker } from './components/MapOverlays';
+import LocationMarker from './components/LocationMarker';
+import MapAttributions from './components/MapAttributions';
+import PlaceMarker from './components/PlaceMarker';
+import RadarLayer from './components/RadarLayer';
+import ViewTracker from './components/ViewTracker';
 import MapLayerPanel from './components/MapLayerPanel';
 import MapLegend from './components/MapLegend';
 import MapControls from './components/MapControls';
 import MapSearch from './components/MapSearch';
 import MapStatus from './components/MapStatus';
 import { VIETNAM_BOUNDS, isRainViewer } from './utils/mapView';
-import { toDate } from './utils/weatherCode';
 
 /** Trang chủ: bản đồ thời tiết thời gian thực theo 34 tỉnh/thành và 3.321 xã/phường (Module 1). */
 export default function MapPage() {
@@ -41,6 +49,7 @@ export default function MapPage() {
   const { user } = useAuth();
   const { resolved } = useTheme();
   const toast = useToast();
+  const { t } = useTranslation('map');
 
   const [map, setMap] = useState(null);
   const [view, setView] = useState({ zoom: null, bounds: null });
@@ -50,7 +59,8 @@ export default function MapPage() {
 
   // ---- Dữ liệu ----
   const layer = getLayer(layerKey, layers);
-  const provinceLayer = useProvinceLayerWeather(layerKey);
+  // layer.key: lớp đang chọn bị tắt trong cấu hình (không còn trong layers) thì dùng lớp đầu tiên còn bật
+  const provinceLayer = useProvinceLayerWeather(layer.key);
   const allWeather = useAllProvinceWeather();
   const radar = useRainRadar(radarOn, config.radar);
   const provinceByCode = useMemo(() => Object.fromEntries(provinces.map((p) => [p.code, p])), [provinces]);
@@ -70,7 +80,7 @@ export default function MapPage() {
     () => communeProvinces.filter((pc) => communes.byProvince[pc]),
     [communeProvinces, communes.byProvince],
   );
-  const communeWeather = useCommuneLayerWeather(layerKey, shownCommuneProvinces);
+  const communeWeather = useCommuneLayerWeather(layer.key, shownCommuneProvinces);
 
   // ---- Giá trị tô màu ----
   const getProvinceValue = useCallback(
@@ -129,7 +139,7 @@ export default function MapPage() {
   }, [map]);
 
   useEffect(() => {
-    if (radarOn && radar.error) toast.warn('Không tải được dữ liệu radar mưa từ RainViewer');
+    if (radarOn && radar.error) toast.warn(t('radarError'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [radar.error]);
 
@@ -145,12 +155,13 @@ export default function MapPage() {
     canSimulate: canAccess(NAV_ITEMS.find((i) => i.key === 'simulation'), user),
   });
 
-  if (loading || configLoading) return <PageLoader message="Đang tải bản đồ..." />;
+  if (loading || configLoading) return <PageLoader message={t('loading')} />;
   if (error) {
     return (
-      <div className="page stack gap-16" style={{ alignItems: 'center', paddingTop: 80 }}>
-        <Message severity="error" text={error.message} />
-        <Button label="Thử lại" icon="pi pi-refresh" onClick={reload} />
+      <div className="page stack gap-16 align-items-center map-page__error">
+        {/* Dịch lúc render theo khóa lỗi (không hiện message thô của trình duyệt / JS). */}
+        <Message severity="error" text={t(error.i18nKey || 'errors.boundaryUnavailable', error.i18nParams)} />
+        <Button label={t('common:actions.retry')} icon="pi pi-refresh" onClick={reload} />
       </div>
     );
   }
@@ -174,7 +185,7 @@ export default function MapPage() {
         <MapAttributions items={attributions} />
         {hasBasemap && <BasemapLayer styleUrl={styleUrl} onError={() => setBasemapFailed(true)} />}
 
-        <Pane name="wf-provinces" style={{ zIndex: 402 }}>
+        <Pane name={MAP_PANES.PROVINCES.name} style={{ zIndex: MAP_PANES.PROVINCES.zIndex }}>
           <ChoroplethLayer
             data={geojson}
             layer={layer}
@@ -184,10 +195,11 @@ export default function MapPage() {
             selectedCode={selectedProvince}
             onSelect={selectProvince}
             hoverStyle={{ weight: 2 }}
+            prefs={prefs}
           />
         </Pane>
 
-        <Pane name="wf-communes" style={{ zIndex: 404 }}>
+        <Pane name={MAP_PANES.COMMUNES.name} style={{ zIndex: MAP_PANES.COMMUNES.zIndex }}>
           {shownCommuneProvinces.map((pc) => (
             <ChoroplethLayer
               key={pc}
@@ -199,19 +211,20 @@ export default function MapPage() {
               selectedCode={selection?.commune?.code}
               onSelect={selectCommune}
               hoverStyle={communeHover}
+              prefs={prefs}
             />
           ))}
         </Pane>
 
-        <Pane name="wf-radar" style={{ zIndex: 406 }}>
+        <Pane name={MAP_PANES.RADAR.name} style={{ zIndex: MAP_PANES.RADAR.zIndex }}>
           {radarOn && <RadarLayer url={radar.tileUrl} radar={config.radar} withAttribution={!radarAttributionInConfig} />}
         </Pane>
 
-        <Pane name="wf-marks" style={{ zIndex: 408 }}>
+        <Pane name={MAP_PANES.MARKS.name} style={{ zIndex: MAP_PANES.MARKS.zIndex }}>
           {myLocation && <LocationMarker {...myLocation} />}
         </Pane>
 
-        <Pane name="wf-arrows" style={{ zIndex: 450 }}>
+        <Pane name={MAP_PANES.ARROWS.name} style={{ zIndex: MAP_PANES.ARROWS.zIndex }}>
           <WindArrows points={windPoints} bounds={view.bounds} small={zoom >= communeMinZoom} />
         </Pane>
 
@@ -223,7 +236,7 @@ export default function MapPage() {
       </MapContainer>
 
       <MapLayerPanel
-        value={layerKey}
+        value={layer.key}
         onChange={setLayerKey}
         layers={layers}
         radarOn={radarOn}
@@ -239,12 +252,12 @@ export default function MapPage() {
             return c && map.getZoom() >= 8 ? { lat: c.lat, lon: c.lng } : null;
           }}
           onPick={pickSearchResult}
-          onError={() => toast.warn('Không tìm kiếm được lúc này, vui lòng thử lại sau')}
+          onError={() => toast.warn(t('searchError'))}
         />
       </div>
 
       <MapStatus offline={offline} stale={stale} observedAt={observedAt} loadingCommunes={communes.loading} />
-      <MapLegend layer={layer} radarTime={radarOn ? radar.time : undefined} />
+      <MapLegend layer={layer} prefs={prefs} radarTime={radarOn ? radar.time : undefined} />
       <MapControls map={map} onLocate={locate} locating={locating} onReset={resetView} />
     </div>
   );

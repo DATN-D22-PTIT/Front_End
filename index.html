@@ -5,10 +5,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WeatherTwin AI</title>
-    <!-- Theme PrimeReact, được đổi lúc chạy bởi src/theme/ThemeContext.jsx -->
+    <!-- Theme PrimeReact, được đổi lúc chạy bởi src/context/ThemeContext.jsx -->
     <link id="app-theme" rel="stylesheet" href="/themes/lara-light-teal/theme.css" />
     <script>
       // Áp theme lần trước ngay khi tải trang để không bị nháy màu.
+      // Script inline không import được: 'wf_theme_resolved' / 'wf_theme_sky' phải trùng
+      // STORAGE_KEYS.THEME_RESOLVED / THEME_SKY trong src/constants/storageKeys.js.
       (function () {
         try {
           var resolved = localStorage.getItem('wf_theme_resolved') || 'light';

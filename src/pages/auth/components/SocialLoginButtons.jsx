@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from 'primereact/button';
-import { authApi } from '@/services/authApi';
+import { authApi, oauth2AuthorizationPath } from '@/services/authApi';
 
 // Dùng khi chưa gọi được /auth/providers (vd. backend chưa chạy).
 const FALLBACK_PROVIDERS = [
-  { id: 'google', name: 'Google', authorizationPath: '/api/v1/auth/oauth2/authorization/google', enabled: true },
-  { id: 'microsoft', name: 'Microsoft', authorizationPath: '/api/v1/auth/oauth2/authorization/microsoft', enabled: true },
+  { id: 'google', name: 'Google', authorizationPath: oauth2AuthorizationPath('google'), enabled: true },
+  { id: 'microsoft', name: 'Microsoft', authorizationPath: oauth2AuthorizationPath('microsoft'), enabled: true },
 ];
 
 const PROVIDER_UI = {
-  google: { label: 'Tiếp tục với Google (Gmail)', icon: <GoogleIcon /> },
-  microsoft: { label: 'Tiếp tục với Microsoft (Outlook)', icon: <MicrosoftIcon /> },
+  google: { labelKey: 'social.google', icon: <GoogleIcon /> },
+  microsoft: { labelKey: 'social.microsoft', icon: <MicrosoftIcon /> },
 };
 
 export default function SocialLoginButtons() {
+  const { t } = useTranslation('auth');
   const [providers, setProviders] = useState(FALLBACK_PROVIDERS);
   const [redirecting, setRedirecting] = useState(null);
 
@@ -32,7 +34,7 @@ export default function SocialLoginButtons() {
   return (
     <div className="flex flex-column gap-2">
       {providers.map((p) => {
-        const ui = PROVIDER_UI[p.id] || { label: p.name };
+        const ui = PROVIDER_UI[p.id];
         return (
           <Button
             key={p.id}
@@ -43,11 +45,11 @@ export default function SocialLoginButtons() {
             disabled={!p.enabled || !!redirecting}
             loading={redirecting === p.id}
             onClick={() => handleClick(p)}
-            tooltip={!p.enabled ? 'Chưa cấu hình client-id cho nhà cung cấp này ở backend' : undefined}
+            tooltip={!p.enabled ? t('social.notConfigured') : undefined}
             tooltipOptions={{ showOnDisabled: true, position: 'top' }}
           >
-            {redirecting !== p.id && ui.icon}
-            <span className="flex-1 text-center">{ui.label}</span>
+            {redirecting !== p.id && ui?.icon}
+            <span className="flex-1 text-center">{ui ? t(ui.labelKey) : p.name}</span>
           </Button>
         );
       })}

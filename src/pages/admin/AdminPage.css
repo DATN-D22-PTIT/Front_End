@@ -1,4 +1,4 @@
-/* Trang Quản trị. */
+/* AdminPage.css – style riêng của trang Quản trị (AdminPage.jsx). */
 
 /* ---------- Quản trị ---------- */
 .perm-table {
@@ -33,4 +33,17 @@
   font-weight: 700;
   color: var(--brand);
   background: color-mix(in srgb, var(--brand-soft) 60%, transparent);
+}
+
+/* ---------- Người dùng (UsersTab) ---------- */
+.users-table__actions {
+  width: 90px;
+}
+
+.p-dialog.users-dialog--role {
+  width: 420px;
+}
+
+.p-dialog.users-dialog--add {
+  width: 460px;
 }

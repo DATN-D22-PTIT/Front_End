@@ -1,6 +1,8 @@
-import axiosClient from '@/services/axiosClient';
+import i18n from '@/locales/i18n';
+import { axiosClient } from '@/services/axiosClient';
 import { mapApi } from '@/services/mapApi';
 import { fromLegacyFeature } from '@/utils/province';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
 
 /**
  * Tìm kiếm địa điểm, tra ngược tọa độ và vị trí của tôi (service1 /api/v1/geo/**),
@@ -10,17 +12,27 @@ import { fromLegacyFeature } from '@/utils/province';
  * public/geo/vn-34-provinces.geojson (đã chuẩn hóa về cùng thuộc tính) để các trang khác vẫn hoạt động.
  */
 const STATIC_BOUNDARY_URL = '/geo/vn-34-provinces.geojson';
-const SESSION_KEY = 'wf_session_id';
 
 const unwrap = (res) => res.data?.data;
 
 let boundaryCache = null;
 let fallbackSessionId = null;
 
+/**
+ * Lỗi tải ranh giới kèm khóa i18n (i18nKey, i18nParams) để màn hình dịch lúc render (đổi ngôn ngữ vẫn đúng);
+ * message chỉ để gỡ lỗi. cause: lỗi gốc (mạng, JSON...).
+ */
+function boundaryError(i18nKey, i18nParams, cause) {
+  const err = new Error(i18n.t(i18nKey, i18nParams), cause ? { cause } : undefined);
+  err.i18nKey = i18nKey;
+  err.i18nParams = i18nParams;
+  return err;
+}
+
 function loadStaticBoundaries() {
   return fetch(STATIC_BOUNDARY_URL)
     .then((res) => {
-      if (!res.ok) throw new Error(`Không tải được dữ liệu bản đồ (HTTP ${res.status})`);
+      if (!res.ok) throw boundaryError('map:errors.boundaryLoad', { status: res.status });
       return res.json();
     })
     .then((fc) => ({ ...fc, features: fc.features.map(fromLegacyFeature) }));
@@ -36,10 +48,10 @@ const randomId = () =>
 /** Mã phiên ngẫu nhiên giữ trong sessionStorage, gửi kèm header X-Session-Id. */
 export function getSessionId() {
   try {
-    let id = sessionStorage.getItem(SESSION_KEY);
+    let id = sessionStorage.getItem(STORAGE_KEYS.SESSION_ID);
     if (!id) {
       id = randomId();
-      sessionStorage.setItem(SESSION_KEY, id);
+      sessionStorage.setItem(STORAGE_KEYS.SESSION_ID, id);
     }
     return id;
   } catch {
@@ -55,13 +67,14 @@ export const geoApi = {
       boundaryCache = mapApi
         .getProvinceBoundaries()
         .then((fc) => {
-          if (!isFeatureCollection(fc)) throw new Error('Dữ liệu ranh giới không hợp lệ');
+          if (!isFeatureCollection(fc)) throw boundaryError('map:errors.boundaryInvalid');
           return { geojson: fc, source: 'api' };
         })
         .catch(() => loadStaticBoundaries().then((geojson) => ({ geojson, source: 'static' })))
         .catch((err) => {
           boundaryCache = null; // cho phép thử lại
-          throw err;
+          // Lỗi mạng / JSON / dữ liệu sai cấu trúc của file tĩnh: quy về một khóa lỗi chung.
+          throw err?.i18nKey ? err : boundaryError('map:errors.boundaryUnavailable', undefined, err);
         });
     }
     return boundaryCache;

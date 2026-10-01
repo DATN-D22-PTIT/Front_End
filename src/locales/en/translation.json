@@ -1,0 +1,1093 @@
+{
+  "common": {
+    "appName": "WeatherTwin AI",
+    "appTagline": "Digital Twin System",
+    "actions": {
+      "save": "Save",
+      "saveChanges": "Save changes",
+      "cancel": "Cancel",
+      "close": "Close",
+      "retry": "Retry",
+      "back": "Back",
+      "search": "Search",
+      "confirm": "Confirm",
+      "delete": "Delete",
+      "edit": "Edit",
+      "add": "Add",
+      "apply": "Apply",
+      "reset": "Reset",
+      "filter": "Filter",
+      "clearFilter": "Clear filters",
+      "export": "Export",
+      "exportExcel": "Export to Excel",
+      "details": "Details",
+      "viewAll": "View all",
+      "login": "Sign in",
+      "logout": "Sign out",
+      "register": "Sign up"
+    },
+    "state": {
+      "loading": "Loading...",
+      "empty": "No data",
+      "all": "All",
+      "yes": "Yes",
+      "no": "No",
+      "optional": "Optional",
+      "required": "Required"
+    },
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo_one": "{{count}} minute ago",
+      "minutesAgo_other": "{{count}} minutes ago",
+      "hoursAgo_one": "{{count}} hour ago",
+      "hoursAgo_other": "{{count}} hours ago",
+      "daysAgo_one": "{{count}} day ago",
+      "daysAgo_other": "{{count}} days ago",
+      "now": "Now",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "yesterday": "Yesterday"
+    },
+    "errors": {
+      "network": "Cannot reach the server, please check your connection and try again",
+      "server": "System error, please try again later",
+      "unknown": "Something went wrong, please try again",
+      "timeout": "The server took too long to respond, please try again",
+      "forbidden": "You do not have permission to perform this action",
+      "sessionExpired": "Your session has expired, please sign in again"
+    },
+    "toast": {
+      "success": "Success",
+      "info": "Info",
+      "warn": "Warning",
+      "error": "Error"
+    },
+    "language": {
+      "title": "Language",
+      "choose": "Choose language",
+      "interface": "Interface language",
+      "hint": "Applied immediately, no need to save."
+    }
+  },
+  "nav": {
+    "items": {
+      "map": "Map",
+      "forecast": "Forecast",
+      "simulation": "Simulation",
+      "data": "Data & AI",
+      "notifications": "Notifications",
+      "account": "Account",
+      "admin": "Administration"
+    },
+    "roles": {
+      "USER": "User",
+      "RESEARCHER": "Researcher",
+      "ADMIN": "Administrator"
+    }
+  },
+  "layout": {
+    "topbar": {
+      "openMenu": "Open menu",
+      "live": "Live data updates",
+      "account": "Account",
+      "loggedOut": "You have signed out"
+    },
+    "sidebar": {
+      "ariaLabel": "Main menu",
+      "locked": "Sign in or the right permission is required",
+      "footer": {
+        "map": "Map: live weather from Open-Meteo.",
+        "demo": "Forecast, simulation: sample data.",
+        "boundaries": "Boundaries: 34 provinces, 3,321 communes (2025)."
+      }
+    },
+    "access": {
+      "or": " or ",
+      "demoBanner": "Demo mode: your account does not have the {{roles}} role. Data on this page is simulated.",
+      "exitDemo": "Exit demo",
+      "deniedTitle": "Access denied",
+      "deniedText": "This feature is for <b>{{roles}}</b>. Contact an administrator to request access.",
+      "viewDemo": "View demo"
+    }
+  },
+  "theme": {
+    "modes": {
+      "auto": "Auto (follow the sun)",
+      "autoShort": "Follow the sun",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "phases": {
+      "dawn": "Dawn",
+      "day": "Daytime",
+      "sunset": "Sunset",
+      "dusk": "Dusk",
+      "night": "Night"
+    },
+    "panel": {
+      "choose": "Choose theme",
+      "chooseHint": "Choose light / dark theme",
+      "title": "Theme",
+      "sunAt": "Sun in {{name}} today",
+      "sunrise": "Rise",
+      "sunset": "Set",
+      "preview": "Previewing phase via the ?sky= parameter"
+    }
+  },
+  "errors": {
+    "status": {
+      "badRequest": "Invalid request",
+      "notFound": "The requested data was not found",
+      "conflict": "The data is duplicated or has changed",
+      "payloadTooLarge": "The submitted data is too large",
+      "validation": "Invalid data, please check and try again",
+      "tooManyRequests": "Too many requests, please try again in a few minutes",
+      "unavailable": "The service is temporarily unavailable, please try again later"
+    },
+    "notFound": {
+      "message": "The page you are looking for does not exist",
+      "home": "Go to home page"
+    }
+  },
+  "validation": {
+    "identifierRequired": "Please enter your email or phone number",
+    "identifierInvalid": "Invalid email or phone number",
+    "passwordRequired": "Please enter your password",
+    "fullNameRequired": "Please enter your full name",
+    "emailRequired": "Please enter your email",
+    "emailInvalid": "Invalid email address",
+    "phoneInvalid": "Invalid phone number",
+    "phoneInvalidExample": "Invalid phone number (e.g. 0987654321)",
+    "passwordMinLength_one": "Password must be at least {{count}} character",
+    "passwordMinLength_other": "Password must be at least {{count}} characters",
+    "passwordLettersDigits": "Password must contain both letters and digits",
+    "passwordMismatch": "Passwords do not match",
+    "acceptTerms": "You must accept the terms of use",
+    "otpLength_one": "Please enter all {{count}} digit",
+    "otpLength_other": "Please enter all {{count}} digits"
+  },
+  "auth": {
+    "layout": {
+      "greeting": {
+        "dawn": "Good morning",
+        "day": "Hello",
+        "sunset": "Good afternoon",
+        "dusk": "Good evening",
+        "night": "Good evening"
+      },
+      "titleLine1": "AI-powered digital twin",
+      "titleLine2": "of Vietnam's weather",
+      "text": "Track real-time weather across 34 provinces and cities, get hourly and 10-day forecasts, and simulate what-if weather scenarios.",
+      "features": {
+        "map": "Real-time map",
+        "ai": "AI forecasting",
+        "whatIf": "What-if simulation"
+      },
+      "backToMap": "Back to map"
+    },
+    "divider": {
+      "or": "or",
+      "orLoginWith": "or sign in with",
+      "orRegisterWithEmail": "or sign up with email"
+    },
+    "login": {
+      "title": "Sign in",
+      "noAccount": "Don't have an account?",
+      "registerNow": "Sign up now",
+      "tabPassword": "Password",
+      "tabOtp": "Phone (OTP)"
+    },
+    "register": {
+      "title": "Create account",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Sign in",
+      "submit": "Create account",
+      "success": "Account created. Welcome, {{name}}!",
+      "failed": "Sign-up failed",
+      "terms": "I agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy>",
+      "passwordRules": {
+        "minLength": "At least 8 characters",
+        "letter": "At least 1 letter",
+        "digit": "At least 1 digit"
+      },
+      "strength": {
+        "prompt": "Enter a password",
+        "weak": "Weak",
+        "medium": "Medium",
+        "strong": "Strong"
+      }
+    },
+    "fields": {
+      "identifier": "Email or phone number",
+      "identifierPlaceholder": "email@gmail.com or 09xxxxxxxx",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "fullName": "Full name",
+      "fullNameShort": "Full name",
+      "fullNamePlaceholder": "John Doe",
+      "email": "Email",
+      "emailPlaceholder": "email@gmail.com",
+      "phone": "Phone number",
+      "phonePlaceholder": "09xxxxxxxx",
+      "organization": "Organization",
+      "confirmPassword": "Confirm password"
+    },
+    "passwordLogin": {
+      "welcomeBack": "Welcome back, {{name}}!",
+      "forgot": "Forgot password?",
+      "forgotSoon": "Password recovery is coming soon"
+    },
+    "otp": {
+      "phoneHint": "We will send a verification code via SMS",
+      "send": "Send OTP code",
+      "sent": "OTP code sent to {{phone}}",
+      "hello": "Hello, {{name}}!",
+      "enterCode_one": "Enter the {{count}}-digit code sent to <b>{{phone}}</b>",
+      "enterCode_other": "Enter the {{count}}-digit code sent to <b>{{phone}}</b>",
+      "changePhone": "Change number",
+      "devCode": "Dev mode (SMS printed to backend log) — OTP code: {{code}}",
+      "newAccountHint": "This phone number has no account yet; one will be created automatically",
+      "resendIn_one": "Resend code in {{count}} second",
+      "resendIn_other": "Resend code in {{count}} seconds",
+      "resend": "Resend OTP code"
+    },
+    "social": {
+      "google": "Continue with Google (Gmail)",
+      "microsoft": "Continue with Microsoft (Outlook)",
+      "notConfigured": "No client ID configured for this provider on the backend"
+    },
+    "oauth": {
+      "noCredentials": "No sign-in credentials received",
+      "success": "Signed in with {{provider}}. Welcome, {{name}}!",
+      "completing": "Completing sign-in...",
+      "backToLogin": "Back to sign in",
+      "errors": {
+        "cancelled": "You cancelled the sign-in",
+        "loginFailed": "Social sign-in failed, please try again",
+        "emailExists": "This email is already used by another account",
+        "noIdentity": "Could not get an email or phone number from the provider",
+        "providerUnsupported": "This sign-in provider is not supported",
+        "accountLocked": "Your account is locked, please contact an administrator",
+        "generic": "Sign-in failed, please try again"
+      }
+    }
+  },
+  "account": {
+    "subtitle": "Manage your profile, security settings and system preferences.",
+    "titles": {
+      "profile": "Personal information",
+      "password": "Change password",
+      "preferences": "Preferences & Notifications"
+    },
+    "tabs": {
+      "profile": "General",
+      "password": "Change password",
+      "preferences": "Preferences & Notifications"
+    },
+    "profile": {
+      "saved": "Personal information saved",
+      "status": "Status",
+      "active": "Active",
+      "joined": "Joined",
+      "linked": "Linked accounts",
+      "notLinked": "Not linked",
+      "details": "Profile details",
+      "fullName": "Full name",
+      "email": "Email address",
+      "noEmail": "No email",
+      "verified": "Verified",
+      "unverified": "Not verified",
+      "phoneLogin": "Signed in with phone number",
+      "phone": "Phone number",
+      "phoneVerified": "Verified via OTP",
+      "organization": "Organization",
+      "organizationPlaceholder": "National Center for Hydro-Meteorological Forecasting",
+      "roles": "System roles",
+      "rolesHint": "Roles are granted by administrators; contact an administrator if you need a change."
+    },
+    "password": {
+      "setTitle": "Set password",
+      "changeTitle": "Change password",
+      "setDone": "Password set",
+      "changeDone": "Password changed. Other devices have been signed out.",
+      "firstTimeHint": "Your account signs in with Google, Microsoft or OTP. Set a password to also sign in with email/phone.",
+      "current": "Current password",
+      "currentPlaceholder": "Enter current password",
+      "new": "New password",
+      "newPlaceholder": "Enter new password",
+      "confirm": "Confirm new password",
+      "confirmPlaceholder": "Re-enter new password",
+      "rulesTitle": "Security requirements",
+      "rulesHint": "A strong password protects your account and simulation data.",
+      "rules": {
+        "minLength": "At least 8 characters",
+        "letter": "At least one letter",
+        "digit": "At least one digit",
+        "special": "Contains a special character (recommended)",
+        "match": "Passwords match"
+      },
+      "cancel": "Cancel",
+      "update": "Update password"
+    },
+    "preferences": {
+      "saved": "Preferences saved",
+      "personalTitle": "Personal preferences",
+      "defaultRegion": "Default location",
+      "defaultRegionHint": "Used by the Forecast page and for theme colors based on sunrise/sunset here.",
+      "tempUnit": "Temperature unit",
+      "windUnit": "Wind speed unit",
+      "theme": "Theme",
+      "applyNow": "Applied immediately, no need to save.",
+      "notifyTitle": "Notification settings",
+      "notify": {
+        "severeWeather": {
+          "title": "Severe weather alerts",
+          "desc": "Storms, floods, heat waves and heavy rain at your default location."
+        },
+        "simulationDone": {
+          "title": "Simulation completed",
+          "desc": "Get notified when a what-if scenario finishes."
+        },
+        "systemUpdate": {
+          "title": "System data updates",
+          "desc": "Notices about maintenance and AI model updates."
+        }
+      },
+      "channelsTitle": "Notification channels",
+      "channels": {
+        "inApp": "In-app",
+        "email": "Email",
+        "sms": "SMS"
+      },
+      "smsHint": "Add a phone number in the Personal information tab to receive SMS."
+    }
+  },
+  "map": {
+    "loading": "Loading map...",
+    "radarError": "Couldn't load rain radar data from RainViewer",
+    "searchError": "Search is unavailable right now, please try again later",
+    "layers": {
+      "temp": "Temperature",
+      "cloud": "Clouds",
+      "wind": "Wind",
+      "rain": "Precipitation"
+    },
+    "layerPanel": {
+      "title": "Data layers",
+      "radar": "Rain radar"
+    },
+    "controls": {
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "myLocation": "My location",
+      "resetView": "Show whole country"
+    },
+    "search": {
+      "placeholder": "Search provinces, communes, landmarks, places...",
+      "empty": "No results - press Enter for a wider search",
+      "ariaLabel": "Search places on the map",
+      "groups": {
+        "PROVINCE": "Provinces/cities",
+        "COMMUNE": "Communes/wards",
+        "LANDMARK": "Landmarks",
+        "POI": "Places",
+        "ADDRESS": "Addresses"
+      }
+    },
+    "status": {
+      "offline": "Offline",
+      "stale": "Outdated data",
+      "online": "Live",
+      "loadingCommunes": "Loading commune boundaries"
+    },
+    "popup": {
+      "forecast": "View forecast",
+      "simulate": "Simulate",
+      "observed": "Data as of {{time}} · Open-Meteo",
+      "observedStale": "Outdated data as of {{time}} · Open-Meteo",
+      "communeValue": "{{layer}} in {{name}}:",
+      "wholeProvince": "Entire {{type}}",
+      "provinceFallback": "province",
+      "provinceSubtitle": "{{name}} {{type}}",
+      "noProvinceData": "No weather data for {{name}} yet.",
+      "selectedPlace": "Selected location",
+      "accuracy": "Accuracy about {{value}} m",
+      "locating": "Getting location details...",
+      "outsideVietnam": "This location is outside Vietnam's territory.",
+      "noPlaceData": "No weather data at this point yet.",
+      "zones": {
+        "HOANG_SA": "Hoàng Sa Special Zone, Đà Nẵng City",
+        "TRUONG_SA": "Trường Sa Special Zone, Khánh Hòa Province"
+      }
+    },
+    "location": {
+      "outsideVietnam": "Your location is outside Vietnam's territory",
+      "approximate": "Can't reach the server, showing approximate info based on province boundaries.",
+      "insecure": "Browsers only allow geolocation over a secure connection (HTTPS or localhost). Please open the page over HTTPS.",
+      "insecureTitle": "Can't get location",
+      "unsupported": "Your browser doesn't support geolocation",
+      "blockedTitle": "Location access is blocked",
+      "prompt": "Your browser will ask for location access. It's only used to show the weather where you are.",
+      "promptTitle": "Location permission needed",
+      "failedTitle": "Couldn't get your location",
+      "errors": {
+        "denied": "You denied location access. Click the lock icon next to the address bar, set \"Location\" to \"Allow\", then try again.",
+        "timeout": "Locating timed out. Please try again (turn on GPS or move to an open area).",
+        "unavailable": "Couldn't determine your device's location. Please check your system's location services."
+      }
+    },
+    "regions": {
+      "north": "Northern Vietnam",
+      "central": "Central Vietnam",
+      "highlands": "Central Highlands",
+      "south": "Southern Vietnam"
+    },
+    "unitTypes": {
+      "province": "Province",
+      "city": "City"
+    },
+    "sovereignty": {
+      "hoangSa": "Hoàng Sa Archipelago (Đà Nẵng City)",
+      "truongSa": "Trường Sa Archipelago (Khánh Hòa Province)",
+      "eastSea": "East Sea"
+    },
+    "attribution": {
+      "boundaries": "Boundaries",
+      "provinceAttributes": "Province attributes",
+      "weather": "Weather",
+      "radar": "Rain radar"
+    },
+    "errors": {
+      "boundaryLoad": "Couldn't load map data (HTTP {{status}})",
+      "boundaryInvalid": "Invalid boundary data",
+      "boundaryUnavailable": "Couldn't load map data"
+    }
+  },
+  "weather": {
+    "wmo": {
+      "0": "Clear sky",
+      "1": "Mostly clear",
+      "2": "Partly cloudy",
+      "3": "Overcast",
+      "45": "Fog",
+      "48": "Freezing fog",
+      "51": "Light drizzle",
+      "53": "Drizzle",
+      "55": "Heavy drizzle",
+      "56": "Freezing drizzle",
+      "57": "Heavy freezing drizzle",
+      "61": "Light rain",
+      "63": "Moderate rain",
+      "65": "Heavy rain",
+      "66": "Freezing rain",
+      "67": "Heavy freezing rain",
+      "71": "Light snow",
+      "73": "Snow",
+      "75": "Heavy snow",
+      "77": "Snow grains",
+      "80": "Light showers",
+      "81": "Showers",
+      "82": "Violent showers",
+      "85": "Light snow showers",
+      "86": "Heavy snow showers",
+      "95": "Thunderstorm",
+      "96": "Thunderstorm with hail",
+      "99": "Thunderstorm with heavy hail",
+      "clearDay": "Sunny",
+      "unknown": "Unknown"
+    },
+    "conditions": {
+      "sunny": "Sunny",
+      "partly": "Partly sunny",
+      "cloudy": "Cloudy",
+      "rain": "Scattered rain",
+      "storm": "Thunderstorms",
+      "clear_night": "Clear",
+      "cloudy_night": "Cloudy night"
+    },
+    "windDirections": {
+      "N": "N",
+      "NE": "NE",
+      "E": "E",
+      "SE": "SE",
+      "S": "S",
+      "SW": "SW",
+      "W": "W",
+      "NW": "NW"
+    },
+    "metrics": {
+      "temperature": "Temperature",
+      "humidity": "Humidity",
+      "wind": "Wind",
+      "windWithDirection": "Wind ({{direction}})",
+      "windSpeed": "Wind speed",
+      "windGusts": "Wind gusts",
+      "precipitation": "Precipitation",
+      "rain": "Rain",
+      "rainChance": "Chance of rain",
+      "cloud": "Clouds",
+      "cloudCover": "Cloud cover",
+      "feelsLike": "Feels like",
+      "pressure": "Pressure",
+      "visibility": "Visibility",
+      "uv": "UV"
+    },
+    "uv": {
+      "extreme": "Extreme",
+      "veryHigh": "Very high",
+      "high": "High",
+      "moderate": "Moderate",
+      "low": "Low"
+    }
+  },
+  "forecast": {
+    "loading": "Loading forecast...",
+    "tabs": {
+      "hourly": "Hourly",
+      "daily": "7 days",
+      "compare": "Compare with yesterday"
+    },
+    "toast": {
+      "unsupported": "Your browser doesn't support geolocation",
+      "outsideVietnam": "Your location is outside Vietnam on the map",
+      "locateFailed": "Couldn't get your location. Please allow the browser to access your location.",
+      "defaultSet": "{{name}} is now your default location"
+    },
+    "location": {
+      "default": "Default",
+      "filterPlaceholder": "Search provinces/cities...",
+      "chooseProvince": "Choose a province or city",
+      "useCurrent": "Use current location",
+      "isDefault": "Default location",
+      "setDefault": "Set as default"
+    },
+    "hero": {
+      "meta": "Feels like {{feelsLike}} · Updated {{time}}"
+    },
+    "hourly": {
+      "title": "Hourly forecast",
+      "next24h": "Next 24 hours",
+      "tempSeries": "Temperature (°{{unit}})"
+    },
+    "daily": {
+      "title_one": "{{count}}-day forecast",
+      "title_other": "{{count}}-day forecast",
+      "range_one": "{{count}} day",
+      "range_other": "{{count}} days",
+      "columns": {
+        "day": "Day",
+        "weather": "Weather",
+        "confidence": "Confidence"
+      }
+    },
+    "confidence": {
+      "HIGH": "High",
+      "MEDIUM": "Medium",
+      "LOW": "Low"
+    },
+    "compare": {
+      "title": "Yesterday vs. today",
+      "columns": {
+        "metric": "Metric",
+        "change": "Change"
+      },
+      "metrics": {
+        "tempMax": "High temperature",
+        "tempMin": "Low temperature",
+        "humidity": "Average humidity",
+        "precipitation": "Total precipitation",
+        "windSpeed": "Average wind",
+        "rainChance": "Max chance of rain"
+      },
+      "chartTitle": "24-hour temperature",
+      "notesTitle": "Insights",
+      "notes": {
+        "warmer": "Today is {{value}}°{{unit}} warmer than yesterday (daily high).",
+        "cooler": "Today is {{value}}°{{unit}} cooler than yesterday (daily high).",
+        "sameMax": "The daily high is about the same as yesterday.",
+        "moreRain": "{{value}} mm more rain.",
+        "lessRain": "{{value}} mm less rain.",
+        "humider": "Noticeably more humid ({{value}}).",
+        "drier": "Noticeably drier ({{value}}).",
+        "heat": "Hot weather - limit time outdoors between 11 AM and 3 PM.",
+        "rainLikely": "High chance of rain - bring a raincoat."
+      }
+    }
+  },
+  "simulation": {
+    "toast": {
+      "minPoints": "At least 3 points are needed to create an area",
+      "done": "Simulation completed",
+      "saved": "Simulation session saved (demo)"
+    },
+    "errors": {
+      "nameRequired": "Please enter a scenario name",
+      "periodRequired": "Choose a start and end time",
+      "areaEmpty": "The drawn area doesn't cover any province/city"
+    },
+    "form": {
+      "modeBadge": "Scenario setup mode",
+      "title": "What-if simulation",
+      "subtitle": "Set environmental parameters to assess local impact.",
+      "name": "Scenario name",
+      "namePlaceholder": "Heatwave scenario Oct 2026",
+      "area": "Area",
+      "useProvince": "Use a province/city",
+      "drawArea": "Draw area",
+      "customAreaSummary_one": "Custom area · {{count}} province/city",
+      "customAreaSummary_other": "Custom area · {{count}} provinces/cities",
+      "period": "Time period",
+      "model": "AI model",
+      "chooseModel": "Choose a model",
+      "adjust": "Adjust parameters",
+      "running": "Running simulation... {{progress}}%",
+      "run": "Run simulation"
+    },
+    "params": {
+      "base": "Baseline"
+    },
+    "tools": {
+      "clickToAdd": "Click to add points ({{count}})",
+      "finish": "Finish",
+      "cancel": "Cancel",
+      "redraw": "Redraw",
+      "clearArea": "Clear area"
+    },
+    "areaInfo": {
+      "selected": "Selected area: {{name}}",
+      "customArea": "Custom area",
+      "size": "Area: {{value}}",
+      "noProvince": "no province covered yet"
+    },
+    "result": {
+      "title": "Simulation results",
+      "done": "Completed",
+      "compareActual": "Compare with actuals",
+      "compareTooltip": "Requires observed data after the simulation period ends",
+      "save": "Save session",
+      "timeline": "Scrub through time",
+      "hourN": "(hour {{hour}})",
+      "vsBase": "{{value}} vs. baseline",
+      "province": "Province / city"
+    }
+  },
+  "data": {
+    "page": {
+      "title": "Weather data explorer",
+      "subtitle": "Monitor input data, AI model versions and data sources."
+    },
+    "tabs": {
+      "ingestion": "Data explorer",
+      "models": "AI models",
+      "sources": "Data sources"
+    },
+    "ingestion": {
+      "filters": {
+        "range": "Date range",
+        "rangePlaceholder": "Select dates",
+        "region": "Region",
+        "allRegions": "All regions",
+        "source": "Data source",
+        "allSources": "All sources",
+        "status": "Status",
+        "allStatuses": "All statuses",
+        "apply": "Apply filters"
+      },
+      "records_one": "{{count}} record",
+      "records_other": "{{count}} records",
+      "empty": "No records match the filters",
+      "pageReport": "Showing {first}–{last} of {totalRecords} results",
+      "exported_one": "Exported {{count}} record",
+      "exported_other": "Exported {{count}} records",
+      "exportFile": "weather-data-{{date}}.csv",
+      "columns": {
+        "id": "ID",
+        "source": "Source",
+        "dataKind": "Data type",
+        "region": "Region",
+        "time": "Time",
+        "status": "Status"
+      }
+    },
+    "models": {
+      "title": "AI model versions",
+      "add": "Add version",
+      "addPending": "Model upload is under development",
+      "activate": "Activate",
+      "activated": "Activated {{name}} {{version}} (demo)",
+      "columns": {
+        "model": "Model",
+        "purpose": "Purpose",
+        "status": "Status",
+        "mae": "Error (MAE)",
+        "deployedAt": "Deployed",
+        "changelog": "Changelog"
+      }
+    },
+    "sources": {
+      "title": "Data sources",
+      "add": "Add source",
+      "addPending": "Adding sources is under development",
+      "syncNow": "Sync now",
+      "syncRequested": "Sync requested for {{name}} (demo)",
+      "columns": {
+        "source": "Source",
+        "type": "Type",
+        "method": "Connection",
+        "coverage": "Coverage",
+        "status": "Status",
+        "lastSync": "Last sync"
+      }
+    },
+    "sourceNames": {
+      "himawari": "Himawari-9 satellite",
+      "rainCentral": "Central rain gauge network",
+      "iotT2": "IoT sensors (T2)"
+    },
+    "coverage": {
+      "nationwide": "Nationwide",
+      "north": "Northern Vietnam",
+      "northCentral": "North Central",
+      "eastSea": "East Sea"
+    },
+    "sourceTypes": {
+      "EXTERNAL_API": "External API",
+      "RADAR": "Radar",
+      "SATELLITE": "Satellite",
+      "SENSOR": "Station / sensor",
+      "MANUAL": "Manual entry"
+    },
+    "sourceStatus": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Paused",
+      "ERROR": "Connection error"
+    },
+    "dataKinds": {
+      "tempHumidityWind": "Temperature, humidity, wind",
+      "forecast10d": "10-day forecast",
+      "tempStormWarning": "Temperature, storm warnings",
+      "radarReflectivity": "Radar reflectivity (dBZ)",
+      "infraredCloud": "Infrared cloud imagery",
+      "visibleCloud": "Visible cloud imagery",
+      "rainfall": "Rainfall (mm)",
+      "airQuality": "Air quality (AQI)"
+    },
+    "ingestionStatus": {
+      "PROCESSED": "Succeeded",
+      "PROCESSING": "Processing",
+      "FAILED": "Connection error"
+    },
+    "modelStatus": {
+      "DEPLOYED": "Deployed",
+      "TESTING": "Testing",
+      "TRAINING": "Training",
+      "RETIRED": "Retired"
+    },
+    "modelPurposes": {
+      "hourly": "Hourly forecast",
+      "daily10": "10-day forecast",
+      "whatIf": "What-if simulation"
+    },
+    "modelChangelogs": {
+      "m4": "Added radar data to the inputs",
+      "m5": "Retrained on the 34-province boundaries",
+      "m3": "Tuned for the Central rainy season",
+      "m6": "Urban heat diffusion model",
+      "m1": "Version based on the former 63 provinces"
+    }
+  },
+  "admin": {
+    "page": {
+      "subtitle": "Manage accounts and permissions, and track activity across the system."
+    },
+    "tabs": {
+      "users": "Users",
+      "roles": "Roles & permissions",
+      "audit": "Activity log"
+    },
+    "titles": {
+      "users": "User management",
+      "roles": "Roles & permissions",
+      "audit": "System activity log"
+    },
+    "userStatus": {
+      "ACTIVE": "Active",
+      "LOCKED": "Locked"
+    },
+    "users": {
+      "searchPlaceholder": "Search by name or email...",
+      "allOrganizations": "All organizations",
+      "allRoles": "All roles",
+      "allStatuses": "All statuses",
+      "add": "Add user",
+      "empty": "No users found",
+      "pageReport": "Showing {first}–{last} of {totalRecords} users",
+      "lastLogin": "Last login: {{time}}",
+      "actionsFor": "Actions for {{name}}",
+      "columns": {
+        "user": "User",
+        "email": "Email",
+        "organization": "Organization",
+        "role": "Role",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "menu": {
+        "changeRole": "Change role",
+        "lock": "Lock account",
+        "unlock": "Unlock"
+      },
+      "lock": {
+        "header": "Lock account",
+        "message": "Lock {{name}}'s account? They will be signed out of all devices.",
+        "accept": "Lock",
+        "done": "{{name}} has been locked"
+      },
+      "unlock": {
+        "header": "Unlock account",
+        "message": "Unlock {{name}}'s account?",
+        "accept": "Unlock",
+        "done": "{{name}} has been unlocked"
+      },
+      "roleDialog": {
+        "header": "Change role",
+        "user": "User:",
+        "done": "{{name}} is now {{role}}"
+      },
+      "addDialog": {
+        "header": "Add user",
+        "fullName": "Full name",
+        "email": "Email",
+        "organization": "Organization",
+        "organizationPlaceholder": "Select organization",
+        "role": "Role",
+        "invalid": "Enter a full name and a valid email",
+        "done": "Added {{name}}. An activation email will be sent once the backend is available."
+      }
+    },
+    "roles": {
+      "title": "Roles & permissions",
+      "hint": "Permissions are granted by role; higher roles include every permission of lower roles.",
+      "permission": "Permission",
+      "guest": "Guest",
+      "granted": "Granted",
+      "denied": "Not granted"
+    },
+    "permissions": {
+      "groups": {
+        "mapForecast": "Map & forecast",
+        "simulation": "Simulation",
+        "dataAi": "Data & AI",
+        "admin": "Administration"
+      },
+      "items": {
+        "mapView": "View map and forecasts",
+        "forecastLocation": "GPS-based forecast, saved locations",
+        "simRun": "Create and run what-if scenarios",
+        "simCompare": "Compare simulations with observations",
+        "dataView": "Explore weather data",
+        "dataExport": "Export data to Excel",
+        "modelView": "View AI model versions",
+        "modelManage": "Manage AI models and data sources",
+        "userManage": "Manage users and permissions",
+        "auditAll": "View the system-wide activity log"
+      }
+    },
+    "audit": {
+      "filters": {
+        "range": "Date range",
+        "rangePlaceholder": "Select dates",
+        "who": "Performed by",
+        "whoPlaceholder": "Search users",
+        "action": "Action type",
+        "allActions": "All actions",
+        "result": "Result",
+        "allResults": "All results"
+      },
+      "empty": "No matching activity",
+      "pageReport": "Showing {first}–{last} of {totalRecords} entries",
+      "system": "System",
+      "automatic": "Automated",
+      "columns": {
+        "at": "Time",
+        "user": "Performed by",
+        "action": "Action",
+        "target": "Target",
+        "ip": "IP",
+        "result": "Result"
+      }
+    },
+    "auditResult": {
+      "SUCCESS": "Succeeded",
+      "FAILURE": "Failed"
+    },
+    "auditActions": {
+      "LOGIN": "Sign in",
+      "MODEL_DEPLOY": "Activate model",
+      "ROLE_CHANGE": "Change user role",
+      "DATA_EXPORT": "Export data",
+      "SCENARIO_RUN": "Run simulation",
+      "USER_LOCK": "Lock account",
+      "USER_UNLOCK": "Unlock account",
+      "USER_CREATE": "Add user",
+      "SOURCE_SYNC": "Sync data source"
+    },
+    "auditTargets": {
+      "roleChange": "{{user}} → {{role}}",
+      "rainfallExport": "Rainfall for {{month}} ({{place}})",
+      "sourceTimeout": "{{source}} - timed out"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Weather alerts for the locations you follow and system notifications.",
+    "settings": "Settings",
+    "markAllRead": "Mark all as read",
+    "markRead": "Mark as read",
+    "tabs": {
+      "all": "All ({{count}})",
+      "unread": "Unread ({{count}})"
+    },
+    "empty": "No notifications",
+    "delete": "Delete notification",
+    "severity": {
+      "DANGER": "Danger",
+      "WARNING": "Warning",
+      "INFO": "Info"
+    },
+    "types": {
+      "SEVERE_WEATHER": "Severe weather",
+      "RAIN_ALERT": "Rain alert",
+      "TEMPERATURE_ALERT": "Heat alert",
+      "SIMULATION": "Simulation",
+      "SYSTEM": "System"
+    },
+    "samples": {
+      "heavyRain": {
+        "title": "Widespread heavy rain warning",
+        "body": "From tonight through tomorrow, {{areas}} will see heavy rain of 100–200 mm, with a risk of flash floods and landslides."
+      },
+      "heatwave": {
+        "title": "Heat wave in {{place}}",
+        "body": "Highs of 36–37°C between 11:00 and 15:00. Limit time outdoors."
+      },
+      "simulationDone": {
+        "title": "Simulation \"{{name}}\" completed",
+        "body": "The run with model {{model}} finished in {{minutes}} min {{seconds}} s."
+      },
+      "thunderstorm": {
+        "title": "Evening thunderstorms",
+        "body": "{{place}} will have showers and thunderstorms this evening, with locally heavy rain."
+      },
+      "boundaries": {
+        "title": "34-province boundaries updated",
+        "body": "The map has been updated under Resolution {{resolution}}."
+      }
+    }
+  },
+  "primereact": {
+    "firstDayOfWeek": 1,
+    "dayNames": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "dayNamesShort": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "dayNamesMin": [
+      "Su",
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa"
+    ],
+    "monthNames": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "monthNamesShort": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "today": "Today",
+    "clear": "Clear",
+    "now": "Now",
+    "chooseDate": "Choose date",
+    "chooseTime": "Choose time",
+    "chooseYear": "Choose year",
+    "chooseMonth": "Choose month",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "prevYear": "Previous year",
+    "nextYear": "Next year",
+    "prevDecade": "Previous decade",
+    "nextDecade": "Next decade",
+    "prevHour": "Previous hour",
+    "nextHour": "Next hour",
+    "prevMinute": "Previous minute",
+    "nextMinute": "Next minute",
+    "weekHeader": "Wk",
+    "dateFormat": "mm/dd/yy",
+    "accept": "Yes",
+    "reject": "No",
+    "choose": "Choose",
+    "upload": "Upload",
+    "cancel": "Cancel",
+    "close": "Close",
+    "emptyMessage": "No results found",
+    "emptyFilterMessage": "No results found",
+    "searchMessage": "{0} results are available",
+    "selectionMessage": "{0} items selected",
+    "emptySelectionMessage": "No selected item",
+    "emptySearchMessage": "No results found",
+    "passwordPrompt": "Enter a password",
+    "weak": "Weak",
+    "medium": "Medium",
+    "strong": "Strong",
+    "aria": {
+      "close": "Close",
+      "prevPageLabel": "Previous page",
+      "nextPageLabel": "Next page",
+      "firstPageLabel": "First page",
+      "lastPageLabel": "Last page",
+      "pageLabel": "Page {page}",
+      "passwordShow": "Show password",
+      "passwordHide": "Hide password",
+      "otpLabel": "Please enter one time password character {0}",
+      "listLabel": "Option list"
+    }
+  }
+}

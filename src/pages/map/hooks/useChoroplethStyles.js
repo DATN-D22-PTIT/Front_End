@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { cssVar } from '@/pages/map/components/ChoroplethLayer';
+import { cssVar } from '@/utils/dom';
 
 /** Kiểu tô màu lớp tỉnh / xã theo mức zoom, bản đồ nền và các tỉnh đang hiện lớp xã. */
 export function useChoroplethStyles({ zoom, communeMinZoom, shownCommuneProvinces, hasBasemap, resolved }) {

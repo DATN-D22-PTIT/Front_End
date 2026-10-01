@@ -14,7 +14,7 @@ export default function UserAvatar({ user, size = 'normal' }) {
       label={initials(user?.fullName)}
       shape="circle"
       size={size}
-      style={{ backgroundColor: 'var(--primary-color)', color: '#fff' }}
+      className="user-avatar--initials"
     />
   );
 }

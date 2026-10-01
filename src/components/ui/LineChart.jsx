@@ -133,7 +133,7 @@ export default function LineChart({ labels, series, bars, height = 220, yUnit = 
           ))}
           {bars && (
             <div className="row gap-6px">
-              <span className="line-chart__swatch" style={{ background: bars.color, opacity: 0.5 }} />
+              <span className="line-chart__swatch line-chart__swatch--bars" style={{ background: bars.color }} />
               {bars.label}: <b>{bars.values[hover]}{bars.unit}</b>
             </div>
           )}
@@ -149,7 +149,7 @@ export default function LineChart({ labels, series, bars, height = 220, yUnit = 
         ))}
         {bars && (
           <span className="row gap-6px">
-            <span className="line-chart__swatch" style={{ background: bars.color, opacity: 0.4 }} />
+            <span className="line-chart__swatch line-chart__swatch--bars" style={{ background: bars.color }} />
             {bars.label}
           </span>
         )}

@@ -3,6 +3,6 @@ import { PreferencesContext } from '@/context/PreferencesContext';
 
 export function usePreferences() {
   const ctx = useContext(PreferencesContext);
-  if (!ctx) throw new Error('usePreferences phải được dùng bên trong <PreferencesProvider>');
+  if (!ctx) throw new Error('usePreferences must be used inside <PreferencesProvider>');
   return ctx;
 }

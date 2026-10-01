@@ -1,13 +1,16 @@
+import { useTranslation } from 'react-i18next';
+
 /**
  * Icon thời tiết dạng SVG, tô màu theo trạng thái (không phụ thuộc emoji của hệ điều hành).
  * condition: sunny | partly | cloudy | rain | storm | clear_night | cloudy_night
+ * Màu lấy từ token --wi-* (styles/theme.css); phần tử cha có thể ghi đè (vd. .hero__icon).
  */
-const SUN = '#f59e0b';
+const SUN = 'var(--wi-sun, #f59e0b)';
 const CLOUD = 'var(--wi-cloud, #94a3b8)';
 const CLOUD_DARK = 'var(--wi-cloud-dark, #64748b)';
-const RAIN = '#38bdf8';
-const BOLT = '#facc15';
-const MOON = '#fbbf24';
+const RAIN = 'var(--wi-rain, #38bdf8)';
+const BOLT = 'var(--wi-bolt, #facc15)';
+const MOON = 'var(--wi-moon, #fbbf24)';
 
 const Sun = ({ cx = 24, cy = 24, r = 8 }) => (
   <g>
@@ -86,9 +89,11 @@ const ICONS = {
 };
 
 export default function WeatherIcon({ condition, size = 40, title }) {
+  const { t } = useTranslation('weather');
   const Icon = ICONS[condition] || ICONS.cloudy;
+  const label = title || (ICONS[condition] ? t(`conditions.${condition}`) : condition);
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label={title || condition} className="weather-icon">
+    <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label={label} className="weather-icon">
       <Icon />
     </svg>
   );

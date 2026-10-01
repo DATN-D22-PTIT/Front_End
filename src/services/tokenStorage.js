@@ -1,17 +1,16 @@
-const ACCESS_KEY = 'wf_access_token';
-const REFRESH_KEY = 'wf_refresh_token';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
 
 export const tokenStorage = {
-  getAccessToken: () => localStorage.getItem(ACCESS_KEY),
-  getRefreshToken: () => localStorage.getItem(REFRESH_KEY),
+  getAccessToken: () => localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN),
+  getRefreshToken: () => localStorage.getItem(STORAGE_KEYS.REFRESH_TOKEN),
 
   save({ accessToken, refreshToken }) {
-    if (accessToken) localStorage.setItem(ACCESS_KEY, accessToken);
-    if (refreshToken) localStorage.setItem(REFRESH_KEY, refreshToken);
+    if (accessToken) localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, accessToken);
+    if (refreshToken) localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, refreshToken);
   },
 
   clear() {
-    localStorage.removeItem(ACCESS_KEY);
-    localStorage.removeItem(REFRESH_KEY);
+    localStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
+    localStorage.removeItem(STORAGE_KEYS.REFRESH_TOKEN);
   },
 };

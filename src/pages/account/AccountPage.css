@@ -1,4 +1,4 @@
-/* Trang Tài khoản. */
+/* AccountPage.css – style riêng của trang Tài khoản (AccountPage.jsx). */
 
 /* ---------- Tài khoản ---------- */
 .account-grid {
@@ -119,4 +119,28 @@
   gap: 16px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Thẻ hồ sơ (ProfileTab) ---------- */
+.profile-card__name {
+  margin: 12px 0 2px;
+}
+
+.profile-card__org {
+  margin-top: 2px;
+}
+
+/* ---------- Đổi mật khẩu (PasswordTab) ---------- */
+.password-hint {
+  margin: 4px 0 12px;
+}
+
+/* ---------- Tùy chọn (PreferencesTab): kênh nhận thông báo ---------- */
+.pref-channel {
+  cursor: pointer;
+}
+
+.pref-channel.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }

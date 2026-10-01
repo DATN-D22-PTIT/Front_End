@@ -1,4 +1,4 @@
-import axiosClient from '@/services/axiosClient';
+import { axiosClient } from '@/services/axiosClient';
 import { ENV } from '@/config/env';
 
 /**
@@ -32,8 +32,9 @@ function once(key, factory) {
 }
 
 export const mapApi = {
-  getConfig() {
-    return once('config', () => axiosClient.get('/map/config', { timeout: 8000 }).then(unwrap));
+  /** Cache theo ngôn ngữ: backend trả tên lớp/chú giải theo Accept-Language. */
+  getConfig(language = '') {
+    return once(`config:${language}`, () => axiosClient.get('/map/config', { timeout: 8000 }).then(unwrap));
   },
 
   /** GeoJSON 34 tỉnh/thành (properties: code, name, unitType, areaKm2, population, headquarters, mergedFrom, region, centroid). */

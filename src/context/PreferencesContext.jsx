@@ -1,24 +1,17 @@
 import { createContext, useCallback, useMemo, useState } from 'react';
-import { DEFAULT_LOCATION } from '@/utils/sun';
+import { DEFAULT_PREFS } from '@/constants/preferences';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
 
 /**
- * Tùy chọn cá nhân (UC6.4, UC6.5). Hiện lưu ở localStorage của trình duyệt;
- * khi backend có bảng user_preferences / notification_settings thì đồng bộ qua API.
+ * Tùy chọn cá nhân (UC6.4, UC6.5). Hiện lưu ở localStorage của trình duyệt (mặc định: DEFAULT_PREFS của
+ * constants/preferences); khi backend có bảng user_preferences / notification_settings thì đồng bộ qua API.
  */
-const STORAGE_KEY = 'wf_prefs';
-
-export const DEFAULT_PREFS = {
-  defaultRegion: { code: '01', name: DEFAULT_LOCATION.name, lat: DEFAULT_LOCATION.lat, lon: DEFAULT_LOCATION.lon },
-  tempUnit: 'C',
-  windUnit: 'kmh',
-  language: 'vi',
-  notify: { severeWeather: true, simulationDone: true, systemUpdate: false },
-  channels: { inApp: true, email: true, sms: false },
-};
 
 function load() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    // Bản cũ lưu language trong prefs, nay ngôn ngữ do i18n quản lý (useLanguage) nên bỏ đi.
+    // eslint-disable-next-line no-unused-vars
+    const { language, ...saved } = JSON.parse(localStorage.getItem(STORAGE_KEYS.PREFERENCES) || '{}');
     return {
       ...DEFAULT_PREFS,
       ...saved,
@@ -39,7 +32,7 @@ export function PreferencesProvider({ children }) {
     setPrefs((prev) => {
       const next = { ...prev, ...patch };
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        localStorage.setItem(STORAGE_KEYS.PREFERENCES, JSON.stringify(next));
       } catch {
         // Trình duyệt chặn localStorage: vẫn dùng được trong phiên hiện tại.
       }

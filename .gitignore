@@ -12,3 +12,6 @@ npm-debug.log*
 
 # Sinh bởi scripts/copy-themes.mjs
 public/themes
+
+# Cấu hình riêng từng máy (mẫu: .env.example)
+.env

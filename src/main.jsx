@@ -11,6 +11,7 @@ import '@/styles/theme.css';
 import '@/styles/app.css';
 import '@/styles/components.css';
 
+import '@/locales/i18n';
 import App from '@/App';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

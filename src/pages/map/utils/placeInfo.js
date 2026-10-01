@@ -1,3 +1,4 @@
+import i18n from '@/locales/i18n';
 import { findFeatureAt } from '@/utils/geo';
 
 const provinceWeather = (allWeather, code) => {
@@ -39,7 +40,7 @@ export function withItemCodes({ provinceByCode, allWeather }, info, item) {
 }
 
 export const geoErrorMessage = (err) => {
-  if (err.code === 1) return 'Bạn đã từ chối quyền truy cập vị trí. Bấm biểu tượng ổ khóa cạnh thanh địa chỉ, chọn "Vị trí" → "Cho phép" rồi thử lại.';
-  if (err.code === 3) return 'Hết thời gian chờ định vị. Hãy thử lại (bật GPS hoặc đứng nơi thoáng hơn).';
-  return 'Không xác định được vị trí của thiết bị. Hãy kiểm tra dịch vụ định vị của hệ điều hành.';
+  if (err.code === 1) return i18n.t('map:location.errors.denied');
+  if (err.code === 3) return i18n.t('map:location.errors.timeout');
+  return i18n.t('map:location.errors.unavailable');
 };

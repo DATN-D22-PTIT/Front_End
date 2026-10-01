@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { GeoJSON, MapContainer } from 'react-leaflet';
+import { useTranslation } from 'react-i18next';
+import { GeoJSON, MapContainer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { colorFor } from '@/constants/mapLayers';
+import { colorFor, formatLayerValue, layerLabel } from '@/constants/mapLayers';
+import { usePreferences } from '@/hooks/usePreferences';
+import { cssVar } from '@/utils/dom';
+import { VIETNAM_BOUNDS, attributionHtml } from '@/constants/mapSources';
 import SovereigntyLabels from '@/components/map/SovereigntyLabels';
-import '@/components/map/map.css';
+import './VietnamMap.css';
 
-// Khung nhìn bao cả đất liền, Quần đảo Hoàng Sa và Quần đảo Trường Sa.
-export const VIETNAM_BOUNDS = [
-  [7.0, 102.0],
-  [23.5, 117.5],
-];
 const MAX_BOUNDS = [
   [-2, 92],
   [30, 128],
@@ -19,7 +18,20 @@ const BASE = { fillOpacity: 0.82, weight: 0.7 };
 const HOVER = { fillOpacity: 0.95, weight: 2 };
 const SELECTED = { fillOpacity: 0.95, weight: 2.6 };
 
-const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+/** Chú thích nguồn ranh giới, thêm vào control attribution (đổi theo ngôn ngữ). */
+function BoundaryAttribution() {
+  const map = useMap();
+  const { i18n } = useTranslation();
+  // i18n.language: dựng lại chuỗi khi đổi ngôn ngữ
+  const html = `${attributionHtml.boundaries()} · ${attributionHtml.provinceAttributes()}`;
+  useEffect(() => {
+    const ctrl = map.attributionControl;
+    if (!ctrl) return undefined;
+    ctrl.addAttribution(html);
+    return () => ctrl.removeAttribution(html);
+  }, [map, html, i18n.language]);
+  return null;
+}
 
 /**
  * Bản đồ Việt Nam 34 tỉnh/thành, tô màu theo lớp dữ liệu.
@@ -45,6 +57,7 @@ export default function VietnamMap({
   className = '',
 }) {
   const geoRef = useRef(null);
+  const { prefs } = usePreferences();
 
   const styleFn = useCallback(
     (feature) => {
@@ -62,15 +75,16 @@ export default function VietnamMap({
   );
 
   const latest = useRef({});
-  latest.current = { styleFn, layer, metricsByCode, onSelect, interactive };
+  latest.current = { styleFn, layer, metricsByCode, onSelect, interactive, prefs };
 
   const onEachFeature = useCallback((feature, lyr) => {
     const code = feature.properties.code;
     lyr.bindTooltip(
       () => {
-        const { layer: l, metricsByCode: m } = latest.current;
+        const { layer: l, metricsByCode: m, prefs: p } = latest.current;
         const v = m?.[code]?.[l.field];
-        return `<b>${feature.properties.name}</b>${v != null ? `<br/>${l.label}: ${v} ${l.unit}` : ''}`;
+        // giá trị theo đơn vị người dùng chọn (UC6.4)
+        return `<b>${feature.properties.name}</b>${v != null ? `<br/>${layerLabel(l)}: ${formatLayerValue(l, v, p)}` : ''}`;
       },
       { sticky: true, direction: 'top', offset: [0, -10], className: 'province-tooltip' },
     );
@@ -113,8 +127,8 @@ export default function VietnamMap({
         data={geojson}
         style={styleFn}
         onEachFeature={onEachFeature}
-        attribution='Ranh giới: <a href="https://github.com/thanglequoc/vietnamese-provinces-database" target="_blank" rel="noreferrer">thanglequoc</a>, <a href="https://sapnhap.bando.com.vn" target="_blank" rel="noreferrer">sapnhap.bando.com.vn</a> · Thuộc tính tỉnh: <a href="https://github.com/NamLee1810/vietnam-geojson" target="_blank" rel="noreferrer">NamLee1810</a>'
       />
+      <BoundaryAttribution />
       <SovereigntyLabels />
       {children}
     </MapContainer>

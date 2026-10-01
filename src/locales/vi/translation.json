@@ -1,0 +1,1081 @@
+{
+  "common": {
+    "appName": "WeatherTwin AI",
+    "appTagline": "Digital Twin System",
+    "actions": {
+      "save": "Lưu",
+      "saveChanges": "Lưu thay đổi",
+      "cancel": "Hủy bỏ",
+      "close": "Đóng",
+      "retry": "Thử lại",
+      "back": "Quay lại",
+      "search": "Tìm kiếm",
+      "confirm": "Xác nhận",
+      "delete": "Xóa",
+      "edit": "Sửa",
+      "add": "Thêm",
+      "apply": "Áp dụng",
+      "reset": "Khôi phục",
+      "filter": "Lọc",
+      "clearFilter": "Xóa bộ lọc",
+      "export": "Xuất",
+      "exportExcel": "Xuất Excel",
+      "details": "Chi tiết",
+      "viewAll": "Xem tất cả",
+      "login": "Đăng nhập",
+      "logout": "Đăng xuất",
+      "register": "Đăng ký"
+    },
+    "state": {
+      "loading": "Đang tải...",
+      "empty": "Không có dữ liệu",
+      "all": "Tất cả",
+      "yes": "Có",
+      "no": "Không",
+      "optional": "Không bắt buộc",
+      "required": "Bắt buộc"
+    },
+    "time": {
+      "justNow": "Vừa xong",
+      "minutesAgo": "{{count}} phút trước",
+      "hoursAgo": "{{count}} giờ trước",
+      "daysAgo": "{{count}} ngày trước",
+      "now": "Bây giờ",
+      "today": "Hôm nay",
+      "tomorrow": "Ngày mai",
+      "yesterday": "Hôm qua"
+    },
+    "errors": {
+      "network": "Không kết nối được máy chủ, vui lòng kiểm tra mạng và thử lại",
+      "server": "Lỗi hệ thống, vui lòng thử lại sau",
+      "unknown": "Đã có lỗi xảy ra, vui lòng thử lại",
+      "timeout": "Máy chủ phản hồi quá lâu, vui lòng thử lại",
+      "forbidden": "Bạn không có quyền thực hiện thao tác này",
+      "sessionExpired": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại"
+    },
+    "toast": {
+      "success": "Thành công",
+      "info": "Thông tin",
+      "warn": "Cảnh báo",
+      "error": "Lỗi"
+    },
+    "language": {
+      "title": "Ngôn ngữ",
+      "choose": "Chọn ngôn ngữ",
+      "interface": "Ngôn ngữ giao diện",
+      "hint": "Áp dụng ngay, không cần bấm lưu."
+    }
+  },
+  "nav": {
+    "items": {
+      "map": "Bản đồ",
+      "forecast": "Dự báo",
+      "simulation": "Mô phỏng",
+      "data": "Dữ liệu & AI",
+      "notifications": "Thông báo",
+      "account": "Tài khoản",
+      "admin": "Quản trị"
+    },
+    "roles": {
+      "USER": "Người dùng",
+      "RESEARCHER": "Nhà nghiên cứu",
+      "ADMIN": "Quản trị viên"
+    }
+  },
+  "layout": {
+    "topbar": {
+      "openMenu": "Mở menu",
+      "live": "Dữ liệu cập nhật trực tuyến",
+      "account": "Tài khoản",
+      "loggedOut": "Bạn đã đăng xuất"
+    },
+    "sidebar": {
+      "ariaLabel": "Menu chính",
+      "locked": "Cần đăng nhập hoặc quyền phù hợp",
+      "footer": {
+        "map": "Bản đồ: thời tiết thực từ Open-Meteo.",
+        "demo": "Dự báo, mô phỏng: dữ liệu minh họa.",
+        "boundaries": "Ranh giới: 34 tỉnh, 3.321 xã (2025)."
+      }
+    },
+    "access": {
+      "or": " hoặc ",
+      "demoBanner": "Chế độ xem demo: tài khoản của bạn chưa có quyền {{roles}}. Dữ liệu trên trang là dữ liệu giả lập.",
+      "exitDemo": "Thoát demo",
+      "deniedTitle": "Bạn chưa có quyền truy cập",
+      "deniedText": "Chức năng này dành cho <b>{{roles}}</b>. Liên hệ quản trị viên để được cấp quyền.",
+      "viewDemo": "Xem giao diện demo"
+    }
+  },
+  "theme": {
+    "modes": {
+      "auto": "Tự động theo mặt trời",
+      "autoShort": "Theo mặt trời",
+      "light": "Sáng",
+      "dark": "Tối"
+    },
+    "phases": {
+      "dawn": "Bình minh",
+      "day": "Ban ngày",
+      "sunset": "Hoàng hôn",
+      "dusk": "Chạng vạng",
+      "night": "Ban đêm"
+    },
+    "panel": {
+      "choose": "Chọn giao diện",
+      "chooseHint": "Chọn giao diện sáng / tối",
+      "title": "Giao diện",
+      "sunAt": "Mặt trời tại {{name}} hôm nay",
+      "sunrise": "Mọc",
+      "sunset": "Lặn",
+      "preview": "Đang xem trước pha qua tham số ?sky="
+    }
+  },
+  "errors": {
+    "status": {
+      "badRequest": "Yêu cầu không hợp lệ",
+      "notFound": "Không tìm thấy dữ liệu yêu cầu",
+      "conflict": "Dữ liệu bị trùng hoặc đã thay đổi",
+      "payloadTooLarge": "Dữ liệu gửi lên quá lớn",
+      "validation": "Dữ liệu không hợp lệ, vui lòng kiểm tra lại",
+      "tooManyRequests": "Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút",
+      "unavailable": "Dịch vụ tạm thời không khả dụng, vui lòng thử lại sau"
+    },
+    "notFound": {
+      "message": "Trang bạn tìm không tồn tại",
+      "home": "Về trang chủ"
+    }
+  },
+  "validation": {
+    "identifierRequired": "Vui lòng nhập email hoặc số điện thoại",
+    "identifierInvalid": "Email hoặc số điện thoại không hợp lệ",
+    "passwordRequired": "Vui lòng nhập mật khẩu",
+    "fullNameRequired": "Vui lòng nhập họ tên",
+    "emailRequired": "Vui lòng nhập email",
+    "emailInvalid": "Email không hợp lệ",
+    "phoneInvalid": "Số điện thoại không hợp lệ",
+    "phoneInvalidExample": "Số điện thoại không hợp lệ (vd: 0987654321)",
+    "passwordMinLength": "Mật khẩu tối thiểu {{count}} ký tự",
+    "passwordLettersDigits": "Mật khẩu phải chứa cả chữ và số",
+    "passwordMismatch": "Mật khẩu nhập lại không khớp",
+    "acceptTerms": "Bạn cần đồng ý với điều khoản sử dụng",
+    "otpLength": "Vui lòng nhập đủ {{count}} số"
+  },
+  "auth": {
+    "layout": {
+      "greeting": {
+        "dawn": "Chào buổi sáng",
+        "day": "Chào bạn",
+        "sunset": "Chào buổi chiều",
+        "dusk": "Chào buổi tối",
+        "night": "Chào buổi tối"
+      },
+      "titleLine1": "Bản sao số thời tiết",
+      "titleLine2": "Việt Nam bằng AI",
+      "text": "Theo dõi thời tiết 34 tỉnh, thành theo thời gian thực, dự báo theo giờ và 10 ngày, mô phỏng kịch bản khí tượng what-if.",
+      "features": {
+        "map": "Bản đồ thời gian thực",
+        "ai": "Dự báo bằng AI",
+        "whatIf": "Mô phỏng what-if"
+      },
+      "backToMap": "Về bản đồ"
+    },
+    "divider": {
+      "or": "hoặc",
+      "orLoginWith": "hoặc đăng nhập bằng",
+      "orRegisterWithEmail": "hoặc đăng ký bằng email"
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "noAccount": "Chưa có tài khoản?",
+      "registerNow": "Đăng ký ngay",
+      "tabPassword": "Mật khẩu",
+      "tabOtp": "SĐT (OTP)"
+    },
+    "register": {
+      "title": "Tạo tài khoản",
+      "haveAccount": "Đã có tài khoản?",
+      "loginLink": "Đăng nhập",
+      "submit": "Tạo tài khoản",
+      "success": "Tạo tài khoản thành công. Xin chào {{name}}!",
+      "failed": "Đăng ký thất bại",
+      "terms": "Tôi đồng ý với <terms>Điều khoản sử dụng</terms> và <privacy>Chính sách bảo mật</privacy>",
+      "passwordRules": {
+        "minLength": "Tối thiểu 8 ký tự",
+        "letter": "Có ít nhất 1 chữ cái",
+        "digit": "Có ít nhất 1 chữ số"
+      },
+      "strength": {
+        "prompt": "Nhập mật khẩu",
+        "weak": "Yếu",
+        "medium": "Trung bình",
+        "strong": "Mạnh"
+      }
+    },
+    "fields": {
+      "identifier": "Email hoặc số điện thoại",
+      "identifierPlaceholder": "email@gmail.com hoặc 09xxxxxxxx",
+      "password": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu",
+      "fullName": "Họ và tên",
+      "fullNameShort": "Họ tên",
+      "fullNamePlaceholder": "Nguyễn Văn A",
+      "email": "Email",
+      "emailPlaceholder": "email@gmail.com",
+      "phone": "Số điện thoại",
+      "phonePlaceholder": "09xxxxxxxx",
+      "organization": "Đơn vị công tác",
+      "confirmPassword": "Nhập lại mật khẩu"
+    },
+    "passwordLogin": {
+      "welcomeBack": "Chào mừng {{name}} quay trở lại!",
+      "forgot": "Quên mật khẩu?",
+      "forgotSoon": "Chức năng quên mật khẩu đang được phát triển"
+    },
+    "otp": {
+      "phoneHint": "Chúng tôi sẽ gửi mã xác thực qua SMS",
+      "send": "Gửi mã OTP",
+      "sent": "Đã gửi mã OTP tới {{phone}}",
+      "hello": "Xin chào {{name}}!",
+      "enterCode": "Nhập mã gồm {{count}} số đã gửi tới <b>{{phone}}</b>",
+      "changePhone": "Đổi số",
+      "devCode": "Chế độ dev (SMS in ra log backend) — mã OTP: {{code}}",
+      "newAccountHint": "Số điện thoại chưa có tài khoản, hệ thống sẽ tự tạo mới",
+      "resendIn": "Gửi lại mã sau {{count}}s",
+      "resend": "Gửi lại mã OTP"
+    },
+    "social": {
+      "google": "Tiếp tục với Google (Gmail)",
+      "microsoft": "Tiếp tục với Microsoft (Outlook)",
+      "notConfigured": "Chưa cấu hình client-id cho nhà cung cấp này ở backend"
+    },
+    "oauth": {
+      "noCredentials": "Không nhận được thông tin đăng nhập",
+      "success": "Đăng nhập bằng {{provider}} thành công. Xin chào {{name}}!",
+      "completing": "Đang hoàn tất đăng nhập...",
+      "backToLogin": "Quay lại đăng nhập",
+      "errors": {
+        "cancelled": "Bạn đã hủy đăng nhập",
+        "loginFailed": "Đăng nhập bằng tài khoản mạng xã hội thất bại, vui lòng thử lại",
+        "emailExists": "Email này đã được dùng cho một tài khoản khác",
+        "noIdentity": "Không lấy được email hoặc số điện thoại từ nhà cung cấp",
+        "providerUnsupported": "Nhà cung cấp đăng nhập này chưa được hỗ trợ",
+        "accountLocked": "Tài khoản của bạn đã bị khóa, vui lòng liên hệ quản trị viên",
+        "generic": "Đăng nhập không thành công, vui lòng thử lại"
+      }
+    }
+  },
+  "account": {
+    "subtitle": "Quản lý hồ sơ, cài đặt bảo mật và tùy chọn hệ thống của bạn.",
+    "titles": {
+      "profile": "Thông tin cá nhân",
+      "password": "Đổi mật khẩu",
+      "preferences": "Tùy chọn & Thông báo"
+    },
+    "tabs": {
+      "profile": "Thông tin chung",
+      "password": "Đổi mật khẩu",
+      "preferences": "Tùy chọn & Thông báo"
+    },
+    "profile": {
+      "saved": "Đã lưu thông tin cá nhân",
+      "status": "Trạng thái",
+      "active": "Đang hoạt động",
+      "joined": "Ngày tham gia",
+      "linked": "Liên kết",
+      "notLinked": "Chưa liên kết",
+      "details": "Chi tiết hồ sơ",
+      "fullName": "Họ và tên",
+      "email": "Địa chỉ email",
+      "noEmail": "Chưa có email",
+      "verified": "Đã xác thực",
+      "unverified": "Chưa xác thực",
+      "phoneLogin": "Đăng nhập bằng SĐT",
+      "phone": "Số điện thoại",
+      "phoneVerified": "Đã xác thực qua OTP",
+      "organization": "Đơn vị công tác",
+      "organizationPlaceholder": "Trung tâm Dự báo KTTV Quốc gia",
+      "roles": "Vai trò hệ thống",
+      "rolesHint": "Vai trò do quản trị viên cấp, liên hệ quản trị viên nếu cần thay đổi."
+    },
+    "password": {
+      "setTitle": "Đặt mật khẩu",
+      "changeTitle": "Đổi mật khẩu",
+      "setDone": "Đã đặt mật khẩu",
+      "changeDone": "Đổi mật khẩu thành công. Các thiết bị khác đã bị đăng xuất.",
+      "firstTimeHint": "Tài khoản của bạn đăng nhập bằng Google, Microsoft hoặc OTP. Đặt mật khẩu để có thể đăng nhập bằng email/SĐT.",
+      "current": "Mật khẩu hiện tại",
+      "currentPlaceholder": "Nhập mật khẩu hiện tại",
+      "new": "Mật khẩu mới",
+      "newPlaceholder": "Nhập mật khẩu mới",
+      "confirm": "Xác nhận mật khẩu mới",
+      "confirmPlaceholder": "Nhập lại mật khẩu mới",
+      "rulesTitle": "Yêu cầu bảo mật",
+      "rulesHint": "Mật khẩu mạnh giúp bảo vệ tài khoản và dữ liệu mô phỏng của bạn.",
+      "rules": {
+        "minLength": "Tối thiểu 8 ký tự",
+        "letter": "Có ít nhất một chữ cái",
+        "digit": "Có ít nhất một chữ số",
+        "special": "Có ký tự đặc biệt (khuyến nghị)",
+        "match": "Mật khẩu nhập lại khớp"
+      },
+      "cancel": "Hủy",
+      "update": "Cập nhật mật khẩu"
+    },
+    "preferences": {
+      "saved": "Đã lưu tùy chọn",
+      "personalTitle": "Tùy chọn cá nhân",
+      "defaultRegion": "Vị trí mặc định",
+      "defaultRegionHint": "Dùng cho trang Dự báo và màu giao diện theo giờ mặt trời mọc/lặn tại đây.",
+      "tempUnit": "Đơn vị nhiệt độ",
+      "windUnit": "Đơn vị tốc độ gió",
+      "theme": "Giao diện",
+      "applyNow": "Áp dụng ngay, không cần bấm lưu.",
+      "notifyTitle": "Cấu hình thông báo",
+      "notify": {
+        "severeWeather": {
+          "title": "Cảnh báo thời tiết bất thường",
+          "desc": "Bão, lũ, nắng nóng, mưa lớn tại vị trí mặc định."
+        },
+        "simulationDone": {
+          "title": "Hoàn tất mô phỏng",
+          "desc": "Nhận thông báo khi kịch bản what-if chạy xong."
+        },
+        "systemUpdate": {
+          "title": "Cập nhật dữ liệu hệ thống",
+          "desc": "Thông báo về bảo trì, cập nhật model AI."
+        }
+      },
+      "channelsTitle": "Kênh nhận thông báo",
+      "channels": {
+        "inApp": "Trong ứng dụng",
+        "email": "Email",
+        "sms": "SMS"
+      },
+      "smsHint": "Thêm số điện thoại ở tab Thông tin cá nhân để nhận SMS."
+    }
+  },
+  "map": {
+    "loading": "Đang tải bản đồ...",
+    "radarError": "Không tải được dữ liệu radar mưa từ RainViewer",
+    "searchError": "Không tìm kiếm được lúc này, vui lòng thử lại sau",
+    "layers": {
+      "temp": "Nhiệt độ",
+      "cloud": "Mây",
+      "wind": "Gió",
+      "rain": "Lượng mưa"
+    },
+    "layerPanel": {
+      "title": "Lớp dữ liệu",
+      "radar": "Radar mưa"
+    },
+    "controls": {
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ",
+      "myLocation": "Vị trí của tôi",
+      "resetView": "Xem toàn quốc"
+    },
+    "search": {
+      "placeholder": "Tìm tỉnh, xã/phường, địa danh, địa điểm...",
+      "empty": "Không tìm thấy - nhấn Enter để tìm rộng hơn",
+      "ariaLabel": "Tìm địa điểm trên bản đồ",
+      "groups": {
+        "PROVINCE": "Tỉnh/thành",
+        "COMMUNE": "Xã/phường",
+        "LANDMARK": "Địa danh",
+        "POI": "Địa điểm",
+        "ADDRESS": "Địa chỉ"
+      }
+    },
+    "status": {
+      "offline": "Ngoại tuyến",
+      "stale": "Dữ liệu cũ",
+      "online": "Trực tuyến",
+      "loadingCommunes": "Đang tải ranh giới xã"
+    },
+    "popup": {
+      "forecast": "Xem dự báo",
+      "simulate": "Mô phỏng",
+      "observed": "Dữ liệu lúc {{time}} · Open-Meteo",
+      "observedStale": "Dữ liệu cũ lúc {{time}} · Open-Meteo",
+      "communeValue": "{{layer}} tại {{name}}:",
+      "wholeProvince": "Toàn {{type}}",
+      "provinceFallback": "tỉnh",
+      "provinceSubtitle": "{{type}} {{name}}",
+      "noProvinceData": "Chưa có số liệu thời tiết cho {{name}}.",
+      "selectedPlace": "Vị trí đã chọn",
+      "accuracy": "Sai số khoảng {{value}} m",
+      "locating": "Đang lấy thông tin vị trí...",
+      "outsideVietnam": "Vị trí nằm ngoài lãnh thổ Việt Nam.",
+      "noPlaceData": "Chưa có số liệu thời tiết tại điểm này.",
+      "zones": {
+        "HOANG_SA": "Đặc khu Hoàng Sa, TP. Đà Nẵng",
+        "TRUONG_SA": "Đặc khu Trường Sa, tỉnh Khánh Hòa"
+      }
+    },
+    "location": {
+      "outsideVietnam": "Vị trí của bạn nằm ngoài lãnh thổ Việt Nam",
+      "approximate": "Không kết nối được máy chủ, đang hiển thị thông tin gần đúng theo ranh giới tỉnh.",
+      "insecure": "Trình duyệt chỉ cho phép định vị trên kết nối bảo mật (HTTPS hoặc localhost). Hãy mở trang qua HTTPS.",
+      "insecureTitle": "Không thể định vị",
+      "unsupported": "Trình duyệt không hỗ trợ định vị",
+      "blockedTitle": "Quyền vị trí đang bị chặn",
+      "prompt": "Trình duyệt sẽ hỏi quyền truy cập vị trí. Vị trí chỉ dùng để hiển thị thời tiết nơi bạn đang đứng.",
+      "promptTitle": "Cần quyền vị trí",
+      "failedTitle": "Không lấy được vị trí",
+      "errors": {
+        "denied": "Bạn đã từ chối quyền truy cập vị trí. Bấm biểu tượng ổ khóa cạnh thanh địa chỉ, chọn \"Vị trí\" → \"Cho phép\" rồi thử lại.",
+        "timeout": "Hết thời gian chờ định vị. Hãy thử lại (bật GPS hoặc đứng nơi thoáng hơn).",
+        "unavailable": "Không xác định được vị trí của thiết bị. Hãy kiểm tra dịch vụ định vị của hệ điều hành."
+      }
+    },
+    "regions": {
+      "north": "Miền Bắc",
+      "central": "Miền Trung",
+      "highlands": "Tây Nguyên",
+      "south": "Miền Nam"
+    },
+    "unitTypes": {
+      "province": "Tỉnh",
+      "city": "Thành phố"
+    },
+    "sovereignty": {
+      "hoangSa": "Quần đảo Hoàng Sa (TP. Đà Nẵng)",
+      "truongSa": "Quần đảo Trường Sa (tỉnh Khánh Hòa)",
+      "eastSea": "Biển Đông"
+    },
+    "attribution": {
+      "boundaries": "Ranh giới",
+      "provinceAttributes": "Thuộc tính tỉnh",
+      "weather": "Thời tiết",
+      "radar": "Radar mưa"
+    },
+    "errors": {
+      "boundaryLoad": "Không tải được dữ liệu bản đồ (HTTP {{status}})",
+      "boundaryInvalid": "Dữ liệu ranh giới không hợp lệ",
+      "boundaryUnavailable": "Không tải được dữ liệu bản đồ"
+    }
+  },
+  "weather": {
+    "wmo": {
+      "0": "Trời quang",
+      "1": "Ít mây",
+      "2": "Có mây rải rác",
+      "3": "Nhiều mây",
+      "45": "Sương mù",
+      "48": "Sương mù đóng băng",
+      "51": "Mưa phùn nhẹ",
+      "53": "Mưa phùn",
+      "55": "Mưa phùn dày",
+      "56": "Mưa phùn lạnh",
+      "57": "Mưa phùn lạnh dày",
+      "61": "Mưa nhỏ",
+      "63": "Mưa vừa",
+      "65": "Mưa to",
+      "66": "Mưa lạnh",
+      "67": "Mưa lạnh to",
+      "71": "Tuyết nhẹ",
+      "73": "Tuyết",
+      "75": "Tuyết dày",
+      "77": "Mưa tuyết",
+      "80": "Mưa rào nhẹ",
+      "81": "Mưa rào",
+      "82": "Mưa rào rất to",
+      "85": "Mưa tuyết nhẹ",
+      "86": "Mưa tuyết to",
+      "95": "Dông",
+      "96": "Dông kèm mưa đá",
+      "99": "Dông kèm mưa đá lớn",
+      "clearDay": "Nắng",
+      "unknown": "Không rõ"
+    },
+    "conditions": {
+      "sunny": "Nắng",
+      "partly": "Nắng xen mây",
+      "cloudy": "Nhiều mây",
+      "rain": "Có mưa rải rác",
+      "storm": "Mưa dông",
+      "clear_night": "Trời quang",
+      "cloudy_night": "Đêm nhiều mây"
+    },
+    "windDirections": {
+      "N": "Bắc",
+      "NE": "Đông Bắc",
+      "E": "Đông",
+      "SE": "Đông Nam",
+      "S": "Nam",
+      "SW": "Tây Nam",
+      "W": "Tây",
+      "NW": "Tây Bắc"
+    },
+    "metrics": {
+      "temperature": "Nhiệt độ",
+      "humidity": "Độ ẩm",
+      "wind": "Gió",
+      "windWithDirection": "Gió ({{direction}})",
+      "windSpeed": "Tốc độ gió",
+      "windGusts": "Gió giật",
+      "precipitation": "Lượng mưa",
+      "rain": "Mưa",
+      "rainChance": "Khả năng mưa",
+      "cloud": "Mây",
+      "cloudCover": "Mây che phủ",
+      "feelsLike": "Cảm giác như",
+      "pressure": "Áp suất",
+      "visibility": "Tầm nhìn",
+      "uv": "UV"
+    },
+    "uv": {
+      "extreme": "Cực cao",
+      "veryHigh": "Rất cao",
+      "high": "Cao",
+      "moderate": "Trung bình",
+      "low": "Thấp"
+    }
+  },
+  "forecast": {
+    "loading": "Đang tải dự báo...",
+    "tabs": {
+      "hourly": "Theo giờ",
+      "daily": "7 ngày",
+      "compare": "Đối chiếu hôm qua"
+    },
+    "toast": {
+      "unsupported": "Trình duyệt không hỗ trợ định vị",
+      "outsideVietnam": "Vị trí của bạn nằm ngoài lãnh thổ Việt Nam trên bản đồ",
+      "locateFailed": "Không lấy được vị trí. Hãy cho phép trình duyệt truy cập vị trí.",
+      "defaultSet": "Đã đặt {{name}} làm vị trí mặc định"
+    },
+    "location": {
+      "default": "Mặc định",
+      "filterPlaceholder": "Tìm tỉnh/thành...",
+      "chooseProvince": "Chọn tỉnh, thành phố",
+      "useCurrent": "Dùng vị trí hiện tại",
+      "isDefault": "Vị trí mặc định",
+      "setDefault": "Đặt làm mặc định"
+    },
+    "hero": {
+      "meta": "Cảm giác như {{feelsLike}} · Cập nhật {{time}}"
+    },
+    "hourly": {
+      "title": "Dự báo thời tiết theo giờ",
+      "next24h": "24 giờ tới",
+      "tempSeries": "Nhiệt độ (°{{unit}})"
+    },
+    "daily": {
+      "title": "Dự báo {{count}} ngày tới",
+      "range": "{{count}} ngày",
+      "columns": {
+        "day": "Ngày",
+        "weather": "Thời tiết",
+        "confidence": "Độ tin cậy"
+      }
+    },
+    "confidence": {
+      "HIGH": "Cao",
+      "MEDIUM": "Trung bình",
+      "LOW": "Thấp"
+    },
+    "compare": {
+      "title": "Đối chiếu dữ liệu hôm qua và hôm nay",
+      "columns": {
+        "metric": "Chỉ số",
+        "change": "Thay đổi"
+      },
+      "metrics": {
+        "tempMax": "Nhiệt độ cao nhất",
+        "tempMin": "Nhiệt độ thấp nhất",
+        "humidity": "Độ ẩm trung bình",
+        "precipitation": "Tổng lượng mưa",
+        "windSpeed": "Gió trung bình",
+        "rainChance": "Khả năng mưa cao nhất"
+      },
+      "chartTitle": "Nhiệt độ 24 giờ",
+      "notesTitle": "Nhận xét",
+      "notes": {
+        "warmer": "Hôm nay nóng hơn hôm qua {{value}}°{{unit}} (nhiệt độ cao nhất).",
+        "cooler": "Hôm nay mát hơn hôm qua {{value}}°{{unit}} (nhiệt độ cao nhất).",
+        "sameMax": "Nhiệt độ cao nhất tương đương hôm qua.",
+        "moreRain": "Lượng mưa nhiều hơn {{value}} mm.",
+        "lessRain": "Lượng mưa ít hơn {{value}} mm.",
+        "humider": "Không khí ẩm hơn rõ rệt ({{value}}).",
+        "drier": "Không khí khô hơn rõ rệt ({{value}}).",
+        "heat": "Có nắng nóng, hạn chế ra ngoài trời từ 11h đến 15h.",
+        "rainLikely": "Khả năng mưa cao, nên mang theo áo mưa."
+      }
+    }
+  },
+  "simulation": {
+    "toast": {
+      "minPoints": "Cần ít nhất 3 điểm để tạo vùng",
+      "done": "Mô phỏng hoàn tất",
+      "saved": "Đã lưu phiên mô phỏng (demo)"
+    },
+    "errors": {
+      "nameRequired": "Vui lòng nhập tên kịch bản",
+      "periodRequired": "Chọn thời điểm bắt đầu và kết thúc",
+      "areaEmpty": "Vùng vẽ chưa phủ tỉnh/thành nào"
+    },
+    "form": {
+      "modeBadge": "Chế độ thiết lập kịch bản",
+      "title": "Mô phỏng giả định What-if",
+      "subtitle": "Thiết lập tham số môi trường để đánh giá tác động cục bộ.",
+      "name": "Tên kịch bản",
+      "namePlaceholder": "Kịch bản sóng nhiệt T10/2026",
+      "area": "Vùng áp dụng",
+      "useProvince": "Dùng tỉnh/thành",
+      "drawArea": "Vẽ vùng",
+      "customAreaSummary": "Vùng vẽ tay · {{count}} tỉnh/thành",
+      "period": "Thời gian áp dụng",
+      "model": "Model AI",
+      "chooseModel": "Chọn model",
+      "adjust": "Điều chỉnh thông số",
+      "running": "Đang chạy mô phỏng... {{progress}}%",
+      "run": "Chạy mô phỏng"
+    },
+    "params": {
+      "base": "Gốc"
+    },
+    "tools": {
+      "clickToAdd": "Bấm để thêm điểm ({{count}})",
+      "finish": "Hoàn tất",
+      "cancel": "Hủy",
+      "redraw": "Vẽ lại",
+      "clearArea": "Xóa vùng"
+    },
+    "areaInfo": {
+      "selected": "Vùng chọn: {{name}}",
+      "customArea": "Vùng vẽ tay",
+      "size": "Diện tích: {{value}}",
+      "noProvince": "chưa phủ tỉnh nào"
+    },
+    "result": {
+      "title": "Kết quả mô phỏng",
+      "done": "Hoàn tất",
+      "compareActual": "So sánh với thực tế",
+      "compareTooltip": "Cần dữ liệu thực đo sau khi kết thúc kỳ mô phỏng",
+      "save": "Lưu phiên",
+      "timeline": "Tua theo thời gian",
+      "hourN": "(giờ thứ {{hour}})",
+      "vsBase": "{{value}} so với gốc",
+      "province": "Tỉnh / thành"
+    }
+  },
+  "data": {
+    "page": {
+      "title": "Tra cứu dữ liệu khí tượng",
+      "subtitle": "Theo dõi dữ liệu đầu vào, phiên bản model AI và nguồn dữ liệu."
+    },
+    "tabs": {
+      "ingestion": "Tra cứu dữ liệu",
+      "models": "Model AI",
+      "sources": "Nguồn dữ liệu"
+    },
+    "ingestion": {
+      "filters": {
+        "range": "Khoảng thời gian",
+        "rangePlaceholder": "Chọn ngày",
+        "region": "Khu vực",
+        "allRegions": "Tất cả khu vực",
+        "source": "Nguồn dữ liệu",
+        "allSources": "Tất cả nguồn",
+        "status": "Trạng thái",
+        "allStatuses": "Tất cả trạng thái",
+        "apply": "Lọc dữ liệu"
+      },
+      "records": "{{count}} bản ghi",
+      "empty": "Không có bản ghi phù hợp bộ lọc",
+      "pageReport": "Hiển thị {first}–{last} của {totalRecords} kết quả",
+      "exported": "Đã xuất {{count}} bản ghi",
+      "exportFile": "du-lieu-khi-tuong-{{date}}.csv",
+      "columns": {
+        "id": "Mã",
+        "source": "Nguồn",
+        "dataKind": "Loại dữ liệu",
+        "region": "Vùng",
+        "time": "Thời gian",
+        "status": "Trạng thái"
+      }
+    },
+    "models": {
+      "title": "Phiên bản model AI",
+      "add": "Thêm phiên bản",
+      "addPending": "Chức năng tải model lên đang phát triển",
+      "activate": "Kích hoạt",
+      "activated": "Đã kích hoạt {{name}} {{version}} (demo)",
+      "columns": {
+        "model": "Model",
+        "purpose": "Mục đích",
+        "status": "Trạng thái",
+        "mae": "Sai số (MAE)",
+        "deployedAt": "Triển khai",
+        "changelog": "Ghi chú thay đổi"
+      }
+    },
+    "sources": {
+      "title": "Nguồn dữ liệu",
+      "add": "Thêm nguồn",
+      "addPending": "Chức năng thêm nguồn đang phát triển",
+      "syncNow": "Đồng bộ ngay",
+      "syncRequested": "Đã gửi yêu cầu đồng bộ {{name}} (demo)",
+      "columns": {
+        "source": "Nguồn",
+        "type": "Loại",
+        "method": "Kết nối",
+        "coverage": "Phạm vi",
+        "status": "Trạng thái",
+        "lastSync": "Đồng bộ gần nhất"
+      }
+    },
+    "sourceNames": {
+      "himawari": "Vệ tinh Himawari-9",
+      "rainCentral": "Trạm đo lượng mưa TW",
+      "iotT2": "Cảm biến IoT (T2)"
+    },
+    "coverage": {
+      "nationwide": "Toàn quốc",
+      "north": "Bắc Bộ",
+      "northCentral": "Bắc Trung Bộ",
+      "eastSea": "Biển Đông"
+    },
+    "sourceTypes": {
+      "EXTERNAL_API": "API bên ngoài",
+      "RADAR": "Radar",
+      "SATELLITE": "Vệ tinh",
+      "SENSOR": "Trạm / cảm biến",
+      "MANUAL": "Nhập tay"
+    },
+    "sourceStatus": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Tạm dừng",
+      "ERROR": "Lỗi kết nối"
+    },
+    "dataKinds": {
+      "tempHumidityWind": "Nhiệt độ, Độ ẩm, Gió",
+      "forecast10d": "Dự báo 10 ngày",
+      "tempStormWarning": "Nhiệt độ, Cảnh báo bão",
+      "radarReflectivity": "Phản hồi vô tuyến (dBZ)",
+      "infraredCloud": "Ảnh mây hồng ngoại",
+      "visibleCloud": "Ảnh mây thị phổ",
+      "rainfall": "Lượng mưa (mm)",
+      "airQuality": "Chất lượng không khí (AQI)"
+    },
+    "ingestionStatus": {
+      "PROCESSED": "Thành công",
+      "PROCESSING": "Đang xử lý",
+      "FAILED": "Lỗi kết nối"
+    },
+    "modelStatus": {
+      "DEPLOYED": "Đang triển khai",
+      "TESTING": "Đang kiểm thử",
+      "TRAINING": "Đang huấn luyện",
+      "RETIRED": "Ngừng sử dụng"
+    },
+    "modelPurposes": {
+      "hourly": "Dự báo theo giờ",
+      "daily10": "Dự báo 10 ngày",
+      "whatIf": "Mô phỏng what-if"
+    },
+    "modelChangelogs": {
+      "m4": "Bổ sung dữ liệu radar vào đầu vào",
+      "m5": "Huấn luyện lại theo ranh giới 34 tỉnh",
+      "m3": "Hiệu chỉnh mùa mưa miền Trung",
+      "m6": "Mô hình khuếch tán nhiệt đô thị",
+      "m1": "Phiên bản dùng 63 tỉnh cũ"
+    }
+  },
+  "admin": {
+    "page": {
+      "subtitle": "Quản lý tài khoản, phân quyền và theo dõi thao tác trên hệ thống."
+    },
+    "tabs": {
+      "users": "Danh sách người dùng",
+      "roles": "Vai trò & Quyền",
+      "audit": "Lịch sử thao tác"
+    },
+    "titles": {
+      "users": "Quản lý người dùng",
+      "roles": "Vai trò & Quyền",
+      "audit": "Lịch sử thao tác hệ thống"
+    },
+    "userStatus": {
+      "ACTIVE": "Hoạt động",
+      "LOCKED": "Đã khóa"
+    },
+    "users": {
+      "searchPlaceholder": "Tìm theo tên, email...",
+      "allOrganizations": "Tất cả đơn vị",
+      "allRoles": "Tất cả vai trò",
+      "allStatuses": "Tất cả trạng thái",
+      "add": "Thêm người dùng",
+      "empty": "Không tìm thấy người dùng",
+      "pageReport": "Hiển thị {first}–{last} của {totalRecords} người dùng",
+      "lastLogin": "Đăng nhập: {{time}}",
+      "actionsFor": "Thao tác với {{name}}",
+      "columns": {
+        "user": "Người dùng",
+        "email": "Email",
+        "organization": "Đơn vị",
+        "role": "Vai trò",
+        "status": "Trạng thái",
+        "actions": "Thao tác"
+      },
+      "menu": {
+        "changeRole": "Đổi vai trò",
+        "lock": "Khóa tài khoản",
+        "unlock": "Mở khóa"
+      },
+      "lock": {
+        "header": "Khóa tài khoản",
+        "message": "Khóa tài khoản {{name}}? Người dùng sẽ bị đăng xuất khỏi mọi thiết bị.",
+        "accept": "Khóa",
+        "done": "Đã khóa {{name}}"
+      },
+      "unlock": {
+        "header": "Mở khóa tài khoản",
+        "message": "Mở khóa tài khoản {{name}}?",
+        "accept": "Mở khóa",
+        "done": "Đã mở khóa {{name}}"
+      },
+      "roleDialog": {
+        "header": "Đổi vai trò",
+        "user": "Người dùng:",
+        "done": "{{name}} giờ là {{role}}"
+      },
+      "addDialog": {
+        "header": "Thêm người dùng",
+        "fullName": "Họ và tên",
+        "email": "Email",
+        "organization": "Đơn vị",
+        "organizationPlaceholder": "Chọn đơn vị",
+        "role": "Vai trò",
+        "invalid": "Nhập họ tên và email hợp lệ",
+        "done": "Đã thêm {{name}}. Email mời kích hoạt sẽ được gửi khi có backend."
+      }
+    },
+    "roles": {
+      "title": "Vai trò & Quyền",
+      "hint": "Quyền được cấp theo vai trò, vai trò cao hơn có toàn bộ quyền của vai trò thấp hơn.",
+      "permission": "Quyền",
+      "guest": "Khách",
+      "granted": "Có quyền",
+      "denied": "Không có quyền"
+    },
+    "permissions": {
+      "groups": {
+        "mapForecast": "Bản đồ & Dự báo",
+        "simulation": "Mô phỏng",
+        "dataAi": "Dữ liệu & AI",
+        "admin": "Quản trị"
+      },
+      "items": {
+        "mapView": "Xem bản đồ, dự báo",
+        "forecastLocation": "Dự báo theo vị trí GPS, lưu vị trí",
+        "simRun": "Tạo và chạy kịch bản what-if",
+        "simCompare": "So sánh mô phỏng với thực tế",
+        "dataView": "Tra cứu dữ liệu khí tượng",
+        "dataExport": "Xuất dữ liệu ra Excel",
+        "modelView": "Xem phiên bản model AI",
+        "modelManage": "Quản lý model AI, nguồn dữ liệu",
+        "userManage": "Quản lý người dùng, phân quyền",
+        "auditAll": "Xem nhật ký toàn hệ thống"
+      }
+    },
+    "audit": {
+      "filters": {
+        "range": "Khoảng thời gian",
+        "rangePlaceholder": "Chọn ngày",
+        "who": "Người thực hiện",
+        "whoPlaceholder": "Tìm kiếm người dùng",
+        "action": "Loại hành động",
+        "allActions": "Tất cả hành động",
+        "result": "Kết quả",
+        "allResults": "Tất cả kết quả"
+      },
+      "empty": "Không có thao tác phù hợp",
+      "pageReport": "Hiển thị {first}–{last} của {totalRecords} bản ghi",
+      "system": "Hệ thống",
+      "automatic": "Tự động",
+      "columns": {
+        "at": "Thời điểm",
+        "user": "Người thực hiện",
+        "action": "Hành động",
+        "target": "Đối tượng",
+        "ip": "IP",
+        "result": "Kết quả"
+      }
+    },
+    "auditResult": {
+      "SUCCESS": "Thành công",
+      "FAILURE": "Thất bại"
+    },
+    "auditActions": {
+      "LOGIN": "Đăng nhập",
+      "MODEL_DEPLOY": "Kích hoạt model",
+      "ROLE_CHANGE": "Đổi vai trò người dùng",
+      "DATA_EXPORT": "Xuất dữ liệu",
+      "SCENARIO_RUN": "Chạy mô phỏng",
+      "USER_LOCK": "Khóa tài khoản",
+      "USER_UNLOCK": "Mở khóa tài khoản",
+      "USER_CREATE": "Thêm người dùng",
+      "SOURCE_SYNC": "Đồng bộ nguồn dữ liệu"
+    },
+    "auditTargets": {
+      "roleChange": "{{user}} → {{role}}",
+      "rainfallExport": "Lượng mưa tháng {{month}} ({{place}})",
+      "sourceTimeout": "{{source}} - hết thời gian chờ"
+    }
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "subtitle": "Cảnh báo thời tiết tại vị trí bạn theo dõi và thông báo từ hệ thống.",
+    "settings": "Cấu hình",
+    "markAllRead": "Đánh dấu tất cả đã đọc",
+    "markRead": "Đánh dấu đã đọc",
+    "tabs": {
+      "all": "Tất cả ({{count}})",
+      "unread": "Chưa đọc ({{count}})"
+    },
+    "empty": "Không có thông báo",
+    "delete": "Xóa thông báo",
+    "severity": {
+      "DANGER": "Nguy hiểm",
+      "WARNING": "Cảnh báo",
+      "INFO": "Thông tin"
+    },
+    "types": {
+      "SEVERE_WEATHER": "Thời tiết nguy hiểm",
+      "RAIN_ALERT": "Cảnh báo mưa",
+      "TEMPERATURE_ALERT": "Cảnh báo nhiệt",
+      "SIMULATION": "Mô phỏng",
+      "SYSTEM": "Hệ thống"
+    },
+    "samples": {
+      "heavyRain": {
+        "title": "Cảnh báo mưa lớn diện rộng",
+        "body": "Từ đêm nay đến ngày mai, {{areas}} có mưa to 100–200 mm, nguy cơ lũ quét và sạt lở đất."
+      },
+      "heatwave": {
+        "title": "Nắng nóng tại {{place}}",
+        "body": "Nhiệt độ cao nhất 36–37°C từ 11h đến 15h. Hạn chế ra ngoài trời."
+      },
+      "simulationDone": {
+        "title": "Mô phỏng \"{{name}}\" đã hoàn tất",
+        "body": "Phiên chạy với model {{model}} xong sau {{minutes}} phút {{seconds}} giây."
+      },
+      "thunderstorm": {
+        "title": "Mưa dông chiều tối",
+        "body": "{{place}} có mưa rào và dông vào chiều tối, cục bộ mưa to."
+      },
+      "boundaries": {
+        "title": "Cập nhật ranh giới 34 tỉnh/thành",
+        "body": "Bản đồ đã cập nhật theo Nghị quyết {{resolution}}."
+      }
+    }
+  },
+  "primereact": {
+    "firstDayOfWeek": 1,
+    "dayNames": [
+      "Chủ nhật",
+      "Thứ hai",
+      "Thứ ba",
+      "Thứ tư",
+      "Thứ năm",
+      "Thứ sáu",
+      "Thứ bảy"
+    ],
+    "dayNamesShort": [
+      "CN",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "dayNamesMin": [
+      "CN",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "monthNames": [
+      "Tháng 1",
+      "Tháng 2",
+      "Tháng 3",
+      "Tháng 4",
+      "Tháng 5",
+      "Tháng 6",
+      "Tháng 7",
+      "Tháng 8",
+      "Tháng 9",
+      "Tháng 10",
+      "Tháng 11",
+      "Tháng 12"
+    ],
+    "monthNamesShort": [
+      "Th1",
+      "Th2",
+      "Th3",
+      "Th4",
+      "Th5",
+      "Th6",
+      "Th7",
+      "Th8",
+      "Th9",
+      "Th10",
+      "Th11",
+      "Th12"
+    ],
+    "today": "Hôm nay",
+    "clear": "Xóa",
+    "now": "Bây giờ",
+    "chooseDate": "Chọn ngày",
+    "chooseTime": "Chọn giờ",
+    "chooseYear": "Chọn năm",
+    "chooseMonth": "Chọn tháng",
+    "prevMonth": "Tháng trước",
+    "nextMonth": "Tháng sau",
+    "prevYear": "Năm trước",
+    "nextYear": "Năm sau",
+    "prevDecade": "Thập kỷ trước",
+    "nextDecade": "Thập kỷ sau",
+    "prevHour": "Giờ trước",
+    "nextHour": "Giờ sau",
+    "prevMinute": "Phút trước",
+    "nextMinute": "Phút sau",
+    "weekHeader": "Tuần",
+    "dateFormat": "dd/mm/yy",
+    "accept": "Đồng ý",
+    "reject": "Hủy",
+    "choose": "Chọn",
+    "upload": "Tải lên",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "emptyMessage": "Không có kết quả",
+    "emptyFilterMessage": "Không tìm thấy kết quả",
+    "searchMessage": "{0} kết quả",
+    "selectionMessage": "Đã chọn {0} mục",
+    "emptySelectionMessage": "Chưa chọn mục nào",
+    "emptySearchMessage": "Không tìm thấy kết quả",
+    "passwordPrompt": "Nhập mật khẩu",
+    "weak": "Yếu",
+    "medium": "Trung bình",
+    "strong": "Mạnh",
+    "aria": {
+      "close": "Đóng",
+      "prevPageLabel": "Trang trước",
+      "nextPageLabel": "Trang sau",
+      "firstPageLabel": "Trang đầu",
+      "lastPageLabel": "Trang cuối",
+      "pageLabel": "Trang {page}",
+      "passwordShow": "Hiện mật khẩu",
+      "passwordHide": "Ẩn mật khẩu",
+      "otpLabel": "Nhập ký tự thứ {0} của mã OTP",
+      "listLabel": "Danh sách lựa chọn"
+    }
+  }
+}

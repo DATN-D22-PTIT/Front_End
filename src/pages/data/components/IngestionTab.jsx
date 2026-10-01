@@ -1,28 +1,51 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { Calendar } from 'primereact/calendar';
 import { Dropdown } from 'primereact/dropdown';
 import { Button } from 'primereact/button';
 import Pill from '@/components/ui/Pill';
-import { DATA_SOURCES, INGESTION_STATUS, buildIngestions } from '@/mocks/systemData';
+import { DATA_SOURCES, INGESTION_STATUS, SEA_REGION, buildIngestions, sourceName } from '@/mocks/systemData';
 import { formatDateTime } from '@/utils/format';
 import { exportCsv } from '@/utils/exportCsv';
 
 const ALL = '__all';
+const SOURCE_BY_ID = Object.fromEntries(DATA_SOURCES.map((s) => [s.id, s]));
 
 /** Tra cứu dữ liệu khí tượng đầu vào theo thời gian, khu vực, nguồn (UC5.1, UC5.2, UC5.3). */
 export default function IngestionTab({ provinces, toast }) {
-  const records = useMemo(() => buildIngestions(provinces), [provinces]);
+  const { t } = useTranslation('data');
+  const raw = useMemo(() => buildIngestions(provinces), [provinces]);
+  // Gắn chữ đã dịch vào bản ghi để bảng sắp xếp / xuất file theo đúng ngôn ngữ đang chọn.
+  const records = useMemo(
+    () =>
+      raw.map((r) => ({
+        ...r,
+        sourceName: sourceName(SOURCE_BY_ID[r.sourceId]),
+        dataKind: t(r.dataKindKey),
+        regionName: r.regionKey ? t(r.regionKey) : r.regionName,
+      })),
+    [raw, t],
+  );
   const [range, setRange] = useState(null);
   const [region, setRegion] = useState(ALL);
   const [source, setSource] = useState(ALL);
   const [status, setStatus] = useState(ALL);
   const [applied, setApplied] = useState({ range: null, region: ALL, source: ALL, status: ALL });
 
-  const regionOptions = [{ code: ALL, name: 'Tất cả khu vực' }, { code: 'SEA', name: 'Biển Đông' }, ...provinces];
-  const sourceOptions = [{ id: ALL, name: 'Tất cả nguồn' }, ...DATA_SOURCES];
-  const statusOptions = [{ value: ALL, label: 'Tất cả trạng thái' }, ...Object.entries(INGESTION_STATUS).map(([value, s]) => ({ value, label: s.label }))];
+  const regionOptions = useMemo(
+    () => [{ code: ALL, name: t('ingestion.filters.allRegions') }, { code: SEA_REGION.code, name: t(SEA_REGION.nameKey) }, ...provinces],
+    [provinces, t],
+  );
+  const sourceOptions = useMemo(
+    () => [{ id: ALL, name: t('ingestion.filters.allSources') }, ...DATA_SOURCES.map((s) => ({ id: s.id, name: sourceName(s) }))],
+    [t],
+  );
+  const statusOptions = useMemo(
+    () => [{ value: ALL, label: t('ingestion.filters.allStatuses') }, ...Object.entries(INGESTION_STATUS).map(([value, s]) => ({ value, label: t(s.labelKey) }))],
+    [t],
+  );
 
   const rows = useMemo(
     () =>
@@ -52,18 +75,18 @@ export default function IngestionTab({ provinces, toast }) {
 
   const exportData = () => {
     exportCsv(
-      `du-lieu-khi-tuong-${new Date().toISOString().slice(0, 10)}.csv`,
+      t('ingestion.exportFile', { date: new Date().toISOString().slice(0, 10) }),
       [
-        { header: 'Mã', value: (r) => r.id },
-        { header: 'Nguồn', value: (r) => r.sourceName },
-        { header: 'Loại dữ liệu', value: (r) => r.dataKind },
-        { header: 'Vùng', value: (r) => r.regionName },
-        { header: 'Thời gian', value: (r) => formatDateTime(r.collectedAt) },
-        { header: 'Trạng thái', value: (r) => INGESTION_STATUS[r.status].label },
+        { header: t('ingestion.columns.id'), value: (r) => r.id },
+        { header: t('ingestion.columns.source'), value: (r) => r.sourceName },
+        { header: t('ingestion.columns.dataKind'), value: (r) => r.dataKind },
+        { header: t('ingestion.columns.region'), value: (r) => r.regionName },
+        { header: t('ingestion.columns.time'), value: (r) => formatDateTime(r.collectedAt) },
+        { header: t('ingestion.columns.status'), value: (r) => t(INGESTION_STATUS[r.status].labelKey) },
       ],
       rows,
     );
-    toast.success(`Đã xuất ${rows.length} bản ghi`);
+    toast.success(t('ingestion.exported', { count: rows.length }));
   };
 
   return (
@@ -72,24 +95,24 @@ export default function IngestionTab({ provinces, toast }) {
         <div className="panel__body">
           <div className="filter-bar">
             <div className="field">
-              <label htmlFor="f-range">Khoảng thời gian</label>
-              <Calendar inputId="f-range" value={range} onChange={(e) => setRange(e.value)} selectionMode="range" dateFormat="dd/mm/yy" placeholder="Chọn ngày" showIcon readOnlyInput showButtonBar />
+              <label htmlFor="f-range">{t('ingestion.filters.range')}</label>
+              <Calendar inputId="f-range" value={range} onChange={(e) => setRange(e.value)} selectionMode="range" placeholder={t('ingestion.filters.rangePlaceholder')} showIcon readOnlyInput showButtonBar />
             </div>
             <div className="field">
-              <label htmlFor="f-region">Khu vực</label>
+              <label htmlFor="f-region">{t('ingestion.filters.region')}</label>
               <Dropdown inputId="f-region" value={region} options={regionOptions} optionLabel="name" optionValue="code" filter onChange={(e) => setRegion(e.value)} />
             </div>
             <div className="field">
-              <label htmlFor="f-source">Nguồn dữ liệu</label>
+              <label htmlFor="f-source">{t('ingestion.filters.source')}</label>
               <Dropdown inputId="f-source" value={source} options={sourceOptions} optionLabel="name" optionValue="id" onChange={(e) => setSource(e.value)} />
             </div>
             <div className="field">
-              <label htmlFor="f-status">Trạng thái</label>
+              <label htmlFor="f-status">{t('ingestion.filters.status')}</label>
               <Dropdown inputId="f-status" value={status} options={statusOptions} onChange={(e) => setStatus(e.value)} />
             </div>
             <div className="row gap-6px">
-              <Button label="Lọc dữ liệu" icon="pi pi-filter" className="flex-1" onClick={() => setApplied({ range, region, source, status })} />
-              <Button icon="pi pi-filter-slash" outlined onClick={reset} aria-label="Xóa bộ lọc" tooltip="Xóa bộ lọc" tooltipOptions={{ position: 'top' }} />
+              <Button label={t('ingestion.filters.apply')} icon="pi pi-filter" className="flex-1" onClick={() => setApplied({ range, region, source, status })} />
+              <Button icon="pi pi-filter-slash" outlined onClick={reset} aria-label={t('common:actions.clearFilter')} tooltip={t('common:actions.clearFilter')} tooltipOptions={{ position: 'top' }} />
             </div>
           </div>
         </div>
@@ -97,8 +120,8 @@ export default function IngestionTab({ provinces, toast }) {
 
       <div className="panel">
         <div className="panel__header">
-          <h3 className="panel__title">{rows.length} bản ghi</h3>
-          <Button label="Xuất Excel" icon="pi pi-download" size="small" outlined onClick={exportData} disabled={rows.length === 0} />
+          <h3 className="panel__title">{t('ingestion.records', { count: rows.length })}</h3>
+          <Button label={t('common:actions.exportExcel')} icon="pi pi-download" size="small" outlined onClick={exportData} disabled={rows.length === 0} />
         </div>
         <DataTable
           value={rows}
@@ -109,15 +132,15 @@ export default function IngestionTab({ provinces, toast }) {
           rowHover
           sortField="collectedAt"
           sortOrder={-1}
-          emptyMessage="Không có bản ghi phù hợp bộ lọc"
+          emptyMessage={t('ingestion.empty')}
           paginatorTemplate="CurrentPageReport PrevPageLink PageLinks NextPageLink"
-          currentPageReportTemplate="Hiển thị {first}–{last} của {totalRecords} kết quả"
+          currentPageReportTemplate={t('ingestion.pageReport')}
         >
-          <Column field="sourceName" header="Nguồn" sortable body={(r) => <b>{r.sourceName}</b>} />
-          <Column field="dataKind" header="Loại dữ liệu" />
-          <Column field="regionName" header="Vùng" sortable />
-          <Column field="collectedAt" header="Thời gian" sortable body={(r) => <span className="tabular nowrap">{formatDateTime(r.collectedAt)}</span>} />
-          <Column field="status" header="Trạng thái" body={(r) => <Pill tone={INGESTION_STATUS[r.status].tone}>{INGESTION_STATUS[r.status].label}</Pill>} />
+          <Column field="sourceName" header={t('ingestion.columns.source')} sortable body={(r) => <b>{r.sourceName}</b>} />
+          <Column field="dataKind" header={t('ingestion.columns.dataKind')} />
+          <Column field="regionName" header={t('ingestion.columns.region')} sortable />
+          <Column field="collectedAt" header={t('ingestion.columns.time')} sortable body={(r) => <span className="tabular nowrap">{formatDateTime(r.collectedAt)}</span>} />
+          <Column field="status" header={t('ingestion.columns.status')} body={(r) => <Pill tone={INGESTION_STATUS[r.status].tone}>{t(INGESTION_STATUS[r.status].labelKey)}</Pill>} />
         </DataTable>
       </div>
     </div>

@@ -1,16 +1,19 @@
 import axios from 'axios';
 import { ENV } from '@/config/env';
 import { tokenStorage } from '@/services/tokenStorage';
+import i18n from '@/locales/i18n';
 
 export const AUTH_LOGOUT_EVENT = 'auth:logout';
 
-const axiosClient = axios.create({
+export const axiosClient = axios.create({
   baseURL: ENV.API_BASE_URL,
   headers: { 'Content-Type': 'application/json' },
   timeout: 15000,
 });
 
 axiosClient.interceptors.request.use((config) => {
+  // Backend trả message theo ngôn ngữ giao diện.
+  config.headers['Accept-Language'] = i18n.resolvedLanguage || i18n.language;
   const token = tokenStorage.getAccessToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -64,5 +67,3 @@ axiosClient.interceptors.response.use(
     }
   },
 );
-
-export default axiosClient;

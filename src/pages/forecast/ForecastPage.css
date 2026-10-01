@@ -1,4 +1,4 @@
-/* Trang Dự báo. */
+/* ForecastPage.css – style riêng của trang Dự báo (ForecastPage.jsx). */
 
 /* ---------- Dự báo ---------- */
 .hero {
@@ -216,4 +216,13 @@
   padding: 16px 20px 16px 38px;
   line-height: 1.7;
   color: var(--text-2);
+}
+
+/* ---------- Dự báo theo ngày (DailyTab) ---------- */
+.daily-table__temp {
+  min-width: 220px;
+}
+
+.daily-temp {
+  width: 34px;
 }

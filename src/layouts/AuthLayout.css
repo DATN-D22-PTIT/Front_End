@@ -1,4 +1,4 @@
-/* Bố cục trang Đăng nhập / Đăng ký. */
+/* Bố cục trang Đăng nhập / Đăng ký (AuthLayout): nửa trái giới thiệu, nửa phải khung chứa form. Khung form, tab và nút SSO của các trang trong pages/auth nằm ở styles/components.css. */
 
 /* ---------- Đăng nhập / đăng ký ---------- */
 .auth-layout {
@@ -75,43 +75,6 @@
   width: 100%;
   margin-bottom: auto;
   padding-bottom: 24px;
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto auto;
-}
-
-.auth-card--wide {
-  max-width: 540px;
-}
-
-.auth-card h2 {
-  color: var(--text);
-}
-
-.auth-tabs .p-tabview-nav,
-.auth-tabs .p-tabview-nav li .p-tabview-nav-link,
-.auth-tabs .p-tabview-panels {
-  background: transparent;
-}
-
-.auth-tabs .p-tabview-panels {
-  padding: 20px 0 0;
-}
-
-.social-btn {
-  width: 100%;
-  gap: 12px;
-  justify-content: center;
-  color: var(--text) !important;
-  border-color: var(--border-strong) !important;
-  background: var(--panel) !important;
-}
-
-.social-btn:not(:disabled):hover {
-  background: var(--panel-hover) !important;
 }
 
 @media (max-width: 991px) {

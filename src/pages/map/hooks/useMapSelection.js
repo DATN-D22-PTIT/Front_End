@@ -1,8 +1,9 @@
 import { useCallback, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { geoApi } from '@/services/geoApi';
 import { useToast } from '@/hooks/useToast';
-import { VIETNAM_BOUNDS, afterMove, bboxBounds } from '@/pages/map/utils/mapView';
-import { geoErrorMessage, localPlaceInfo, withItemCodes } from '@/pages/map/utils/placeInfo';
+import { VIETNAM_BOUNDS, afterMove, bboxBounds } from '../utils/mapView';
+import { geoErrorMessage, localPlaceInfo, withItemCodes } from '../utils/placeInfo';
 
 /**
  * Đối tượng đang chọn trên bản đồ (tỉnh/xã, địa điểm tìm kiếm, vị trí của tôi) và các hành động tạo ra nó.
@@ -10,6 +11,7 @@ import { geoErrorMessage, localPlaceInfo, withItemCodes } from '@/pages/map/util
  */
 export function useMapSelection(map, ctx) {
   const toast = useToast();
+  const { t } = useTranslation('map');
   const [selection, setSelection] = useState(null);
   const [pin, setPin] = useState(null); // ghim kết quả tìm kiếm gần nhất
   const [myLocation, setMyLocation] = useState(null);
@@ -90,21 +92,21 @@ export function useMapSelection(map, ctx) {
       .myLocation({ lat, lon, accuracy: accuracy != null ? Math.round(accuracy) : undefined, source: 'GPS' })
       .then((info) => {
         done(info);
-        if (info?.insideVietnam === false) toast.info('Vị trí của bạn nằm ngoài lãnh thổ Việt Nam');
+        if (info?.insideVietnam === false) toast.info(t('location.outsideVietnam'));
       })
       .catch(() => {
         done(localPlaceInfo(ctx, lat, lon));
-        toast.warn('Không kết nối được máy chủ, đang hiển thị thông tin gần đúng theo ranh giới tỉnh.');
+        toast.warn(t('location.approximate'));
       });
   };
 
   const locate = async () => {
     if (!window.isSecureContext) {
-      toast.warn('Trình duyệt chỉ cho phép định vị trên kết nối bảo mật (HTTPS hoặc localhost). Hãy mở trang qua HTTPS.', 'Không thể định vị');
+      toast.warn(t('location.insecure'), t('location.insecureTitle'));
       return;
     }
     if (!navigator.geolocation) {
-      toast.warn('Trình duyệt không hỗ trợ định vị');
+      toast.warn(t('location.unsupported'));
       return;
     }
     let state;
@@ -114,18 +116,18 @@ export function useMapSelection(map, ctx) {
       state = undefined;
     }
     if (state === 'denied') {
-      toast.warn(geoErrorMessage({ code: 1 }), 'Quyền vị trí đang bị chặn');
+      toast.warn(geoErrorMessage({ code: 1 }), t('location.blockedTitle'));
       return;
     }
     if (state !== 'granted') {
-      toast.info('Trình duyệt sẽ hỏi quyền truy cập vị trí. Vị trí chỉ dùng để hiển thị thời tiết nơi bạn đang đứng.', 'Cần quyền vị trí');
+      toast.info(t('location.prompt'), t('location.promptTitle'));
     }
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
       onPosition,
       (err) => {
         setLocating(false);
-        toast.warn(geoErrorMessage(err), 'Không lấy được vị trí');
+        toast.warn(geoErrorMessage(err), t('location.failedTitle'));
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
     );

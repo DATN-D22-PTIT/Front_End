@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { mapApi } from '@/services/mapApi';
+import { MAP_WEATHER_REFRESH_MS } from '../constants/mapConfig';
 
-const REFRESH_MS = 10 * 60 * 1000; // dữ liệu thời tiết hiện tại cập nhật 15 phút/lần phía backend
 const toByCode = (values) => Object.fromEntries((values || []).map((v) => [v.code, v]));
 
 /** Tự gọi lại fn định kỳ, hủy request cũ khi đổi tham số hoặc rời trang. */
@@ -23,7 +23,7 @@ function usePolling(fn, deps) {
         });
     };
     run();
-    const id = setInterval(run, REFRESH_MS);
+    const id = setInterval(run, MAP_WEATHER_REFRESH_MS);
     return () => {
       active = false;
       clearInterval(id);
@@ -59,7 +59,7 @@ export function useAllProvinceWeather() {
 
 /**
  * Giá trị lớp theo xã cho các tỉnh đang hiển thị ở mức xã. Mỗi cặp (lớp, tỉnh) tải một lần,
- * hết hạn sau REFRESH_MS. Trả về { byCode: {mãXã: value}, version }.
+ * hết hạn sau MAP_WEATHER_REFRESH_MS. Trả về { byCode: {mãXã: value}, version }.
  */
 export function useCommuneLayerWeather(layerKey, provinceCodes) {
   const cache = useRef(new Map()); // key -> { at, byCode }
@@ -72,12 +72,12 @@ export function useCommuneLayerWeather(layerKey, provinceCodes) {
     provinceCodes.forEach((pc) => {
       const k = `${layerKey}:${pc}`;
       const hit = cache.current.get(k);
-      if ((hit && now - hit.at < REFRESH_MS) || pending.current.has(k)) return;
+      if ((hit && now - hit.at < MAP_WEATHER_REFRESH_MS) || pending.current.has(k)) return;
       pending.current.add(k);
       mapApi
         .getLayerWeather({ layer: layerKey, level: 'commune', province: pc })
         .then((data) => cache.current.set(k, { at: Date.now(), byCode: toByCode(data?.values) }))
-        .catch(() => cache.current.set(k, { at: Date.now() - REFRESH_MS + 60_000, byCode: hit?.byCode || {} })) // thử lại sau 1 phút
+        .catch(() => cache.current.set(k, { at: Date.now() - MAP_WEATHER_REFRESH_MS + 60_000, byCode: hit?.byCode || {} })) // thử lại sau 1 phút
         .finally(() => {
           pending.current.delete(k);
           setVersion((x) => x + 1);

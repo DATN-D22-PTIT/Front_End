@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import L from 'leaflet';
-import { MAX_COMMUNE_PROVINCES, bboxBounds } from '@/pages/map/utils/mapView';
+import { MAX_COMMUNE_PROVINCES } from '../constants/mapConfig';
+import { bboxBounds } from '../utils/mapView';
 
 /**
  * Tỉnh cần hiển thị lớp xã: các tỉnh trong khung nhìn khi zoom >= communeMinZoom

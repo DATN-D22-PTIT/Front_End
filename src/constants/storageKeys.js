@@ -1,0 +1,18 @@
+/**
+ * Khóa localStorage / sessionStorage của ứng dụng (một nơi duy nhất).
+ * KHÔNG đổi giá trị: người dùng sẽ mất cài đặt / phiên đăng nhập đã lưu.
+ * index.html có script inline đọc THEME_RESOLVED và THEME_SKY (không import được) - đổi ở đây thì sửa cả ở đó.
+ */
+export const STORAGE_KEYS = {
+  // localStorage
+  ACCESS_TOKEN: 'wf_access_token',
+  REFRESH_TOKEN: 'wf_refresh_token',
+  PREFERENCES: 'wf_prefs',
+  LANGUAGE: 'wf_lang',
+  THEME_MODE: 'wf_theme_mode',
+  THEME_RESOLVED: 'wf_theme_resolved',
+  THEME_SKY: 'wf_theme_sky',
+  // sessionStorage
+  DEMO_ACCESS: 'wf_demo_access',
+  SESSION_ID: 'wf_session_id',
+};

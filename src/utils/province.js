@@ -1,3 +1,7 @@
+import i18n from '@/locales/i18n';
+import { formatNumber as formatLocaleNumber } from '@/utils/format';
+
+// Khóa là tên vùng như dữ liệu backend trả (giữ nguyên để so khớp); nhãn hiển thị dịch qua regionLabel().
 const REGION_BY_CODE = {
   'Miền Bắc': ['01', '04', '08', '11', '12', '14', '15', '19', '20', '22', '24', '25', '31', '33', '37'],
   'Miền Trung': ['38', '40', '42', '44', '46', '48', '51', '56'],
@@ -7,6 +11,16 @@ const REGION_BY_CODE = {
 
 export const regionOf = (code) =>
   Object.keys(REGION_BY_CODE).find((region) => REGION_BY_CODE[region].includes(code)) || '';
+
+// Giá trị dữ liệu (tiếng Việt) -> khóa i18n.
+const REGION_KEYS = { 'Miền Bắc': 'north', 'Miền Trung': 'central', 'Tây Nguyên': 'highlands', 'Miền Nam': 'south' };
+const UNIT_TYPE_KEYS = { 'Tỉnh': 'province', 'Thành phố': 'city' };
+
+/** Tên vùng theo ngôn ngữ giao diện; giá trị lạ thì giữ nguyên. */
+export const regionLabel = (region) => (REGION_KEYS[region] ? i18n.t(`map:regions.${REGION_KEYS[region]}`) : region || '');
+
+/** Loại đơn vị hành chính (Tỉnh / Thành phố) theo ngôn ngữ giao diện; giá trị lạ thì giữ nguyên. */
+export const unitTypeLabel = (type) => (UNIT_TYPE_KEYS[type] ? i18n.t(`map:unitTypes.${UNIT_TYPE_KEYS[type]}`) : type || '');
 
 const NOT_MERGED = 'không sáp nhập';
 
@@ -53,5 +67,4 @@ export function toProvince(feature) {
   };
 }
 
-export const formatNumber = (value, digits = 0) =>
-  value == null ? '-' : Number(value).toLocaleString('vi-VN', { maximumFractionDigits: digits });
+export const formatNumber = (value, digits = 0) => formatLocaleNumber(value, digits);

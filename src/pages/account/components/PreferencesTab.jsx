@@ -1,11 +1,13 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dropdown } from 'primereact/dropdown';
 import { SelectButton } from 'primereact/selectbutton';
 import { InputSwitch } from 'primereact/inputswitch';
 import { Checkbox } from 'primereact/checkbox';
 import { Button } from 'primereact/button';
 import { useTheme } from '@/hooks/useTheme';
-import { THEME_MODES } from '@/context/ThemeContext';
+import { useLanguage } from '@/hooks/useLanguage';
+import { THEME_MODES } from '@/constants/theme';
 
 const TEMP_UNITS = [
   { label: '°C', value: 'C' },
@@ -15,26 +17,25 @@ const WIND_UNITS = [
   { label: 'km/h', value: 'kmh' },
   { label: 'm/s', value: 'ms' },
 ];
-const LANGUAGES = [
-  { label: 'Tiếng Việt', value: 'vi' },
-  { label: 'English (sắp có)', value: 'en', disabled: true },
-];
-const NOTIFY_ITEMS = [
-  { key: 'severeWeather', title: 'Cảnh báo thời tiết bất thường', desc: 'Bão, lũ, nắng nóng, mưa lớn tại vị trí mặc định.' },
-  { key: 'simulationDone', title: 'Hoàn tất mô phỏng', desc: 'Nhận thông báo khi kịch bản what-if chạy xong.' },
-  { key: 'systemUpdate', title: 'Cập nhật dữ liệu hệ thống', desc: 'Thông báo về bảo trì, cập nhật model AI.' },
-];
-const CHANNELS = [
-  { key: 'inApp', label: 'Trong ứng dụng' },
-  { key: 'email', label: 'Email' },
-  { key: 'sms', label: 'SMS' },
-];
+// Tiêu đề / mô tả: account:preferences.notify.<key>.title|desc
+const NOTIFY_KEYS = ['severeWeather', 'simulationDone', 'systemUpdate'];
+// Nhãn: account:preferences.channels.<key>
+const CHANNEL_KEYS = ['inApp', 'email', 'sms'];
 
 /** Tùy chọn cá nhân và cấu hình thông báo (UC6.4, UC6.5). */
 export default function PreferencesTab({ user, prefs, updatePrefs, provinces, toast }) {
+  const { t } = useTranslation('account');
   const { mode, setMode } = useTheme();
+  const { language, languages, setLanguage } = useLanguage();
   const [draft, setDraft] = useState(prefs);
   const dirty = JSON.stringify(draft) !== JSON.stringify(prefs);
+  // Nhãn đã dịch: SelectButton lấy optionLabel làm aria-label của từng nút (trình đọc màn hình), nút chỉ hiện nhãn ngắn.
+  const themeOptions = THEME_MODES.map((m) => ({
+    value: m.value,
+    icon: m.icon,
+    label: t(m.labelKey),
+    shortLabel: t(m.shortLabelKey || m.labelKey),
+  }));
 
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }));
   const setRegion = (code) => {
@@ -44,7 +45,7 @@ export default function PreferencesTab({ user, prefs, updatePrefs, provinces, to
 
   const save = () => {
     updatePrefs(draft);
-    toast.success('Đã lưu tùy chọn');
+    toast.success(t('preferences.saved'));
   };
 
   return (
@@ -54,45 +55,54 @@ export default function PreferencesTab({ user, prefs, updatePrefs, provinces, to
           <div className="panel__header">
             <h3 className="panel__title">
               <i className="pi pi-sliders-h mr-2 faint" />
-              Tùy chọn cá nhân
+              {t('preferences.personalTitle')}
             </h3>
           </div>
           <div className="panel__body stack gap-16">
             <div className="field">
-              <label htmlFor="pref-region">Vị trí mặc định</label>
+              <label htmlFor="pref-region">{t('preferences.defaultRegion')}</label>
               <Dropdown inputId="pref-region" value={draft.defaultRegion.code} options={provinces} optionLabel="name" optionValue="code" filter onChange={(e) => setRegion(e.value)} />
-              <small className="faint">Dùng cho trang Dự báo và màu giao diện theo giờ mặt trời mọc/lặn tại đây.</small>
+              <small className="faint">{t('preferences.defaultRegionHint')}</small>
             </div>
-            <div className="row gap-16" style={{ flexWrap: 'wrap' }}>
+            <div className="row gap-16 flex-wrap">
               <div className="field">
-                <span className="field-label">Đơn vị nhiệt độ</span>
+                <span className="field-label">{t('preferences.tempUnit')}</span>
                 <SelectButton value={draft.tempUnit} options={TEMP_UNITS} onChange={(e) => e.value && set({ tempUnit: e.value })} />
               </div>
               <div className="field">
-                <span className="field-label">Đơn vị tốc độ gió</span>
+                <span className="field-label">{t('preferences.windUnit')}</span>
                 <SelectButton value={draft.windUnit} options={WIND_UNITS} onChange={(e) => e.value && set({ windUnit: e.value })} />
               </div>
             </div>
             <div className="field">
-              <label htmlFor="pref-lang">Ngôn ngữ giao diện</label>
-              <Dropdown inputId="pref-lang" value={draft.language} options={LANGUAGES} optionDisabled="disabled" onChange={(e) => set({ language: e.value })} />
+              <span className="field-label">{t('common:language.interface')}</span>
+              {/* Ngôn ngữ áp dụng ngay (giống giao diện), không nằm trong bản nháp chờ lưu. */}
+              <SelectButton
+                value={language}
+                options={languages}
+                optionLabel="label"
+                optionValue="code"
+                onChange={(e) => e.value && setLanguage(e.value)}
+                itemTemplate={(o) => <span lang={o.code}>{o.label}</span>}
+              />
+              <small className="faint">{t('common:language.hint')}</small>
             </div>
             <div className="field">
-              <span className="field-label">Giao diện</span>
+              <span className="field-label">{t('preferences.theme')}</span>
               <SelectButton
                 value={mode}
-                options={THEME_MODES}
+                options={themeOptions}
                 optionLabel="label"
                 optionValue="value"
                 onChange={(e) => e.value && setMode(e.value)}
                 itemTemplate={(o) => (
                   <span className="row gap-6px">
                     <i className={o.icon} />
-                    {o.value === 'auto' ? 'Theo mặt trời' : o.label}
+                    {o.shortLabel}
                   </span>
                 )}
               />
-              <small className="faint">Áp dụng ngay, không cần bấm lưu.</small>
+              <small className="faint">{t('preferences.applyNow')}</small>
             </div>
           </div>
         </div>
@@ -101,42 +111,42 @@ export default function PreferencesTab({ user, prefs, updatePrefs, provinces, to
           <div className="panel__header">
             <h3 className="panel__title">
               <i className="pi pi-bell mr-2 faint" />
-              Cấu hình thông báo
+              {t('preferences.notifyTitle')}
             </h3>
           </div>
           <div className="panel__body stack gap-16">
-            {NOTIFY_ITEMS.map((n) => (
-              <div key={n.key} className="notify-row">
+            {NOTIFY_KEYS.map((key) => (
+              <div key={key} className="notify-row">
                 <div className="stack">
-                  <b>{n.title}</b>
-                  <span className="faint" style={{ fontSize: 12.5 }}>{n.desc}</span>
+                  <b>{t(`preferences.notify.${key}.title`)}</b>
+                  <span className="faint text-12-5">{t(`preferences.notify.${key}.desc`)}</span>
                 </div>
-                <InputSwitch checked={draft.notify[n.key]} onChange={(e) => set({ notify: { ...draft.notify, [n.key]: e.value } })} aria-label={n.title} />
+                <InputSwitch checked={draft.notify[key]} onChange={(e) => set({ notify: { ...draft.notify, [key]: e.value } })} aria-label={t(`preferences.notify.${key}.title`)} />
               </div>
             ))}
 
             <div className="field">
-              <span className="field-label">Kênh nhận thông báo</span>
-              <div className="row gap-20" style={{ flexWrap: 'wrap' }}>
-                {CHANNELS.map((c) => {
-                  const disabled = c.key === 'sms' && !user.phone;
+              <span className="field-label">{t('preferences.channelsTitle')}</span>
+              <div className="row gap-20 flex-wrap">
+                {CHANNEL_KEYS.map((key) => {
+                  const disabled = key === 'sms' && !user.phone;
                   return (
-                    <label key={c.key} className="row gap-6px" style={{ cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.55 : 1 }}>
-                      <Checkbox checked={draft.channels[c.key]} disabled={disabled} onChange={(e) => set({ channels: { ...draft.channels, [c.key]: e.checked } })} />
-                      {c.label}
+                    <label key={key} className={`row gap-6px pref-channel ${disabled ? 'is-disabled' : ''}`}>
+                      <Checkbox checked={draft.channels[key]} disabled={disabled} onChange={(e) => set({ channels: { ...draft.channels, [key]: e.checked } })} />
+                      {t(`preferences.channels.${key}`)}
                     </label>
                   );
                 })}
               </div>
-              {!user.phone && <small className="faint">Thêm số điện thoại ở tab Thông tin cá nhân để nhận SMS.</small>}
+              {!user.phone && <small className="faint">{t('preferences.smsHint')}</small>}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="row gap-10 mt-4" style={{ justifyContent: 'flex-end' }}>
-        <Button label="Khôi phục" text disabled={!dirty} onClick={() => setDraft(prefs)} />
-        <Button label="Lưu thay đổi" icon="pi pi-check" disabled={!dirty} onClick={save} />
+      <div className="row gap-10 mt-4 justify-content-end">
+        <Button label={t('common:actions.reset')} text disabled={!dirty} onClick={() => setDraft(prefs)} />
+        <Button label={t('common:actions.saveChanges')} icon="pi pi-check" disabled={!dirty} onClick={save} />
       </div>
     </>
   );

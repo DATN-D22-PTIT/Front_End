@@ -1,44 +1,41 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from 'primereact/button';
 import { useNavigate } from 'react-router-dom';
 import { useNotifications } from '@/hooks/useNotifications';
-import { NOTIFICATION_TYPES } from '@/mocks/systemData';
-import { ROUTES } from '@/constants/routes';
+import { NOTIFICATION_TYPES, notificationBody, notificationTitle } from '@/mocks/systemData';
+import { QUERY_PARAMS, ROUTES, withQuery } from '@/constants/routes';
+import { SEVERITY_TONE } from '@/constants/notifications';
 import { timeAgo } from '@/utils/format';
 import PageHeader from '@/components/ui/PageHeader';
 import UnderlineTabs from '@/components/ui/UnderlineTabs';
 import Pill from '@/components/ui/Pill';
-import './notifications.css';
-
-const SEVERITY = {
-  DANGER: { label: 'Nguy hiểm', tone: 'danger' },
-  WARNING: { label: 'Cảnh báo', tone: 'warning' },
-  INFO: { label: 'Thông tin', tone: 'info' },
-};
+import './NotificationsPage.css';
 
 /** Hộp thư thông báo thời tiết và hệ thống (UC6.5). */
 export default function NotificationsPage() {
+  const { t } = useTranslation('notifications');
   const { items, unread, markRead, markAllRead, remove } = useNotifications();
   const [tab, setTab] = useState('all');
   const navigate = useNavigate();
   const list = tab === 'unread' ? items.filter((n) => !n.read) : items;
 
   return (
-    <div className="page" style={{ maxWidth: 960 }}>
+    <div className="page notifications-page">
       <PageHeader
-        title="Thông báo"
-        subtitle="Cảnh báo thời tiết tại vị trí bạn theo dõi và thông báo từ hệ thống."
+        title={t('title')}
+        subtitle={t('subtitle')}
         actions={
           <>
-            <Button label="Cấu hình" icon="pi pi-cog" text onClick={() => navigate(`${ROUTES.ACCOUNT}?tab=preferences`)} />
-            <Button label="Đánh dấu tất cả đã đọc" icon="pi pi-check" outlined disabled={unread === 0} onClick={markAllRead} />
+            <Button label={t('settings')} icon="pi pi-cog" text onClick={() => navigate(withQuery(ROUTES.ACCOUNT, { [QUERY_PARAMS.TAB]: 'preferences' }))} />
+            <Button label={t('markAllRead')} icon="pi pi-check" outlined disabled={unread === 0} onClick={markAllRead} />
           </>
         }
       />
       <UnderlineTabs
         tabs={[
-          { key: 'all', label: `Tất cả (${items.length})` },
-          { key: 'unread', label: `Chưa đọc (${unread})` },
+          { key: 'all', label: t('tabs.all', { count: items.length }) },
+          { key: 'unread', label: t('tabs.unread', { count: unread }) },
         ]}
         value={tab}
         onChange={setTab}
@@ -48,23 +45,23 @@ export default function NotificationsPage() {
         {list.length === 0 ? (
           <div className="empty">
             <i className="pi pi-inbox" />
-            Không có thông báo
+            {t('empty')}
           </div>
         ) : (
           list.map((n) => (
             <article key={n.id} className={`notif-card ${n.read ? '' : 'unread'}`} onClick={() => markRead(n.id)}>
-              <span className={`notif-item__icon tone-${SEVERITY[n.severity].tone}`}>
+              <span className={`notif-item__icon tone-${SEVERITY_TONE[n.severity]}`}>
                 <i className={NOTIFICATION_TYPES[n.type].icon} />
               </span>
-              <div className="stack" style={{ minWidth: 0, flex: 1 }}>
-                <div className="row gap-10" style={{ flexWrap: 'wrap' }}>
-                  <b>{n.title}</b>
-                  <Pill tone={SEVERITY[n.severity].tone} plain>{SEVERITY[n.severity].label}</Pill>
-                  {n.region && <span className="faint" style={{ fontSize: 12 }}><i className="pi pi-map-marker" style={{ fontSize: 11 }} /> {n.region}</span>}
+              <div className="stack min-w-0 flex-1">
+                <div className="row gap-10 flex-wrap">
+                  <b>{notificationTitle(n)}</b>
+                  <Pill tone={SEVERITY_TONE[n.severity]} plain>{t(`severity.${n.severity}`)}</Pill>
+                  {n.region && <span className="faint text-12"><i className="pi pi-map-marker text-11" /> {n.region}</span>}
                 </div>
-                <p className="muted" style={{ margin: '4px 0 0' }}>{n.content}</p>
-                <span className="faint" style={{ fontSize: 12, marginTop: 6 }}>
-                  {NOTIFICATION_TYPES[n.type].label} · {timeAgo(n.minutesAgo)}
+                <p className="muted notif-card__body">{notificationBody(n)}</p>
+                <span className="faint text-12 notif-card__time">
+                  {t(`types.${n.type}`)} · {timeAgo(n.minutesAgo)}
                 </span>
               </div>
               <Button
@@ -72,7 +69,7 @@ export default function NotificationsPage() {
                 rounded
                 text
                 severity="secondary"
-                aria-label="Xóa thông báo"
+                aria-label={t('delete')}
                 onClick={(e) => {
                   e.stopPropagation();
                   remove(n.id);

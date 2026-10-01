@@ -1,15 +1,16 @@
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { OverlayPanel } from 'primereact/overlaypanel';
 import { Button } from 'primereact/button';
 import { useNotifications } from '@/hooks/useNotifications';
-import { NOTIFICATION_TYPES } from '@/mocks/systemData';
+import { NOTIFICATION_TYPES, notificationTitle } from '@/mocks/systemData';
 import { ROUTES } from '@/constants/routes';
+import { SEVERITY_TONE } from '@/constants/notifications';
 import { timeAgo } from '@/utils/format';
 
-const SEVERITY_TONE = { DANGER: 'danger', WARNING: 'warning', INFO: 'info' };
-
 export default function NotificationBell() {
+  const { t } = useTranslation('notifications');
   const { items, unread, markRead, markAllRead } = useNotifications();
   const panelRef = useRef(null);
   const navigate = useNavigate();
@@ -22,15 +23,15 @@ export default function NotificationBell() {
 
   return (
     <>
-      <button type="button" className="icon-btn" aria-label="Thông báo" onClick={(e) => panelRef.current.toggle(e)}>
+      <button type="button" className="icon-btn" aria-label={t('title')} onClick={(e) => panelRef.current.toggle(e)}>
         <i className="pi pi-bell" />
         {unread > 0 && <span className="icon-btn__badge">{unread}</span>}
       </button>
 
       <OverlayPanel ref={panelRef} className="notif-panel">
-        <div className="row" style={{ justifyContent: 'space-between', padding: '4px 4px 10px' }}>
-          <b>Thông báo</b>
-          {unread > 0 && <Button label="Đánh dấu đã đọc" link size="small" className="p-0" onClick={markAllRead} />}
+        <div className="row justify-content-between notif-panel__head">
+          <b>{t('title')}</b>
+          {unread > 0 && <Button label={t('markRead')} link size="small" className="p-0" onClick={markAllRead} />}
         </div>
         <div className="stack">
           {items.slice(0, 5).map((n) => (
@@ -38,15 +39,15 @@ export default function NotificationBell() {
               <span className={`notif-item__icon tone-${SEVERITY_TONE[n.severity]}`}>
                 <i className={NOTIFICATION_TYPES[n.type].icon} />
               </span>
-              <span className="stack" style={{ minWidth: 0 }}>
-                <span className="notif-item__title">{n.title}</span>
-                <span className="faint" style={{ fontSize: 12 }}>{timeAgo(n.minutesAgo)}</span>
+              <span className="stack min-w-0">
+                <span className="notif-item__title">{notificationTitle(n)}</span>
+                <span className="faint text-12">{timeAgo(n.minutesAgo)}</span>
               </span>
             </button>
           ))}
         </div>
         <Button
-          label="Xem tất cả"
+          label={t('common:actions.viewAll')}
           text
           className="w-full mt-1"
           onClick={() => {

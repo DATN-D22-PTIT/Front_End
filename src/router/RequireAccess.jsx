@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import { Button } from 'primereact/button';
 import { useAuth } from '@/hooks/useAuth';
 import { ROUTES } from '@/constants/routes';
-import { ROLE_LABELS } from '@/constants/navigation';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
+import { roleLabelKey } from '@/constants/navigation';
 import PageLoader from '@/components/ui/PageLoader';
 
-const DEMO_KEY = 'wf_demo_access';
 const demoEnabled = () => {
   try {
-    return import.meta.env.DEV && sessionStorage.getItem(DEMO_KEY) === '1';
+    return import.meta.env.DEV && sessionStorage.getItem(STORAGE_KEYS.DEMO_ACCESS) === '1';
   } catch {
     return false;
   }
@@ -21,6 +22,7 @@ const demoEnabled = () => {
  * Nhà nghiên cứu / Quản trị viên, vì tài khoản mới đăng ký chỉ có vai trò USER.
  */
 export default function RequireAccess({ roles }) {
+  const { t } = useTranslation('layout');
   const { user, isAuthenticated, initializing } = useAuth();
   const location = useLocation();
   const [demo, setDemo] = useState(demoEnabled);
@@ -29,7 +31,7 @@ export default function RequireAccess({ roles }) {
   if (!isAuthenticated) return <Navigate to={ROUTES.LOGIN} replace state={{ from: location.pathname }} />;
   if (!roles || roles.some((r) => user.roles.includes(r))) return <Outlet />;
 
-  const needed = roles.map((r) => ROLE_LABELS[r]).join(' hoặc ');
+  const needed = roles.map((r) => t(roleLabelKey(r))).join(t('access.or'));
 
   if (demo) {
     return (
@@ -37,14 +39,14 @@ export default function RequireAccess({ roles }) {
         <div className="demo-banner">
           <span>
             <i className="pi pi-eye mr-2" />
-            Chế độ xem demo: tài khoản của bạn chưa có quyền {needed}. Dữ liệu trên trang là dữ liệu giả lập.
+            {t('access.demoBanner', { roles: needed })}
           </span>
           <Button
-            label="Thoát demo"
+            label={t('access.exitDemo')}
             size="small"
             text
             onClick={() => {
-              sessionStorage.removeItem(DEMO_KEY);
+              sessionStorage.removeItem(STORAGE_KEYS.DEMO_ACCESS);
               setDemo(false);
             }}
           />
@@ -56,20 +58,20 @@ export default function RequireAccess({ roles }) {
 
   return (
     <div className="page">
-      <div className="panel empty" style={{ maxWidth: 560, margin: '48px auto' }}>
+      <div className="panel empty access-denied">
         <i className="pi pi-lock" />
-        <h2 style={{ margin: '4px 0 8px', fontSize: 20 }}>Bạn chưa có quyền truy cập</h2>
-        <p className="muted" style={{ margin: 0 }}>
-          Chức năng này dành cho <b>{needed}</b>. Liên hệ quản trị viên để được cấp quyền.
+        <h2 className="access-denied__title">{t('access.deniedTitle')}</h2>
+        <p className="muted m-0">
+          <Trans t={t} i18nKey="access.deniedText" values={{ roles: needed }} components={{ b: <b /> }} />
         </p>
         {import.meta.env.DEV && (
           <Button
-            label="Xem giao diện demo"
+            label={t('access.viewDemo')}
             icon="pi pi-eye"
             outlined
             className="mt-4"
             onClick={() => {
-              sessionStorage.setItem(DEMO_KEY, '1');
+              sessionStorage.setItem(STORAGE_KEYS.DEMO_ACCESS, '1');
               setDemo(true);
             }}
           />

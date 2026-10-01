@@ -1,0 +1,96 @@
+/* VietnamMap.css – khung bản đồ dùng chung (của VietnamMap.jsx, dùng cho trang Bản đồ và Mô phỏng): nền bản đồ, bảng nổi, nhãn chủ quyền, tooltip, chú thích nguồn.
+ * Phần riêng của trang Bản đồ nằm ở pages/map/MapPage.css. */
+
+/* ---------- Bản đồ ---------- */
+.vn-map.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font);
+  background:
+    radial-gradient(1200px 700px at 30% 30%, var(--map-sea), var(--map-sea-2));
+}
+
+.vn-map--drawing.leaflet-container {
+  cursor: crosshair;
+}
+
+.map-float {
+  position: absolute;
+  z-index: 800;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.map-float__title {
+  padding: 4px 8px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* Nhãn chủ quyền, tooltip, attribution */
+.map-label-icon {
+  background: none;
+  border: none;
+}
+
+.map-label {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--map-label);
+  text-shadow: 0 0 3px var(--map-sea), 0 0 3px var(--map-sea);
+  line-height: 1.25;
+}
+
+.map-label small {
+  font-weight: 500;
+}
+
+.map-label--sea {
+  font-size: 15px;
+  letter-spacing: 0.35em;
+  font-style: italic;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.leaflet-tooltip.province-tooltip {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 12.5px;
+  box-shadow: var(--shadow);
+}
+
+.leaflet-tooltip-top.province-tooltip::before {
+  border-top-color: var(--panel);
+}
+
+.leaflet-container .leaflet-control-attribution,
+.vn-map.leaflet-container .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.leaflet-container .leaflet-control-attribution a,
+.vn-map.leaflet-container .leaflet-control-attribution a {
+  color: var(--brand-strong);
+  text-decoration: none;
+}
+
+.vn-map.leaflet-container .leaflet-control-attribution a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}

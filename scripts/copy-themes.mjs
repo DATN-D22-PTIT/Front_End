@@ -1,4 +1,4 @@
-// Chép theme PrimeReact sáng/tối ra public/themes để đổi theme lúc chạy (xem src/theme/ThemeContext.jsx).
+// Chép theme PrimeReact sáng/tối ra public/themes để đổi theme lúc chạy (xem src/context/ThemeContext.jsx).
 import { cpSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -1,9 +1,38 @@
-/** Lấy thông báo lỗi dễ đọc từ lỗi axios. */
-export function getErrorMessage(error, fallback = 'Đã có lỗi xảy ra, vui lòng thử lại') {
+import i18n from '@/locales/i18n';
+
+// Thông báo dự phòng theo HTTP status khi backend không trả message.
+const STATUS_KEYS = {
+  400: 'errors:status.badRequest',
+  401: 'common:errors.sessionExpired',
+  403: 'common:errors.forbidden',
+  404: 'errors:status.notFound',
+  409: 'errors:status.conflict',
+  413: 'errors:status.payloadTooLarge',
+  422: 'errors:status.validation',
+  429: 'errors:status.tooManyRequests',
+  502: 'errors:status.unavailable',
+  503: 'errors:status.unavailable',
+  504: 'common:errors.timeout',
+};
+
+const statusKey = (status) => STATUS_KEYS[status] || (status >= 500 ? 'common:errors.server' : null);
+
+/**
+ * Lấy thông báo lỗi dễ đọc từ lỗi axios.
+ * Backend trả { code, message } với message đã dịch theo Accept-Language nên ưu tiên dùng message;
+ * nếu không có thì dùng fallback (đã dịch) của nơi gọi, rồi tới thông báo theo HTTP status.
+ */
+export function getErrorMessage(error, fallback) {
+  if (error?.code === 'ECONNABORTED' || error?.code === 'ETIMEDOUT') return i18n.t('common:errors.timeout');
   if (!error?.response) {
-    return 'Không kết nối được máy chủ. Hãy kiểm tra api-gateway và authen-service đã chạy chưa.';
+    // Lỗi axios không có response = không tới được máy chủ; lỗi khác (lỗi JS) dùng thông báo chung.
+    return error?.isAxiosError || error?.request ? i18n.t('common:errors.network') : fallback || i18n.t('common:errors.unknown');
   }
-  return error.response.data?.message || fallback;
+  const { status, data } = error.response;
+  if (typeof data?.message === 'string' && data.message.trim()) return data.message;
+  if (fallback) return fallback;
+  const key = statusKey(status);
+  return i18n.t(key || 'common:errors.unknown');
 }
 
 /** Lỗi validate theo từng field do backend trả về: { email: '...', password: '...' } */

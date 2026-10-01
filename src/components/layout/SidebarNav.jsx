@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/hooks/useAuth';
 import { NAV_ITEMS, canAccess } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
@@ -6,10 +7,11 @@ import AppLogo from '@/components/ui/AppLogo';
 
 /** Menu trái. Mục chưa có quyền vẫn hiện (kèm ổ khóa) để người dùng biết hệ thống có gì. */
 export default function SidebarNav({ onNavigate, className = '' }) {
+  const { t } = useTranslation('layout');
   const { user } = useAuth();
 
   return (
-    <nav className={`sidebar ${className}`} aria-label="Menu chính">
+    <nav className={`sidebar ${className}`} aria-label={t('sidebar.ariaLabel')}>
       <div className="sidebar__brand">
         <AppLogo />
       </div>
@@ -23,21 +25,21 @@ export default function SidebarNav({ onNavigate, className = '' }) {
             end={item.to === ROUTES.MAP}
             className="nav-item"
             onClick={onNavigate}
-            title={allowed ? undefined : 'Cần đăng nhập hoặc quyền phù hợp'}
+            title={allowed ? undefined : t('sidebar.locked')}
           >
             <i className={item.icon} />
-            <span>{item.label}</span>
+            <span>{t(item.labelKey)}</span>
             {!allowed && <i className="pi pi-lock nav-item__lock" />}
           </NavLink>
         );
       })}
 
       <div className="sidebar__footer">
-        Bản đồ: thời tiết thực từ Open-Meteo.
+        {t('sidebar.footer.map')}
         <br />
-        Dự báo, mô phỏng: dữ liệu minh họa.
+        {t('sidebar.footer.demo')}
         <br />
-        Ranh giới: 34 tỉnh, 3.321 xã (2025).
+        {t('sidebar.footer.boundaries')}
       </div>
     </nav>
   );

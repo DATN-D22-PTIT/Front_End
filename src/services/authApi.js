@@ -1,8 +1,14 @@
-import axiosClient from '@/services/axiosClient';
+import { axiosClient } from '@/services/axiosClient';
 import { ENV } from '@/config/env';
 
 // Các API công khai không cần tự refresh token khi nhận 401.
 const PUBLIC = { skipAuthRefresh: true };
+
+/** Đường dẫn (sau API_BASE_URL) bắt đầu đăng nhập SSO: <path>/{google|microsoft}. */
+export const OAUTH2_AUTHORIZATION_PATH = '/auth/oauth2/authorization';
+
+/** authorizationPath đầy đủ của một nhà cung cấp, cùng dạng với GET /auth/providers trả về. */
+export const oauth2AuthorizationPath = (providerId) => `${ENV.API_BASE_URL}${OAUTH2_AUTHORIZATION_PATH}/${providerId}`;
 
 const unwrap = (res) => res.data.data;
 

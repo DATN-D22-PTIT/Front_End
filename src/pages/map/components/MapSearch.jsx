@@ -1,19 +1,22 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AutoComplete } from 'primereact/autocomplete';
+import i18n from '@/locales/i18n';
 import { geoApi } from '@/services/geoApi';
 
+// Tên nhóm: map:search.groups.<type>
 const GROUPS = [
-  { type: 'PROVINCE', label: 'Tỉnh/thành', icon: 'pi pi-map' },
-  { type: 'COMMUNE', label: 'Xã/phường', icon: 'pi pi-building' },
-  { type: 'LANDMARK', label: 'Địa danh', icon: 'pi pi-flag' },
-  { type: 'POI', label: 'Địa điểm', icon: 'pi pi-map-marker' },
-  { type: 'ADDRESS', label: 'Địa chỉ', icon: 'pi pi-directions' },
+  { type: 'PROVINCE', icon: 'pi pi-map' },
+  { type: 'COMMUNE', icon: 'pi pi-building' },
+  { type: 'LANDMARK', icon: 'pi pi-flag' },
+  { type: 'POI', icon: 'pi pi-map-marker' },
+  { type: 'ADDRESS', icon: 'pi pi-directions' },
 ];
 const MIN_LENGTH = 2;
 
 /** Gom kết quả theo loại, giữ thứ tự xếp hạng của backend trong từng nhóm. */
 function groupItems(items = []) {
-  return GROUPS.map((g) => ({ ...g, items: items.filter((it) => (it.type || 'POI') === g.type) })).filter(
+  return GROUPS.map((g) => ({ ...g, label: i18n.t(`map:search.groups.${g.type}`), items: items.filter((it) => (it.type || 'POI') === g.type) })).filter(
     (g) => g.items.length > 0,
   );
 }
@@ -28,6 +31,8 @@ const isCanceled = (err) => err?.code === 'ERR_CANCELED' || err?.name === 'Cance
  * @param onPick   (item) => void
  */
 export default function MapSearch({ getBias, onPick, onError }) {
+  const { t, i18n: inst } = useTranslation('map');
+  const language = inst.resolvedLanguage || inst.language;
   const [value, setValue] = useState('');
   const [groups, setGroups] = useState([]);
   const acRef = useRef(null);
@@ -35,6 +40,13 @@ export default function MapSearch({ getBias, onPick, onError }) {
   const fullNext = useRef(false);
   const fullQuery = useRef(null); // truy vấn đang/đã tìm đầy đủ, bỏ qua gợi ý trùng
   const picked = useRef(false);
+
+  // Đổi ngôn ngữ: bỏ gợi ý cũ (phụ đề/loại địa danh do backend dịch theo Accept-Language) và hủy request đang chạy.
+  useEffect(() => {
+    controller.current?.abort();
+    fullQuery.current = null;
+    setGroups([]);
+  }, [language]);
 
   const complete = async ({ query }) => {
     const q = (query || '').trim();
@@ -114,7 +126,7 @@ export default function MapSearch({ getBias, onPick, onError }) {
       optionGroupChildren="items"
       minLength={MIN_LENGTH}
       delay={300}
-      placeholder="Tìm tỉnh, xã/phường, địa danh, địa điểm..."
+      placeholder={t('search.placeholder')}
       onChange={(e) => setValue(e.value)}
       onSelect={(e) => {
         picked.current = true;
@@ -124,11 +136,11 @@ export default function MapSearch({ getBias, onPick, onError }) {
       onKeyUp={onKeyUp}
       onClear={() => setGroups([])}
       showEmptyMessage
-      emptyMessage="Không tìm thấy - nhấn Enter để tìm rộng hơn"
+      emptyMessage={t('search.empty')}
       optionGroupTemplate={(g) => (
         <div className="map-search__group">
           <i className={g.icon} />
-          <span>{g.label}</span>
+          <span>{t(`search.groups.${g.type}`)}</span>
         </div>
       )}
       itemTemplate={(it) => (
@@ -141,7 +153,7 @@ export default function MapSearch({ getBias, onPick, onError }) {
       panelClassName="map-search-panel"
       inputClassName="w-full"
       className="w-full"
-      aria-label="Tìm địa điểm trên bản đồ"
+      aria-label={t('search.ariaLabel')}
     />
   );
 }

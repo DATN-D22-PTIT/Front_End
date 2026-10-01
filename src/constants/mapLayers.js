@@ -1,12 +1,17 @@
+import i18n from '@/locales/i18n';
+import { cssVar } from '@/utils/dom';
+import { formatMeasure, tempUnitLabel, toTempUnit, toWindUnit, windUnitLabel } from '@/utils/format';
+
 /**
  * Lớp dữ liệu tô màu trên bản đồ (UC1.2). Thang màu liên tục: stops = [[giá trị, màu], ...].
  * Đây là giá trị mặc định; trang bản đồ ghép với cấu hình từ GET /api/v1/map/config (collection weather_layer_configs).
  * field: tên chỉ số trong /map/weather/all (metrics.*), metricField: tên trường phía backend.
+ * labelKey: khóa i18n của tên lớp mặc định; `label` chỉ có khi backend trả về (đã theo Accept-Language).
  */
 export const MAP_LAYERS = [
   {
     key: 'temp',
-    label: 'Nhiệt độ',
+    labelKey: 'map:layers.temp',
     icon: 'pi pi-sun',
     field: 'temp',
     unit: '°C',
@@ -22,7 +27,7 @@ export const MAP_LAYERS = [
   },
   {
     key: 'cloud',
-    label: 'Mây',
+    labelKey: 'map:layers.cloud',
     icon: 'pi pi-cloud',
     field: 'cloudCover',
     unit: '%',
@@ -35,7 +40,7 @@ export const MAP_LAYERS = [
   },
   {
     key: 'wind',
-    label: 'Gió',
+    labelKey: 'map:layers.wind',
     icon: 'pi pi-directions',
     field: 'windSpeed',
     unit: 'km/h',
@@ -50,7 +55,7 @@ export const MAP_LAYERS = [
   },
   {
     key: 'rain',
-    label: 'Lượng mưa',
+    labelKey: 'map:layers.rain',
     icon: 'pi pi-cloud-download',
     field: 'precipitation',
     unit: 'mm',
@@ -68,6 +73,30 @@ export const MAP_LAYERS = [
 
 export const DEFAULT_LAYER = 'temp';
 
+/** Tên hiển thị của lớp: ưu tiên nhãn backend, không có thì dịch khóa cục bộ (gọi lúc render). */
+export const layerLabel = (layer) => layer?.label || (layer?.labelKey ? i18n.t(layer.labelKey) : '');
+
+/**
+ * Đơn vị hiển thị của lớp theo tùy chọn người dùng (UC6.4): lớp nhiệt độ / gió đổi sang °F / m/s khi người dùng chọn,
+ * còn lại giữ unit của lớp (giá trị lớp từ backend theo °C / km/h).
+ */
+export function layerUnit(layer, prefs) {
+  if (layer?.key === 'temp' && prefs?.tempUnit === 'F') return tempUnitLabel('F');
+  if (layer?.key === 'wind' && prefs?.windUnit === 'ms') return windUnitLabel('ms');
+  return layer?.unit ?? '';
+}
+
+/** Giá trị lớp (°C, km/h... của backend) -> số theo đơn vị layerUnit, chưa làm tròn. Thang màu vẫn tính theo giá trị gốc. */
+export function toLayerUnit(layer, value, prefs) {
+  if (layer?.key === 'temp') return toTempUnit(value, prefs?.tempUnit);
+  if (layer?.key === 'wind') return toWindUnit(value, prefs?.windUnit);
+  return value;
+}
+
+/** Giá trị lớp kèm đơn vị theo tùy chọn người dùng (vd. '25,3 °C', '77,5 °F', '3,2 m/s'); null -> '-'. */
+export const formatLayerValue = (layer, value, prefs, digits = 1) =>
+  formatMeasure(toLayerUnit(layer, value, prefs), digits, ` ${layerUnit(layer, prefs)}`);
+
 export const getLayer = (key, layers = MAP_LAYERS) => layers.find((l) => l.key === key) || layers[0];
 
 const isHex = (c) => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
@@ -78,13 +107,15 @@ const validStops = (stops) =>
 
 /**
  * Ghép cấu hình lớp từ backend (label, unit, metricField, stops, ticks) vào giá trị mặc định.
- * Giữ nguyên thứ tự và icon cục bộ; mục backend thiếu/không hợp lệ thì dùng mặc định.
+ * Giữ nguyên thứ tự và icon cục bộ; trường backend thiếu/không hợp lệ thì dùng mặc định.
+ * Backend luôn trả mọi lớp đang bật (lớp mặc định chưa có trong DB cũng được bổ sung), nên lớp cục bộ vắng mặt
+ * là lớp quản trị viên đã tắt (active = false, /map/weather trả 400) và bị ẩn; không còn lớp nào thì dùng mặc định.
  */
 export function mergeLayerConfig(serverLayers) {
   if (!Array.isArray(serverLayers) || serverLayers.length === 0) return MAP_LAYERS;
-  return MAP_LAYERS.map((base) => {
+  const merged = MAP_LAYERS.flatMap((base) => {
     const s = serverLayers.find((x) => x?.key === base.key);
-    if (!s) return base;
+    if (!s) return [];
     const stops = validStops(s.stops)
       ? s.stops.map(([v, c]) => [Number(v), c]).sort((a, b) => a[0] - b[0])
       : base.stops;
@@ -94,22 +125,28 @@ export function mergeLayerConfig(serverLayers) {
       Array.isArray(s.ticks) && s.ticks.length
         ? s.ticks.map(Number).filter((t) => Number.isFinite(t) && t >= min && t <= max)
         : base.ticks.filter((t) => t >= min && t <= max);
-    return {
-      ...base,
-      label: s.label || base.label,
-      unit: s.unit || base.unit,
-      metricField: s.metricField || base.field,
-      stops,
-      ticks: ticks.length ? ticks : [min, max],
-    };
+    return [
+      {
+        ...base,
+        label: s.label || s.name || undefined,
+        unit: s.unit || base.unit,
+        metricField: s.metricField || base.field,
+        stops,
+        ticks: ticks.length ? ticks : [min, max],
+      },
+    ];
   });
+  return merged.length ? merged : MAP_LAYERS;
 }
 
 const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
-/** Nội suy màu tuyến tính giữa các mốc. */
+/**
+ * Nội suy màu tuyến tính giữa các mốc. Không có giá trị: màu token --map-no-data (đổi theo sáng/tối;
+ * Leaflet vẽ canvas nên cần giá trị màu thật, không dùng được chuỗi var()).
+ */
 export function colorFor(layer, value) {
-  if (value == null || Number.isNaN(value)) return '#9ca3af';
+  if (value == null || Number.isNaN(value)) return cssVar('--map-no-data', '#9ca3af');
   const { stops } = layer;
   if (value <= stops[0][0]) return stops[0][1];
   if (value >= stops[stops.length - 1][0]) return stops[stops.length - 1][1];

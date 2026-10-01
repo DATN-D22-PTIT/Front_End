@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import L from 'leaflet';
 import { Marker } from 'react-leaflet';
+import { MAP_PANES } from '../constants/mapPanes';
 
 const ARROW_SVG =
   '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">' +
@@ -46,7 +47,7 @@ export default function WindArrows({ points, bounds, small = false }) {
       icon={arrowIcon(p.windDirection, p.speed ?? 0, small)}
       interactive={false}
       keyboard={false}
-      pane="wf-arrows"
+      pane={MAP_PANES.ARROWS.name}
     />
   ));
 }

@@ -2,7 +2,7 @@
 export default function Pill({ tone = 'neutral', children, plain = false, icon }) {
   return (
     <span className={`pill pill--${tone} ${plain || icon ? 'pill--plain' : ''}`}>
-      {icon && <i className={icon} style={{ fontSize: 11 }} />}
+      {icon && <i className={`${icon} text-11`} />}
       {children}
     </span>
   );

@@ -1,49 +1,49 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { useProvinceBoundaries } from '@/hooks/useProvinceBoundaries';
 import { usePreferences } from '@/hooks/usePreferences';
 import { useToast } from '@/hooks/useToast';
+import { QUERY_PARAMS } from '@/constants/routes';
 import { getProvinceWeather } from '@/mocks/weatherData';
 import { findFeatureAt } from '@/utils/geo';
+import { DEFAULT_LOCATION } from '@/constants/location';
 import PageLoader from '@/components/ui/PageLoader';
 import UnderlineTabs from '@/components/ui/UnderlineTabs';
-import LocationBar from '@/pages/forecast/components/LocationBar';
-import CurrentHero from '@/pages/forecast/components/CurrentHero';
-import HourlyTab from '@/pages/forecast/components/HourlyTab';
-import DailyTab from '@/pages/forecast/components/DailyTab';
-import CompareTab from '@/pages/forecast/components/CompareTab';
-import './forecast.css';
+import LocationBar from './components/LocationBar';
+import CurrentHero from './components/CurrentHero';
+import HourlyTab from './components/HourlyTab';
+import DailyTab from './components/DailyTab';
+import CompareTab from './components/CompareTab';
+import './ForecastPage.css';
 
-const TABS = [
-  { key: 'hourly', label: 'Theo giờ' },
-  { key: 'daily', label: '7 ngày' },
-  { key: 'compare', label: 'Đối chiếu hôm qua' },
-];
+const TAB_KEYS = ['hourly', 'daily', 'compare'];
 
 /** Dự báo thời tiết theo vị trí (Module 2). Vị trí: ?region=mã tỉnh, GPS, hoặc vị trí mặc định. */
 export default function ForecastPage() {
   const { geojson, provinces, loading } = useProvinceBoundaries();
   const { prefs, updatePrefs } = usePreferences();
   const toast = useToast();
+  const { t } = useTranslation('forecast');
   const [params, setParams] = useSearchParams();
   const [tab, setTab] = useState('hourly');
   const [source, setSource] = useState('manual');
   const [locating, setLocating] = useState(false);
 
-  if (loading) return <PageLoader message="Đang tải dự báo..." />;
+  if (loading) return <PageLoader message={t('loading')} />;
 
-  const code = params.get('region') || prefs.defaultRegion.code;
-  const province = provinces.find((p) => p.code === code) || provinces.find((p) => p.code === '01');
+  const code = params.get(QUERY_PARAMS.REGION) || prefs.defaultRegion.code;
+  const province = provinces.find((p) => p.code === code) || provinces.find((p) => p.code === DEFAULT_LOCATION.code);
   const weather = getProvinceWeather(province);
 
   const changeRegion = (next, from = 'manual') => {
     setSource(from);
-    setParams({ region: next });
+    setParams({ [QUERY_PARAMS.REGION]: next });
   };
 
   const locate = () => {
     if (!navigator.geolocation) {
-      toast.warn('Trình duyệt không hỗ trợ định vị');
+      toast.warn(t('toast.unsupported'));
       return;
     }
     setLocating(true);
@@ -52,11 +52,11 @@ export default function ForecastPage() {
         setLocating(false);
         const f = findFeatureAt(geojson, coords.latitude, coords.longitude);
         if (f) changeRegion(f.properties.code, 'gps');
-        else toast.info('Vị trí của bạn nằm ngoài lãnh thổ Việt Nam trên bản đồ');
+        else toast.info(t('toast.outsideVietnam'));
       },
       () => {
         setLocating(false);
-        toast.warn('Không lấy được vị trí. Hãy cho phép trình duyệt truy cập vị trí.');
+        toast.warn(t('toast.locateFailed'));
       },
       { timeout: 10000 },
     );
@@ -64,7 +64,7 @@ export default function ForecastPage() {
 
   const setDefault = () => {
     updatePrefs({ defaultRegion: { code: province.code, name: province.name, lat: province.lat, lon: province.lon } });
-    toast.success(`Đã đặt ${province.name} làm vị trí mặc định`);
+    toast.success(t('toast.defaultSet', { name: province.name }));
   };
 
   return (
@@ -83,7 +83,7 @@ export default function ForecastPage() {
       <CurrentHero weather={weather} prefs={prefs} />
 
       <div className="mt-4">
-        <UnderlineTabs tabs={TABS} value={tab} onChange={setTab} />
+        <UnderlineTabs tabs={TAB_KEYS.map((key) => ({ key, label: t(`tabs.${key}`) }))} value={tab} onChange={setTab} />
         {tab === 'hourly' && <HourlyTab weather={weather} prefs={prefs} />}
         {tab === 'daily' && <DailyTab weather={weather} prefs={prefs} />}
         {tab === 'compare' && <CompareTab weather={weather} prefs={prefs} />}
