@@ -546,13 +546,19 @@
       "locateFailed": "Không lấy được vị trí. Hãy cho phép trình duyệt truy cập vị trí.",
       "defaultSet": "Đã đặt {{name}} làm vị trí mặc định"
     },
+    "errors": {
+      "load": "Không tải được dữ liệu dự báo, vui lòng thử lại",
+      "noData": "Chưa có dữ liệu dự báo cho khu vực này."
+    },
     "location": {
       "default": "Mặc định",
       "filterPlaceholder": "Tìm tỉnh/thành...",
       "chooseProvince": "Chọn tỉnh, thành phố",
       "useCurrent": "Dùng vị trí hiện tại",
       "isDefault": "Vị trí mặc định",
-      "setDefault": "Đặt làm mặc định"
+      "setDefault": "Đặt làm mặc định",
+      "searchPlaceholder": "Tìm tỉnh, phường/xã...",
+      "recent": "Gần đây"
     },
     "hero": {
       "meta": "Cảm giác như {{feelsLike}} · Cập nhật {{time}}"
@@ -582,7 +588,22 @@
         "metric": "Chỉ số",
         "change": "Thay đổi"
       },
+      "noData": "Chưa có dữ liệu đối chiếu cho khu vực này.",
+      "basis": "Cơ sở số liệu hôm nay: {{value}}",
+      "basisValue": {
+        "FORECAST": "dự báo",
+        "OBSERVED": "quan trắc",
+        "MIXED": "kết hợp quan trắc và dự báo"
+      },
+      "stationDistance": "Số liệu từ trạm/điểm gần nhất, cách khoảng {{km}} km.",
       "metrics": {
+        "TEMP_AVG": "Nhiệt độ trung bình",
+        "TEMP_MAX": "Nhiệt độ cao nhất",
+        "TEMP_MIN": "Nhiệt độ thấp nhất",
+        "HUMIDITY_AVG": "Độ ẩm trung bình",
+        "PRECIP_TOTAL": "Tổng lượng mưa",
+        "WIND_SPEED_AVG": "Tốc độ gió trung bình",
+        "PRESSURE_AVG": "Áp suất trung bình",
         "tempMax": "Nhiệt độ cao nhất",
         "tempMin": "Nhiệt độ thấp nhất",
         "humidity": "Độ ẩm trung bình",
@@ -601,7 +622,8 @@
         "humider": "Không khí ẩm hơn rõ rệt ({{value}}).",
         "drier": "Không khí khô hơn rõ rệt ({{value}}).",
         "heat": "Có nắng nóng, hạn chế ra ngoài trời từ 11h đến 15h.",
-        "rainLikely": "Khả năng mưa cao, nên mang theo áo mưa."
+        "rainLikely": "Khả năng mưa cao, nên mang theo áo mưa.",
+        "similar": "Thời tiết hôm nay nhìn chung tương đương hôm qua."
       }
     }
   },
