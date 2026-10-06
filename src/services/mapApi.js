@@ -61,8 +61,37 @@ export const mapApi = {
     return axiosClient.get('/map/weather', { params, signal }).then(unwrap);
   },
 
+  /**
+   * Giá trị mới nhất của một lớp tại các điểm lưới thời tiết (bản đồ nhiệt UC1.5):
+   * { layer, unit, metricField, observedAt, stale, source, points: [{ lat, lon, value, windDirection? }] }.
+   */
+  getGridWeather({ layer, signal }) {
+    return axiosClient.get('/map/weather/grid', { params: { layer }, signal }).then(unwrap);
+  },
+
   /** Toàn bộ chỉ số hiện tại của 34 tỉnh (dùng cho popup). */
   getAllWeather({ signal } = {}) {
     return axiosClient.get('/map/weather/all', { params: { level: 'province' }, signal }).then(unwrap);
+  },
+
+  /**
+   * Cảnh báo đang hiệu lực của 34 tỉnh trong khung dự báo (mặc định 48 giờ), xếp theo mức độ giảm dần rồi thời điểm bắt đầu:
+   * { issuedAt, horizonHours, items: [{ regionCode, regionName, type, level, from, to, peakValue, unit, title }] }.
+   */
+  getAdvisories({ signal } = {}) {
+    return axiosClient.get('/map/advisories', { signal }).then(unwrap);
+  },
+
+  /**
+   * Cảnh báo + khả năng mưa giờ đi làm của một tỉnh:
+   * { regionCode, regionName, issuedAt, items, commute: [{ day, date, start, end, maxPrecipitationProbability,
+   * precipitationSum, verdict, message }] }.
+   * commute: [{ start: 'HH:mm', end: 'HH:mm' }] hoặc chuỗi '07:00-09:00,17:00-19:00'; bỏ trống thì backend dùng khung mặc định.
+   */
+  getRegionAdvisory(code, commute, { signal } = {}) {
+    const param = Array.isArray(commute) ? commute.map((w) => `${w.start}-${w.end}`).join(',') : commute;
+    return axiosClient
+      .get(`/map/advisories/${encodeURIComponent(code)}`, { params: param ? { commute: param } : undefined, signal })
+      .then(unwrap);
   },
 };

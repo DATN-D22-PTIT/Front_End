@@ -1,39 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { mapApi } from '@/services/mapApi';
 import { MAP_WEATHER_REFRESH_MS } from '../constants/mapConfig';
+import { usePolling } from './usePolling';
 
 const toByCode = (values) => Object.fromEntries((values || []).map((v) => [v.code, v]));
-
-/** Tự gọi lại fn định kỳ, hủy request cũ khi đổi tham số hoặc rời trang. */
-function usePolling(fn, deps) {
-  const [state, setState] = useState({ data: null, error: null, loading: true });
-
-  useEffect(() => {
-    let controller;
-    let active = true;
-    const run = () => {
-      controller?.abort();
-      controller = new AbortController();
-      setState((s) => ({ ...s, loading: true }));
-      fn(controller.signal)
-        .then((data) => active && setState({ data, error: null, loading: false }))
-        .catch((error) => {
-          if (!active || error?.code === 'ERR_CANCELED') return;
-          setState((s) => ({ data: s.data, error, loading: false }));
-        });
-    };
-    run();
-    const id = setInterval(run, MAP_WEATHER_REFRESH_MS);
-    return () => {
-      active = false;
-      clearInterval(id);
-      controller?.abort();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
-
-  return state;
-}
 
 /** Giá trị lớp đang chọn theo tỉnh: { data: {layer, unit, observedAt, stale, values}, byCode }. */
 export function useProvinceLayerWeather(layerKey) {

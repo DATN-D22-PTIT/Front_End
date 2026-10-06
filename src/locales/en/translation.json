@@ -164,7 +164,10 @@
     "passwordMismatch": "Passwords do not match",
     "acceptTerms": "You must accept the terms of use",
     "otpLength_one": "Please enter all {{count}} digit",
-    "otpLength_other": "Please enter all {{count}} digits"
+    "otpLength_other": "Please enter all {{count}} digits",
+    "commuteTimeRequired": "Enter both start and end times (HH:mm)",
+    "commuteTimeOrder": "Start time must be before end time",
+    "commuteCount": "Between {{min}} and {{max}} time windows are required"
   },
   "auth": {
     "layout": {
@@ -359,7 +362,24 @@
         "email": "Email",
         "sms": "SMS"
       },
-      "smsHint": "Add a phone number in the Personal information tab to receive SMS."
+      "smsHint": "Add a phone number in the Personal information tab to receive SMS.",
+      "commute": {
+        "title": "Commute hours",
+        "desc": "The map shows the chance of rain in these time windows for today and tomorrow (province popup, \"Next 48 hours\" section). Saved to your account.",
+        "window": "Window {{index}}",
+        "start": "Start time of window {{index}}",
+        "end": "End time of window {{index}}",
+        "to": "to",
+        "add": "Add window",
+        "remove": "Remove window {{index}}",
+        "defaults": "Use defaults",
+        "save": "Save commute hours",
+        "saved": "Commute hours saved",
+        "saveError": "Could not save commute hours, please try again",
+        "loading": "Loading commute hours...",
+        "loadError": "Could not load your saved hours; showing the defaults.",
+        "limit": "{{min}} to {{max}} time windows."
+      }
     }
   },
   "map": {
@@ -374,6 +394,9 @@
     },
     "layerPanel": {
       "title": "Data layers",
+      "heatmap": "Heatmap",
+      "heatmapHint": "Heatmap: continuous colors interpolated from the weather grid, shown at country / region zoom",
+      "heatmapIdle": "The heatmap is hidden at commune level, zoom out to see it",
       "radar": "Rain radar"
     },
     "controls": {
@@ -461,6 +484,100 @@
       "boundaryLoad": "Couldn't load map data (HTTP {{status}})",
       "boundaryInvalid": "Invalid boundary data",
       "boundaryUnavailable": "Couldn't load map data"
+    },
+    "advisory": {
+      "panelTitle": "Alerts",
+      "loading": "Loading alerts...",
+      "unavailable": "Alerts are not available yet",
+      "empty": "No alerts in the next {{hours}} hours",
+      "openProvince": "Show {{name}} on the map",
+      "issued": "Forecast issued {{time}} · next {{hours}} h · Open-Meteo",
+      "issuedStale": "Could not refresh, forecast issued {{time}}",
+      "horizon": "Next {{hours}} h · Open-Meteo",
+      "badgeOne": "{{name}}: {{title}}",
+      "badgeMany": "{{name}}: {{count}} alerts, most severe: {{title}}",
+      "levels": {
+        "info": "Advisory",
+        "warning": "Warning",
+        "danger": "Danger"
+      },
+      "types": {
+        "HEAT": "Heat",
+        "HEAT_SEVERE": "Severe heat",
+        "HEAT_EXTREME": "Extreme heat",
+        "COLD": "Severe cold",
+        "COLD_SEVERE": "Damaging cold",
+        "HEAVY_RAIN": "Heavy rain",
+        "HEAVY_RAIN_DANGER": "Very heavy rain",
+        "STRONG_WIND": "Strong wind",
+        "STRONG_WIND_DANGER": "Very strong wind",
+        "HUMID": "Damp, humid air",
+        "FOG": "Fog"
+      },
+      "peak": {
+        "maxTemp": "Max {{value}}",
+        "meanTemp": "Daily mean {{value}}",
+        "rain24h": "{{value}} in 24 h",
+        "wind": "Wind up to {{value}}",
+        "humidity": "Humidity {{value}}",
+        "visibility": "Visibility {{value}}"
+      },
+      "range": {
+        "from": "{{day}} {{time}} onwards",
+        "sameDay": "{{day}} {{from}}–{{to}}",
+        "span": "{{fromDay}} {{from}} – {{toDay}} {{to}}"
+      },
+      "popup": {
+        "title": "Next {{hours}} hours",
+        "loading": "Loading alerts...",
+        "unavailable": "Alerts are not available right now, please try again later.",
+        "none": "No alerts"
+      },
+      "commute": {
+        "title": "Commute hours",
+        "days": {
+          "TODAY": "Today",
+          "TOMORROW": "Tomorrow"
+        },
+        "periods": {
+          "night": "Night",
+          "morning": "Morning",
+          "noon": "Midday",
+          "afternoon": "Afternoon",
+          "evening": "Evening"
+        },
+        "window": "{{period}} {{start}}–{{end}}",
+        "verdicts": {
+          "DRY": "Dry",
+          "MAYBE": "Possible rain · {{probability}}%",
+          "RAIN": "{{probability}}% rain, ~{{amount}} mm"
+        },
+        "noData": "No data",
+        "past": "Passed"
+      }
+    },
+    "favorites": {
+      "panelTitle": "My places",
+      "add": "Add {{name}} to My places",
+      "remove": "Remove {{name}} from My places",
+      "added": "Added {{name}} to My places",
+      "removed": "Removed {{name}} from My places",
+      "loginRequired": "Sign in to save provinces to My places.",
+      "loginLink": "Sign in",
+      "guest": "Sign in to save the provinces you care about and see their weather and alerts at a glance.",
+      "empty": "No places yet. Click the star in a province popup to add one.",
+      "loading": "Loading My places...",
+      "error": "Could not load My places",
+      "saveError": "Could not save My places, please try again",
+      "rainChance": "{{value}}% rain",
+      "noWeather": "No weather data yet",
+      "open": "Show {{name}} on the map",
+      "moreAdvisories": "+{{count}}"
+    },
+    "dock": {
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "openWithCount": "{{title}} ({{count}})"
     }
   },
   "weather": {

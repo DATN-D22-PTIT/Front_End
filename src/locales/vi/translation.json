@@ -159,7 +159,10 @@
     "passwordLettersDigits": "Mật khẩu phải chứa cả chữ và số",
     "passwordMismatch": "Mật khẩu nhập lại không khớp",
     "acceptTerms": "Bạn cần đồng ý với điều khoản sử dụng",
-    "otpLength": "Vui lòng nhập đủ {{count}} số"
+    "otpLength": "Vui lòng nhập đủ {{count}} số",
+    "commuteTimeRequired": "Nhập đủ giờ bắt đầu và kết thúc (HH:mm)",
+    "commuteTimeOrder": "Giờ bắt đầu phải trước giờ kết thúc",
+    "commuteCount": "Cần từ {{min}} đến {{max}} khung giờ"
   },
   "auth": {
     "layout": {
@@ -352,7 +355,24 @@
         "email": "Email",
         "sms": "SMS"
       },
-      "smsHint": "Thêm số điện thoại ở tab Thông tin cá nhân để nhận SMS."
+      "smsHint": "Thêm số điện thoại ở tab Thông tin cá nhân để nhận SMS.",
+      "commute": {
+        "title": "Giờ đi làm / tan làm",
+        "desc": "Bản đồ báo khả năng mưa trong các khung giờ này cho hôm nay và ngày mai (popup tỉnh/thành, mục 48 giờ tới). Lưu theo tài khoản.",
+        "window": "Khung {{index}}",
+        "start": "Giờ bắt đầu khung {{index}}",
+        "end": "Giờ kết thúc khung {{index}}",
+        "to": "đến",
+        "add": "Thêm khung giờ",
+        "remove": "Xóa khung {{index}}",
+        "defaults": "Dùng giờ mặc định",
+        "save": "Lưu giờ đi làm",
+        "saved": "Đã lưu giờ đi làm",
+        "saveError": "Không lưu được giờ đi làm, vui lòng thử lại",
+        "loading": "Đang tải giờ đi làm...",
+        "loadError": "Không tải được giờ đã lưu, đang hiển thị giờ mặc định.",
+        "limit": "Từ {{min}} đến {{max}} khung giờ."
+      }
     }
   },
   "map": {
@@ -367,6 +387,9 @@
     },
     "layerPanel": {
       "title": "Lớp dữ liệu",
+      "heatmap": "Bản đồ nhiệt",
+      "heatmapHint": "Bản đồ nhiệt (heatmap): tô màu liên tục nội suy từ lưới điểm thời tiết, hiện khi xem toàn quốc / vùng",
+      "heatmapIdle": "Bản đồ nhiệt (heatmap) tạm ẩn ở mức xã/phường, thu nhỏ bản đồ để xem",
       "radar": "Radar mưa"
     },
     "controls": {
@@ -454,6 +477,100 @@
       "boundaryLoad": "Không tải được dữ liệu bản đồ (HTTP {{status}})",
       "boundaryInvalid": "Dữ liệu ranh giới không hợp lệ",
       "boundaryUnavailable": "Không tải được dữ liệu bản đồ"
+    },
+    "advisory": {
+      "panelTitle": "Cảnh báo",
+      "loading": "Đang tải cảnh báo...",
+      "unavailable": "Chưa tải được cảnh báo",
+      "empty": "Không có cảnh báo trong {{hours}} giờ tới",
+      "openProvince": "Xem {{name}} trên bản đồ",
+      "issued": "Dự báo lúc {{time}} · {{hours}} giờ tới · Open-Meteo",
+      "issuedStale": "Không cập nhật được, dữ liệu dự báo lúc {{time}}",
+      "horizon": "{{hours}} giờ tới · Open-Meteo",
+      "badgeOne": "{{name}}: {{title}}",
+      "badgeMany": "{{name}}: {{count}} cảnh báo, nặng nhất: {{title}}",
+      "levels": {
+        "info": "Lưu ý",
+        "warning": "Cảnh báo",
+        "danger": "Nguy hiểm"
+      },
+      "types": {
+        "HEAT": "Nắng nóng",
+        "HEAT_SEVERE": "Nắng nóng gay gắt",
+        "HEAT_EXTREME": "Nắng nóng đặc biệt gay gắt",
+        "COLD": "Rét đậm",
+        "COLD_SEVERE": "Rét hại",
+        "HEAVY_RAIN": "Mưa lớn",
+        "HEAVY_RAIN_DANGER": "Mưa rất lớn",
+        "STRONG_WIND": "Gió mạnh",
+        "STRONG_WIND_DANGER": "Gió rất mạnh",
+        "HUMID": "Nồm ẩm",
+        "FOG": "Sương mù"
+      },
+      "peak": {
+        "maxTemp": "Cao nhất {{value}}",
+        "meanTemp": "TB ngày {{value}}",
+        "rain24h": "{{value}} / 24 giờ",
+        "wind": "Gió đến {{value}}",
+        "humidity": "Độ ẩm {{value}}",
+        "visibility": "Tầm nhìn {{value}}"
+      },
+      "range": {
+        "from": "{{day}} {{time}} trở đi",
+        "sameDay": "{{day}} {{from}}–{{to}}",
+        "span": "{{fromDay}} {{from}} – {{toDay}} {{to}}"
+      },
+      "popup": {
+        "title": "{{hours}} giờ tới",
+        "loading": "Đang tải cảnh báo...",
+        "unavailable": "Chưa tải được cảnh báo, vui lòng thử lại sau.",
+        "none": "Không có cảnh báo"
+      },
+      "commute": {
+        "title": "Giờ đi làm / tan làm",
+        "days": {
+          "TODAY": "Hôm nay",
+          "TOMORROW": "Ngày mai"
+        },
+        "periods": {
+          "night": "Đêm",
+          "morning": "Sáng",
+          "noon": "Trưa",
+          "afternoon": "Chiều",
+          "evening": "Tối"
+        },
+        "window": "{{period}} {{start}}–{{end}}",
+        "verdicts": {
+          "DRY": "Khô ráo",
+          "MAYBE": "Có thể mưa · {{probability}}%",
+          "RAIN": "{{probability}}% mưa, ~{{amount}} mm"
+        },
+        "noData": "Chưa có số liệu",
+        "past": "Đã qua"
+      }
+    },
+    "favorites": {
+      "panelTitle": "Địa điểm của tôi",
+      "add": "Thêm {{name}} vào Địa điểm của tôi",
+      "remove": "Bỏ {{name}} khỏi Địa điểm của tôi",
+      "added": "Đã thêm {{name}} vào Địa điểm của tôi",
+      "removed": "Đã bỏ {{name}} khỏi Địa điểm của tôi",
+      "loginRequired": "Đăng nhập để lưu tỉnh/thành vào Địa điểm của tôi.",
+      "loginLink": "Đăng nhập",
+      "guest": "Đăng nhập để lưu các tỉnh/thành bạn quan tâm và xem nhanh thời tiết, cảnh báo.",
+      "empty": "Chưa có địa điểm nào. Bấm biểu tượng ngôi sao trong popup tỉnh/thành để thêm.",
+      "loading": "Đang tải Địa điểm của tôi...",
+      "error": "Không tải được Địa điểm của tôi",
+      "saveError": "Không lưu được Địa điểm của tôi, vui lòng thử lại",
+      "rainChance": "{{value}}% mưa",
+      "noWeather": "Chưa có số liệu thời tiết",
+      "open": "Xem {{name}} trên bản đồ",
+      "moreAdvisories": "+{{count}}"
+    },
+    "dock": {
+      "expand": "Mở rộng",
+      "collapse": "Thu gọn",
+      "openWithCount": "{{title}} ({{count}})"
     }
   },
   "weather": {

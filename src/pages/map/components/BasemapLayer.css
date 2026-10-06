@@ -1,0 +1,6 @@
+/* BasemapLayer.css – pane nhãn của bản đồ nền (MAP_PANES.LABELS): chỉ để hiển thị, không nhận chuột để click / hover
+ * xuyên xuống lớp tô màu tỉnh / xã bên dưới. */
+.basemap-labels-pane,
+.basemap-labels-pane * {
+  pointer-events: none;
+}

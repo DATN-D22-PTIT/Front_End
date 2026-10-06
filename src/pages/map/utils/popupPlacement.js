@@ -13,14 +13,18 @@ export function popupPlacement(map, latlng) {
     const mapRect = map.getContainer().getBoundingClientRect();
     const search = document.querySelector('.map-search')?.getBoundingClientRect();
     const top = search ? Math.max(16, Math.round(search.bottom - mapRect.top) + 14) : 16;
+    // Màn rộng: cột bảng nổi bên trái (bảng chọn lớp, Cảnh báo, Địa điểm của tôi) - autoPan chừa sang phải cột này.
+    // Màn hẹp cột không tạo khung (rộng 0) nên giữ lề 16px.
+    const dock = document.querySelector('.map-left')?.getBoundingClientRect();
+    const left = dock?.width > 0 ? Math.max(16, Math.round(dock.right - mapRect.left) + 12) : 16;
     const bottom = 36; // dải chú thích nguồn
     const above = pt.y - top - 24;
     const below = size.y - pt.y - bottom - 24;
     // Zoom nhỏ: maxBounds giữ gần như cả khung nên không kéo bản đồ được -> lật / giới hạn chiều cao.
     // Zoom lớn: để autoPan kéo bản đồ (padding dưới thanh tìm kiếm), không cần giới hạn.
-    if (map.getZoom() >= 7) return { flip: false, maxHeight: undefined, padTop: [16, top] };
+    if (map.getZoom() >= 7) return { flip: false, maxHeight: undefined, padTop: [left, top] };
     const flip = above < 300 && below > above;
-    return { flip, maxHeight: Math.max(160, Math.floor(flip ? below : above)), padTop: [16, top] };
+    return { flip, maxHeight: Math.max(160, Math.floor(flip ? below : above)), padTop: [left, top] };
   } catch {
     return fallback;
   }

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Popup } from 'react-leaflet';
 import { ROUTES, withRegion } from '@/constants/routes';
@@ -9,15 +9,42 @@ import { flipBelow, popupPlacement } from '../utils/popupPlacement';
 /**
  * Popup của đối tượng đang chọn, được ghi nhớ: react-leaflet gọi popup.update() (kèm autoPan) mỗi khi children đổi,
  * nếu tạo mới mỗi lần render (vd. do moveend) sẽ thành vòng lặp pan -> render -> pan.
+ * Popup tỉnh có thêm mục "48 giờ tới" (regionAdvisory, tải sau khi mở) và ngôi sao yêu thích (favorite).
  */
-export function useSelectionPopup({ map, selection, setSelection, provinceByCode, communeValue, allWeather, layer, prefs, canSimulate }) {
+export function useSelectionPopup({
+  map,
+  selection,
+  setSelection,
+  provinceByCode,
+  communeValue,
+  allWeather,
+  layer,
+  prefs,
+  canSimulate,
+  regionAdvisory,
+  horizonHours,
+  favorite,
+}) {
   const navigate = useNavigate();
+  // Vị trí (phía trên / lật xuống) tính một lần lúc mở popup, không tính lại khi nội dung đổi (vd. cảnh báo tải xong).
+  const placementRef = useRef({ token: null, place: null });
 
   return useMemo(() => {
-    if (!selection) return null;
+    if (!selection) {
+      placementRef.current = { token: null, place: null }; // mở lại (vd. bấm ghim tìm kiếm) thì tính lại vị trí
+      return null;
+    }
     const goForecast = (code) => navigate(withRegion(ROUTES.FORECAST, code));
     const close = () => setSelection(null);
-    const place = popupPlacement(map, selection.latlng);
+    if (placementRef.current.token !== selection.token) {
+      placementRef.current = { token: selection.token, place: popupPlacement(map, selection.latlng) };
+    }
+    const { place } = placementRef.current;
+    // Popup lật xuống đặt offset theo chiều cao nội dung: đo lại khi mục "48 giờ tới" đổi trạng thái (đang tải -> có dữ liệu).
+    const contentKey =
+      selection.kind === 'province'
+        ? [regionAdvisory?.data, regionAdvisory?.loading, regionAdvisory?.error].map(Boolean).join('|')
+        : '';
     const anchorY = selection.kind === 'place' ? -30 : 7;
     const props = {
       position: selection.latlng,
@@ -35,8 +62,8 @@ export function useSelectionPopup({ map, selection, setSelection, provinceByCode
       // Lật xuống dưới điểm neo: cần chiều cao thật của popup (sau khi nội dung render) để đặt offset.
       ref: place.flip
         ? (popupLayer) => {
-            if (!popupLayer || popupLayer._wfFlipped) return;
-            popupLayer._wfFlipped = true;
+            if (!popupLayer || popupLayer._wfFlipKey === contentKey) return;
+            popupLayer._wfFlipKey = contentKey;
             flipBelow(popupLayer, selection.kind === 'place' ? 6 : 14);
           }
         : undefined,
@@ -58,6 +85,9 @@ export function useSelectionPopup({ map, selection, setSelection, provinceByCode
             stale={allWeather.data?.stale}
             layer={layer}
             prefs={prefs}
+            advisory={regionAdvisory}
+            horizonHours={horizonHours}
+            favorite={favorite}
             onClose={close}
             onForecast={() => goForecast(province.code)}
             onSimulate={canSimulate ? () => navigate(withRegion(ROUTES.SIMULATION, province.code)) : undefined}
@@ -81,5 +111,18 @@ export function useSelectionPopup({ map, selection, setSelection, provinceByCode
     );
     // map: chỉ đổi một lần khi bản đồ tạo xong; vị trí popup tính tại thời điểm mở.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selection, provinceByCode, communeValue, allWeather.byCode, allWeather.data, layer, prefs, canSimulate, navigate]);
+  }, [
+    selection,
+    provinceByCode,
+    communeValue,
+    allWeather.byCode,
+    allWeather.data,
+    layer,
+    prefs,
+    canSimulate,
+    navigate,
+    regionAdvisory,
+    horizonHours,
+    favorite,
+  ]);
 }

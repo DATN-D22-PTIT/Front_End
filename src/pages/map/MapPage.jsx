@@ -9,8 +9,10 @@ import { usePreferences } from '@/hooks/usePreferences';
 import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 import { useToast } from '@/hooks/useToast';
+import { useFavorites } from '@/hooks/useFavorites';
 import { DEFAULT_LAYER, getLayer } from '@/constants/mapLayers';
 import { NAV_ITEMS, canAccess } from '@/constants/navigation';
+import { getErrorMessage } from '@/utils/apiError';
 import { toDate } from '@/utils/weatherCode';
 import PageLoader from '@/components/ui/PageLoader';
 import SovereigntyLabels from '@/components/map/SovereigntyLabels';
@@ -18,16 +20,23 @@ import SovereigntyLabels from '@/components/map/SovereigntyLabels';
 import '@/components/map/VietnamMap.css';
 import './MapPage.css';
 import { MAP_PANES } from './constants/mapPanes';
+import { FAVORITES_REFRESH_MS, MAP_DOCK_PANELS, MOBILE_MEDIA_QUERY } from './constants/mapConfig';
+import { useAdvisories } from './hooks/useAdvisories';
+import { useDockPanels } from './hooks/useDockPanels';
+import { useMediaQuery } from './hooks/useMediaQuery';
+import { useRegionAdvisory } from './hooks/useRegionAdvisory';
 import { useMapConfig } from './hooks/useMapConfig';
 import { useAllProvinceWeather, useCommuneLayerWeather, useProvinceLayerWeather } from './hooks/useMapWeather';
 import { useCommuneBoundaries } from './hooks/useCommuneBoundaries';
 import { useCommuneProvinces } from './hooks/useCommuneProvinces';
 import { useChoroplethStyles } from './hooks/useChoroplethStyles';
+import { useGridWeather } from './hooks/useGridWeather';
 import { useMapSelection } from './hooks/useMapSelection';
 import { useRainRadar } from './hooks/useRainRadar';
 import { useSelectionPopup } from './hooks/useSelectionPopup';
 import BasemapLayer from './components/BasemapLayer';
 import ChoroplethLayer from './components/ChoroplethLayer';
+import HeatmapLayer from './components/HeatmapLayer';
 import WindArrows from './components/WindArrows';
 import LocationMarker from './components/LocationMarker';
 import MapAttributions from './components/MapAttributions';
@@ -39,6 +48,12 @@ import MapLegend from './components/MapLegend';
 import MapControls from './components/MapControls';
 import MapSearch from './components/MapSearch';
 import MapStatus from './components/MapStatus';
+import AdvisoryBadges from './components/AdvisoryBadges';
+import AdvisoryList from './components/AdvisoryList';
+import FavoritesList from './components/FavoritesList';
+import LoginHint from './components/LoginHint';
+import MapDockPanel from './components/MapDockPanel';
+import MapDockSheet from './components/MapDockSheet';
 import { VIETNAM_BOUNDS, isRainViewer } from './utils/mapView';
 
 /** Trang chủ: bản đồ thời tiết thời gian thực theo 34 tỉnh/thành và 3.321 xã/phường (Module 1). */
@@ -55,6 +70,9 @@ export default function MapPage() {
   const [view, setView] = useState({ zoom: null, bounds: null });
   const [layerKey, setLayerKey] = useState(DEFAULT_LAYER);
   const [radarOn, setRadarOn] = useState(false);
+  // UC1.5: bản đồ nhiệt hiện mặc định cho lớp đang chọn (người dùng tắt được, không lưu lại)
+  const [heatmapOn, setHeatmapOn] = useState(true);
+  const [heatmapReady, setHeatmapReady] = useState(false);
   const [basemapFailed, setBasemapFailed] = useState(false);
 
   // ---- Dữ liệu ----
@@ -65,8 +83,19 @@ export default function MapPage() {
   const radar = useRainRadar(radarOn, config.radar);
   const provinceByCode = useMemo(() => Object.fromEntries(provinces.map((p) => [p.code, p])), [provinces]);
 
-  const { selection, setSelection, pin, myLocation, locating, selectProvince, selectCommune, pickSearchResult, locate, resetView } =
-    useMapSelection(map, { geojson, provinceByCode, allWeather });
+  const {
+    selection,
+    setSelection,
+    pin,
+    myLocation,
+    locating,
+    selectProvince,
+    selectCommune,
+    pickSearchResult,
+    focusProvince,
+    locate,
+    resetView,
+  } = useMapSelection(map, { geojson, provinceByCode, allWeather });
 
   const zoom = view.zoom ?? config.view.zoom;
   const communeMinZoom = config.communeMinZoom;
@@ -82,6 +111,12 @@ export default function MapPage() {
   );
   const communeWeather = useCommuneLayerWeather(layer.key, shownCommuneProvinces);
 
+  // ---- Bản đồ nhiệt: mức toàn quốc / vùng (dưới ngưỡng zoom lớp xã), tô theo thang màu của lớp đã tải ----
+  const gridWeather = useGridWeather(layer.key, heatmapOn);
+  const heatmapLayer = useMemo(() => layers.find((l) => l.key === gridWeather.grid?.layer), [layers, gridWeather.grid]);
+  const heatmapVisible = heatmapOn && zoom < communeMinZoom;
+  const heatmapShown = heatmapVisible && heatmapReady;
+
   // ---- Giá trị tô màu ----
   const getProvinceValue = useCallback(
     (code) => {
@@ -94,12 +129,13 @@ export default function MapPage() {
     [provinceLayer.byCode, allWeather.byCode, layer],
   );
   const getCommuneValue = useCallback((code) => communeWeather.byCode[code], [communeWeather.byCode]);
-  const { provinceStyle, communeStyle, communeHover } = useChoroplethStyles({
+  const { provinceStyle, communeStyle, communeHover, heatmapOpacity } = useChoroplethStyles({
     zoom,
     communeMinZoom,
     shownCommuneProvinces,
     hasBasemap,
     resolved,
+    heatmapShown,
   });
 
   // ---- Mũi tên gió: tâm tỉnh (nơi chưa hiện lớp xã) + tâm xã ----
@@ -143,6 +179,77 @@ export default function MapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [radar.error]);
 
+  // ---- Cảnh báo 48 giờ tới, Địa điểm của tôi (đăng nhập), mục "48 giờ tới" của popup tỉnh ----
+  const advisories = useAdvisories();
+  const favorites = useFavorites({ refreshMs: FAVORITES_REFRESH_MS });
+  // Khung giờ đi làm của người dùng (Tài khoản → Tùy chọn); khách / chưa lưu: backend dùng khung mặc định.
+  const regionAdvisory = useRegionAdvisory(selectedProvince, favorites.commuteWindows);
+  const mobile = useMediaQuery(MOBILE_MEDIA_QUERY);
+  const dock = useDockPanels();
+  const [sheet, setSheet] = useState(null); // màn hẹp: bảng đang mở dạng trượt từ dưới lên
+  const nameOf = useCallback((code) => provinceByCode[code]?.name || code, [provinceByCode]);
+
+  const toggleFavorite = useCallback(
+    async (province) => {
+      if (!favorites.enabled) {
+        toast.info(<LoginHint text={t('favorites.loginRequired')} />, t('favorites.panelTitle'));
+        return;
+      }
+      try {
+        const added = await favorites.toggle(province.code);
+        toast.success(t(added ? 'favorites.added' : 'favorites.removed', { name: province.name }));
+      } catch (err) {
+        toast.error(getErrorMessage(err, t('favorites.saveError')));
+      }
+    },
+    [favorites.enabled, favorites.toggle, toast, t],
+  );
+
+  const favorite = useMemo(
+    () =>
+      selectedProvince && provinceByCode[selectedProvince]
+        ? {
+            active: favorites.codes.has(selectedProvince),
+            busy: favorites.pendingCode === selectedProvince,
+            onToggle: () => toggleFavorite(provinceByCode[selectedProvince]),
+          }
+        : null,
+    [selectedProvince, provinceByCode, favorites.codes, favorites.pendingCode, toggleFavorite],
+  );
+
+  // Bấm một tỉnh trong bảng Cảnh báo / Địa điểm của tôi: đóng bảng trượt (màn hẹp), bay tới tỉnh rồi mở popup.
+  const selectFromDock = (code) => {
+    setSheet(null);
+    focusProvince(code);
+  };
+
+  const dockPanels = [
+    {
+      key: MAP_DOCK_PANELS.ADVISORIES,
+      icon: 'pi pi-exclamation-triangle',
+      title: t('advisory.panelTitle'),
+      count: advisories.count,
+      level: advisories.level,
+      content: <AdvisoryList advisories={advisories} prefs={prefs} nameOf={nameOf} onSelect={selectFromDock} />,
+    },
+    {
+      key: MAP_DOCK_PANELS.FAVORITES,
+      icon: 'pi pi-star',
+      title: t('favorites.panelTitle'),
+      count: favorites.regions.length,
+      level: null,
+      content: (
+        <FavoritesList
+          favorites={favorites}
+          advisoryByRegion={advisories.byRegion}
+          prefs={prefs}
+          nameOf={nameOf}
+          onSelect={selectFromDock}
+        />
+      ),
+    },
+  ];
+
   const popup = useSelectionPopup({
     map,
     selection,
@@ -153,6 +260,9 @@ export default function MapPage() {
     layer,
     prefs,
     canSimulate: canAccess(NAV_ITEMS.find((i) => i.key === 'simulation'), user),
+    regionAdvisory,
+    horizonHours: advisories.horizonHours,
+    favorite,
   });
 
   if (loading || configLoading) return <PageLoader message={t('loading')} />;
@@ -184,6 +294,20 @@ export default function MapPage() {
         <ViewTracker onChange={setView} />
         <MapAttributions items={attributions} />
         {hasBasemap && <BasemapLayer styleUrl={styleUrl} onError={() => setBasemapFailed(true)} />}
+
+        <Pane name={MAP_PANES.HEATMAP.name} style={{ zIndex: MAP_PANES.HEATMAP.zIndex }}>
+          {heatmapOn && (
+            <HeatmapLayer
+              grid={gridWeather.grid}
+              layer={heatmapLayer}
+              geojson={geojson}
+              theme={resolved}
+              visible={heatmapVisible}
+              opacity={heatmapOpacity}
+              onReadyChange={setHeatmapReady}
+            />
+          )}
+        </Pane>
 
         <Pane name={MAP_PANES.PROVINCES.name} style={{ zIndex: MAP_PANES.PROVINCES.zIndex }}>
           <ChoroplethLayer
@@ -228,6 +352,17 @@ export default function MapPage() {
           <WindArrows points={windPoints} bounds={view.bounds} small={zoom >= communeMinZoom} />
         </Pane>
 
+        <Pane name={MAP_PANES.ADVISORIES.name} style={{ zIndex: MAP_PANES.ADVISORIES.zIndex }}>
+          <AdvisoryBadges
+            groups={advisories.groups}
+            provinceByCode={provinceByCode}
+            labels={config.sovereigntyLabels}
+            zoom={zoom}
+            visible={zoom < communeMinZoom}
+            onSelect={(code) => focusProvince(code, { fly: false })}
+          />
+        </Pane>
+
         <SovereigntyLabels labels={config.sovereigntyLabels} zoom={zoom} />
 
         {pin && <PlaceMarker lat={pin.latlng.lat} lon={pin.latlng.lng} onClick={() => setSelection(pin)} />}
@@ -235,16 +370,38 @@ export default function MapPage() {
         {popup}
       </MapContainer>
 
-      <MapLayerPanel
-        value={layer.key}
-        onChange={setLayerKey}
-        layers={layers}
-        radarOn={radarOn}
-        onToggleRadar={() => setRadarOn((v) => !v)}
-        radarAvailable={config.radar?.enabled !== false}
-      />
+      {/* Cột trái (màn rộng): bảng chọn lớp, dưới là bảng Cảnh báo và Địa điểm của tôi - phía tây bản đồ, xa nhãn chủ quyền. */}
+      <div className="map-left">
+        <MapLayerPanel
+          value={layer.key}
+          onChange={setLayerKey}
+          layers={layers}
+          heatmapOn={heatmapOn}
+          heatmapIdle={heatmapOn && !heatmapVisible}
+          onToggleHeatmap={() => setHeatmapOn((v) => !v)}
+          radarOn={radarOn}
+          onToggleRadar={() => setRadarOn((v) => !v)}
+          radarAvailable={config.radar?.enabled !== false}
+        />
+        {!mobile &&
+          dockPanels.map((p) => (
+            <MapDockPanel
+              key={p.key}
+              id={p.key}
+              icon={p.icon}
+              title={p.title}
+              count={p.count}
+              level={p.level}
+              open={Boolean(dock.open[p.key])}
+              onToggle={() => dock.toggle(p.key)}
+            >
+              {p.content}
+            </MapDockPanel>
+          ))}
+      </div>
+      {mobile && <MapDockSheet panels={dockPanels} active={sheet} onOpen={setSheet} onClose={() => setSheet(null)} />}
 
-      <div className="map-float map-search">
+      <div className={`map-float map-search ${mobile ? 'map-search--docked' : ''}`}>
         <i className="pi pi-search map-search__icon" />
         <MapSearch
           getBias={() => {

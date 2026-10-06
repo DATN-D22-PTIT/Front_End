@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
   THEME_MODE: 'wf_theme_mode',
   THEME_RESOLVED: 'wf_theme_resolved',
   THEME_SKY: 'wf_theme_sky',
+  MAP_PANELS: 'wf_map_panels', // bảng Cảnh báo / Địa điểm của tôi trên trang Bản đồ đang mở hay thu gọn
   // sessionStorage
   DEMO_ACCESS: 'wf_demo_access',
   SESSION_ID: 'wf_session_id',

@@ -1,7 +1,9 @@
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import L from 'leaflet';
 import { geoApi } from '@/services/geoApi';
 import { useToast } from '@/hooks/useToast';
+import { FOCUS_PROVINCE } from '../constants/mapConfig';
 import { VIETNAM_BOUNDS, afterMove, bboxBounds } from '../utils/mapView';
 import { geoErrorMessage, localPlaceInfo, withItemCodes } from '../utils/placeInfo';
 
@@ -133,6 +135,37 @@ export function useMapSelection(map, ctx) {
     );
   };
 
+  /**
+   * Mở popup của một tỉnh theo mã (bảng Cảnh báo / Địa điểm của tôi, huy hiệu cảnh báo), neo tại tâm tỉnh.
+   * fly = true: bay tới tỉnh trước (FOCUS_PROVINCE) rồi mở popup khi bay xong; false: mở ngay tại chỗ.
+   */
+  const focusProvince = (code, { fly = true } = {}) => {
+    const province = ctx.provinceByCode?.[code];
+    const feature = ctx.geojson?.features?.find((f) => f.properties?.code === code);
+    if (!map || (!province && !feature)) return;
+    const bounds = bboxBounds(province?.bbox) || (feature ? L.geoJSON(feature).getBounds() : null);
+    const center =
+      Number.isFinite(province?.lat) && Number.isFinite(province?.lon)
+        ? L.latLng(province.lat, province.lon)
+        : bounds?.isValid() && bounds.getCenter();
+    if (!center) return;
+    const token = nextToken();
+    const sel = { kind: 'province', token: `f${code}-${token}`, code, latlng: center };
+    if (!fly) {
+      setSelection(sel);
+      return;
+    }
+    const { PADDING, MAX_ZOOM, MAX_SPAN_DEGREES, ZOOM, DURATION_S } = FOCUS_PROVINCE;
+    const compact =
+      bounds?.isValid() &&
+      bounds.getNorth() - bounds.getSouth() <= MAX_SPAN_DEGREES &&
+      bounds.getEast() - bounds.getWest() <= MAX_SPAN_DEGREES;
+    if (compact) map.flyToBounds(bounds, { padding: [PADDING, PADDING], maxZoom: MAX_ZOOM, duration: DURATION_S });
+    else map.flyTo(center, Math.max(ZOOM, Math.min(map.getZoom(), MAX_ZOOM)), { duration: DURATION_S });
+    setSelection(null);
+    openAfterMove(token, sel);
+  };
+
   const resetView = () => {
     setSelection(null);
     map?.flyToBounds(VIETNAM_BOUNDS, { duration: 0.8 });
@@ -147,6 +180,7 @@ export function useMapSelection(map, ctx) {
     selectProvince,
     selectCommune,
     pickSearchResult,
+    focusProvince,
     locate,
     resetView,
   };

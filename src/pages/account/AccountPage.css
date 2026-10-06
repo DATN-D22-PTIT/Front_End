@@ -144,3 +144,61 @@
   cursor: not-allowed;
   opacity: 0.55;
 }
+
+/* ---------- Tùy chọn (CommuteWindowsPanel): giờ đi làm / tan làm ---------- */
+.commute-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.commute-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.commute-row__label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.commute-row__inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.commute-row__error {
+  grid-column: 2;
+}
+
+.p-inputtext.commute-time {
+  width: 128px;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='dark'] .p-inputtext.commute-time {
+  color-scheme: dark;
+}
+
+.p-progress-spinner.commute-spinner {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+@media (max-width: 575px) {
+  .commute-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .commute-row__error {
+    grid-column: 1;
+  }
+  .p-inputtext.commute-time {
+    width: 112px;
+  }
+}

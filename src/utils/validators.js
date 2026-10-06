@@ -1,4 +1,5 @@
-import { EMAIL_REGEX, PASSWORD_MIN_LENGTH, VN_PHONE_REGEX } from '@/constants/validation';
+import { EMAIL_REGEX, PASSWORD_MIN_LENGTH, TIME_HHMM_REGEX, VN_PHONE_REGEX } from '@/constants/validation';
+import { COMMUTE_WINDOW_LIMITS } from '@/constants/commute';
 
 const clean = (v) => (v || '').replace(/[\s.\-()]/g, '');
 
@@ -45,4 +46,21 @@ export function validateProfile({ fullName, phone }) {
   if (!fullName?.trim()) errors.fullName = validationError('fullNameRequired');
   if (phone?.trim() && !isPhone(phone)) errors.phone = validationError('phoneInvalid');
   return errors;
+}
+
+/**
+ * Khung giờ đi làm / tan làm [{ start, end }] dạng HH:mm: số khung trong COMMUTE_WINDOW_LIMITS, mỗi khung đủ giờ và
+ * bắt đầu trước kết thúc (khớp kiểm tra của service1, PUT /geo/favorites/commute).
+ * @returns { form: lỗi chung | null, rows: [lỗi của từng khung | null], valid }
+ */
+export function validateCommuteWindows(windows) {
+  const list = Array.isArray(windows) ? windows : [];
+  const rows = list.map(({ start, end } = {}) => {
+    if (!TIME_HHMM_REGEX.test(start || '') || !TIME_HHMM_REGEX.test(end || '')) return validationError('commuteTimeRequired');
+    if (start >= end) return validationError('commuteTimeOrder');
+    return null;
+  });
+  const { MIN, MAX } = COMMUTE_WINDOW_LIMITS;
+  const form = list.length < MIN || list.length > MAX ? validationError('commuteCount', { min: MIN, max: MAX }) : null;
+  return { form, rows, valid: !form && rows.every((r) => !r) };
 }

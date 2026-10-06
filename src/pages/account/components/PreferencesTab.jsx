@@ -8,6 +8,7 @@ import { Button } from 'primereact/button';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/hooks/useLanguage';
 import { THEME_MODES } from '@/constants/theme';
+import CommuteWindowsPanel from './CommuteWindowsPanel';
 
 const TEMP_UNITS = [
   { label: '°C', value: 'C' },
@@ -148,6 +149,9 @@ export default function PreferencesTab({ user, prefs, updatePrefs, provinces, to
         <Button label={t('common:actions.reset')} text disabled={!dirty} onClick={() => setDraft(prefs)} />
         <Button label={t('common:actions.saveChanges')} icon="pi pi-check" disabled={!dirty} onClick={save} />
       </div>
+
+      {/* Giờ đi làm / tan làm: lưu theo tài khoản qua API, có nút lưu riêng. */}
+      <CommuteWindowsPanel toast={toast} />
     </>
   );
 }

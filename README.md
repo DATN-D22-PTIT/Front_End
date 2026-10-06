@@ -29,17 +29,28 @@ src/
 │                          (khung .vn-map, bảng nổi .map-float, nhãn chủ quyền, tooltip, chú thích nguồn)
 ├── pages/                 Mỗi trang một thư mục: <Tên>Page.jsx + components/ hooks/ utils/ constants/ + CSS riêng
 │   ├── map/               MapPage + MapPage.css (bảng lớp, tìm kiếm, chú giải, popup... của riêng trang Bản đồ)
-│   │   ├── components/    BasemapLayer, ChoroplethLayer, RadarLayer, WindArrows, LocationMarker, PlaceMarker,
-│   │   │                  ViewTracker, MapAttributions, MapLayerPanel, MapLegend, MapControls, MapSearch, MapStatus,
-│   │   │                  ProvincePopup, PlacePopup, PopupHead, WeatherSummary, ObservedLine
-│   │   ├── hooks/         useMapConfig (GET /map/config), useMapWeather, useCommuneBoundaries, useCommuneProvinces,
-│   │   │                  useChoroplethStyles, useMapSelection (chọn tỉnh/xã, tìm kiếm, định vị), useSelectionPopup, useRainRadar
-│   │   ├── constants/     mapPanes (MAP_PANES: pane Leaflet + zIndex), mapConfig (DEFAULT_MAP_CONFIG, MAX_COMMUNE_PROVINCES)
-│   │   └── utils/         mapView, popupPlacement, placeInfo
+│   │   ├── components/    BasemapLayer, HeatmapLayer (bản đồ nhiệt UC1.5), ChoroplethLayer, RadarLayer, WindArrows,
+│   │   │                  LocationMarker, PlaceMarker, ViewTracker, MapAttributions, MapLayerPanel, MapLegend, MapControls,
+│   │   │                  MapSearch, MapStatus, ProvincePopup, PlacePopup, PopupHead, WeatherSummary, ObservedLine;
+│   │   │                  cảnh báo 48 giờ tới + Địa điểm của tôi: MapDockPanel (bảng thu gọn ở cột trái, màn rộng),
+│   │   │                  MapDockSheet (màn hẹp: bảng trượt từ dưới lên), AdvisoryList, FavoritesList, AdvisoryItem,
+│   │   │                  AdvisoryIcon, AdvisoryBadges (huy hiệu tại tâm tỉnh), AdvisoryForecast (mục "48 giờ tới" của
+│   │   │                  popup tỉnh), LoginHint
+│   │   ├── hooks/         useMapConfig (GET /map/config), usePolling (tải lại định kỳ), useMapWeather, useGridWeather
+│   │   │                  (GET /map/weather/grid), useCommuneBoundaries, useCommuneProvinces, useChoroplethStyles,
+│   │   │                  useMapSelection (chọn tỉnh/xã, tìm kiếm, định vị, focusProvince), useSelectionPopup, useRainRadar,
+│   │   │                  useAdvisories (GET /map/advisories), useRegionAdvisory (GET /map/advisories/{code}, cache theo
+│   │   │                  tỉnh), useDockPanels (bảng đang mở, nhớ theo trình duyệt), useMediaQuery
+│   │   ├── constants/     mapPanes (MAP_PANES: pane Leaflet + zIndex), mapConfig (DEFAULT_MAP_CONFIG, MAX_COMMUNE_PROVINCES,
+│   │   │                  chu kỳ tải lại, HEATMAP: tham số raster bản đồ nhiệt, FOCUS_PROVINCE, MAP_DOCK_PANELS),
+│   │   │                  advisory (mức / loại cảnh báo, icon, buổi của khung giờ đi làm, kích thước huy hiệu)
+│   │   └── utils/         mapView, heatmap (nội suy IDW + cắt theo ranh giới tỉnh), popupPlacement, placeInfo,
+│   │                      advisory (tên / giá trị đỉnh / khoảng thời gian cảnh báo, giờ đi làm, chống đè nhãn chủ quyền),
+│   │                      basemapStyle (tách style nền: lớp nền ở tilePane, lớp nhãn ở pane MAP_PANES.LABELS trên lớp tô màu)
 │   ├── forecast/          ForecastPage + components/ (LocationBar, CurrentHero, HourlyTab, DailyTab, CompareTab)
 │   ├── simulation/        SimulationPage + components/ (ParamSlider, DrawLayer, SimulationResult)
 │   ├── data/              DataPage + components/ (IngestionTab, ModelsTab, SourcesTab)
-│   ├── account/           AccountPage + components/ (ProfileTab, PasswordTab, PreferencesTab)
+│   ├── account/           AccountPage + components/ (ProfileTab, PasswordTab, PreferencesTab, CommuteWindowsPanel)
 │   ├── admin/             AdminPage + components/ (UsersTab, RolesTab, AuditTab)
 │   ├── auth/              LoginPage, RegisterPage, OAuth2CallbackPage + components/ (form đăng nhập/đăng ký, SSO)
 │   ├── notifications/     NotificationsPage
@@ -48,11 +59,12 @@ src/
 ├── router/                AppRouter, RequireAccess (chặn theo đăng nhập / vai trò), GuestRoute
 ├── services/              axiosClient (Bearer token, tự refresh khi 401), authApi, mapApi, geoApi, tokenStorage
 ├── context/               Auth, Theme, Toast, Preferences, Notification (mỗi file chỉ gồm context + Provider)
-├── hooks/                 Hook dùng chung: useAuth, useTheme, useToast, usePreferences, useProvinceBoundaries, useLanguage...
+├── hooks/                 Hook dùng chung: useAuth, useTheme, useToast, usePreferences, useProvinceBoundaries, useLanguage,
+│                          useFavorites (Địa điểm của tôi + giờ đi làm: GET/PUT /geo/favorites)...
 ├── constants/             routes (route + QUERY_PARAMS + withRegion/withQuery), storageKeys, navigation (menu + quyền),
 │                          mapLayers (thang màu, đơn vị hiển thị của lớp), mapSources (nguồn, khung Việt Nam, radar,
 │                          nhãn chủ quyền mặc định), theme (THEME_MODES), notifications (SEVERITY_TONE),
-│                          preferences (DEFAULT_PREFS)
+│                          preferences (DEFAULT_PREFS), commute (DEFAULT_COMMUTE_WINDOWS, COMMUTE_WINDOW_LIMITS)
 ├── config/                env
 ├── mocks/                 weatherData, systemData (dữ liệu giả lập cho các module chưa có backend)
 ├── styles/                theme.css (token màu, gồm --map-*, --wi-* của icon thời tiết), app.css (khung),
@@ -142,7 +154,10 @@ hoặc Quản trị viên. Quản trị cần Quản trị viên. Khi chạy `np
 
 Dữ liệu thật: đăng nhập, đăng ký, hồ sơ, đổi mật khẩu; trang Bản đồ (service1): cấu hình bản đồ và basemap, ranh giới
 34 tỉnh / xã, lớp thời tiết và thời tiết hiện tại theo tỉnh, tìm kiếm địa điểm, reverse geocode, vị trí của tôi; radar mưa
-lấy trực tiếp từ RainViewer theo cấu hình service1 trả về.
+lấy trực tiếp từ RainViewer theo cấu hình service1 trả về; cảnh báo 48 giờ tới theo ngưỡng KTTV (nắng nóng, rét đậm / rét hại,
+mưa lớn, gió mạnh, nồm ẩm, sương mù: bảng Cảnh báo, huy hiệu tại tâm tỉnh, mục "48 giờ tới" của popup tỉnh kèm khả năng mưa
+giờ đi làm hôm nay / ngày mai); Địa điểm của tôi (ngôi sao trong popup tỉnh, cần đăng nhập) và giờ đi làm / tan làm
+(Tài khoản → Tùy chọn). Backend chưa có các API này thì bảng / popup hiện "chưa tải được", phần còn lại của bản đồ không đổi.
 Dữ liệu giả lập: trang Dự báo, Mô phỏng, dữ liệu khí tượng, model AI, người dùng và nhật ký ở màn Quản trị, thông báo.
 
 ## Các cách đăng nhập

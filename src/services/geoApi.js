@@ -109,4 +109,23 @@ export const geoApi = {
       .post('/geo/my-location', { lat, lon, accuracy, source }, { headers: { 'X-Session-Id': getSessionId() } })
       .then(unwrap);
   },
+
+  /**
+   * Địa điểm của tôi (cần đăng nhập):
+   * { regions: [{ regionCode, regionName, weather: { temp, weatherCode, isDay, precipitationProbability },
+   * advisories: [{ type, level, title }] }], commuteWindows: [{ start, end }] }.
+   */
+  getFavorites({ signal } = {}) {
+    return axiosClient.get('/geo/favorites', { signal }).then(unwrap);
+  },
+
+  /** Ghi đè danh sách tỉnh yêu thích; trả về cùng dữ liệu như getFavorites. */
+  saveFavorites(regionCodes) {
+    return axiosClient.put('/geo/favorites', { regionCodes }).then(unwrap);
+  },
+
+  /** Lưu khung giờ đi làm / tan làm (1–3 khung { start, end } dạng HH:mm); trả về cùng dữ liệu như getFavorites. */
+  saveCommuteWindows(windows) {
+    return axiosClient.put('/geo/favorites/commute', { windows }).then(unwrap);
+  },
 };
