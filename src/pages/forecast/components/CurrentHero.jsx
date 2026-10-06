@@ -8,13 +8,14 @@ import { windDirectionText } from '@/utils/weatherCode';
 export default function CurrentHero({ weather, prefs }) {
   const { t } = useTranslation('weather');
   const c = weather.current;
+  const pct = (v) => (v == null ? '-' : `${v}%`);
   const stats = [
     { key: 'wind', icon: 'pi pi-directions', label: t('metrics.wind'), value: formatWind(c.windSpeed, prefs.windUnit), sub: windDirectionText(c.windDirection) },
-    { key: 'uv', icon: 'pi pi-sun', label: t('metrics.uv'), value: c.uvIndex, sub: t(uvLevel(c.uvIndex).labelKey) },
-    { key: 'humidity', icon: 'pi pi-percentage', label: t('metrics.humidity'), value: `${c.humidity}%` },
-    { key: 'rainChance', icon: 'pi pi-cloud', label: t('metrics.rainChance'), value: `${c.rainChance}%` },
-    { key: 'pressure', icon: 'pi pi-gauge', label: t('metrics.pressure'), value: `${c.pressure} hPa` },
-    { key: 'visibility', icon: 'pi pi-eye', label: t('metrics.visibility'), value: `${c.visibility} km` },
+    { key: 'uv', icon: 'pi pi-sun', label: t('metrics.uv'), value: c.uvIndex == null ? '-' : c.uvIndex, sub: c.uvIndex == null ? null : t(uvLevel(c.uvIndex).labelKey) },
+    { key: 'humidity', icon: 'pi pi-percentage', label: t('metrics.humidity'), value: pct(c.humidity) },
+    { key: 'rainChance', icon: 'pi pi-cloud', label: t('metrics.rainChance'), value: pct(c.rainChance) },
+    { key: 'pressure', icon: 'pi pi-gauge', label: t('metrics.pressure'), value: c.pressure == null ? '-' : `${c.pressure} hPa` },
+    { key: 'visibility', icon: 'pi pi-eye', label: t('metrics.visibility'), value: c.visibility == null ? '-' : `${c.visibility} km` },
   ];
 
   return (

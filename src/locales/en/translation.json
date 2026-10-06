@@ -670,13 +670,19 @@
       "locateFailed": "Couldn't get your location. Please allow the browser to access your location.",
       "defaultSet": "{{name}} is now your default location"
     },
+    "errors": {
+      "load": "Couldn't load forecast data, please try again",
+      "noData": "No forecast data for this area yet."
+    },
     "location": {
       "default": "Default",
       "filterPlaceholder": "Search provinces/cities...",
       "chooseProvince": "Choose a province or city",
       "useCurrent": "Use current location",
       "isDefault": "Default location",
-      "setDefault": "Set as default"
+      "setDefault": "Set as default",
+      "searchPlaceholder": "Search province, ward/commune...",
+      "recent": "Recent"
     },
     "hero": {
       "meta": "Feels like {{feelsLike}} · Updated {{time}}"
@@ -708,7 +714,22 @@
         "metric": "Metric",
         "change": "Change"
       },
+      "noData": "No comparison data for this area yet.",
+      "basis": "Today based on: {{value}}",
+      "basisValue": {
+        "FORECAST": "forecast",
+        "OBSERVED": "observations",
+        "MIXED": "mixed observations and forecast"
+      },
+      "stationDistance": "Data from the nearest station/point, about {{km}} km away.",
       "metrics": {
+        "TEMP_AVG": "Average temperature",
+        "TEMP_MAX": "High temperature",
+        "TEMP_MIN": "Low temperature",
+        "HUMIDITY_AVG": "Average humidity",
+        "PRECIP_TOTAL": "Total precipitation",
+        "WIND_SPEED_AVG": "Average wind speed",
+        "PRESSURE_AVG": "Average pressure",
         "tempMax": "High temperature",
         "tempMin": "Low temperature",
         "humidity": "Average humidity",
@@ -727,7 +748,8 @@
         "humider": "Noticeably more humid ({{value}}).",
         "drier": "Noticeably drier ({{value}}).",
         "heat": "Hot weather - limit time outdoors between 11 AM and 3 PM.",
-        "rainLikely": "High chance of rain - bring a raincoat."
+        "rainLikely": "High chance of rain - bring a raincoat.",
+        "similar": "Today's weather is roughly the same as yesterday."
       }
     }
   },
