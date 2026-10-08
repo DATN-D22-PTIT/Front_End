@@ -1,0 +1,71 @@
+/* MapSideTabs.css – hàng thẻ "Cảnh báo | Địa điểm của tôi" (MapSideTabs) của bảng bên trái / bảng trượt màn hẹp. */
+
+.map-side-tabs {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.map-side-tabs__tab {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-side-tabs__tab:hover {
+  color: var(--text);
+}
+
+.map-side-tabs__tab.is-active {
+  border-bottom-color: var(--brand);
+  color: var(--text);
+}
+
+.map-side-tabs__tab:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.map-side-tabs__tab > .pi {
+  font-size: 12px;
+}
+
+.map-side-tabs__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-side-tabs__count {
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Không có mức cảnh báo (vd. số Địa điểm của tôi): màu trung tính; có mức thì dùng lớp adv-bg--<mức> của MapPage.css. */
+.map-side-tabs__count--neutral {
+  background: var(--panel-hover);
+  color: var(--text-2);
+}

@@ -13,6 +13,12 @@ export const bboxBounds = (b) =>
 
 export const isRainViewer = (a) => /rainviewer/i.test(`${a.name} ${a.html}`);
 
+/**
+ * Handler sự kiện `add` của marker divIcon: gán tên cho trình đọc màn hình (Leaflet chỉ gán alt cho icon ảnh; dùng thay
+ * cho `title` khi marker đã có tooltip Leaflet, tránh hiện 2 tooltip). Đổi nhãn thì đổi key để tạo lại marker.
+ */
+export const ariaLabelOnAdd = (label) => (e) => e.target.getElement()?.setAttribute('aria-label', label);
+
 /** Chạy fn khi bản đồ bay xong (moveend), có hạn chót để không bị treo nếu không có chuyển động. */
 export function afterMove(map, fn, timeout = 1600) {
   let done = false;

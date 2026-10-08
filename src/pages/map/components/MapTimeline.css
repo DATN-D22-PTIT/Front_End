@@ -1,0 +1,218 @@
+/* MapTimeline.css – thanh thời gian dự báo theo giờ của trang Bản đồ (components/MapTimeline.jsx).
+ * Màn rộng: giữa cạnh dưới bản đồ, giữa chú giải (trái) và nút điều khiển (phải). Màn hẹp: dưới ô tìm kiếm và dải chip lớp. */
+
+.map-timeline {
+  left: 282px;
+  right: 76px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 8px 14px 6px 8px;
+}
+
+.map-timeline__play {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  cursor: pointer;
+}
+
+.map-timeline__play:hover {
+  background: var(--brand-strong);
+}
+
+.map-timeline__play:focus-visible,
+.map-timeline__now:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.map-timeline__play .pi {
+  font-size: 13px;
+}
+
+.map-timeline__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.map-timeline__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.map-timeline__time {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-timeline__clock {
+  margin-left: 6px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.map-timeline.is-forecast .map-timeline__time {
+  color: var(--brand-strong);
+}
+
+.map-timeline__ahead {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.map-timeline__spinner {
+  flex: none;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.map-timeline__now {
+  flex: none;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-strong);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-timeline__now:hover {
+  text-decoration: underline;
+}
+
+.map-timeline__track {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+/* Thanh trượt: phần đã qua tô màu thương hiệu tới tâm nút kéo (--progress, giá trị động). */
+.map-timeline__range {
+  display: block;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.map-timeline__range:focus {
+  outline: none;
+}
+
+.map-timeline__range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand) var(--progress), var(--border-strong) var(--progress));
+}
+
+.map-timeline__range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.map-timeline__range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.map-timeline__range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border: 3px solid var(--brand);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.map-timeline__range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 3px solid var(--brand);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-timeline__range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.map-timeline__range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Mốc ngày: vạch nhỏ trên thanh + thứ trong tuần bên dưới (vị trí theo tâm nút kéo, giá trị động). */
+.map-timeline__days {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-timeline__day {
+  position: absolute;
+  top: 20px;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.map-timeline__day::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 1px;
+  height: 10px;
+  background: var(--text-3);
+  opacity: 0.6;
+}
+
+@media (max-width: 767px) {
+  /* Dưới ô tìm kiếm và dải chip lớp (MapLayerStrip). */
+  .map-timeline {
+    top: 112px;
+    right: 12px;
+    bottom: auto;
+    left: 12px;
+    max-width: none;
+    padding: 6px 12px 4px 6px;
+  }
+  .map-timeline__play {
+    width: 32px;
+    height: 32px;
+  }
+}

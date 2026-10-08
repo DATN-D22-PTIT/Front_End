@@ -1,0 +1,56 @@
+/* MarineLayer.css – điểm biển trên bản đồ (MarineLayer): hình tròn màu theo độ cao sóng (màu là giá trị động của thang),
+ * mũi tên hướng sóng đi, viền màu mức khi có cảnh báo biển động. */
+
+.map-sea-pt-icon {
+  background: none;
+  border: none;
+}
+
+.map-sea-pt-icon:focus-visible {
+  outline: none;
+}
+
+.map-sea-pt-icon:focus-visible .map-sea-pt {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.map-sea-pt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--map-marker-halo);
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.map-sea-pt--warning {
+  box-shadow: 0 0 0 2px var(--advisory-warning), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.map-sea-pt--danger {
+  box-shadow: 0 0 0 2.5px var(--advisory-danger), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.map-sea-pt__arrow {
+  display: block;
+  width: 78%;
+  height: 78%;
+}
+
+.map-sea-pt__arrow svg path {
+  fill: var(--map-marker-ink);
+  stroke: var(--map-marker-halo);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.map-sea-pt__dot {
+  width: 30%;
+  height: 30%;
+  border-radius: 999px;
+  background: var(--map-marker-ink);
+}

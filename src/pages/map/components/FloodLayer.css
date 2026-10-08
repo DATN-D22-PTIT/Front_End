@@ -1,0 +1,51 @@
+/* FloodLayer.css – trạm lũ sông trên bản đồ (FloodLayer): ô vuông bo góc màu theo mức hôm nay (--tone của map-flood-l--<mức>),
+ * viền màu mức của đỉnh dự báo khi đỉnh cao hơn mức hôm nay. */
+
+.map-flood-pt-icon {
+  background: none;
+  border: none;
+}
+
+.map-flood-pt-icon:focus-visible {
+  outline: none;
+}
+
+.map-flood-pt-icon:focus-visible .map-flood-pt {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.map-flood-pt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  border: 2px solid var(--map-marker-halo);
+  border-radius: 6px;
+  background: var(--tone);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.map-flood-pt svg {
+  display: block;
+}
+
+.map-flood-pt svg path {
+  fill: none;
+  stroke: var(--map-marker-halo);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.map-flood-pt--peak-high {
+  box-shadow: 0 0 0 2.5px var(--flood-high), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.map-flood-pt--peak-very-high {
+  box-shadow: 0 0 0 2.5px var(--flood-very-high), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.map-flood-tip__river {
+  color: var(--text-3);
+}

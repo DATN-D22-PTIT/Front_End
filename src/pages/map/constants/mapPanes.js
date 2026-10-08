@@ -16,4 +16,11 @@ export const MAP_PANES = {
   // Huy hiệu cảnh báo tại tâm tỉnh (mức WARNING / DANGER): trên mũi tên gió để bấm được, dưới pane marker mặc định (600)
   // chứa nhãn chủ quyền Hoàng Sa / Trường Sa / Biển Đông, nên nhãn chủ quyền luôn nằm trên nếu có chồng lấn.
   ADVISORIES: { name: 'wf-advisories', zIndex: 452 },
+  // Vùng ảnh hưởng (nón) của bão: lớp tô nhạt như lớp tỉnh / xã, nằm dưới radar và nhãn bản đồ nền (chữ không bị phủ).
+  STORM_CONE: { name: 'wf-storm-cone', zIndex: 405 },
+  // Đường đi, điểm theo cấp và vị trí hiện tại của bão; điểm biển; trạm lũ sông: các lớp điểm bấm được, trên nhãn bản đồ
+  // nền (407) và vị trí của tôi (408), dưới mũi tên gió / huy hiệu cảnh báo / nhãn chủ quyền / popup.
+  STORM_TRACK: { name: 'wf-storm-track', zIndex: 409 },
+  MARINE: { name: 'wf-marine', zIndex: 410 },
+  FLOODS: { name: 'wf-floods', zIndex: 411 },
 };

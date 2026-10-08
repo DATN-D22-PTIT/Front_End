@@ -1,71 +1,58 @@
+import { forwardRef, useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MAP_LAYERS, layerLabel } from '@/constants/mapLayers';
+import { LAYER_GROUPS, MAP_LAYERS, layerShortLabel } from '@/constants/mapLayers';
+import MapLayerButtons from './MapLayerButtons';
+import MapLayerExtras from './MapLayerExtras';
+import './MapLayerPanel.css';
 
 /**
- * Bảng chọn lớp dữ liệu nổi góc trái bản đồ (UC1.2) + bật/tắt bản đồ nhiệt (UC1.5) và radar mưa (độc lập nhau).
- * heatmapIdle: bản đồ nhiệt đang bật nhưng tạm ẩn (đang xem mức xã) - công tắc vẫn bật, hiển thị nhạt.
+ * Màn rộng: bảng "Lớp dữ liệu" ở đầu cột trái bản đồ (trên bảng Cảnh báo | Địa điểm của tôi). 6 lớp chính chọn một lần bấm
+ * (lưới 3 × 2); dòng "Mở rộng" (thu gọn mặc định, trang nhớ trạng thái) mở ngay trong bảng phần MapLayerExtras: lớp nâng
+ * cao, lớp phủ, hiển thị. Lớp đang xem thuộc nhóm nâng cao mà bảng đang thu gọn: dòng "Đang xem: …" dưới lưới.
+ *
+ * @param expanded          phần Mở rộng đang mở
+ * @param onToggleExpanded  () => void
+ * @param overlays, onToggle  công tắc lớp phủ / hiển thị (xem MapLayerExtras)
  */
-export default function MapLayerPanel({
-  value,
-  onChange,
-  layers = MAP_LAYERS,
-  heatmapOn,
-  heatmapIdle = false,
-  onToggleHeatmap,
-  radarOn,
-  onToggleRadar,
-  radarAvailable = true,
-}) {
+const MapLayerPanel = forwardRef(function MapLayerPanel(
+  { value, onChange, layers = MAP_LAYERS, overlays, onToggle, expanded, onToggleExpanded },
+  ref,
+) {
   const { t } = useTranslation('map');
-  const showRadar = Boolean(onToggleRadar) && radarAvailable;
+  const id = useId();
+  const active = layers.find((l) => l.key === value);
+  const activeAdvanced = active?.group === LAYER_GROUPS.ADVANCED ? active : null;
+  const moreLabel = t(expanded ? 'layerPicker.less' : 'layerPicker.more');
+
   return (
-    <div className="map-float map-layers">
-      <div className="map-float__title">{t('layerPanel.title')}</div>
-      <div role="radiogroup" aria-label={t('layerPanel.title')} className="map-layers__group">
-        {layers.map((l) => (
-          <button
-            key={l.key}
-            type="button"
-            role="radio"
-            aria-checked={value === l.key}
-            title={layerLabel(l)}
-            className={`map-layer-btn ${value === l.key ? 'active' : ''}`}
-            onClick={() => onChange(l.key)}
-          >
-            <i className={l.icon} />
-            <span>{layerLabel(l)}</span>
-          </button>
-        ))}
+    <section ref={ref} className={`map-layer-panel ${expanded ? 'is-expanded' : ''}`} aria-labelledby={`${id}-title`}>
+      <div className="map-float__title" id={`${id}-title`}>
+        {t('layerPicker.title')}
       </div>
-      {(onToggleHeatmap || showRadar) && <span className="map-layers__sep" />}
-      {onToggleHeatmap && (
-        <button
-          type="button"
-          role="switch"
-          aria-checked={Boolean(heatmapOn)}
-          title={t(heatmapIdle ? 'layerPanel.heatmapIdle' : 'layerPanel.heatmapHint')}
-          className={`map-layer-btn map-layer-btn--toggle ${heatmapOn ? 'on' : ''} ${heatmapIdle ? 'is-idle' : ''}`}
-          onClick={onToggleHeatmap}
-        >
-          <i className="pi pi-palette" />
-          <span>{t('layerPanel.heatmap')}</span>
-          <span className="map-switch" aria-hidden="true" />
-        </button>
+      <MapLayerButtons layers={layers} value={value} onChange={onChange} variant="grid" label={t('layerPicker.primary')} />
+      {activeAdvanced && !expanded && (
+        <div className="map-layer-panel__current">
+          <i className={activeAdvanced.icon} aria-hidden="true" />
+          <span>{t('layerPicker.current', { layer: layerShortLabel(activeAdvanced) })}</span>
+        </div>
       )}
-      {showRadar && (
-        <button
-          type="button"
-          role="switch"
-          aria-checked={Boolean(radarOn)}
-          title={t('layerPanel.radar')}
-          className={`map-layer-btn map-layer-btn--toggle ${radarOn ? 'on' : ''}`}
-          onClick={onToggleRadar}
-        >
-          <i className="pi pi-wave-pulse" />
-          <span>{t('layerPanel.radar')}</span>
-          <span className="map-switch" aria-hidden="true" />
-        </button>
+      <button
+        type="button"
+        className="map-layer-panel__more"
+        aria-expanded={Boolean(expanded)}
+        aria-controls={expanded ? `${id}-extras` : undefined}
+        onClick={onToggleExpanded}
+      >
+        <span>{moreLabel}</span>
+        <i className={`pi ${expanded ? 'pi-chevron-up' : 'pi-chevron-down'}`} aria-hidden="true" />
+      </button>
+      {expanded && (
+        <div id={`${id}-extras`} className="map-layer-panel__extras">
+          <MapLayerExtras value={value} onChange={onChange} layers={layers} overlays={overlays} onToggle={onToggle} />
+        </div>
       )}
-    </div>
+    </section>
   );
-}
+});
+
+export default MapLayerPanel;

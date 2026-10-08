@@ -5,11 +5,11 @@ import { Marker, useMap } from 'react-leaflet';
 import { BADGE_PLACEMENTS } from '../constants/advisory';
 import { MAP_PANES } from '../constants/mapPanes';
 import {
+  BADGE_SIZE,
   advisoryTitle,
   advisoryType,
   badgeAnchor,
   badgeBox,
-  badgeSize,
   boxesIntersect,
   isBadgeLevel,
   levelTone,
@@ -18,19 +18,17 @@ import {
 
 const iconCache = new Map();
 
-/** Icon huy hiệu: icon loại cảnh báo nặng nhất (+ số cảnh báo nếu từ 2), nền màu theo mức. */
-function badgeIcon(type, level, count, placement) {
-  const key = `${type}:${level}:${count}:${placement}`;
+/** Icon huy hiệu: icon loại cảnh báo nặng nhất của tỉnh, nền màu theo mức (không số đếm). */
+function badgeIcon(type, level, placement) {
+  const key = `${type}:${level}:${placement}`;
   if (!iconCache.has(key)) {
-    const tone = levelTone(level);
-    const icon = advisoryType(type).icon;
     iconCache.set(
       key,
       L.divIcon({
         className: 'adv-badge-icon',
-        html: `<span class="adv-badge adv-bg--${tone}"><i class="${icon}" aria-hidden="true"></i>${count > 1 ? `<b>${count}</b>` : ''}</span>`,
-        iconSize: badgeSize(count),
-        iconAnchor: badgeAnchor(count, placement),
+        html: `<span class="adv-badge adv-bg--${levelTone(level)}"><i class="${advisoryType(type).icon}" aria-hidden="true"></i></span>`,
+        iconSize: BADGE_SIZE,
+        iconAnchor: badgeAnchor(placement),
       }),
     );
   }
@@ -38,12 +36,14 @@ function badgeIcon(type, level, count, placement) {
 }
 
 /**
- * Huy hiệu cảnh báo tại tâm các tỉnh có cảnh báo mức WARNING / DANGER (pane MAP_PANES.ADVISORIES, dưới nhãn chủ quyền);
- * bấm (hoặc Tab + Enter) để mở popup tỉnh. visible = false (đang xem mức xã) thì ẩn hết.
+ * Huy hiệu cảnh báo trên bản đồ (bật / tắt ở Lớp dữ liệu › Mở rộng › Hiển thị): MỘT huy hiệu mỗi tỉnh có cảnh báo mức WARNING / DANGER
+ * (không bao giờ INFO như sương mù), màu theo mức nặng nhất, icon của cảnh báo nặng nhất; pane MAP_PANES.ADVISORIES, dưới
+ * nhãn chủ quyền. Bấm (hoặc Tab + Enter) để mở popup tỉnh; số cảnh báo nằm trong tooltip. visible = false (đang xem mức
+ * xã) thì ẩn hết.
  * Huy hiệu đặt lệch lên trên - sang phải tâm tỉnh; chạm khung chữ nhãn chủ quyền (Hoàng Sa, Trường Sa, Biển Đông) ở mức
  * zoom hiện tại thì thử sang trái (BADGE_PLACEMENTS), vẫn chạm thì không vẽ.
  *
- * @param groups          cảnh báo gom theo tỉnh (useAdvisories().groups)
+ * @param groups          cảnh báo gom theo tỉnh, đã lọc theo bộ lọc của thẻ Cảnh báo (utils/advisory.groupByRegion)
  * @param provinceByCode  { mã: { name, lat, lon } } - tâm tỉnh
  * @param labels          nhãn chủ quyền của cấu hình bản đồ (text hoặc textKey, minZoom)
  */
@@ -69,9 +69,7 @@ export default function AdvisoryBadges({ groups, provinceByCode, labels, zoom, v
         const p = provinceByCode[g.regionCode];
         if (!p || !Number.isFinite(p.lat) || !Number.isFinite(p.lon)) return null;
         const pt = project([p.lat, p.lon]);
-        const placement = BADGE_PLACEMENTS.find(
-          (pl) => !boxes.some((b) => boxesIntersect(b, badgeBox(pt, g.items.length, pl))),
-        );
+        const placement = BADGE_PLACEMENTS.find((pl) => !boxes.some((b) => boxesIntersect(b, badgeBox(pt, pl))));
         if (!placement) return null;
         return { group: g, lat: p.lat, lon: p.lon, name: g.regionName || p.name, placement };
       })
@@ -80,7 +78,7 @@ export default function AdvisoryBadges({ groups, provinceByCode, labels, zoom, v
 
   return badges.map(({ group, lat, lon, name, placement }) => {
     const top = group.items[0];
-    const count = group.items.length;
+    const count = group.items.filter((it) => isBadgeLevel(it.level)).length;
     const title =
       count > 1
         ? t('advisory.badgeMany', { name, title: advisoryTitle(top), count })
@@ -88,9 +86,9 @@ export default function AdvisoryBadges({ groups, provinceByCode, labels, zoom, v
     return (
       <Marker
         // title/alt chỉ gán khi tạo marker: đổi ngôn ngữ / nội dung thì tạo lại
-        key={`${group.regionCode}|${top.type}|${top.level}|${count}|${title}`}
+        key={`${group.regionCode}|${top.type}|${top.level}|${title}`}
         position={[lat, lon]}
-        icon={badgeIcon(top.type, top.level, count, placement)}
+        icon={badgeIcon(top.type, top.level, placement)}
         pane={MAP_PANES.ADVISORIES.name}
         title={title}
         alt={title}

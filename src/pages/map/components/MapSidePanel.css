@@ -1,0 +1,64 @@
+/* MapSidePanel.css – bảng "Cảnh báo | Địa điểm của tôi" ở cột trái trang Bản đồ (MapSidePanel, màn rộng). Nội dung thẻ
+ * (dòng danh sách .dock-*) nằm ở MapPage.css. */
+
+.map-side-panel {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 300px;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.map-side-panel.is-open {
+  flex: 0 1 auto;
+}
+
+.map-side-panel__head {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 2px;
+  padding: 2px 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.map-side-panel:not(.is-open) .map-side-panel__head {
+  border-bottom: none;
+}
+
+.map-side-panel__toggle {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.map-side-panel__toggle:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.map-side-panel__toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.map-side-panel__toggle .pi {
+  font-size: 11px;
+}
+
+.map-side-panel__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

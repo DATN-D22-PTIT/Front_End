@@ -8,12 +8,17 @@ import { cssVar } from '@/utils/dom';
 
 const fmt = (v) => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString(currentIntl());
 
-/** Nội dung tooltip: tên + giá trị lớp theo đơn vị người dùng chọn (UC6.4) (+ khả năng mưa nếu có). */
-function tooltipHtml(title, layer, v, prefs) {
+/**
+ * Nội dung tooltip: tên + giá trị lớp theo đơn vị người dùng chọn (UC6.4) (+ khả năng mưa nếu có); timeLabel: giờ dự báo
+ * đang xem của thanh thời gian (null = hiện tại, không ghi).
+ */
+function tooltipHtml(title, layer, v, prefs, timeLabel) {
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let html = `<b>${esc(title)}</b>`;
-  if (v?.value != null) html += `<br/>${esc(layerLabel(layer))}: ${fmt(toLayerUnit(layer, v.value, prefs))} ${esc(layerUnit(layer, prefs))}`;
+  const unit = layerUnit(layer, prefs);
+  if (v?.value != null) html += `<br/>${esc(layerLabel(layer))}: ${fmt(toLayerUnit(layer, v.value, prefs))}${unit ? ` ${esc(unit)}` : ''}`;
   if (layer.key === 'rain' && v?.probability != null) html += `<br/>${esc(i18n.t('weather:metrics.rainChance'))}: ${Math.round(v.probability)}%`;
+  if (timeLabel) html += `<br/><span class="province-tooltip__time">${esc(i18n.t('map:timeline.tooltipAt', { time: timeLabel }))}</span>`;
   return html;
 }
 
@@ -26,6 +31,7 @@ function tooltipHtml(title, layer, v, prefs) {
  * @param onSelect    (feature, latlng) => void
  * @param styleKey    giá trị bất kỳ; đổi thì vẽ lại màu (vd. zoom, theme, phiên bản dữ liệu)
  * @param prefs       tùy chọn người dùng (đơn vị nhiệt / gió của tooltip)
+ * @param timeLabel   giờ dự báo đang xem (thanh thời gian), ghi thêm ở tooltip; null = hiện tại
  */
 export default function ChoroplethLayer({
   data,
@@ -38,6 +44,7 @@ export default function ChoroplethLayer({
   styleKey,
   hoverStyle,
   prefs,
+  timeLabel = null,
 }) {
   const geoRef = useRef(null);
 
@@ -57,13 +64,13 @@ export default function ChoroplethLayer({
   );
 
   const latest = useRef({});
-  latest.current = { styleFn, layer, getValue, getTitle, onSelect, hoverStyle, prefs };
+  latest.current = { styleFn, layer, getValue, getTitle, onSelect, hoverStyle, prefs, timeLabel };
 
   const onEachFeature = useCallback((feature, lyr) => {
     lyr.bindTooltip(
       () => {
-        const { layer: l, getValue: gv, getTitle: gt, prefs: p } = latest.current;
-        return tooltipHtml(gt(feature), l, gv(feature.properties.code), p);
+        const { layer: l, getValue: gv, getTitle: gt, prefs: p, timeLabel: tl } = latest.current;
+        return tooltipHtml(gt(feature), l, gv(feature.properties.code), p, tl);
       },
       { sticky: true, direction: 'top', offset: [0, -10], className: 'province-tooltip' },
     );

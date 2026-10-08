@@ -1,0 +1,125 @@
+/* StormLayer.css – lớp bão / ATNĐ trên bản đồ (StormLayer, StormTrack): vùng ảnh hưởng (nón), đường đi, điểm theo cấp, biểu
+ * tượng vị trí hiện tại. Màu theo token --storm-* (lớp map-storm-c--<cấp> đặt biến --tone, xem MapPage.css); SVG của Leaflet
+ * nhận màu qua CSS nên đổi sáng / tối không phải vẽ lại. */
+
+path.map-storm-cone {
+  fill: var(--storm-cone);
+  fill-opacity: 0.12;
+  stroke: var(--storm-cone);
+  stroke-opacity: 0.7;
+  stroke-dasharray: 5 4;
+}
+
+path.map-storm-track {
+  fill: none;
+  stroke: var(--storm-track);
+  stroke-opacity: 0.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+path.map-storm-track--forecast {
+  stroke-dasharray: 7 6;
+}
+
+path.map-storm-pt {
+  fill: var(--tone);
+  fill-opacity: 1;
+  stroke: var(--panel);
+  stroke-opacity: 1;
+  cursor: pointer;
+}
+
+path.map-storm-pt--forecast {
+  fill-opacity: 0.55;
+  stroke: var(--tone);
+}
+
+.map-storm-tip__tag {
+  margin-left: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* Vị trí hiện tại: ký hiệu xoáy màu theo cấp + tên bão bên phải */
+.map-storm-pos-icon {
+  background: none;
+  border: none;
+}
+
+.map-storm-pos-icon:focus-visible {
+  outline: none;
+}
+
+.map-storm-pos-icon:focus-visible .map-storm-pos__symbol {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.map-storm-pos {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-storm-pos__symbol {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.map-storm-pos__symbol svg {
+  display: block;
+  overflow: visible;
+}
+
+.map-storm-pos__symbol circle,
+.map-storm-pos__symbol path {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.map-storm-pos__symbol circle {
+  fill: var(--panel);
+}
+
+/* Bão đang hoạt động: ký hiệu xoay chậm ngược chiều kim đồng hồ (hướng xoáy ở Bắc bán cầu). */
+.map-storm-pos.is-active .map-storm-pos__symbol svg {
+  animation: map-storm-spin 6s linear infinite;
+}
+
+@keyframes map-storm-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-storm-pos.is-active .map-storm-pos__symbol svg {
+    animation: none;
+  }
+}
+
+.map-storm-pos__name {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 4px);
+  padding: 1px 6px;
+  border: 1px solid var(--tone);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  box-shadow: var(--shadow-sm);
+}

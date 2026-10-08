@@ -13,6 +13,9 @@ export const STORAGE_KEYS = {
   THEME_RESOLVED: 'wf_theme_resolved',
   THEME_SKY: 'wf_theme_sky',
   MAP_PANELS: 'wf_map_panels', // bảng Cảnh báo / Địa điểm của tôi trên trang Bản đồ đang mở hay thu gọn
+  // Cảnh báo thời tiết trên trang Bản đồ (huy hiệu + thẻ Cảnh báo) bật / tắt. Giữ giá trị khóa cũ của công tắc huy hiệu
+  // để lựa chọn đã lưu được dùng tiếp (không cần chuyển dữ liệu).
+  MAP_ALERTS: 'wf_map_advisory_badges',
   // sessionStorage
   DEMO_ACCESS: 'wf_demo_access',
   SESSION_ID: 'wf_session_id',

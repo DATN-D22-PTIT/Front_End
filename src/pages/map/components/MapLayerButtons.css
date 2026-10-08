@@ -1,0 +1,127 @@
+/* MapLayerButtons.css – nút chọn lớp (MapLayerButtons): lưới lớp chính / lớp nâng cao ở bảng Lớp dữ liệu (màn rộng) và
+ * bảng trượt Mở rộng (màn hẹp), chip lớp chính trên dải cuộn ngang (màn hẹp). */
+
+.map-layer-btn {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.map-layer-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.map-layer-btn__icon {
+  flex: none;
+}
+
+.map-layer-btn__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Lớp chính: danh sách dọc, mỗi lớp một dòng (icon + tên) */
+.map-layer-btns--grid,
+.map-layer-btns--grid-sm {
+  display: grid;
+  gap: 2px;
+}
+
+.map-layer-btns--grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Lớp nâng cao: 2 cột, đọc dọc từng cột (3 dòng mỗi cột) để phần Mở rộng không quá dài */
+.map-layer-btns--grid-sm {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+}
+
+.map-layer-btns--grid .map-layer-btn,
+.map-layer-btns--grid-sm .map-layer-btn {
+  justify-content: flex-start;
+  gap: 10px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+}
+
+.map-layer-btns--grid .map-layer-btn:hover,
+.map-layer-btns--grid-sm .map-layer-btn:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.map-layer-btns--grid .map-layer-btn.is-active,
+.map-layer-btns--grid-sm .map-layer-btn.is-active {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.map-layer-btns--grid .map-layer-btn__icon {
+  width: 16px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.map-layer-btns--grid .map-layer-btn__label,
+.map-layer-btns--grid-sm .map-layer-btn__label {
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Lưới nhỏ (lớp nâng cao): cùng kiểu, thấp hơn, chữ nhỏ hơn */
+.map-layer-btns--grid-sm .map-layer-btn {
+  gap: 8px;
+  height: 26px;
+  padding: 0 10px;
+}
+
+.map-layer-btns--grid-sm .map-layer-btn__icon {
+  font-size: 11.5px;
+}
+
+.map-layer-btns--grid-sm .map-layer-btn__label {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* Chip xếp ngang (màn hẹp) */
+.map-layer-btns--strip {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.map-layer-btns--strip .map-layer-btn {
+  flex: none;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.map-layer-btns--strip .map-layer-btn.is-active {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.map-layer-btns--strip .map-layer-btn__icon {
+  font-size: 13px;
+}

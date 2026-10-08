@@ -7,25 +7,27 @@ import AdvisoryItem from './AdvisoryItem';
 /**
  * Mục "48 giờ tới" của popup tỉnh: cảnh báo của tỉnh và khả năng mưa trong khung giờ đi làm / tan làm hôm nay, ngày mai
  * (GET /map/advisories/{code}, tải khi mở popup). state: { data, loading, error } của useRegionAdvisory.
+ * showAlerts = false (người dùng tắt cảnh báo thời tiết): chỉ còn phần giờ đi làm; chưa có số liệu giờ đi làm thì không hiện.
  */
-export default function AdvisoryForecast({ state, prefs, horizonHours }) {
+export default function AdvisoryForecast({ state, prefs, horizonHours, showAlerts = true }) {
   const { t } = useTranslation('map');
   const { data, loading, error } = state || {};
   const items = sortAdvisories(data?.items);
   const commute = Array.isArray(data?.commute) ? data.commute : [];
   const days = COMMUTE_DAYS.map((day) => ({ day, rows: commute.filter((c) => c.day === day) })).filter((d) => d.rows.length);
+  if (!showAlerts && days.length === 0) return null;
 
   return (
     <div className="adv-forecast">
       <div className="prov-popup__section">{t('advisory.popup.title', { hours: horizonHours })}</div>
 
-      {!data && loading && (
+      {showAlerts && !data && loading && (
         <div className="adv-forecast__state" role="status">
           <ProgressSpinner className="prov-popup__spinner" strokeWidth="5" /> {t('advisory.popup.loading')}
         </div>
       )}
 
-      {!data && !loading && (
+      {showAlerts && !data && !loading && (
         <div className="adv-forecast__state">
           <i className="pi pi-info-circle" aria-hidden="true" /> {t(error ? 'advisory.popup.unavailable' : 'advisory.popup.loading')}
         </div>
@@ -33,7 +35,7 @@ export default function AdvisoryForecast({ state, prefs, horizonHours }) {
 
       {data && (
         <>
-          {items.length > 0 ? (
+          {!showAlerts ? null : items.length > 0 ? (
             <ul className="adv-forecast__list">
               {items.map((it, i) => (
                 <li key={`${it.type}-${it.level}-${it.from}-${i}`}>

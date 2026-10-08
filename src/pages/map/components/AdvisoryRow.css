@@ -1,0 +1,97 @@
+/* AdvisoryRow.css – một tỉnh trong thẻ "Cảnh báo" (AdvisoryRow): dòng cảnh báo nặng nhất + nút "+N" mở phần còn lại.
+ * Khung dòng dùng .dock-row của MapPage.css; màu mức qua lớp adv-* (MapPage.css). */
+
+.adv-row__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.dock-row.adv-row__open {
+  flex: 1;
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.adv-row__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.adv-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.adv-row__name {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adv-row__title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adv-row__meta {
+  overflow: hidden;
+  font-size: 11.5px;
+  color: var(--text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adv-row__more {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  margin-top: 8px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 999px;
+  background: var(--panel-hover);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.adv-row__more:hover {
+  color: var(--text);
+}
+
+.adv-row__more:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.adv-row__more .pi {
+  font-size: 9px;
+}
+
+.adv-row__rest {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 8px 6px 38px;
+  padding: 2px 0 0;
+  list-style: none;
+}

@@ -1,0 +1,110 @@
+/* StormPopup.css – popup bão / ATNĐ (StormPopup): nhãn cấp, cảnh báo ảnh hưởng Việt Nam, các mốc dự báo kế tiếp.
+ * Khung popup và các dòng chỉ số dùng chung lớp prov-popup* của MapPage.css; màu cấp qua --tone (map-storm-c--<cấp>). */
+
+.map-storm-popup__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.map-storm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.map-storm-chip__levels {
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.map-storm-chip__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--tone);
+}
+
+.map-storm-popup__impact {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--advisory-danger) 12%, transparent);
+  color: var(--advisory-danger);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.map-storm-popup__impact i {
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.map-storm-popup__rows dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.map-storm-popup__sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.map-storm-popup__forecast {
+  margin: -4px 0 12px;
+}
+
+.map-storm-fc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.map-storm-fc__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.map-storm-fc__time {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.map-storm-fc__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.map-storm-fc__wind {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,5 +1,7 @@
-/* MapPage.css – trang Bản đồ: bảng chọn lớp, tìm kiếm, trạng thái, chú giải, nút điều khiển, mũi tên gió, ghim, popup tỉnh/địa điểm,
- * bảng Cảnh báo / Địa điểm của tôi (MapDockPanel, MapDockSheet), huy hiệu cảnh báo, mục "48 giờ tới" của popup tỉnh.
+/* MapPage.css – trang Bản đồ: cột trái (màn rộng), trạng thái dữ liệu, thanh công cụ màn hẹp, tìm kiếm, chú giải, nút điều
+ * khiển, mũi tên gió, ghim, popup tỉnh/địa điểm, nội dung bảng Cảnh báo / Địa điểm của tôi (MapSidePanel, MapDockSheet),
+ * huy hiệu cảnh báo, mục "48 giờ tới" của popup tỉnh. Chọn lớp: MapLayerPanel.css (màn rộng), MapLayerStrip.css (màn hẹp),
+ * MapLayerButtons.css, MapLayerExtras.css.
  * Khung bản đồ, bảng nổi (.map-float), nhãn chủ quyền, tooltip và chú thích nguồn dùng chung nằm ở components/map/VietnamMap.css. */
 
 /* ---------- Bản đồ ---------- */
@@ -29,112 +31,13 @@
   outline: none;
 }
 
-.map-layers {
-  top: 16px;
-  left: 16px;
-  width: 184px;
-  padding: 10px 8px;
-}
-
-.map-layer-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 38px;
-  padding: 0 10px;
-  margin-top: 2px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text-2);
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.map-layer-btn:hover {
-  background: var(--panel-hover);
-  color: var(--text);
-}
-
-.map-layer-btn.active {
-  background: var(--brand);
-  color: #fff;
-}
-
-[data-theme='dark'] .map-layer-btn.active {
-  color: var(--brand-ink);
-}
-
-.map-layers__sep {
-  display: block;
-  height: 1px;
-  margin: 6px 4px 4px;
-  background: var(--border);
-}
-
-.map-layer-btn--toggle span:not(.map-switch) {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.map-layer-btn--toggle .map-switch {
-  position: relative;
-  flex: none;
-  width: 28px;
-  height: 16px;
-  margin-left: auto;
-  border-radius: 999px;
-  background: var(--border-strong);
-  transition: background 0.15s;
-}
-
-.map-layer-btn--toggle .map-switch::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: var(--panel);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s;
-}
-
-.map-layer-btn--toggle.on {
-  color: var(--text);
-}
-
-.map-layer-btn--toggle.on i {
-  color: var(--info);
-}
-
-.map-layer-btn--toggle.on .map-switch {
-  background: var(--brand);
-}
-
-.map-layer-btn--toggle.on .map-switch::after {
-  transform: translateX(12px);
-}
-
-/* Bản đồ nhiệt đang bật nhưng tạm ẩn (đang xem mức xã): công tắc giữ trạng thái bật, hiển thị nhạt. */
-.map-layer-btn--toggle.on.is-idle i {
-  color: var(--text-3);
-}
-
-.map-layer-btn--toggle.on.is-idle .map-switch {
-  opacity: 0.5;
-}
-
 .map-search {
+  /* Nằm giữa khoảng trống từ mép phải cột trái (16 + 300 px) tới huy hiệu trạng thái ở góc phải (khoảng 16 + 170 px). */
   top: 16px;
-  left: 50%;
-  width: min(360px, calc(100% - 420px));
-  transform: translateX(-50%);
+  right: 200px;
+  left: 328px;
+  max-width: 360px;
+  margin: 0 auto;
   padding: 4px;
 }
 
@@ -197,6 +100,7 @@
   white-space: normal;
 }
 
+/* Góc phải trên (màn rộng): huy hiệu trạng thái dữ liệu */
 .map-status {
   top: 16px;
   right: 16px;
@@ -224,8 +128,12 @@
 .map-legend {
   left: 16px;
   bottom: 28px;
-  width: 250px;
+  width: 268px;
+  max-height: min(340px, 40%); /* nhiều lớp phủ: phần chú giải lớp phủ cuộn bên trong, cột bảng bên trái vẫn còn chỗ */
   padding: 12px 14px 22px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .map-legend__title {
@@ -273,6 +181,158 @@
   background: linear-gradient(90deg, #88ddee, #0099cc, #0077aa, #ffee00, #ff4400, #c10000);
 }
 
+/* Dòng giải thích dưới thang màu của lớp (vd. CAPE, áp suất mực biển). Phần tử ngay sau hàng mốc chừa chỗ cho nhãn mốc;
+   phần tử cuối (không phải hàng mốc) bù lại phần đệm dưới dành cho nhãn mốc. */
+.map-legend__hint {
+  margin-top: 22px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-3);
+}
+
+.map-legend > .map-legend__hint:last-child,
+.map-legend > .map-legend__overlay:last-child {
+  margin-bottom: -10px;
+}
+
+.map-legend > .map-legend__overlay--scale:last-child {
+  margin-bottom: -16px;
+}
+
+.map-legend__ticks + .map-legend__overlay {
+  margin-top: 24px;
+}
+
+/* Chú giải gọn của lớp phủ đang bật (OverlayLegend): bão / ATNĐ, sóng biển, lũ sông. */
+.map-legend__overlay {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Mục có thang màu: chừa chỗ cho nhãn mốc (hàng mốc cao 0). */
+.map-legend__overlay.map-legend__overlay--scale {
+  padding-bottom: 16px;
+}
+
+.map-legend__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.map-legend__subtitle i {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.map-legend__bar.map-legend__bar--thin {
+  height: 8px;
+}
+
+.map-legend__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.map-legend__chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+
+.map-legend__swatch {
+  flex: none;
+  display: inline-block;
+}
+
+.map-legend__swatch--dot {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--panel);
+  border-radius: 999px;
+  background: var(--tone);
+  box-shadow: 0 0 0 1px var(--tone);
+}
+
+.map-legend__swatch--square {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+
+.map-legend__swatch--line,
+.map-legend__swatch--dash {
+  width: 18px;
+  height: 0;
+  border-top: 2.5px solid var(--storm-track);
+}
+
+.map-legend__swatch--dash {
+  border-top-style: dashed;
+}
+
+.map-legend__swatch--cone {
+  width: 16px;
+  height: 10px;
+  border: 1px dashed var(--storm-cone);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--storm-cone) 14%, transparent);
+}
+
+/* Màu theo mức của lớp phủ: đặt biến --tone, phần tử con dùng var(--tone) (chấm, viền, nền nhạt...). */
+.map-storm-c--low { --tone: var(--storm-low); }
+.map-storm-c--td { --tone: var(--storm-td); }
+.map-storm-c--ts { --tone: var(--storm-ts); }
+.map-storm-c--sts { --tone: var(--storm-sts); }
+.map-storm-c--ty { --tone: var(--storm-ty); }
+.map-storm-c--sty { --tone: var(--storm-sty); }
+.map-flood-l--normal { --tone: var(--flood-normal); }
+.map-flood-l--high { --tone: var(--flood-high); }
+.map-flood-l--very-high { --tone: var(--flood-very-high); }
+.map-sea-tone--calm { --tone: var(--sea-calm, #0ea5e9); }
+.map-sea-tone--slight { --tone: var(--sea-slight, #22a050); }
+.map-sea-tone--moderate { --tone: var(--sea-moderate, #e3b505); }
+.map-sea-tone--rough { --tone: var(--sea-rough, #ea6a10); }
+.map-sea-tone--very-rough { --tone: var(--sea-very-rough, #dc2626); }
+.map-sea-tone--high { --tone: var(--sea-high, #7e22ce); }
+
+/* Mũi tên hướng nhỏ (DirectionArrow) */
+.map-dir-arrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* Tooltip tỉnh / xã: giờ dự báo đang xem của thanh thời gian */
+.province-tooltip__time {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* Chú thích nguồn gọn một dòng (nhiều nguồn: thời tiết, biển, lũ, bão...), kéo / cuộn ngang để xem hết, không đè lên chú
+   giải, thanh thời gian và nút điều khiển ở cạnh dưới. */
+.vn-map--weather .leaflet-control-attribution {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+
 .map-controls {
   right: 16px;
   bottom: 28px;
@@ -306,61 +366,19 @@
 }
 
 @media (max-width: 767px) {
-  .map-layers {
-    width: auto;
-    display: flex;
-    gap: 2px;
-    top: auto;
-    bottom: 114px;
-    left: 12px;
-    padding: 4px;
-  }
-  .map-layers__group {
-    display: flex;
-    gap: 2px;
-  }
-  .map-layers__sep {
-    width: 1px;
-    height: auto;
-    margin: 4px 2px;
-  }
-  .map-layers .map-float__title,
-  .map-layer-btn span {
-    display: none;
-  }
-  .map-layer-btn {
-    width: 38px;
-    justify-content: center;
-    padding: 0;
-    margin-top: 0;
-  }
-  .map-layer-btn--toggle.on {
-    background: var(--brand-soft);
-  }
   .map-search {
     left: 12px;
     right: 12px;
-    width: auto;
-    transform: none;
-  }
-  .map-status {
-    display: none;
+    max-width: none;
   }
   .map-legend {
     left: 12px;
     bottom: 30px;
-    width: 200px;
+    width: 220px;
   }
   .map-controls {
     right: 12px;
     bottom: 30px;
-  }
-  /* Chú thích nguồn gọn một dòng, vuốt ngang để xem hết */
-  .vn-map--weather .leaflet-control-attribution {
-    max-width: 100vw;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
   }
 }
 
@@ -577,15 +595,15 @@ path.map-accuracy {
   height: 22px;
 }
 
-/* ---------- Cảnh báo 48 giờ tới & Địa điểm của tôi ----------
- * Màn rộng: cột trái (.map-left) gồm bảng chọn lớp và các bảng thu gọn được (MapDockPanel), ở phía tây bản đồ nên không
- * che nhãn chủ quyền Hoàng Sa / Trường Sa / Biển Đông ở khung nhìn mặc định. Màn hẹp: .map-left không tạo khung
- * (display: contents) để bảng chọn lớp giữ vị trí riêng; các bảng mở dạng trượt từ dưới lên (MapDockSheet). */
+/* ---------- Cột trái (màn rộng): Lớp dữ liệu + Cảnh báo 48 giờ tới & Địa điểm của tôi (MapSidePanel / MapDockSheet) ----------
+ * Cột trái (.map-left) ở phía tây bản đồ nên không che nhãn chủ quyền Hoàng Sa / Trường Sa / Biển Đông ở khung nhìn mặc định:
+ * bảng Lớp dữ liệu (MapLayerPanel, cao cố định) rồi bảng 2 thẻ MapSidePanel chiếm phần còn lại. Màn hẹp: bảng 2 thẻ mở dạng
+ * trượt từ dưới lên (MapDockSheet). */
 .map-left {
   position: absolute;
   top: 16px;
   left: 16px;
-  bottom: 150px; /* chừa chỗ cho chú giải ở góc trái dưới */
+  bottom: 150px; /* chừa chỗ cho chú giải ở góc trái dưới; trang đặt lại theo chiều cao thật của chú giải */
   z-index: 800;
   display: flex;
   flex-direction: column;
@@ -598,100 +616,15 @@ path.map-accuracy {
   pointer-events: auto;
 }
 
-.map-left > .map-layers {
-  position: relative;
-  top: auto;
-  left: auto;
-  flex: none;
+/* Bảng Lớp dữ liệu giữ nguyên chiều cao (kể cả khi mở phần Mở rộng), bảng 2 thẻ bên dưới chiếm phần còn lại và cuộn bên
+   trong, luôn còn hàng thẻ (không đủ chỗ cho nội dung thì trang chỉ hiện hàng thẻ). Cột quá thấp: phần Mở rộng cuộn bên
+   trong bảng Lớp dữ liệu. */
+.map-left--with-side > .map-layer-panel {
+  max-height: calc(100% - 52px);
 }
 
-.map-dock-panel {
-  display: flex;
-  flex-direction: column;
-  flex: none;
-  width: 268px;
-  min-height: 0;
-  overflow: hidden;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.map-dock-panel.is-open {
-  flex: 0 1 auto;
-}
-
-.map-dock-panel__head {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  height: 40px;
-  padding: 0 12px;
-  border: none;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
-}
-
-.map-dock-panel__head:hover {
-  background: var(--panel-hover);
-}
-
-.map-dock-panel__head:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: -2px;
-}
-
-.map-dock-panel__icon {
-  color: var(--text-3);
-}
-
-.map-dock-panel__title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-align: left;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-2);
-}
-
-.map-dock-panel__chevron {
-  font-size: 11px;
-  color: var(--text-3);
-}
-
-.map-dock-panel__body {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border-top: 1px solid var(--border);
-}
-
-.map-dock-count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--panel-hover);
-  color: var(--text-2);
-  font-size: 11px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Màn hẹp: nút mở bảng cạnh ô tìm kiếm + bảng trượt từ dưới lên */
-.map-dock-toggles {
+/* Màn hẹp: thanh công cụ góc phải trên (mở bảng Cảnh báo | Địa điểm của tôi) */
+.map-mobile-tools {
   top: 16px;
   right: 12px;
   display: flex;
@@ -699,11 +632,11 @@ path.map-accuracy {
   padding: 4px;
 }
 
-.map-dock-toggle {
+.map-ctrl.map-mobile-tools__btn {
   position: relative;
 }
 
-.map-dock-toggle__count {
+.map-mobile-tools__count {
   position: absolute;
   top: 1px;
   right: 1px;
@@ -733,6 +666,17 @@ path.map-accuracy {
 
 .p-sidebar.map-sheet .p-sidebar-content {
   padding: 0 4px 16px;
+}
+
+/* Bảng trượt có hàng thẻ ở tiêu đề (Cảnh báo | Địa điểm của tôi); nội dung bảng trượt Mở rộng của Lớp dữ liệu */
+.p-sidebar.map-sheet--tabs .p-sidebar-header {
+  gap: 8px;
+  padding: 8px 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.map-sheet__extras {
+  padding: 0 12px;
 }
 
 .map-sheet__title {
@@ -814,6 +758,19 @@ path.map-accuracy {
   white-space: nowrap;
 }
 
+/* Nút "Hoàn tác" trong thông báo đã ẩn cảnh báo (AlertsHiddenNote) */
+.map-alerts-undo {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
 /* Một cảnh báo: icon theo loại, màu theo mức (token --advisory-* trong styles/theme.css) */
 .adv--info { color: var(--advisory-info); background: color-mix(in srgb, var(--advisory-info) 14%, transparent); }
 .adv--warning { color: var(--advisory-warning); background: color-mix(in srgb, var(--advisory-warning) 14%, transparent); }
@@ -879,16 +836,6 @@ path.map-accuracy {
 .adv-item__meta {
   font-size: 11.5px;
   color: var(--text-3);
-}
-
-.adv-group {
-  flex-direction: column;
-  gap: 6px;
-}
-
-.adv-group__name {
-  font-size: 13px;
-  font-weight: 600;
 }
 
 /* Địa điểm của tôi */
@@ -964,16 +911,12 @@ path.map-accuracy {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
   width: 100%;
   height: 100%;
   border: 2px solid var(--panel);
   border-radius: 999px;
   box-shadow: var(--shadow);
-  font-size: 11px;
-  font-weight: 700;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
 
 .adv-badge i {
@@ -1089,17 +1032,31 @@ path.map-accuracy {
   text-align: right;
 }
 
+/* Popup tỉnh khi thanh thời gian đang xem giờ dự báo: giá trị lớp của tỉnh tại giờ đó. */
+.prov-popup__forecast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.prov-popup__forecast i {
+  margin-right: 0;
+  color: var(--brand-strong);
+}
+
+/* Popup có biểu đồ (điểm biển, trạm lũ): rộng hơn popup tỉnh. */
+.prov-popup-wrap.map-popup--wide .leaflet-popup-content {
+  width: 340px !important;
+}
+
 @media (max-width: 767px) {
-  /* Màn hẹp: cột trái không tạo khung, bảng chọn lớp về vị trí riêng (thanh ngang phía dưới, xem phần trên). */
-  .map-left {
-    display: contents;
-  }
-  .map-left > .map-layers {
-    position: absolute;
-    top: auto;
-    left: 12px;
-  }
+  /* Ô tìm kiếm chừa chỗ cho nút Cảnh báo | Địa điểm của tôi ở góc phải trên (không có khi đã tắt cảnh báo và chưa có
+     Địa điểm của tôi). */
   .map-search.map-search--docked {
-    right: 104px;
+    right: 64px;
+  }
+  .prov-popup-wrap.map-popup--wide .leaflet-popup-content {
+    width: min(340px, calc(100vw - 48px)) !important;
   }
 }

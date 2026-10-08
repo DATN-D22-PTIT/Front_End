@@ -1,0 +1,90 @@
+/* MarinePopup.css – popup điểm biển (MarinePopup): trạng thái biển, ô chỉ số, biểu đồ 72 giờ, độ cao sóng lớn nhất theo ngày.
+ * Khung popup và ô / dòng chỉ số dùng chung lớp prov-popup* của MapPage.css. */
+
+.map-sea-popup__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.map-sea-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 15%, transparent);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.map-sea-state::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tone);
+}
+
+/* Ô màu độ cao sóng trong ô chỉ số (màu là giá trị động của thang). */
+.map-sea-popup__swatch {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--panel);
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+.map-dir-arrow.map-sea-popup__arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--brand);
+}
+
+.prov-tile b.map-sea-popup__dir {
+  font-size: 13px;
+}
+
+.map-sea-popup__chart {
+  margin: 6px 0 8px;
+}
+
+.map-sea-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.map-sea-days__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
+  border-radius: 8px;
+  background: var(--panel-2);
+  font-size: 11px;
+}
+
+.map-sea-days__day {
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.map-sea-days__bar {
+  width: 70%;
+  height: 4px;
+  border-radius: 999px;
+}
+
+.map-sea-days__cell b {
+  font-variant-numeric: tabular-nums;
+}

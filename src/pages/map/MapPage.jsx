@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import L from 'leaflet';
 import { MapContainer, Pane } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Button } from 'primereact/button';
@@ -10,9 +11,11 @@ import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 import { useToast } from '@/hooks/useToast';
 import { useFavorites } from '@/hooks/useFavorites';
-import { DEFAULT_LAYER, getLayer } from '@/constants/mapLayers';
+import { DEFAULT_LAYER, LAYER_QUANTITY, getLayer } from '@/constants/mapLayers';
 import { NAV_ITEMS, canAccess } from '@/constants/navigation';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
 import { getErrorMessage } from '@/utils/apiError';
+import { formatDayTime } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
 import PageLoader from '@/components/ui/PageLoader';
 import SovereigntyLabels from '@/components/map/SovereigntyLabels';
@@ -20,9 +23,12 @@ import SovereigntyLabels from '@/components/map/SovereigntyLabels';
 import '@/components/map/VietnamMap.css';
 import './MapPage.css';
 import { MAP_PANES } from './constants/mapPanes';
-import { FAVORITES_REFRESH_MS, MAP_DOCK_PANELS, MOBILE_MEDIA_QUERY } from './constants/mapConfig';
+import { FAVORITES_REFRESH_MS, FOCUS_STORM, MAP_SIDE_TABS, MOBILE_MEDIA_QUERY, SIDE_PANEL_MIN_PX } from './constants/mapConfig';
+import { ALERTS_DEFAULT, MAP_OVERLAYS, OVERLAY_DEFAULTS, OVERLAY_ITEMS } from './constants/overlays';
+import { ADVISORY_FILTER_DEFAULT } from './constants/advisory';
 import { useAdvisories } from './hooks/useAdvisories';
-import { useDockPanels } from './hooks/useDockPanels';
+import { useSidePanel } from './hooks/useSidePanel';
+import { useStoredToggle } from './hooks/useStoredToggle';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { useRegionAdvisory } from './hooks/useRegionAdvisory';
 import { useMapConfig } from './hooks/useMapConfig';
@@ -34,6 +40,14 @@ import { useGridWeather } from './hooks/useGridWeather';
 import { useMapSelection } from './hooks/useMapSelection';
 import { useRainRadar } from './hooks/useRainRadar';
 import { useSelectionPopup } from './hooks/useSelectionPopup';
+import { useWeatherTimes } from './hooks/useWeatherTimes';
+import { useMapTimeline } from './hooks/useMapTimeline';
+import { useStorms } from './hooks/useStorms';
+import { useMarinePoints } from './hooks/useMarinePoints';
+import { useMarineSeries } from './hooks/useMarineSeries';
+import { useFloodStations } from './hooks/useFloodStations';
+import { useFloodSeries } from './hooks/useFloodSeries';
+import { useElementSize } from './hooks/useElementSize';
 import BasemapLayer from './components/BasemapLayer';
 import ChoroplethLayer from './components/ChoroplethLayer';
 import HeatmapLayer from './components/HeatmapLayer';
@@ -44,17 +58,31 @@ import PlaceMarker from './components/PlaceMarker';
 import RadarLayer from './components/RadarLayer';
 import ViewTracker from './components/ViewTracker';
 import MapLayerPanel from './components/MapLayerPanel';
+import MapLayerSheet from './components/MapLayerSheet';
+import MapLayerStrip from './components/MapLayerStrip';
 import MapLegend from './components/MapLegend';
 import MapControls from './components/MapControls';
 import MapSearch from './components/MapSearch';
 import MapStatus from './components/MapStatus';
+import MapTimeline from './components/MapTimeline';
 import AdvisoryBadges from './components/AdvisoryBadges';
 import AdvisoryList from './components/AdvisoryList';
 import FavoritesList from './components/FavoritesList';
+import StormLayer from './components/StormLayer';
+import MarineLayer from './components/MarineLayer';
+import FloodLayer from './components/FloodLayer';
 import LoginHint from './components/LoginHint';
-import MapDockPanel from './components/MapDockPanel';
+import MapSidePanel from './components/MapSidePanel';
 import MapDockSheet from './components/MapDockSheet';
-import { VIETNAM_BOUNDS, isRainViewer } from './utils/mapView';
+import AlertsHiddenNote from './components/AlertsHiddenNote';
+import { VIETNAM_BOUNDS, afterMove, isRainViewer } from './utils/mapView';
+import { filterAdvisories, groupByRegion, levelTone, maxLevel, stormLevel } from './utils/advisory';
+import { overlayLegends } from './utils/overlayLegend';
+
+const NO_ITEMS = [];
+
+// Popup đang mở thuộc lớp phủ nào (tắt lớp phủ thì đóng popup của nó).
+const OVERLAY_OF_KIND = { storm: MAP_OVERLAYS.STORMS, marine: MAP_OVERLAYS.MARINE, flood: MAP_OVERLAYS.FLOODS };
 
 /** Trang chủ: bản đồ thời tiết thời gian thực theo 34 tỉnh/thành và 3.321 xã/phường (Module 1). */
 export default function MapPage() {
@@ -69,16 +97,29 @@ export default function MapPage() {
   const [map, setMap] = useState(null);
   const [view, setView] = useState({ zoom: null, bounds: null });
   const [layerKey, setLayerKey] = useState(DEFAULT_LAYER);
-  const [radarOn, setRadarOn] = useState(false);
-  // UC1.5: bản đồ nhiệt hiện mặc định cho lớp đang chọn (người dùng tắt được, không lưu lại)
-  const [heatmapOn, setHeatmapOn] = useState(true);
+  // Lớp phủ bật / tắt độc lập (bản đồ nhiệt UC1.5 mặc định bật, radar, bão, sóng biển, lũ sông), không lưu lại.
+  const [overlays, setOverlays] = useState(OVERLAY_DEFAULTS);
+  // Cảnh báo thời tiết (huy hiệu trên bản đồ + thẻ Cảnh báo): công tắc tổng, nhớ theo trình duyệt (mặc định bật).
+  const [alertsOn, toggleAlerts, setAlertsOn] = useStoredToggle(STORAGE_KEYS.MAP_ALERTS, ALERTS_DEFAULT);
+  const heatmapOn = overlays[MAP_OVERLAYS.HEATMAP];
+  const radarOn = overlays[MAP_OVERLAYS.RADAR];
   const [heatmapReady, setHeatmapReady] = useState(false);
   const [basemapFailed, setBasemapFailed] = useState(false);
+  const toggleOverlay = useCallback(
+    (key) => (key === MAP_OVERLAYS.ALERTS ? toggleAlerts() : setOverlays((o) => ({ ...o, [key]: !o[key] }))),
+    [toggleAlerts],
+  );
+
+  // ---- Thanh thời gian (số giờ theo backend, hiện 24 giờ): giờ dự báo đang xem (null = hiện tại) cho lớp tỉnh / xã và bản đồ nhiệt ----
+  const times = useWeatherTimes();
+  const [stepReady, setStepReady] = useState(true);
+  const timeline = useMapTimeline(times.steps, stepReady);
+  const forecastAt = timeline.time ? times.steps[timeline.index]?.at || null : null;
 
   // ---- Dữ liệu ----
   const layer = getLayer(layerKey, layers);
   // layer.key: lớp đang chọn bị tắt trong cấu hình (không còn trong layers) thì dùng lớp đầu tiên còn bật
-  const provinceLayer = useProvinceLayerWeather(layer.key);
+  const provinceLayer = useProvinceLayerWeather(layer.key, timeline.time);
   const allWeather = useAllProvinceWeather();
   const radar = useRainRadar(radarOn, config.radar);
   const provinceByCode = useMemo(() => Object.fromEntries(provinces.map((p) => [p.code, p])), [provinces]);
@@ -109,24 +150,30 @@ export default function MapPage() {
     () => communeProvinces.filter((pc) => communes.byProvince[pc]),
     [communeProvinces, communes.byProvince],
   );
-  const communeWeather = useCommuneLayerWeather(layer.key, shownCommuneProvinces);
+  const communeWeather = useCommuneLayerWeather(layer.key, shownCommuneProvinces, timeline.time);
 
   // ---- Bản đồ nhiệt: mức toàn quốc / vùng (dưới ngưỡng zoom lớp xã), tô theo thang màu của lớp đã tải ----
-  const gridWeather = useGridWeather(layer.key, heatmapOn);
+  const gridWeather = useGridWeather(layer.key, heatmapOn, timeline.time);
   const heatmapLayer = useMemo(() => layers.find((l) => l.key === gridWeather.grid?.layer), [layers, gridWeather.grid]);
   const heatmapVisible = heatmapOn && zoom < communeMinZoom;
   const heatmapShown = heatmapVisible && heatmapReady;
+
+  // Phát thanh thời gian: chỉ sang giờ kế tiếp khi số liệu của giờ đang xem đã về.
+  const stepLoading = provinceLayer.loading || (heatmapOn && gridWeather.loading);
+  useEffect(() => setStepReady(!stepLoading), [stepLoading]);
 
   // ---- Giá trị tô màu ----
   const getProvinceValue = useCallback(
     (code) => {
       const v = provinceLayer.byCode[code];
       if (v?.value != null) return v;
+      // Giờ dự báo: không lấy thời tiết hiện tại thay thế (sẽ trộn 2 thời điểm).
+      if (timeline.time) return undefined;
       const m = allWeather.byCode[code];
       if (m?.[layer.field] == null) return undefined;
       return { value: m[layer.field], windDirection: m.windDirection, probability: m.precipitationProbability };
     },
-    [provinceLayer.byCode, allWeather.byCode, layer],
+    [provinceLayer.byCode, allWeather.byCode, layer, timeline.time],
   );
   const getCommuneValue = useCallback((code) => communeWeather.byCode[code], [communeWeather.byCode]);
   const { provinceStyle, communeStyle, communeHover, heatmapOpacity } = useChoroplethStyles({
@@ -137,10 +184,11 @@ export default function MapPage() {
     resolved,
     heatmapShown,
   });
+  const timeLabel = forecastAt ? formatDayTime(forecastAt) : null;
 
-  // ---- Mũi tên gió: tâm tỉnh (nơi chưa hiện lớp xã) + tâm xã ----
+  // ---- Mũi tên gió (lớp gió / gió giật): tâm tỉnh (nơi chưa hiện lớp xã) + tâm xã ----
   const windPoints = useMemo(() => {
-    if (layer.key !== 'wind') return [];
+    if (layer.quantity !== LAYER_QUANTITY.WIND) return [];
     const pts = provinces
       .filter((p) => !shownCommuneProvinces.includes(p.code))
       .map((p) => {
@@ -151,7 +199,39 @@ export default function MapPage() {
       pts.push({ code: `c${v.code}`, lat: v.lat, lon: v.lon, windDirection: v.windDirection, speed: v.value }),
     );
     return pts;
-  }, [layer.key, provinces, shownCommuneProvinces, getProvinceValue, communeWeather.byCode]);
+  }, [layer.quantity, provinces, shownCommuneProvinces, getProvinceValue, communeWeather.byCode]);
+
+  // ---- Bão / ATNĐ, sóng biển, lũ sông ----
+  const storms = useStorms();
+  const marine = useMarinePoints(overlays[MAP_OVERLAYS.MARINE]);
+  const floods = useFloodStations(overlays[MAP_OVERLAYS.FLOODS]);
+  const marineSeries = useMarineSeries(selection?.kind === 'marine' ? selection.id : null);
+  const floodSeries = useFloodSeries(selection?.kind === 'flood' ? selection.id : null);
+  const stormsShown = overlays[MAP_OVERLAYS.STORMS] ? storms.storms : NO_ITEMS;
+
+  const selectOverlayItem = useCallback(
+    (kind) => (item, latlng) => setSelection({ kind, token: `${kind}-${item.id}-${Date.now()}`, id: item.id, latlng }),
+    [setSelection],
+  );
+  const selectStorm = useMemo(() => selectOverlayItem('storm'), [selectOverlayItem]);
+  const selectMarine = useMemo(() => selectOverlayItem('marine'), [selectOverlayItem]);
+  const selectFlood = useMemo(() => selectOverlayItem('flood'), [selectOverlayItem]);
+
+  // Tắt lớp phủ thì đóng popup của lớp đó.
+  useEffect(() => {
+    const overlay = OVERLAY_OF_KIND[selection?.kind];
+    if (overlay && !overlays[overlay]) setSelection(null);
+  }, [overlays, selection?.kind, setSelection]);
+
+  // Lớp phủ người dùng vừa bật mà không tải được (bão luôn tải, không báo để tránh nhắc mỗi lần mở trang).
+  useEffect(() => {
+    if (overlays[MAP_OVERLAYS.MARINE] && marine.error && !marine.data) toast.warn(t('marine.loadError'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [marine.error]);
+  useEffect(() => {
+    if (overlays[MAP_OVERLAYS.FLOODS] && floods.error && !floods.data) toast.warn(t('flood.loadError'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [floods.error]);
 
   // ---- Trạng thái dữ liệu ----
   const observedAt = toDate(provinceLayer.data?.observedAt || allWeather.data?.observedAt);
@@ -185,8 +265,9 @@ export default function MapPage() {
   // Khung giờ đi làm của người dùng (Tài khoản → Tùy chọn); khách / chưa lưu: backend dùng khung mặc định.
   const regionAdvisory = useRegionAdvisory(selectedProvince, favorites.commuteWindows);
   const mobile = useMediaQuery(MOBILE_MEDIA_QUERY);
-  const dock = useDockPanels();
-  const [sheet, setSheet] = useState(null); // màn hẹp: bảng đang mở dạng trượt từ dưới lên
+  const side = useSidePanel();
+  const [sheet, setSheet] = useState(false); // màn hẹp: bảng "Cảnh báo | Địa điểm của tôi" trượt từ dưới lên
+  const [layerSheet, setLayerSheet] = useState(false); // màn hẹp: bảng trượt "Mở rộng" của Lớp dữ liệu
   const nameOf = useCallback((code) => provinceByCode[code]?.name || code, [provinceByCode]);
 
   const toggleFavorite = useCallback(
@@ -219,23 +300,65 @@ export default function MapPage() {
 
   // Bấm một tỉnh trong bảng Cảnh báo / Địa điểm của tôi: đóng bảng trượt (màn hẹp), bay tới tỉnh rồi mở popup.
   const selectFromDock = (code) => {
-    setSheet(null);
+    setSheet(false);
     focusProvince(code);
   };
 
-  const dockPanels = [
-    {
-      key: MAP_DOCK_PANELS.ADVISORIES,
+  // Bấm một cơn bão trong thẻ Cảnh báo: bật lớp bão nếu đang tắt, bay tới vị trí hiện tại rồi mở popup bão.
+  const focusStorm = (storm) => {
+    setSheet(false);
+    if (!map) return;
+    setOverlays((o) => (o[MAP_OVERLAYS.STORMS] ? o : { ...o, [MAP_OVERLAYS.STORMS]: true }));
+    const latlng = L.latLng(storm.position.lat, storm.position.lon);
+    setSelection(null);
+    map.flyTo(latlng, Math.max(FOCUS_STORM.ZOOM, Math.min(map.getZoom(), communeMinZoom - 1)), { duration: FOCUS_STORM.DURATION_S });
+    afterMove(map, () => selectStorm(storm, latlng));
+  };
+
+  // Thẻ Cảnh báo + huy hiệu trên bản đồ: lọc theo "Hôm nay | 48 giờ" và "Chỉ nguy hiểm", gom một nhóm mỗi tỉnh; bão / ATNĐ
+  // đang hoạt động ở đầu danh sách (có thể ảnh hưởng Việt Nam: DANGER, còn lại WARNING). Số của thẻ = số tỉnh + số cơn bão.
+  const [advFilter, setAdvFilter] = useState(ADVISORY_FILTER_DEFAULT);
+  const advGroups = useMemo(() => groupByRegion(filterAdvisories(advisories.items, advFilter)), [advisories.items, advFilter]);
+  const alertStorms = useMemo(
+    () => (advFilter.dangerOnly ? storms.storms.filter((s) => stormLevel(s) === 'DANGER') : storms.storms),
+    [storms.storms, advFilter.dangerOnly],
+  );
+  const alertLevel = maxLevel([...advGroups, ...alertStorms.map((s) => ({ level: stormLevel(s) }))]);
+  // Nút "Ẩn" ở thẻ Cảnh báo: tắt cảnh báo như công tắc ở Lớp dữ liệu › Mở rộng, kèm thông báo có "Hoàn tác".
+  const hideAlerts = () => {
+    setSheet(false);
+    setAlertsOn(false);
+    toast.info(<AlertsHiddenNote onUndo={() => setAlertsOn(true)} />);
+  };
+  // Tắt cảnh báo: bỏ thẻ Cảnh báo; thẻ Địa điểm của tôi chỉ hiện khi có nội dung (đã đăng nhập và có địa điểm) - không còn
+  // thẻ nào thì ẩn cả bảng bên trái / nút mở bảng trên màn hẹp.
+  const hasFavorites = favorites.enabled && favorites.regions.length > 0;
+  const sideTabs = [
+    alertsOn && {
+      key: MAP_SIDE_TABS.ADVISORIES,
       icon: 'pi pi-exclamation-triangle',
-      title: t('advisory.panelTitle'),
-      count: advisories.count,
-      level: advisories.level,
-      content: <AdvisoryList advisories={advisories} prefs={prefs} nameOf={nameOf} onSelect={selectFromDock} />,
+      label: t('advisory.panelTitle'),
+      count: advGroups.length + alertStorms.length,
+      level: alertLevel,
+      content: (
+        <AdvisoryList
+          advisories={advisories}
+          groups={advGroups}
+          storms={alertStorms}
+          filter={advFilter}
+          onFilterChange={setAdvFilter}
+          onHide={hideAlerts}
+          prefs={prefs}
+          nameOf={nameOf}
+          onSelect={selectFromDock}
+          onSelectStorm={focusStorm}
+        />
+      ),
     },
-    {
-      key: MAP_DOCK_PANELS.FAVORITES,
+    (alertsOn || hasFavorites) && {
+      key: MAP_SIDE_TABS.FAVORITES,
       icon: 'pi pi-star',
-      title: t('favorites.panelTitle'),
+      label: t('favorites.panelTitle'),
       count: favorites.regions.length,
       level: null,
       content: (
@@ -248,7 +371,22 @@ export default function MapPage() {
         />
       ),
     },
-  ];
+  ].filter(Boolean);
+  // Nút mở bảng trên màn hẹp: theo thẻ đầu tiên đang có (Cảnh báo, hoặc Địa điểm của tôi khi đã tắt cảnh báo).
+  const firstTab = sideTabs[0] || null;
+  const sheetTone = firstTab?.level ? levelTone(firstTab.level) : null;
+
+  // ---- Popup: dữ liệu cho popup bão / điểm biển / trạm lũ và giá trị lớp ở giờ dự báo (ghi nhớ để popup không dựng lại) ----
+  const stormPopupData = useMemo(() => ({ byId: storms.byId, source: storms.source }), [storms.byId, storms.source]);
+  const marinePopupData = useMemo(() => ({ byId: marine.byId, series: marineSeries }), [marine.byId, marineSeries]);
+  const floodPopupData = useMemo(
+    () => ({ byId: floods.byId, series: floodSeries, generatedAt: floods.generatedAt }),
+    [floods.byId, floodSeries, floods.generatedAt],
+  );
+  const popupForecast = useMemo(
+    () => (forecastAt ? { time: forecastAt, valueOf: (code) => provinceLayer.byCode[code]?.value } : null),
+    [forecastAt, provinceLayer.byCode],
+  );
 
   const popup = useSelectionPopup({
     map,
@@ -263,7 +401,48 @@ export default function MapPage() {
     regionAdvisory,
     horizonHours: advisories.horizonHours,
     favorite,
+    forecast: popupForecast,
+    showAlerts: alertsOn,
+    storms: stormPopupData,
+    marine: marinePopupData,
+    floods: floodPopupData,
   });
+
+  // ---- Lớp dữ liệu: 6 lớp chính + phần Mở rộng (lớp nâng cao, công tắc lớp phủ / hiển thị); chú giải gọn của lớp phủ đang
+  // bật và có dữ liệu ----
+  const overlayItems = OVERLAY_ITEMS.map((o) => ({
+    ...o,
+    on: o.key === MAP_OVERLAYS.ALERTS ? alertsOn : overlays[o.key],
+    idle: o.key === MAP_OVERLAYS.HEATMAP && heatmapOn && !heatmapVisible,
+    available: o.key === MAP_OVERLAYS.RADAR ? config.radar?.enabled !== false : true,
+    badge: o.key === MAP_OVERLAYS.STORMS ? storms.storms.length : 0,
+  }));
+  const legends = overlayLegends({
+    storms: overlays[MAP_OVERLAYS.STORMS] && storms.storms.length > 0,
+    marine: overlays[MAP_OVERLAYS.MARINE] && marine.points.length > 0,
+    floods: overlays[MAP_OVERLAYS.FLOODS] && floods.stations.length > 0,
+  });
+  const selectLayer = (key) => {
+    setLayerKey(key);
+    setLayerSheet(false); // màn hẹp: chọn lớp nâng cao xong đóng bảng trượt để xem bản đồ
+  };
+  const layerProps = { value: layer.key, onChange: selectLayer, layers, overlays: overlayItems, onToggle: toggleOverlay };
+
+  // Cột trái (màn rộng) kết thúc phía trên chú giải: chú giải cao lên khi bật thêm lớp phủ.
+  const [legendEl, setLegendEl] = useState(null);
+  const legendSize = useElementSize(legendEl);
+  // Bảng chọn lớp đang mở phần "Mở rộng" và cột trái thấp: bảng 2 thẻ bên dưới không đủ chỗ cho nội dung thì chỉ hiện hàng
+  // thẻ; bấm một thẻ / nút mở thì thu gọn phần Mở rộng để nhường chỗ.
+  const [leftEl, setLeftEl] = useState(null);
+  const [layerPanelEl, setLayerPanelEl] = useState(null);
+  const leftHeight = useElementSize(leftEl).height;
+  const layerPanelHeight = useElementSize(layerPanelEl).height;
+  const sideCramped = side.layersExpanded && leftHeight > 0 && leftHeight - layerPanelHeight - 8 < SIDE_PANEL_MIN_PX;
+  const showSide = (tab) => {
+    if (tab) side.setTab(tab);
+    else if (!side.open) side.toggle();
+    side.toggleLayers();
+  };
 
   if (loading || configLoading) return <PageLoader message={t('loading')} />;
   if (error) {
@@ -320,6 +499,7 @@ export default function MapPage() {
             onSelect={selectProvince}
             hoverStyle={{ weight: 2 }}
             prefs={prefs}
+            timeLabel={timeLabel}
           />
         </Pane>
 
@@ -336,9 +516,13 @@ export default function MapPage() {
               onSelect={selectCommune}
               hoverStyle={communeHover}
               prefs={prefs}
+              timeLabel={timeLabel}
             />
           ))}
         </Pane>
+
+        {/* Vùng ảnh hưởng (nón) của bão: dưới radar và nhãn bản đồ nền; StormTrack vẽ vào pane này theo tên. */}
+        <Pane name={MAP_PANES.STORM_CONE.name} style={{ zIndex: MAP_PANES.STORM_CONE.zIndex }} />
 
         <Pane name={MAP_PANES.RADAR.name} style={{ zIndex: MAP_PANES.RADAR.zIndex }}>
           {radarOn && <RadarLayer url={radar.tileUrl} radar={config.radar} withAttribution={!radarAttributionInConfig} />}
@@ -348,19 +532,33 @@ export default function MapPage() {
           {myLocation && <LocationMarker {...myLocation} />}
         </Pane>
 
+        <Pane name={MAP_PANES.STORM_TRACK.name} style={{ zIndex: MAP_PANES.STORM_TRACK.zIndex }}>
+          <StormLayer storms={stormsShown} maxBounds={config.view.maxBounds} zoom={zoom} prefs={prefs} onSelect={selectStorm} />
+        </Pane>
+
+        <Pane name={MAP_PANES.MARINE.name} style={{ zIndex: MAP_PANES.MARINE.zIndex }}>
+          {overlays[MAP_OVERLAYS.MARINE] && <MarineLayer points={marine.points} zoom={zoom} theme={resolved} onSelect={selectMarine} />}
+        </Pane>
+
+        <Pane name={MAP_PANES.FLOODS.name} style={{ zIndex: MAP_PANES.FLOODS.zIndex }}>
+          {overlays[MAP_OVERLAYS.FLOODS] && <FloodLayer stations={floods.stations} zoom={zoom} onSelect={selectFlood} />}
+        </Pane>
+
         <Pane name={MAP_PANES.ARROWS.name} style={{ zIndex: MAP_PANES.ARROWS.zIndex }}>
           <WindArrows points={windPoints} bounds={view.bounds} small={zoom >= communeMinZoom} />
         </Pane>
 
         <Pane name={MAP_PANES.ADVISORIES.name} style={{ zIndex: MAP_PANES.ADVISORIES.zIndex }}>
-          <AdvisoryBadges
-            groups={advisories.groups}
-            provinceByCode={provinceByCode}
-            labels={config.sovereigntyLabels}
-            zoom={zoom}
-            visible={zoom < communeMinZoom}
-            onSelect={(code) => focusProvince(code, { fly: false })}
-          />
+          {alertsOn && (
+            <AdvisoryBadges
+              groups={advGroups}
+              provinceByCode={provinceByCode}
+              labels={config.sovereigntyLabels}
+              zoom={zoom}
+              visible={zoom < communeMinZoom}
+              onSelect={(code) => focusProvince(code, { fly: false })}
+            />
+          )}
         </Pane>
 
         <SovereigntyLabels labels={config.sovereigntyLabels} zoom={zoom} />
@@ -370,38 +568,66 @@ export default function MapPage() {
         {popup}
       </MapContainer>
 
-      {/* Cột trái (màn rộng): bảng chọn lớp, dưới là bảng Cảnh báo và Địa điểm của tôi - phía tây bản đồ, xa nhãn chủ quyền. */}
-      <div className="map-left">
-        <MapLayerPanel
-          value={layer.key}
-          onChange={setLayerKey}
-          layers={layers}
-          heatmapOn={heatmapOn}
-          heatmapIdle={heatmapOn && !heatmapVisible}
-          onToggleHeatmap={() => setHeatmapOn((v) => !v)}
-          radarOn={radarOn}
-          onToggleRadar={() => setRadarOn((v) => !v)}
-          radarAvailable={config.radar?.enabled !== false}
-        />
-        {!mobile &&
-          dockPanels.map((p) => (
-            <MapDockPanel
-              key={p.key}
-              id={p.key}
-              icon={p.icon}
-              title={p.title}
-              count={p.count}
-              level={p.level}
-              open={Boolean(dock.open[p.key])}
-              onToggle={() => dock.toggle(p.key)}
-            >
-              {p.content}
-            </MapDockPanel>
-          ))}
-      </div>
-      {mobile && <MapDockSheet panels={dockPanels} active={sheet} onOpen={setSheet} onClose={() => setSheet(null)} />}
+      {/* Cột trái (màn rộng), phía tây bản đồ, xa nhãn chủ quyền; kết thúc phía trên chú giải (chiều cao chú giải đo được là
+          giá trị động): bảng Lớp dữ liệu (cao cố định) và bên dưới bảng "Cảnh báo | Địa điểm của tôi" chiếm phần còn lại,
+          cuộn bên trong. Không còn thẻ nào (tắt cảnh báo, chưa có địa điểm) thì chỉ còn bảng Lớp dữ liệu. */}
+      {!mobile && (
+        <div
+          ref={setLeftEl}
+          className={`map-left ${firstTab ? 'map-left--with-side' : ''}`}
+          style={legendSize.height ? { bottom: legendSize.height + 40 } : undefined}
+        >
+          <MapLayerPanel ref={setLayerPanelEl} {...layerProps} expanded={side.layersExpanded} onToggleExpanded={side.toggleLayers} />
+          {firstTab && (
+            <MapSidePanel
+              tabs={sideTabs}
+              active={side.tab}
+              onChange={sideCramped ? showSide : side.setTab}
+              open={side.open && !sideCramped}
+              onToggle={sideCramped ? () => showSide() : side.toggle}
+            />
+          )}
+        </div>
+      )}
 
-      <div className={`map-float map-search ${mobile ? 'map-search--docked' : ''}`}>
+      {/* Góc phải trên (màn rộng): huy hiệu trạng thái dữ liệu. */}
+      {!mobile && <MapStatus offline={offline} stale={stale} observedAt={observedAt} loadingCommunes={communes.loading} />}
+
+      {/* Màn hẹp: dải chip lớp chính dưới ô tìm kiếm (chip "Mở rộng" mở bảng trượt lớp nâng cao / lớp phủ / hiển thị); nút góc
+          phải trên mở bảng trượt "Cảnh báo | Địa điểm của tôi". */}
+      {mobile && (
+        <>
+          <MapLayerStrip layers={layers} value={layer.key} onChange={selectLayer} sheetOpen={layerSheet} onMore={() => setLayerSheet(true)} />
+          {firstTab && (
+            <div className="map-float map-mobile-tools">
+              <button
+                type="button"
+                className="map-ctrl map-mobile-tools__btn"
+                aria-label={firstTab.count > 0 ? t('dock.openWithCount', { title: firstTab.label, count: firstTab.count }) : firstTab.label}
+                aria-haspopup="dialog"
+                aria-expanded={sheet}
+                title={firstTab.label}
+                onClick={() => setSheet(true)}
+              >
+                <i className={`${firstTab.icon} ${sheetTone ? `adv-text--${sheetTone}` : ''}`} aria-hidden="true" />
+                {firstTab.count > 0 && (
+                  <span className={`map-mobile-tools__count ${sheetTone ? `adv-bg--${sheetTone}` : ''}`}>{firstTab.count}</span>
+                )}
+              </button>
+            </div>
+          )}
+          <MapDockSheet
+            visible={sheet}
+            onHide={() => setSheet(false)}
+            tabs={sideTabs}
+            active={side.tab}
+            onChange={side.setTab}
+          />
+          <MapLayerSheet visible={layerSheet} onHide={() => setLayerSheet(false)} extrasProps={layerProps} />
+        </>
+      )}
+
+      <div className={`map-float map-search ${mobile && firstTab ? 'map-search--docked' : ''}`}>
         <i className="pi pi-search map-search__icon" />
         <MapSearch
           getBias={() => {
@@ -413,8 +639,19 @@ export default function MapPage() {
         />
       </div>
 
-      <MapStatus offline={offline} stale={stale} observedAt={observedAt} loadingCommunes={communes.loading} />
-      <MapLegend layer={layer} prefs={prefs} radarTime={radarOn ? radar.time : undefined} />
+      {times.steps.length > 1 && (
+        <MapTimeline
+          steps={times.steps}
+          index={timeline.index}
+          onChange={timeline.setIndex}
+          playing={timeline.playing}
+          onTogglePlay={timeline.togglePlay}
+          onReset={timeline.reset}
+          loading={stepLoading && timeline.index > 0}
+        />
+      )}
+
+      <MapLegend ref={setLegendEl} layer={layer} prefs={prefs} radarTime={radarOn ? radar.time : undefined} overlays={legends} />
       <MapControls map={map} onLocate={locate} locating={locating} onReset={resetView} />
     </div>
   );

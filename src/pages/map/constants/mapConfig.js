@@ -60,6 +60,47 @@ export const FOCUS_PROVINCE = { PADDING: 48, MAX_ZOOM: 8, MAX_SPAN_DEGREES: 4, Z
 /** Màn hẹp (trùng breakpoint CSS của trang Bản đồ): bảng Cảnh báo / Địa điểm của tôi mở dạng bảng trượt từ dưới lên. */
 export const MOBILE_MEDIA_QUERY = '(max-width: 767px)';
 
-/** Khóa bảng nổi bên trái trang Bản đồ (dưới bảng chọn lớp) và trạng thái mở mặc định trên màn rộng (lưu theo trình duyệt). */
-export const MAP_DOCK_PANELS = { ADVISORIES: 'advisories', FAVORITES: 'favorites' };
-export const MAP_DOCK_DEFAULT_OPEN = { advisories: true, favorites: true };
+/**
+ * Cột trái trang Bản đồ (màn rộng): bảng chọn lớp (phần "Mở rộng" thu gọn mặc định) và bên dưới một bảng 2 thẻ "Cảnh báo"
+ * (gồm bão / ATNĐ đang hoạt động ở đầu danh sách) | "Địa điểm của tôi" (màn hẹp: bảng trượt từ dưới lên).
+ * Nhớ theo trình duyệt: thẻ đang chọn, bảng thẻ đang mở / thu gọn, phần "Mở rộng" của bảng chọn lớp.
+ */
+export const MAP_SIDE_TABS = { ADVISORIES: 'advisories', FAVORITES: 'favorites' };
+export const MAP_SIDE_PANEL_DEFAULT = { open: true, tab: MAP_SIDE_TABS.ADVISORIES, layersExpanded: false };
+/** Chiều cao tối thiểu (px) để bảng 2 thẻ hiện nội dung dưới bảng chọn lớp đang mở phần "Mở rộng"; ít hơn thì chỉ hiện hàng thẻ. */
+export const SIDE_PANEL_MIN_PX = 140;
+
+/** Danh sách giờ dự báo của thanh thời gian (GET /map/weather/times): backend cập nhật dự báo lưới 3 giờ/lần. */
+export const WEATHER_TIMES_REFRESH_MS = 10 * 60 * 1000;
+
+/**
+ * Thanh thời gian (số giờ, mốc ngày, nhãn đều lấy theo danh sách giờ backend trả - hiện 24 giờ, bước 1 giờ):
+ * PLAY_STEP_MS - thời gian dừng ở mỗi giờ khi phát (chỉ đếm sau khi số liệu giờ đó đã tải xong); THUMB_PX - đường kính nút
+ * kéo (đặt mốc ngày đúng tâm nút); DAY_LABEL_MIN_GAP - khoảng cách tối thiểu (phần chiều dài thanh, 0..1) giữa 2 nhãn ngày,
+ * gần hơn thì bỏ nhãn sau.
+ */
+export const TIMELINE = { PLAY_STEP_MS: 1400, THUMB_PX: 16, DAY_LABEL_MIN_GAP: 0.08 };
+
+/**
+ * Bộ nhớ đệm giá trị lớp / lưới theo (lớp, giờ dự báo) để phát lại thanh thời gian không phải tải lại: giữ tối đa
+ * MAX_ENTRIES mục, mỗi mục TTL_MS (dự báo lưới chỉ đổi 3 giờ/lần).
+ */
+export const FORECAST_CACHE = { TTL_MS: 10 * 60 * 1000, MAX_ENTRIES: 240 };
+
+/** Bão / ATNĐ (GDACS): số ngày lấy sự kiện đã kết thúc gần đây và chu kỳ tải lại (backend cập nhật 30 phút/lần). */
+export const STORM_DAYS = 7;
+export const STORM_REFRESH_MS = 15 * 60 * 1000;
+
+/** Biển (Open-Meteo Marine): backend cập nhật 3 giờ/lần; popup tải chuỗi MARINE_SERIES_HOURS giờ. */
+export const MARINE_REFRESH_MS = 30 * 60 * 1000;
+export const MARINE_SERIES_HOURS = 72;
+
+/** Lũ sông (GloFAS): backend cập nhật hằng ngày; popup tải chuỗi FLOOD_SERIES_DAYS ngày. */
+export const FLOOD_REFRESH_MS = 60 * 60 * 1000;
+export const FLOOD_SERIES_DAYS = 30;
+
+/** Chuỗi chi tiết của popup điểm biển / trạm lũ giữ trong bộ nhớ bao lâu; lỗi thì thử lại sau RETRY_MS (mở lại popup). */
+export const DETAIL_CACHE = { TTL_MS: 15 * 60 * 1000, RETRY_MS: 60 * 1000 };
+
+/** Bay tới vị trí hiện tại của bão khi bấm trong danh sách bão. */
+export const FOCUS_STORM = { ZOOM: 5.5, DURATION_S: 0.9 };

@@ -1,0 +1,141 @@
+/* MapLayerExtras.css – phần "Mở rộng" của bảng Lớp dữ liệu (MapLayerExtras): lớp nâng cao, công tắc lớp phủ / hiển thị.
+ * Dùng chung cho bảng ở cột trái (màn rộng, MapLayerPanel) và bảng trượt (màn hẹp, MapLayerSheet). */
+
+.map-layer-extras {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-layer-extras__group + .map-layer-extras__group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.map-layer-extras__title {
+  padding: 2px 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.map-layer-extras__switches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Dòng công tắc lớp phủ / hiển thị */
+.map-overlay-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-overlay-switch:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.map-overlay-switch:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.map-overlay-switch.is-on {
+  color: var(--text);
+}
+
+.map-overlay-switch__icon {
+  flex: none;
+  width: 16px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.map-overlay-switch.is-on .map-overlay-switch__icon {
+  color: var(--brand-strong);
+}
+
+.map-overlay-switch__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-overlay-switch__badge {
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--advisory-warning);
+  color: var(--advisory-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.map-overlay-switch__track {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background 0.15s;
+}
+
+.map-overlay-switch__track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s;
+}
+
+.map-overlay-switch.is-on .map-overlay-switch__track {
+  background: var(--brand);
+}
+
+.map-overlay-switch.is-on .map-overlay-switch__track::after {
+  transform: translateX(12px);
+}
+
+/* Tô mượt đang bật nhưng tạm ẩn (đang xem mức xã): công tắc giữ trạng thái bật, hiển thị nhạt. */
+.map-overlay-switch.is-on.is-idle .map-overlay-switch__icon {
+  color: var(--text-3);
+}
+
+.map-overlay-switch.is-on.is-idle .map-overlay-switch__track {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-overlay-switch__track,
+  .map-overlay-switch__track::after {
+    transition: none;
+  }
+}

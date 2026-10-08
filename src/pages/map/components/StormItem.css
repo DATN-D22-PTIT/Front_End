@@ -1,0 +1,48 @@
+/* StormItem.css – một cơn bão / ATNĐ đang hoạt động trong thẻ "Cảnh báo" (StormItem); khung dòng dùng .dock-row của
+ * MapPage.css, màu cấp qua --tone (map-storm-c--<cấp>). */
+
+.map-storm-item {
+  align-items: flex-start;
+}
+
+.map-storm-item__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--tone);
+}
+
+.map-storm-item__icon i {
+  font-size: 13px;
+}
+
+.map-storm-item__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.map-storm-item__name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.map-storm-item__meta {
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.map-storm-item__impact {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.map-storm-item__impact i {
+  font-size: 10px;
+}

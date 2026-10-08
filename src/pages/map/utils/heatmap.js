@@ -183,7 +183,8 @@ export function heatmapSignature(grid, layer) {
   points.forEach((p, i) => {
     sum += (i + 1) * (Number(p.value) || 0) + p.lat * 7 + p.lon;
   });
-  return `${grid.layer}|${grid.observedAt}|${points.length}|${sum.toFixed(4)}|${JSON.stringify(layer.stops)}`;
+  // time: giờ dự báo đang hiển thị (thanh thời gian), các giờ khác nhau luôn vẽ lại.
+  return `${grid.layer}|${grid.observedAt}|${grid.time ?? ''}|${points.length}|${sum.toFixed(4)}|${JSON.stringify(layer.stops)}`;
 }
 
 /**
