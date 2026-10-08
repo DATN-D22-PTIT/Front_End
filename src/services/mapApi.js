@@ -54,19 +54,29 @@ export const mapApi = {
     return axiosClient.get(`/map/boundaries/${code}`).then(unwrap);
   },
 
-  /** Giá trị một lớp dữ liệu theo tỉnh hoặc theo xã của một tỉnh. */
-  getLayerWeather({ layer, level = 'province', province, signal }) {
+  /**
+   * Giá trị một lớp dữ liệu theo tỉnh hoặc theo xã của một tỉnh. time: giờ dự báo ISO trong 48 giờ tới (bỏ trống = hiện tại);
+   * response có thêm `time` = giờ đang hiển thị.
+   */
+  getLayerWeather({ layer, level = 'province', province, time, signal }) {
     const params = { layer, level };
     if (level === 'commune') params.province = province;
+    if (time) params.time = time;
     return axiosClient.get('/map/weather', { params, signal }).then(unwrap);
   },
 
   /**
    * Giá trị mới nhất của một lớp tại các điểm lưới thời tiết (bản đồ nhiệt UC1.5):
-   * { layer, unit, metricField, observedAt, stale, source, points: [{ lat, lon, value, windDirection? }] }.
+   * { layer, unit, metricField, observedAt, time, stale, source, points: [{ lat, lon, value, windDirection? }] }.
+   * time: giờ dự báo ISO trong 48 giờ tới (bỏ trống = hiện tại).
    */
-  getGridWeather({ layer, signal }) {
-    return axiosClient.get('/map/weather/grid', { params: { layer }, signal }).then(unwrap);
+  getGridWeather({ layer, time, signal }) {
+    return axiosClient.get('/map/weather/grid', { params: time ? { layer, time } : { layer }, signal }).then(unwrap);
+  },
+
+  /** Các giờ dự báo có sẵn cho lớp bản đồ (thanh thời gian 48 giờ): { issuedAt, current, times: [ISO...] }. */
+  getWeatherTimes({ signal } = {}) {
+    return axiosClient.get('/map/weather/times', { signal }).then(unwrap);
   },
 
   /** Toàn bộ chỉ số hiện tại của 34 tỉnh (dùng cho popup). */
@@ -93,5 +103,65 @@ export const mapApi = {
     return axiosClient
       .get(`/map/advisories/${encodeURIComponent(code)}`, { params: param ? { commute: param } : undefined, signal })
       .then(unwrap);
+  },
+
+  /**
+   * Chất lượng không khí của một tỉnh (Open-Meteo / CAMS, tại điểm tâm tỉnh), public:
+   * { regionCode, regionName, generatedAt, source,
+   *   current: { time, aqi, level, levelLabel, dominantPollutant, pm25, pm10, o3, no2, so2, co, dust },
+   *   hourly: [{ time, aqi, level, pm25, pm10, o3 }] } - nồng độ µg/m³, aqi theo thang US AQI.
+   */
+  getAirQuality(regionCode, { hours = 24, signal } = {}) {
+    return axiosClient
+      .get(`/map/air-quality/${encodeURIComponent(regionCode)}`, { params: { hours }, signal })
+      .then(unwrap);
+  },
+
+  /**
+   * Trạng thái biển hiện tại tại các điểm ngoài khơi (mỗi tỉnh ven biển một điểm COAST) và điểm biển (SEA, gồm Hoàng Sa,
+   * Trường Sa), Open-Meteo Marine:
+   * { generatedAt, source, points: [{ id, name, provinceCode, kind, lat, lon, time, waveHeight, waveDirection, wavePeriod,
+   *   windWaveHeight, swellWaveHeight, swellWaveDirection, swellWavePeriod, seaSurfaceTemperature, currentVelocity,
+   *   currentDirection, seaLevel, seaState, warning }] } - sóng m, chu kỳ s, °C, dòng chảy m/s, mực nước m.
+   */
+  getMarinePoints({ signal } = {}) {
+    return axiosClient.get('/map/marine', { signal }).then(unwrap);
+  },
+
+  /** Chuỗi theo giờ + theo ngày của một điểm biển: { point, hourly: [...], daily: [{ date, waveHeightMax, ... }] }. */
+  getMarinePoint(id, hours = 72, { signal } = {}) {
+    return axiosClient.get(`/map/marine/${encodeURIComponent(id)}`, { params: { hours }, signal }).then(unwrap);
+  },
+
+  /** Điểm biển (COAST) của một tỉnh ven biển, cùng dạng getMarinePoint; tỉnh không giáp biển -> null. */
+  getMarineNearest(province, { signal } = {}) {
+    return axiosClient.get('/map/marine/nearest', { params: { province }, signal }).then(unwrap);
+  },
+
+  /**
+   * Bão / áp thấp nhiệt đới (GDACS) đang hoạt động hoặc vừa kết thúc trong `days` ngày ở Biển Đông và Tây Bắc Thái Bình
+   * Dương: { generatedAt, source, storms: [{ id, name, alertLevel, active, category, maxWindKmh, affectsVietnam,
+   * nearestDistanceKm, startedAt, updatedAt, position, track: [{ time, lat, lon, windKmh, category, forecast }], cone }] }.
+   */
+  getStorms(days, { signal } = {}) {
+    return axiosClient.get('/map/storms', { params: days ? { days } : undefined, signal }).then(unwrap);
+  },
+
+  getStorm(id, { signal } = {}) {
+    return axiosClient.get(`/map/storms/${encodeURIComponent(id)}`, { signal }).then(unwrap);
+  },
+
+  /**
+   * Trạm lưu lượng sông (GloFAS qua Open-Meteo Flood), mức so với khí hậu 3 năm gần nhất:
+   * { generatedAt, source, stations: [{ id, name, river, provinceCode, lat, lon, today: { date, discharge }, level,
+   *   peak: { date, discharge, level }, thresholds: { p50, p90, p98 } }] } - lưu lượng m³/s.
+   */
+  getFloodStations({ signal } = {}) {
+    return axiosClient.get('/map/floods', { signal }).then(unwrap);
+  },
+
+  /** Chuỗi lưu lượng theo ngày của một trạm: { station, daily: [{ date, discharge, dischargeMax, dischargeMin, forecast }] }. */
+  getFloodStation(id, days = 30, { signal } = {}) {
+    return axiosClient.get(`/map/floods/${encodeURIComponent(id)}`, { params: { days }, signal }).then(unwrap);
   },
 };

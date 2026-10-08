@@ -37,6 +37,8 @@ export default function SidebarNav({ onNavigate, className = '' }) {
       <div className="sidebar__footer">
         {t('sidebar.footer.map')}
         <br />
+        {t('sidebar.footer.forecast')}
+        <br />
         {t('sidebar.footer.demo')}
         <br />
         {t('sidebar.footer.boundaries')}

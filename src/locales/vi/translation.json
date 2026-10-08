@@ -94,7 +94,8 @@
       "locked": "Cần đăng nhập hoặc quyền phù hợp",
       "footer": {
         "map": "Bản đồ: thời tiết thực từ Open-Meteo.",
-        "demo": "Dự báo, mô phỏng: dữ liệu minh họa.",
+        "forecast": "Dự báo: dữ liệu thật từ Open-Meteo, không khí: Open-Meteo / CAMS.",
+        "demo": "Mô phỏng: dữ liệu minh họa.",
         "boundaries": "Ranh giới: 34 tỉnh, 3.321 xã (2025)."
       }
     },
@@ -383,14 +384,33 @@
       "temp": "Nhiệt độ",
       "cloud": "Mây",
       "wind": "Gió",
-      "rain": "Lượng mưa"
+      "rain": "Mưa",
+      "feelsLike": "Cảm giác",
+      "gusts": "Gió giật",
+      "humidity": "Độ ẩm",
+      "dewPoint": "Điểm sương",
+      "pressure": "Khí áp",
+      "visibility": "Tầm nhìn",
+      "uv": "UV",
+      "thunder": "Dông sét"
     },
-    "layerPanel": {
+    "layerPicker": {
       "title": "Lớp dữ liệu",
-      "heatmap": "Bản đồ nhiệt",
+      "more": "Mở rộng",
+      "less": "Thu gọn",
+      "current": "Đang xem: {{layer}}",
+      "moreCurrent": "Mở rộng, đang xem {{layer}}",
+      "primary": "Lớp chính",
+      "advanced": "Nâng cao",
+      "overlays": "Lớp phủ",
+      "display": "Hiển thị",
+      "alerts": "Cảnh báo thời tiết",
+      "alertsHint": "Huy hiệu cảnh báo trên bản đồ và thẻ Cảnh báo ở bảng bên trái",
+      "radar": "Radar mưa",
+      "radarHint": "Radar mưa thời gian thực (RainViewer)",
+      "heatmap": "Tô mượt (bản đồ nhiệt)",
       "heatmapHint": "Bản đồ nhiệt (heatmap): tô màu liên tục nội suy từ lưới điểm thời tiết, hiện khi xem toàn quốc / vùng",
-      "heatmapIdle": "Bản đồ nhiệt (heatmap) tạm ẩn ở mức xã/phường, thu nhỏ bản đồ để xem",
-      "radar": "Radar mưa"
+      "heatmapIdle": "Bản đồ nhiệt (heatmap) tạm ẩn ở mức xã/phường, thu nhỏ bản đồ để xem"
     },
     "controls": {
       "zoomIn": "Phóng to",
@@ -434,7 +454,9 @@
       "zones": {
         "HOANG_SA": "Đặc khu Hoàng Sa, TP. Đà Nẵng",
         "TRUONG_SA": "Đặc khu Trường Sa, tỉnh Khánh Hòa"
-      }
+      },
+      "communeValueAt": "{{layer}} tại {{name}} lúc {{time}}:",
+      "provinceValueAt": "{{layer}} lúc {{time}}:"
     },
     "location": {
       "outsideVietnam": "Vị trí của bạn nằm ngoài lãnh thổ Việt Nam",
@@ -483,7 +505,22 @@
       "loading": "Đang tải cảnh báo...",
       "unavailable": "Chưa tải được cảnh báo",
       "empty": "Không có cảnh báo trong {{hours}} giờ tới",
+      "emptyToday": "Không có cảnh báo trong hôm nay",
+      "emptyDanger": "Không có cảnh báo nguy hiểm trong {{hours}} giờ tới",
+      "emptyDangerToday": "Không có cảnh báo nguy hiểm trong hôm nay",
+      "filter": {
+        "range": "Khoảng thời gian",
+        "today": "Hôm nay",
+        "next": "{{hours}} giờ",
+        "dangerOnly": "Chỉ nguy hiểm"
+      },
       "openProvince": "Xem {{name}} trên bản đồ",
+      "showMore": "Xem thêm cảnh báo của {{name}} ({{n}})",
+      "showLess": "Thu gọn cảnh báo của {{name}}",
+      "hide": "Ẩn",
+      "hideHint": "Ẩn cảnh báo thời tiết (bật lại trong Lớp dữ liệu › Mở rộng)",
+      "hidden": "Đã ẩn cảnh báo. Bật lại trong Lớp dữ liệu › Mở rộng.",
+      "undo": "Hoàn tác",
       "issued": "Dự báo lúc {{time}} · {{hours}} giờ tới · Open-Meteo",
       "issuedStale": "Không cập nhật được, dữ liệu dự báo lúc {{time}}",
       "horizon": "{{hours}} giờ tới · Open-Meteo",
@@ -505,7 +542,16 @@
         "STRONG_WIND": "Gió mạnh",
         "STRONG_WIND_DANGER": "Gió rất mạnh",
         "HUMID": "Nồm ẩm",
-        "FOG": "Sương mù"
+        "FOG": "Sương mù",
+        "THUNDERSTORM": "Dông sét",
+        "THUNDERSTORM_DANGER": "Dông sét mạnh",
+        "FROST": "Băng giá, sương muối",
+        "ROUGH_SEA": "Biển động",
+        "ROUGH_SEA_DANGER": "Biển động mạnh",
+        "STORM": "Bão, áp thấp nhiệt đới",
+        "STORM_DANGER": "Bão, ATNĐ ảnh hưởng trực tiếp",
+        "FLOOD": "Lũ sông",
+        "FLOOD_DANGER": "Lũ sông lớn"
       },
       "peak": {
         "maxTemp": "Cao nhất {{value}}",
@@ -513,7 +559,12 @@
         "rain24h": "{{value}} / 24 giờ",
         "wind": "Gió đến {{value}}",
         "humidity": "Độ ẩm {{value}}",
-        "visibility": "Tầm nhìn {{value}}"
+        "visibility": "Tầm nhìn {{value}}",
+        "cape": "CAPE {{value}}",
+        "minTemp": "Thấp nhất {{value}}",
+        "wave": "Sóng cao {{value}}",
+        "distance": "Cách {{value}}",
+        "discharge": "Lưu lượng {{value}}"
       },
       "range": {
         "from": "{{day}} {{time}} trở đi",
@@ -570,7 +621,177 @@
     "dock": {
       "expand": "Mở rộng",
       "collapse": "Thu gọn",
-      "openWithCount": "{{title}} ({{count}})"
+      "openWithCount": "{{title}} ({{count}})",
+      "tabs": "Cảnh báo và Địa điểm của tôi"
+    },
+    "layerHints": {
+      "pressure": "Áp suất quy về mực nước biển (MSL)",
+      "thunder": "CAPE: năng lượng đối lưu, từ 1.000 J/kg dễ có dông"
+    },
+    "overlays": {
+      "storms": {
+        "label": "Bão / ATNĐ",
+        "hint": "Bão và áp thấp nhiệt đới (GDACS): đường đi, dự báo, vùng ảnh hưởng"
+      },
+      "marine": {
+        "label": "Sóng biển",
+        "hint": "Độ cao và hướng sóng ngoài khơi các tỉnh ven biển và trên Biển Đông (Open-Meteo Marine)"
+      },
+      "floods": {
+        "label": "Lũ sông",
+        "hint": "Lưu lượng các sông chính so với 3 năm gần nhất (GloFAS)"
+      }
+    },
+    "timeline": {
+      "title": "Thời gian dự báo",
+      "now": "Hiện tại",
+      "nowAt": "Hiện tại, {{time}}",
+      "forecastAt": "Dự báo {{time}}, sau {{hours}} giờ",
+      "play": "Phát {{hours}} giờ tới",
+      "pause": "Dừng",
+      "ahead": "+{{hours}} giờ",
+      "backToNow": "Về hiện tại",
+      "slider": "Chọn giờ dự báo",
+      "loading": "Đang tải số liệu giờ dự báo",
+      "tooltipAt": "Dự báo {{time}}"
+    },
+    "legend": {
+      "storms": {
+        "title": "Bão / ATNĐ theo cấp",
+        "past": "Đã đi qua",
+        "forecast": "Dự báo",
+        "cone": "Vùng ảnh hưởng"
+      },
+      "marine": {
+        "title": "Độ cao sóng (m)",
+        "note": "Mũi tên: hướng sóng đi; viền: cảnh báo biển động"
+      },
+      "floods": {
+        "title": "Lũ sông (lưu lượng)",
+        "note": "Cao ≥ P90, rất cao ≥ P98 so với 3 năm gần nhất (không phải mức báo động chính thức); viền: đỉnh dự báo cao hơn"
+      }
+    },
+    "storm": {
+      "panelTitle": "Bão / ATNĐ",
+      "unnamed": "Chưa đặt tên",
+      "markerTitle": "{{name}} – {{category}}",
+      "forecastTag": "dự báo",
+      "subtitleActive": "Đang hoạt động",
+      "alert": "GDACS: {{level}}",
+      "alertLevels": {
+        "GREEN": "Xanh",
+        "ORANGE": "Cam",
+        "RED": "Đỏ"
+      },
+      "affectsVietnam": "Có thể ảnh hưởng tới Việt Nam",
+      "affectsVietnamDistance": "Có thể ảnh hưởng tới Việt Nam · gần nhất cách đất liền, Hoàng Sa, Trường Sa {{distance}}",
+      "affectsVietnamShort": "Có thể ảnh hưởng Việt Nam",
+      "position": "Vị trí tâm",
+      "windNow": "Gió mạnh nhất hiện tại",
+      "maxWind": "Gió mạnh nhất cả đợt",
+      "nearest": "Cách lãnh thổ Việt Nam gần nhất",
+      "started": "Hình thành",
+      "forecastTitle": "Dự báo đường đi",
+      "source": "Nguồn: {{source}} · cập nhật {{time}}",
+      "open": "Xem {{name}} trên bản đồ",
+      "windWithLevel": "{{speed}} (cấp {{level}})",
+      "coord": "{{lat}}° Bắc, {{lon}}° Đông",
+      "categories": {
+        "LOW": "Vùng áp thấp",
+        "TROPICAL_DEPRESSION": "Áp thấp nhiệt đới",
+        "STORM": "Bão",
+        "SEVERE_STORM": "Bão mạnh",
+        "VERY_SEVERE_STORM": "Bão rất mạnh",
+        "SUPER_TYPHOON": "Siêu bão"
+      },
+      "categoriesShort": {
+        "LOW": "Áp thấp",
+        "TROPICAL_DEPRESSION": "ATNĐ",
+        "STORM": "Bão",
+        "SEVERE_STORM": "Bão mạnh",
+        "VERY_SEVERE_STORM": "Bão rất mạnh",
+        "SUPER_TYPHOON": "Siêu bão"
+      },
+      "categoryLevels": {
+        "LOW": "dưới cấp 6",
+        "TROPICAL_DEPRESSION": "cấp 6–7",
+        "STORM": "cấp 8–9",
+        "SEVERE_STORM": "cấp 10–11",
+        "VERY_SEVERE_STORM": "cấp 12–13",
+        "SUPER_TYPHOON": "từ cấp 14"
+      }
+    },
+    "marine": {
+      "seaStates": {
+        "CALM": "Biển lặng",
+        "SMOOTH": "Sóng rất nhỏ",
+        "SLIGHT": "Sóng nhỏ",
+        "MODERATE": "Sóng vừa",
+        "ROUGH": "Biển động",
+        "VERY_ROUGH": "Biển động mạnh",
+        "HIGH": "Biển động rất mạnh",
+        "VERY_HIGH": "Biển động dữ dội",
+        "PHENOMENAL": "Biển động đặc biệt dữ dội"
+      },
+      "warnings": {
+        "WARNING": "Cảnh báo biển động",
+        "DANGER": "Biển động nguy hiểm"
+      },
+      "kinds": {
+        "COAST": "Vùng biển ven bờ",
+        "SEA": "Vùng biển xa bờ"
+      },
+      "markerTitle": "{{name}}: sóng {{wave}}",
+      "wave": "Sóng",
+      "waveHeight": "Độ cao sóng",
+      "swellHeight": "Sóng lừng",
+      "waveDirection": "Hướng sóng",
+      "waveFrom": "Sóng hướng",
+      "fromDirection": "hướng {{direction}}",
+      "towardsDirection": "chảy về {{direction}}",
+      "seaTemp": "Nhiệt độ nước",
+      "wavePeriod": "Chu kỳ sóng",
+      "windWave": "Sóng gió",
+      "swell": "Sóng lừng",
+      "current": "Dòng chảy",
+      "seaLevel": "Mực nước so với trung bình",
+      "seriesTitle": "{{hours}} giờ tới",
+      "seriesLoading": "Đang tải dự báo sóng...",
+      "seriesError": "Chưa tải được dự báo sóng, vui lòng thử lại sau.",
+      "seriesEmpty": "Chưa có dự báo sóng cho điểm này.",
+      "dailyTitle": "Sóng cao nhất theo ngày",
+      "dailyMax": "Sóng cao nhất {{value}}",
+      "source": "Số liệu lúc {{time}} · Open-Meteo Marine",
+      "loadError": "Chưa tải được dữ liệu sóng biển"
+    },
+    "flood": {
+      "levels": {
+        "NORMAL": "Bình thường",
+        "HIGH": "Cao (≥ P90)",
+        "VERY_HIGH": "Rất cao (≥ P98)"
+      },
+      "markerTitle": "{{name}}: {{discharge}}, {{level}}",
+      "river": "Sông {{name}}",
+      "peakShort": "Đỉnh dự báo: {{level}}",
+      "observed": "Lưu lượng",
+      "forecast": "Dự báo",
+      "thresholdP50": "Trung vị (P50)",
+      "thresholdP90": "Ngưỡng cao (P90)",
+      "thresholdP98": "Ngưỡng rất cao (P98)",
+      "today": "Hôm nay ({{date}})",
+      "peak": "Đỉnh dự báo {{date}}: {{discharge}}",
+      "seriesTitle": "Lưu lượng theo ngày",
+      "seriesLoading": "Đang tải chuỗi lưu lượng...",
+      "seriesError": "Chưa tải được chuỗi lưu lượng, vui lòng thử lại sau.",
+      "seriesEmpty": "Chưa có chuỗi lưu lượng cho trạm này.",
+      "note": "Mức so với lưu lượng ngày của 3 năm gần nhất (mô hình GloFAS), không phải mức báo động chính thức BĐ1–BĐ3.",
+      "source": "GloFAS (Copernicus) qua Open-Meteo · cập nhật {{time}}",
+      "loadError": "Chưa tải được dữ liệu lũ sông",
+      "levelsShort": {
+        "NORMAL": "Bình thường",
+        "HIGH": "Cao",
+        "VERY_HIGH": "Rất cao"
+      }
     }
   },
   "weather": {
@@ -640,7 +861,10 @@
       "feelsLike": "Cảm giác như",
       "pressure": "Áp suất",
       "visibility": "Tầm nhìn",
-      "uv": "UV"
+      "uv": "UV",
+      "dewPoint": "Điểm sương",
+      "windDirection": "Hướng gió",
+      "aqi": "Không khí (AQI)"
     },
     "uv": {
       "extreme": "Cực cao",
@@ -648,6 +872,50 @@
       "high": "Cao",
       "moderate": "Trung bình",
       "low": "Thấp"
+    },
+    "aqi": {
+      "levels": {
+        "GOOD": "Tốt",
+        "MODERATE": "Trung bình",
+        "UNHEALTHY_SENSITIVE": "Kém",
+        "UNHEALTHY": "Xấu",
+        "VERY_UNHEALTHY": "Rất xấu",
+        "HAZARDOUS": "Nguy hại"
+      }
+    },
+    "pollutants": {
+      "pm25": "Bụi mịn PM2.5",
+      "pm10": "Bụi PM10",
+      "o3": "Ô-zôn (O₃)",
+      "no2": "Nitơ đioxit (NO₂)",
+      "so2": "Lưu huỳnh đioxit (SO₂)",
+      "co": "Cacbon monoxit (CO)",
+      "dust": "Bụi khoáng"
+    },
+    "rainLevel": {
+      "none": "Không mưa",
+      "possible": "Có thể có mưa",
+      "light": "Mưa nhỏ",
+      "moderate": "Mưa vừa",
+      "heavy": "Mưa to",
+      "violent": "Mưa rất to"
+    },
+    "visibilityLevel": {
+      "fog": "Sương mù",
+      "poor": "Kém",
+      "moderate": "Trung bình",
+      "good": "Tốt"
+    },
+    "humidityLevel": {
+      "dry": "Khô",
+      "comfortable": "Dễ chịu",
+      "humid": "Ẩm",
+      "veryHumid": "Rất ẩm"
+    },
+    "pressureTrend": {
+      "falling": "Đang giảm {{value}} hPa/3h",
+      "steady": "Ổn định",
+      "rising": "Đang tăng {{value}} hPa/3h"
     }
   },
   "forecast": {
@@ -678,12 +946,79 @@
       "recent": "Gần đây"
     },
     "hero": {
-      "meta": "Cảm giác như {{feelsLike}} · Cập nhật {{time}}"
+      "meta": "Cảm giác như {{feelsLike}} · Cập nhật {{time}}",
+      "aqi": "AQI {{value}}",
+      "aqiHint": "Xem chi tiết chất lượng không khí",
+      "viewChart": "Xem biểu đồ {{metric}} theo giờ",
+      "pressureMsl": "Áp suất mực biển"
     },
     "hourly": {
       "title": "Dự báo thời tiết theo giờ",
       "next24h": "24 giờ tới",
-      "tempSeries": "Nhiệt độ (°{{unit}})"
+      "tempSeries": "Nhiệt độ (°{{unit}})",
+      "metricsLabel": "Chỉ số hiển thị trên biểu đồ",
+      "metrics": {
+        "temp": "Nhiệt độ & mưa",
+        "wind": "Gió",
+        "cloud": "Mây",
+        "humidity": "Độ ẩm",
+        "pressure": "Áp suất",
+        "visibility": "Tầm nhìn",
+        "uv": "UV",
+        "aqi": "Không khí",
+        "rain": "Lượng mưa",
+        "dewPoint": "Điểm sương",
+        "thunder": "Dông sét",
+        "solar": "Bức xạ",
+        "agri": "Nông nghiệp"
+      },
+      "series": {
+        "wind": "Tốc độ gió ({{unit}})",
+        "windDirection": "Hướng gió thổi tới",
+        "cloud": "Mây che phủ (%)",
+        "humidity": "Độ ẩm (%)",
+        "pressure": "Áp suất (hPa)",
+        "visibility": "Tầm nhìn (km)",
+        "uv": "Chỉ số UV",
+        "aqi": "Chỉ số AQI",
+        "gusts": "Gió giật ({{unit}})",
+        "precipitation": "Lượng mưa (mm)",
+        "precipitationTotal": "Tổng lượng mưa",
+        "rainLarge": "Mưa dầm (mm)",
+        "showers": "Mưa rào (mm)",
+        "rainChance": "Khả năng mưa (%)",
+        "temperature": "Nhiệt độ ({{unit}})",
+        "feelsLike": "Cảm giác như ({{unit}})",
+        "dewPoint": "Điểm sương ({{unit}})",
+        "cloudLow": "Mây tầng thấp (%)",
+        "cloudMid": "Mây tầng giữa (%)",
+        "cloudHigh": "Mây tầng cao (%)",
+        "pressureMsl": "Áp suất mực biển (hPa)",
+        "cape": "Năng lượng đối lưu CAPE (J/kg), tô màu theo nguy cơ dông",
+        "liftedIndex": "Chỉ số nâng LI (càng âm khí quyển càng bất ổn định)",
+        "radiationTitle": "Bức xạ mặt trời (W/m²)",
+        "shortwave": "Tổng xạ",
+        "direct": "Trực xạ",
+        "diffuse": "Tán xạ",
+        "sunshine": "Thời gian nắng (phút trong mỗi giờ)",
+        "et0": "Bốc thoát hơi tiềm năng ET0 (mm mỗi giờ)",
+        "vpd": "Độ thiếu hụt áp suất hơi nước VPD (kPa)",
+        "soilMoistureTitle": "Độ ẩm đất (% thể tích)",
+        "soilMoisture": "Lớp 0–1 cm",
+        "soilMoistureDeep": "Lớp 1–3 cm",
+        "soilTempTitle": "Nhiệt độ đất bề mặt và không khí",
+        "soilTemp": "Nhiệt độ đất ({{unit}})",
+        "capeShort": "CAPE",
+        "liftedIndexShort": "Chỉ số nâng LI",
+        "sunshineShort": "Thời gian nắng",
+        "et0Short": "ET0",
+        "vpdShort": "VPD"
+      },
+      "windFrom": "Gió {{direction}} · {{degrees}}°",
+      "noMetricData": "Chưa có số liệu {{metric}} cho các giờ này.",
+      "aqiUnavailable": "Chưa tải được dữ liệu chất lượng không khí. Các chỉ số khác vẫn xem được bình thường.",
+      "detailTitle": "Chi tiết giờ {{time}}",
+      "hint": "Chọn một thẻ giờ, hoặc rê chuột / chạm vào biểu đồ để xem chi tiết từng giờ."
     },
     "daily": {
       "title": "Dự báo {{count}} ngày tới",
@@ -691,7 +1026,36 @@
       "columns": {
         "day": "Ngày",
         "weather": "Thời tiết",
-        "confidence": "Độ tin cậy"
+        "confidence": "Độ tin cậy",
+        "uv": "UV cao nhất",
+        "sunMoon": "Mặt trời / Trăng"
+      },
+      "dominantWind": "Hướng gió chủ đạo: {{direction}}",
+      "gusts": "Giật {{value}}",
+      "toggleDetail": "Xem / ẩn chi tiết ngày",
+      "hint": "Bấm vào một ngày để xem đầy đủ các chỉ số.",
+      "empty": "Chưa có dữ liệu dự báo theo ngày cho khu vực này.",
+      "items": {
+        "tempRange": "Thấp nhất – cao nhất",
+        "tempMean": "Nhiệt độ trung bình",
+        "feelsRange": "Cảm giác như",
+        "dewPointMean": "Điểm sương trung bình",
+        "humidityAvg": "Độ ẩm trung bình",
+        "precipitationSum": "Tổng lượng mưa",
+        "precipitationHours": "Số giờ có mưa",
+        "windAvg": "Gió trung bình",
+        "windMax": "Gió mạnh nhất",
+        "gustsMax": "Gió giật mạnh nhất",
+        "cloudMean": "Mây che phủ trung bình",
+        "visibilityMin": "Tầm nhìn thấp nhất",
+        "pressureMean": "Áp suất mực biển trung bình",
+        "pressureMin": "Áp suất mực biển thấp nhất",
+        "sunriseSunset": "Mọc – lặn",
+        "shortwaveSum": "Tổng xạ cả ngày",
+        "uvMax": "UV cao nhất",
+        "uvClearSkyMax": "UV cao nhất khi trời quang",
+        "capeMax": "CAPE cao nhất",
+        "et0Sum": "ET0 cả ngày"
       }
     },
     "confidence": {
@@ -741,6 +1105,249 @@
         "heat": "Có nắng nóng, hạn chế ra ngoài trời từ 11h đến 15h.",
         "rainLikely": "Khả năng mưa cao, nên mang theo áo mưa.",
         "similar": "Thời tiết hôm nay nhìn chung tương đương hôm qua."
+      }
+    },
+    "airQuality": {
+      "title": "Chất lượng không khí",
+      "region": "Tại điểm đại diện của {{name}}",
+      "updated": "Cập nhật {{time}}",
+      "stale": "Dữ liệu cũ",
+      "staleHint": "Nguồn Open-Meteo tạm thời không phản hồi, đang hiển thị bản lưu gần nhất.",
+      "scale": "US AQI",
+      "gaugeLabel": "Chỉ số AQI {{value}}, mức {{level}}",
+      "dominant": "Chất ô nhiễm chính: {{name}}",
+      "pollutantsTitle": "Nồng độ các chất ô nhiễm ({{unit}})",
+      "source": "Nguồn: Open-Meteo / CAMS (Copernicus Atmosphere Monitoring Service)",
+      "loading": "Đang tải dữ liệu chất lượng không khí...",
+      "unavailable": "Chưa tải được dữ liệu chất lượng không khí cho khu vực này. Các thông tin dự báo khác không bị ảnh hưởng.",
+      "unavailableShort": "Chưa có dữ liệu",
+      "noData": "Chưa có số liệu chất lượng không khí hiện tại cho khu vực này.",
+      "noRegion": "Chưa xác định được tỉnh/thành của vị trí này để lấy dữ liệu chất lượng không khí.",
+      "advice": {
+        "GOOD": "Không khí trong lành, thoải mái cho mọi hoạt động ngoài trời.",
+        "MODERATE": "Chất lượng chấp nhận được. Người rất nhạy cảm với ô nhiễm nên hạn chế vận động mạnh ngoài trời trong thời gian dài.",
+        "UNHEALTHY_SENSITIVE": "Trẻ em, người cao tuổi và người có bệnh hô hấp, tim mạch nên giảm thời gian và cường độ vận động ngoài trời.",
+        "UNHEALTHY": "Mọi người nên hạn chế ra ngoài; nhóm nhạy cảm tránh vận động ngoài trời và đeo khẩu trang lọc bụi mịn khi ra đường.",
+        "VERY_UNHEALTHY": "Ảnh hưởng sức khỏe nghiêm trọng: hạn chế tối đa ra ngoài, đóng cửa sổ, dùng máy lọc không khí nếu có.",
+        "HAZARDOUS": "Cảnh báo khẩn cấp về sức khỏe: mọi người nên ở trong nhà và tránh mọi hoạt động ngoài trời."
+      }
+    },
+    "units": {
+      "minutes": "{{value}} phút",
+      "seconds": "{{value}} giây",
+      "hours": "{{value}} giờ",
+      "hoursMinutes": "{{h}} giờ {{m}} phút",
+      "minutesSeconds": "{{m}} phút {{s}} giây"
+    },
+    "thunder": {
+      "risk": "Nguy cơ dông",
+      "riskValue": "Nguy cơ dông: {{level}}",
+      "badge": "Dông: {{level}}",
+      "levels": {
+        "NONE": "Không",
+        "LOW": "Thấp",
+        "MODERATE": "Trung bình",
+        "HIGH": "Cao",
+        "VERY_HIGH": "Rất cao"
+      }
+    },
+    "detail": {
+      "groups": {
+        "thermal": "Nhiệt & ẩm",
+        "rain": "Mưa",
+        "wind": "Gió",
+        "cloud": "Mây & tầm nhìn",
+        "atmosphere": "Áp suất & khí quyển",
+        "thunder": "Dông sét",
+        "solar": "Bức xạ & UV",
+        "agri": "Nông nghiệp",
+        "air": "Không khí",
+        "cloudPressure": "Mây & khí áp",
+        "sunUv": "Mặt trời & UV",
+        "agriMoon": "Nông nghiệp & mặt trăng"
+      },
+      "items": {
+        "wetBulb": "Nhiệt độ bầu ướt",
+        "rain": "Mưa dầm",
+        "showers": "Mưa rào",
+        "snowfall": "Tuyết rơi",
+        "wind100m": "Gió ở độ cao 100 m",
+        "cloudLow": "Mây tầng thấp",
+        "cloudMid": "Mây tầng giữa",
+        "cloudHigh": "Mây tầng cao",
+        "cloudBase": "Độ cao chân mây",
+        "pressureMsl": "Áp suất mực biển",
+        "surfacePressure": "Áp suất mặt đất",
+        "precipitableWater": "Lượng nước có thể giáng",
+        "freezingLevel": "Độ cao mực 0 °C",
+        "boundaryLayer": "Độ cao lớp biên",
+        "cape": "CAPE",
+        "liftedIndex": "Chỉ số nâng (LI)",
+        "cin": "Năng lượng ức chế (CIN)",
+        "uvClearSky": "UV khi trời quang",
+        "sunshine": "Thời gian nắng",
+        "shortwave": "Tổng xạ",
+        "direct": "Trực xạ",
+        "diffuse": "Tán xạ",
+        "et0": "Bốc thoát hơi ET0",
+        "vpd": "VPD",
+        "soilTemp": "Nhiệt độ đất bề mặt",
+        "soilMoisture": "Độ ẩm đất 0–1 cm",
+        "soilMoistureDeep": "Độ ẩm đất 1–3 cm"
+      },
+      "hints": {
+        "wetBulb": "Nhiệt độ thấp nhất có thể đạt được nhờ bay hơi nước; từ khoảng 28 °C cơ thể khó tự làm mát bằng mồ hôi.",
+        "rain": "Mưa từ mây tầng: mưa diện rộng, thường kéo dài.",
+        "showers": "Mưa từ mây đối lưu: mưa rào, thường ngắn và nặng hạt.",
+        "wind100m": "Gió trên cao, tham khảo cho điện gió và công trình cao tầng.",
+        "cloudBase": "Ước tính bằng 125 m × (nhiệt độ − điểm sương).",
+        "pressureMsl": "Áp suất quy về mực nước biển, so sánh được giữa vùng núi và đồng bằng.",
+        "precipitableWater": "Tổng lượng hơi nước trong cột khí quyển nếu ngưng tụ hết thành nước.",
+        "boundaryLayer": "Lớp không khí sát mặt đất được xáo trộn; lớp biên thấp làm khói bụi dễ tích tụ.",
+        "cape": "Năng lượng đối lưu khả dụng: càng lớn, dông càng dễ phát triển mạnh.",
+        "liftedIndex": "Âm: khí quyển bất ổn định, dễ có dông; dưới −6: rất bất ổn định.",
+        "cin": "Năng lượng cản trở đối lưu; càng lớn dông càng khó hình thành.",
+        "et0": "Lượng nước bốc hơi từ đất và thoát hơi từ thảm cỏ tham chiếu (FAO-56), tức lượng nước cây trồng cần được bù.",
+        "vpd": "Chênh lệch giữa áp suất hơi nước bão hòa và thực tế, cho biết không khí \"hút ẩm\" từ lá cây mạnh hay yếu."
+      }
+    },
+    "sunMoon": {
+      "title": "Mặt trời & Mặt trăng",
+      "sunrise": "Mặt trời mọc",
+      "sunset": "Mặt trời lặn",
+      "daylight": "Độ dài ngày",
+      "daylightLonger": "Dài hơn hôm qua {{value}}",
+      "daylightShorter": "Ngắn hơn hôm qua {{value}}",
+      "daylightSame": "Gần như bằng hôm qua",
+      "goldenHour": "Giờ vàng",
+      "goldenHourHint": "Mặt trời ở thấp (từ −4° đến 6°): ánh sáng vàng ấm, bóng đổ dài. Dòng trên: buổi sáng, dòng dưới: buổi chiều.",
+      "sunshine": "Giờ nắng dự kiến",
+      "beforeSunrise": "Mặt trời mọc lúc {{time}}",
+      "afterSunset": "Đã lặn · mọc lại lúc {{time}}",
+      "afterSunsetShort": "Mặt trời đã lặn",
+      "sunAltitude": "Đang ở độ cao {{value}}°",
+      "arcLabel": "Đường đi của mặt trời hôm nay: mọc lúc {{sunrise}}, lặn lúc {{sunset}}",
+      "noSunData": "Chưa xác định được giờ mặt trời mọc, lặn cho vị trí này.",
+      "moon": "Mặt trăng",
+      "moonAt": "Lúc {{time}} hôm nay",
+      "estimated": "Ước tính theo chu kỳ trăng trung bình",
+      "illumination": "Phần đĩa trăng được chiếu sáng",
+      "illuminationValue": "Sáng {{value}}%",
+      "nextFull": "Trăng tròn kế tiếp",
+      "nextNew": "Trăng non kế tiếp",
+      "inDays": "còn {{count}} ngày",
+      "moonPhases": {
+        "NEW": "Trăng non",
+        "WAXING_CRESCENT": "Lưỡi liềm đầu tháng",
+        "FIRST_QUARTER": "Bán nguyệt đầu tháng",
+        "WAXING_GIBBOUS": "Trăng khuyết đầu tháng",
+        "FULL": "Trăng tròn",
+        "WANING_GIBBOUS": "Trăng khuyết cuối tháng",
+        "LAST_QUARTER": "Bán nguyệt cuối tháng",
+        "WANING_CRESCENT": "Lưỡi liềm cuối tháng"
+      }
+    },
+    "marine": {
+      "title": "Biển & sóng",
+      "point": "Điểm đo: {{name}}",
+      "at": "Số liệu lúc {{time}}",
+      "loading": "Đang tải dữ liệu biển...",
+      "unavailable": "Chưa tải được dữ liệu biển cho tỉnh này. Các thông tin dự báo khác không bị ảnh hưởng.",
+      "waveHeight": "Độ cao sóng",
+      "waveDirection": "Hướng sóng",
+      "wavePeriod": "Chu kỳ sóng",
+      "swell": "Sóng lừng",
+      "windWave": "Sóng gió",
+      "seaTemp": "Nhiệt độ nước biển",
+      "current": "Dòng chảy mặt",
+      "currentTowards": "Chảy về hướng {{direction}}",
+      "seaLevel": "Mực nước biển",
+      "seaLevelHint": "Độ cao mực nước so với mực biển trung bình (gồm cả thủy triều).",
+      "stale": "Số liệu cũ",
+      "chartTitle": "Sóng {{hours}} giờ tới (m)",
+      "noSeries": "Chưa có chuỗi số liệu sóng.",
+      "dailyTitle": "Sóng cao nhất các ngày tới",
+      "source": "Nguồn: Open-Meteo Marine (mô hình sóng và hải lưu)",
+      "series": {
+        "wave": "Sóng (độ cao có nghĩa)",
+        "swell": "Sóng lừng",
+        "windWave": "Sóng gió",
+        "seaLevel": "Mực nước biển (m)"
+      },
+      "seaState": {
+        "CALM": "Biển lặng",
+        "SMOOTH": "Sóng lăn tăn",
+        "SLIGHT": "Sóng nhẹ",
+        "MODERATE": "Sóng vừa",
+        "ROUGH": "Biển động",
+        "VERY_ROUGH": "Biển động mạnh",
+        "HIGH": "Biển động rất mạnh",
+        "VERY_HIGH": "Biển động dữ dội",
+        "PHENOMENAL": "Sóng cực kỳ nguy hiểm"
+      },
+      "warning": {
+        "WARNING": "Biển động",
+        "DANGER": "Nguy hiểm"
+      },
+      "alert": {
+        "WARNING": "Biển động trong 48 giờ tới: sóng cao nhất khoảng {{height}} (lúc {{time}}). Tàu thuyền, lồng bè cần chú ý.",
+        "DANGER": "Sóng nguy hiểm trong 48 giờ tới: cao nhất khoảng {{height}} (lúc {{time}}). Tàu thuyền không nên ra khơi, cần neo đậu tránh trú an toàn."
+      }
+    },
+    "agri": {
+      "title": "Nông nghiệp",
+      "subtitle": "Hôm nay",
+      "noData": "Chưa có số liệu nông nghiệp (bốc thoát hơi, độ ẩm đất) cho khu vực này.",
+      "et0": "Bốc thoát hơi ET0",
+      "et0Sub": "Lượng nước cây trồng cần bù trong ngày",
+      "balance": "Cân bằng nước",
+      "balanceSub": "Mưa {{rain}} − ET0",
+      "soilMoisture": "Độ ẩm đất 0–1 cm",
+      "soilMoistureSub": "Lớp 1–3 cm: {{value}}",
+      "soilTemp": "Nhiệt độ đất bề mặt",
+      "soilTempSub": "Hiện tại",
+      "vpd": "VPD hiện tại",
+      "vpdSub": "Cao nhất 24 giờ tới: {{value}}",
+      "note": "Số liệu mô hình tại điểm đại diện, chỉ để tham khảo; ET0 theo phương pháp FAO-56 Penman-Monteith.",
+      "vpdLevel": {
+        "LOW": "Quá ẩm",
+        "OPTIMAL": "Thuận lợi",
+        "HIGH": "Khô, cây dễ mất nước"
+      },
+      "soilLevel": {
+        "DRY": "Khô",
+        "ADEQUATE": "Đủ ẩm",
+        "WET": "Rất ẩm, dễ úng"
+      },
+      "advice": {
+        "rainCovers": "Mưa dự báo hôm nay ({{rain}}) đủ bù lượng nước bốc thoát hơi ({{et0}}): có thể giảm hoặc tạm ngừng tưới.",
+        "irrigate": "Đất mặt đang khô, lượng mưa không bù đủ bốc thoát hơi (thiếu {{deficit}}): nên tưới, ưu tiên sáng sớm hoặc chiều mát.",
+        "highDemand": "Nhu cầu nước của cây trồng cao (ET0 {{et0}}/ngày): theo dõi độ ẩm đất, tưới bổ sung khi cần.",
+        "waterlogging": "Đất mặt gần bão hòa nước: hạn chế tưới, khơi thông rãnh thoát nước để tránh úng rễ.",
+        "vpdHigh": "Không khí khô vào giờ nắng (VPD tới {{value}}): cây mất nước nhanh, tránh phun thuốc và bón phân qua lá buổi trưa.",
+        "vpdLow": "Không khí ẩm cả ngày (VPD không quá {{value}}): nguy cơ nấm bệnh cao, giữ vườn ruộng thông thoáng và theo dõi sâu bệnh.",
+        "soilCold": "Đất lạnh ({{value}}): hạt nảy mầm và cây con phát triển chậm, cân nhắc lùi thời vụ gieo trồng.",
+        "soilHot": "Đất mặt nóng ({{value}}): che phủ gốc bằng rơm rạ để giữ ẩm và giảm nhiệt cho rễ.",
+        "favorable": "Điều kiện đất và không khí thuận lợi cho cây trồng sinh trưởng."
+      }
+    },
+    "storm": {
+      "unavailable": "Chưa tải được thông tin bão, áp thấp nhiệt đới.",
+      "title": "{{category}} {{name}} có thể ảnh hưởng tới Việt Nam",
+      "windLevel": "Sức gió mạnh nhất cấp {{level}} ({{wind}})",
+      "wind": "Sức gió mạnh nhất {{wind}}",
+      "distance": "Cách đất liền, Hoàng Sa hoặc Trường Sa gần nhất khoảng {{km}} km",
+      "position": "Vị trí {{lat}}°B, {{lon}}°Đ lúc {{time}}",
+      "updated": "Cập nhật {{time}}",
+      "viewMap": "Xem đường đi trên bản đồ",
+      "more": "Còn {{count}} cơn bão / áp thấp nhiệt đới khác, xem trên bản đồ.",
+      "category": {
+        "LOW": "Vùng áp thấp",
+        "TROPICAL_DEPRESSION": "Áp thấp nhiệt đới",
+        "STORM": "Bão",
+        "SEVERE_STORM": "Bão mạnh",
+        "VERY_SEVERE_STORM": "Bão rất mạnh",
+        "SUPER_TYPHOON": "Siêu bão"
       }
     }
   },

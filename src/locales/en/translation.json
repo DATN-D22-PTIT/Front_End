@@ -97,7 +97,8 @@
       "locked": "Sign in or the right permission is required",
       "footer": {
         "map": "Map: live weather from Open-Meteo.",
-        "demo": "Forecast, simulation: sample data.",
+        "forecast": "Forecast: live data from Open-Meteo, air quality: Open-Meteo / CAMS.",
+        "demo": "Simulation: sample data.",
         "boundaries": "Boundaries: 34 provinces, 3,321 communes (2025)."
       }
     },
@@ -390,14 +391,33 @@
       "temp": "Temperature",
       "cloud": "Clouds",
       "wind": "Wind",
-      "rain": "Precipitation"
+      "rain": "Rain",
+      "feelsLike": "Feels like",
+      "gusts": "Wind gusts",
+      "humidity": "Humidity",
+      "dewPoint": "Dew point",
+      "pressure": "Pressure",
+      "visibility": "Visibility",
+      "uv": "UV",
+      "thunder": "Thunder"
     },
-    "layerPanel": {
+    "layerPicker": {
       "title": "Data layers",
-      "heatmap": "Heatmap",
+      "more": "More",
+      "less": "Less",
+      "current": "Showing: {{layer}}",
+      "moreCurrent": "More layers, showing {{layer}}",
+      "primary": "Main layers",
+      "advanced": "Advanced",
+      "overlays": "Overlays",
+      "display": "Display",
+      "alerts": "Weather alerts",
+      "alertsHint": "Alert badges on the map and the Alerts tab in the side panel",
+      "radar": "Rain radar",
+      "radarHint": "Live rain radar (RainViewer)",
+      "heatmap": "Smooth shading (heatmap)",
       "heatmapHint": "Heatmap: continuous colors interpolated from the weather grid, shown at country / region zoom",
-      "heatmapIdle": "The heatmap is hidden at commune level, zoom out to see it",
-      "radar": "Rain radar"
+      "heatmapIdle": "The heatmap is hidden at commune level, zoom out to see it"
     },
     "controls": {
       "zoomIn": "Zoom in",
@@ -441,7 +461,9 @@
       "zones": {
         "HOANG_SA": "Hoàng Sa Special Zone, Đà Nẵng City",
         "TRUONG_SA": "Trường Sa Special Zone, Khánh Hòa Province"
-      }
+      },
+      "communeValueAt": "{{layer}} in {{name}} at {{time}}:",
+      "provinceValueAt": "{{layer}} at {{time}}:"
     },
     "location": {
       "outsideVietnam": "Your location is outside Vietnam's territory",
@@ -490,7 +512,22 @@
       "loading": "Loading alerts...",
       "unavailable": "Alerts are not available yet",
       "empty": "No alerts in the next {{hours}} hours",
+      "emptyToday": "No alerts today",
+      "emptyDanger": "No danger alerts in the next {{hours}} hours",
+      "emptyDangerToday": "No danger alerts today",
+      "filter": {
+        "range": "Time range",
+        "today": "Today",
+        "next": "{{hours}} h",
+        "dangerOnly": "Danger only"
+      },
       "openProvince": "Show {{name}} on the map",
+      "showMore": "Show more alerts for {{name}} ({{n}})",
+      "showLess": "Collapse alerts for {{name}}",
+      "hide": "Hide",
+      "hideHint": "Hide weather alerts (turn back on in Data layers › More)",
+      "hidden": "Alerts hidden. Turn them back on in Data layers › More.",
+      "undo": "Undo",
       "issued": "Forecast issued {{time}} · next {{hours}} h · Open-Meteo",
       "issuedStale": "Could not refresh, forecast issued {{time}}",
       "horizon": "Next {{hours}} h · Open-Meteo",
@@ -512,7 +549,16 @@
         "STRONG_WIND": "Strong wind",
         "STRONG_WIND_DANGER": "Very strong wind",
         "HUMID": "Damp, humid air",
-        "FOG": "Fog"
+        "FOG": "Fog",
+        "THUNDERSTORM": "Thunderstorms",
+        "THUNDERSTORM_DANGER": "Severe thunderstorms",
+        "FROST": "Frost",
+        "ROUGH_SEA": "Rough sea",
+        "ROUGH_SEA_DANGER": "Very rough sea",
+        "STORM": "Tropical storm",
+        "STORM_DANGER": "Tropical storm – direct impact",
+        "FLOOD": "River flood",
+        "FLOOD_DANGER": "Major river flood"
       },
       "peak": {
         "maxTemp": "Max {{value}}",
@@ -520,7 +566,12 @@
         "rain24h": "{{value}} in 24 h",
         "wind": "Wind up to {{value}}",
         "humidity": "Humidity {{value}}",
-        "visibility": "Visibility {{value}}"
+        "visibility": "Visibility {{value}}",
+        "cape": "CAPE {{value}}",
+        "minTemp": "Min {{value}}",
+        "wave": "Waves up to {{value}}",
+        "distance": "{{value}} away",
+        "discharge": "Discharge {{value}}"
       },
       "range": {
         "from": "{{day}} {{time}} onwards",
@@ -577,7 +628,177 @@
     "dock": {
       "expand": "Expand",
       "collapse": "Collapse",
-      "openWithCount": "{{title}} ({{count}})"
+      "openWithCount": "{{title}} ({{count}})",
+      "tabs": "Alerts and My places"
+    },
+    "layerHints": {
+      "pressure": "Pressure reduced to mean sea level (MSL)",
+      "thunder": "CAPE: convective energy; thunderstorms likely from 1,000 J/kg"
+    },
+    "overlays": {
+      "storms": {
+        "label": "Storms",
+        "hint": "Tropical storms and depressions (GDACS): track, forecast, cone of influence"
+      },
+      "marine": {
+        "label": "Sea waves",
+        "hint": "Wave height and direction off the coastal provinces and in the East Sea (Open-Meteo Marine)"
+      },
+      "floods": {
+        "label": "River floods",
+        "hint": "Discharge of the main rivers compared with the last 3 years (GloFAS)"
+      }
+    },
+    "timeline": {
+      "title": "Forecast time",
+      "now": "Now",
+      "nowAt": "Now, {{time}}",
+      "forecastAt": "Forecast for {{time}}, in {{hours}} h",
+      "play": "Play the next {{hours}} hours",
+      "pause": "Pause",
+      "ahead": "+{{hours}} h",
+      "backToNow": "Back to now",
+      "slider": "Choose a forecast hour",
+      "loading": "Loading the forecast hour",
+      "tooltipAt": "Forecast {{time}}"
+    },
+    "legend": {
+      "storms": {
+        "title": "Storms by category",
+        "past": "Past track",
+        "forecast": "Forecast",
+        "cone": "Cone of influence"
+      },
+      "marine": {
+        "title": "Wave height (m)",
+        "note": "Arrow: wave travel direction; ring: rough-sea warning"
+      },
+      "floods": {
+        "title": "River discharge",
+        "note": "High ≥ P90, very high ≥ P98 of the last 3 years (not official alert levels); ring: higher forecast peak"
+      }
+    },
+    "storm": {
+      "panelTitle": "Storms",
+      "unnamed": "Unnamed",
+      "markerTitle": "{{name}} – {{category}}",
+      "forecastTag": "forecast",
+      "subtitleActive": "Active",
+      "alert": "GDACS: {{level}}",
+      "alertLevels": {
+        "GREEN": "Green",
+        "ORANGE": "Orange",
+        "RED": "Red"
+      },
+      "affectsVietnam": "May affect Vietnam",
+      "affectsVietnamDistance": "May affect Vietnam · closest approach {{distance}} from the mainland, Hoàng Sa or Trường Sa",
+      "affectsVietnamShort": "May affect Vietnam",
+      "position": "Centre",
+      "windNow": "Current max wind",
+      "maxWind": "Peak wind",
+      "nearest": "Closest to Vietnam",
+      "started": "Formed",
+      "forecastTitle": "Forecast track",
+      "source": "Source: {{source}} · updated {{time}}",
+      "open": "Show {{name}} on the map",
+      "windWithLevel": "{{speed}} (force {{level}})",
+      "coord": "{{lat}}°N, {{lon}}°E",
+      "categories": {
+        "LOW": "Low-pressure area",
+        "TROPICAL_DEPRESSION": "Tropical depression",
+        "STORM": "Tropical storm",
+        "SEVERE_STORM": "Severe tropical storm",
+        "VERY_SEVERE_STORM": "Typhoon",
+        "SUPER_TYPHOON": "Super typhoon"
+      },
+      "categoriesShort": {
+        "LOW": "Low",
+        "TROPICAL_DEPRESSION": "TD",
+        "STORM": "TS",
+        "SEVERE_STORM": "STS",
+        "VERY_SEVERE_STORM": "Typhoon",
+        "SUPER_TYPHOON": "Super typhoon"
+      },
+      "categoryLevels": {
+        "LOW": "below force 6",
+        "TROPICAL_DEPRESSION": "force 6–7",
+        "STORM": "force 8–9",
+        "SEVERE_STORM": "force 10–11",
+        "VERY_SEVERE_STORM": "force 12–13",
+        "SUPER_TYPHOON": "force 14+"
+      }
+    },
+    "marine": {
+      "seaStates": {
+        "CALM": "Calm",
+        "SMOOTH": "Smooth",
+        "SLIGHT": "Slight",
+        "MODERATE": "Moderate",
+        "ROUGH": "Rough",
+        "VERY_ROUGH": "Very rough",
+        "HIGH": "High",
+        "VERY_HIGH": "Very high",
+        "PHENOMENAL": "Phenomenal"
+      },
+      "warnings": {
+        "WARNING": "Rough sea warning",
+        "DANGER": "Dangerous sea"
+      },
+      "kinds": {
+        "COAST": "Coastal waters",
+        "SEA": "Offshore waters"
+      },
+      "markerTitle": "{{name}}: waves {{wave}}",
+      "wave": "Waves",
+      "waveHeight": "Wave height",
+      "swellHeight": "Swell",
+      "waveDirection": "Wave direction",
+      "waveFrom": "Waves from",
+      "fromDirection": "from {{direction}}",
+      "towardsDirection": "towards {{direction}}",
+      "seaTemp": "Water temperature",
+      "wavePeriod": "Wave period",
+      "windWave": "Wind waves",
+      "swell": "Swell",
+      "current": "Current",
+      "seaLevel": "Sea level vs mean",
+      "seriesTitle": "Next {{hours}} hours",
+      "seriesLoading": "Loading the wave forecast...",
+      "seriesError": "Couldn't load the wave forecast, please try again later.",
+      "seriesEmpty": "No wave forecast for this point yet.",
+      "dailyTitle": "Daily maximum waves",
+      "dailyMax": "Highest waves {{value}}",
+      "source": "Data as of {{time}} · Open-Meteo Marine",
+      "loadError": "Couldn't load sea wave data"
+    },
+    "flood": {
+      "levels": {
+        "NORMAL": "Normal",
+        "HIGH": "High (≥ P90)",
+        "VERY_HIGH": "Very high (≥ P98)"
+      },
+      "markerTitle": "{{name}}: {{discharge}}, {{level}}",
+      "river": "{{name}} River",
+      "peakShort": "Forecast peak: {{level}}",
+      "observed": "Discharge",
+      "forecast": "Forecast",
+      "thresholdP50": "Median (P50)",
+      "thresholdP90": "High threshold (P90)",
+      "thresholdP98": "Very high threshold (P98)",
+      "today": "Today ({{date}})",
+      "peak": "Forecast peak {{date}}: {{discharge}}",
+      "seriesTitle": "Daily discharge",
+      "seriesLoading": "Loading the discharge series...",
+      "seriesError": "Couldn't load the discharge series, please try again later.",
+      "seriesEmpty": "No discharge series for this station yet.",
+      "note": "Levels compare daily discharge with the last 3 years (GloFAS model); they are not official flood alert levels.",
+      "source": "GloFAS (Copernicus) via Open-Meteo · updated {{time}}",
+      "loadError": "Couldn't load river flood data",
+      "levelsShort": {
+        "NORMAL": "Normal",
+        "HIGH": "High",
+        "VERY_HIGH": "Very high"
+      }
     }
   },
   "weather": {
@@ -647,7 +868,10 @@
       "feelsLike": "Feels like",
       "pressure": "Pressure",
       "visibility": "Visibility",
-      "uv": "UV"
+      "uv": "UV",
+      "dewPoint": "Dew point",
+      "windDirection": "Wind direction",
+      "aqi": "Air quality (AQI)"
     },
     "uv": {
       "extreme": "Extreme",
@@ -655,6 +879,50 @@
       "high": "High",
       "moderate": "Moderate",
       "low": "Low"
+    },
+    "aqi": {
+      "levels": {
+        "GOOD": "Good",
+        "MODERATE": "Moderate",
+        "UNHEALTHY_SENSITIVE": "Unhealthy for sensitive groups",
+        "UNHEALTHY": "Unhealthy",
+        "VERY_UNHEALTHY": "Very unhealthy",
+        "HAZARDOUS": "Hazardous"
+      }
+    },
+    "pollutants": {
+      "pm25": "Fine particles PM2.5",
+      "pm10": "Particles PM10",
+      "o3": "Ozone (O₃)",
+      "no2": "Nitrogen dioxide (NO₂)",
+      "so2": "Sulphur dioxide (SO₂)",
+      "co": "Carbon monoxide (CO)",
+      "dust": "Mineral dust"
+    },
+    "rainLevel": {
+      "none": "No rain",
+      "possible": "Rain possible",
+      "light": "Light rain",
+      "moderate": "Moderate rain",
+      "heavy": "Heavy rain",
+      "violent": "Very heavy rain"
+    },
+    "visibilityLevel": {
+      "fog": "Fog",
+      "poor": "Poor",
+      "moderate": "Moderate",
+      "good": "Good"
+    },
+    "humidityLevel": {
+      "dry": "Dry",
+      "comfortable": "Comfortable",
+      "humid": "Humid",
+      "veryHumid": "Very humid"
+    },
+    "pressureTrend": {
+      "falling": "Falling {{value}} hPa/3h",
+      "steady": "Steady",
+      "rising": "Rising {{value}} hPa/3h"
     }
   },
   "forecast": {
@@ -685,12 +953,79 @@
       "recent": "Recent"
     },
     "hero": {
-      "meta": "Feels like {{feelsLike}} · Updated {{time}}"
+      "meta": "Feels like {{feelsLike}} · Updated {{time}}",
+      "aqi": "AQI {{value}}",
+      "aqiHint": "View air quality details",
+      "viewChart": "View the hourly {{metric}} chart",
+      "pressureMsl": "Sea-level pressure"
     },
     "hourly": {
       "title": "Hourly forecast",
       "next24h": "Next 24 hours",
-      "tempSeries": "Temperature (°{{unit}})"
+      "tempSeries": "Temperature (°{{unit}})",
+      "metricsLabel": "Metric shown on the chart",
+      "metrics": {
+        "temp": "Temperature & rain",
+        "wind": "Wind",
+        "cloud": "Clouds",
+        "humidity": "Humidity",
+        "pressure": "Pressure",
+        "visibility": "Visibility",
+        "uv": "UV",
+        "aqi": "Air quality",
+        "rain": "Rainfall",
+        "dewPoint": "Dew point",
+        "thunder": "Thunderstorms",
+        "solar": "Solar radiation",
+        "agri": "Agriculture"
+      },
+      "series": {
+        "wind": "Wind speed ({{unit}})",
+        "windDirection": "Wind blowing towards",
+        "cloud": "Cloud cover (%)",
+        "humidity": "Humidity (%)",
+        "pressure": "Pressure (hPa)",
+        "visibility": "Visibility (km)",
+        "uv": "UV index",
+        "aqi": "AQI",
+        "gusts": "Wind gusts ({{unit}})",
+        "precipitation": "Precipitation (mm)",
+        "precipitationTotal": "Total precipitation",
+        "rainLarge": "Steady rain (mm)",
+        "showers": "Showers (mm)",
+        "rainChance": "Chance of rain (%)",
+        "temperature": "Temperature ({{unit}})",
+        "feelsLike": "Feels like ({{unit}})",
+        "dewPoint": "Dew point ({{unit}})",
+        "cloudLow": "Low cloud (%)",
+        "cloudMid": "Mid-level cloud (%)",
+        "cloudHigh": "High cloud (%)",
+        "pressureMsl": "Sea-level pressure (hPa)",
+        "cape": "Convective energy CAPE (J/kg), colored by thunderstorm risk",
+        "liftedIndex": "Lifted index LI (the more negative, the more unstable)",
+        "radiationTitle": "Solar radiation (W/m²)",
+        "shortwave": "Global radiation",
+        "direct": "Direct radiation",
+        "diffuse": "Diffuse radiation",
+        "sunshine": "Sunshine (minutes per hour)",
+        "et0": "Reference evapotranspiration ET0 (mm per hour)",
+        "vpd": "Vapour pressure deficit VPD (kPa)",
+        "soilMoistureTitle": "Soil moisture (% by volume)",
+        "soilMoisture": "Layer 0–1 cm",
+        "soilMoistureDeep": "Layer 1–3 cm",
+        "soilTempTitle": "Surface soil and air temperature",
+        "soilTemp": "Soil temperature ({{unit}})",
+        "capeShort": "CAPE",
+        "liftedIndexShort": "Lifted index",
+        "sunshineShort": "Sunshine",
+        "et0Short": "ET0",
+        "vpdShort": "VPD"
+      },
+      "windFrom": "From {{direction}} · {{degrees}}°",
+      "noMetricData": "No {{metric}} data for these hours yet.",
+      "aqiUnavailable": "Couldn't load air quality data. Other metrics are still available.",
+      "detailTitle": "Details for {{time}}",
+      "hint": "Pick an hour card, or hover / tap the chart to see details for each hour."
     },
     "daily": {
       "title_one": "{{count}}-day forecast",
@@ -700,7 +1035,36 @@
       "columns": {
         "day": "Day",
         "weather": "Weather",
-        "confidence": "Confidence"
+        "confidence": "Confidence",
+        "uv": "Max UV",
+        "sunMoon": "Sun / Moon"
+      },
+      "dominantWind": "Prevailing wind: {{direction}}",
+      "gusts": "Gusts {{value}}",
+      "toggleDetail": "Show / hide day details",
+      "hint": "Click a day to see all its metrics.",
+      "empty": "No daily forecast for this area yet.",
+      "items": {
+        "tempRange": "Low – high",
+        "tempMean": "Mean temperature",
+        "feelsRange": "Feels like",
+        "dewPointMean": "Mean dew point",
+        "humidityAvg": "Mean humidity",
+        "precipitationSum": "Total precipitation",
+        "precipitationHours": "Hours with precipitation",
+        "windAvg": "Mean wind",
+        "windMax": "Strongest wind",
+        "gustsMax": "Strongest gusts",
+        "cloudMean": "Mean cloud cover",
+        "visibilityMin": "Lowest visibility",
+        "pressureMean": "Mean sea-level pressure",
+        "pressureMin": "Lowest sea-level pressure",
+        "sunriseSunset": "Sunrise – sunset",
+        "shortwaveSum": "Daily global radiation",
+        "uvMax": "Max UV",
+        "uvClearSkyMax": "Max UV under clear sky",
+        "capeMax": "Max CAPE",
+        "et0Sum": "Daily ET0"
       }
     },
     "confidence": {
@@ -750,6 +1114,251 @@
         "heat": "Hot weather - limit time outdoors between 11 AM and 3 PM.",
         "rainLikely": "High chance of rain - bring a raincoat.",
         "similar": "Today's weather is roughly the same as yesterday."
+      }
+    },
+    "airQuality": {
+      "title": "Air quality",
+      "region": "At the reference point of {{name}}",
+      "updated": "Updated {{time}}",
+      "stale": "Cached data",
+      "staleHint": "Open-Meteo is temporarily unavailable; showing the most recent saved copy.",
+      "scale": "US AQI",
+      "gaugeLabel": "AQI {{value}}, {{level}}",
+      "dominant": "Main pollutant: {{name}}",
+      "pollutantsTitle": "Pollutant concentrations ({{unit}})",
+      "source": "Source: Open-Meteo / CAMS (Copernicus Atmosphere Monitoring Service)",
+      "loading": "Loading air quality data...",
+      "unavailable": "Couldn't load air quality data for this area. The rest of the forecast is not affected.",
+      "unavailableShort": "No data yet",
+      "noData": "No current air quality data for this area yet.",
+      "noRegion": "Couldn't determine the province of this location to get air quality data.",
+      "advice": {
+        "GOOD": "Air quality is good - enjoy your outdoor activities.",
+        "MODERATE": "Acceptable air quality. Unusually sensitive people should limit prolonged heavy exertion outdoors.",
+        "UNHEALTHY_SENSITIVE": "Children, older adults and people with heart or lung disease should reduce prolonged or heavy outdoor exertion.",
+        "UNHEALTHY": "Everyone should limit time outdoors; sensitive groups should avoid outdoor exertion and wear a fine-particle mask outside.",
+        "VERY_UNHEALTHY": "Health alert: stay indoors as much as possible, keep windows closed and use an air purifier if available.",
+        "HAZARDOUS": "Health emergency: everyone should stay indoors and avoid all outdoor activity."
+      }
+    },
+    "units": {
+      "minutes": "{{value}} min",
+      "seconds": "{{value}} s",
+      "hours": "{{value}} h",
+      "hoursMinutes": "{{h}} h {{m}} min",
+      "minutesSeconds": "{{m}} min {{s}} s"
+    },
+    "thunder": {
+      "risk": "Thunderstorm risk",
+      "riskValue": "Thunderstorm risk: {{level}}",
+      "badge": "Storms: {{level}}",
+      "levels": {
+        "NONE": "None",
+        "LOW": "Low",
+        "MODERATE": "Moderate",
+        "HIGH": "High",
+        "VERY_HIGH": "Very high"
+      }
+    },
+    "detail": {
+      "groups": {
+        "thermal": "Temperature & humidity",
+        "rain": "Precipitation",
+        "wind": "Wind",
+        "cloud": "Clouds & visibility",
+        "atmosphere": "Pressure & atmosphere",
+        "thunder": "Thunderstorms",
+        "solar": "Radiation & UV",
+        "agri": "Agriculture",
+        "air": "Air quality",
+        "cloudPressure": "Clouds & pressure",
+        "sunUv": "Sun & UV",
+        "agriMoon": "Agriculture & moon"
+      },
+      "items": {
+        "wetBulb": "Wet-bulb temperature",
+        "rain": "Steady rain",
+        "showers": "Showers",
+        "snowfall": "Snowfall",
+        "wind100m": "Wind at 100 m",
+        "cloudLow": "Low cloud",
+        "cloudMid": "Mid-level cloud",
+        "cloudHigh": "High cloud",
+        "cloudBase": "Cloud base height",
+        "pressureMsl": "Sea-level pressure",
+        "surfacePressure": "Surface pressure",
+        "precipitableWater": "Precipitable water",
+        "freezingLevel": "Freezing level",
+        "boundaryLayer": "Boundary layer height",
+        "cape": "CAPE",
+        "liftedIndex": "Lifted index (LI)",
+        "cin": "Convective inhibition (CIN)",
+        "uvClearSky": "UV under clear sky",
+        "sunshine": "Sunshine",
+        "shortwave": "Global radiation",
+        "direct": "Direct radiation",
+        "diffuse": "Diffuse radiation",
+        "et0": "Evapotranspiration ET0",
+        "vpd": "VPD",
+        "soilTemp": "Surface soil temperature",
+        "soilMoisture": "Soil moisture 0–1 cm",
+        "soilMoistureDeep": "Soil moisture 1–3 cm"
+      },
+      "hints": {
+        "wetBulb": "The lowest temperature reachable by evaporating water; from about 28 °C the body struggles to cool itself by sweating.",
+        "rain": "Rain from layered clouds: widespread and often long-lasting.",
+        "showers": "Rain from convective clouds: showers, usually short and heavy.",
+        "wind100m": "Wind aloft, useful for wind power and tall structures.",
+        "cloudBase": "Estimated as 125 m × (temperature − dew point).",
+        "pressureMsl": "Pressure reduced to sea level, comparable between mountains and lowlands.",
+        "precipitableWater": "Total water vapour in the air column if it all condensed into water.",
+        "boundaryLayer": "The well-mixed air layer near the ground; a shallow boundary layer lets smoke and dust build up.",
+        "cape": "Convective available potential energy: the higher it is, the stronger storms can grow.",
+        "liftedIndex": "Negative: unstable air, storms likely; below −6: very unstable.",
+        "cin": "Energy that suppresses convection; the higher it is, the harder storms form.",
+        "et0": "Water evaporated from soil and transpired by a reference grass (FAO-56), i.e. the water crops need to have replaced.",
+        "vpd": "Difference between saturated and actual vapour pressure: how strongly the air \"pulls\" moisture from leaves."
+      }
+    },
+    "sunMoon": {
+      "title": "Sun & Moon",
+      "sunrise": "Sunrise",
+      "sunset": "Sunset",
+      "daylight": "Day length",
+      "daylightLonger": "{{value}} longer than yesterday",
+      "daylightShorter": "{{value}} shorter than yesterday",
+      "daylightSame": "About the same as yesterday",
+      "goldenHour": "Golden hour",
+      "goldenHourHint": "The sun is low (−4° to 6°): warm golden light and long shadows. Top line: morning, bottom line: evening.",
+      "sunshine": "Expected sunshine",
+      "beforeSunrise": "Sunrise at {{time}}",
+      "afterSunset": "Set · rises again at {{time}}",
+      "afterSunsetShort": "The sun has set",
+      "sunAltitude": "{{value}}° above the horizon",
+      "arcLabel": "Today's sun path: rises at {{sunrise}}, sets at {{sunset}}",
+      "noSunData": "Sunrise and sunset times are not available for this location.",
+      "moon": "Moon",
+      "moonAt": "At {{time}} today",
+      "estimated": "Estimated from the mean lunar cycle",
+      "illumination": "Illuminated fraction",
+      "illuminationValue": "{{value}}% lit",
+      "nextFull": "Next full moon",
+      "nextNew": "Next new moon",
+      "inDays_one": "in {{count}} day",
+      "inDays_other": "in {{count}} days",
+      "moonPhases": {
+        "NEW": "New moon",
+        "WAXING_CRESCENT": "Waxing crescent",
+        "FIRST_QUARTER": "First quarter",
+        "WAXING_GIBBOUS": "Waxing gibbous",
+        "FULL": "Full moon",
+        "WANING_GIBBOUS": "Waning gibbous",
+        "LAST_QUARTER": "Last quarter",
+        "WANING_CRESCENT": "Waning crescent"
+      }
+    },
+    "marine": {
+      "title": "Sea & waves",
+      "point": "Point: {{name}}",
+      "at": "Data at {{time}}",
+      "loading": "Loading sea data...",
+      "unavailable": "Couldn't load sea data for this province. Other forecast information is not affected.",
+      "waveHeight": "Wave height",
+      "waveDirection": "Wave direction",
+      "wavePeriod": "Wave period",
+      "swell": "Swell",
+      "windWave": "Wind waves",
+      "seaTemp": "Sea surface temperature",
+      "current": "Surface current",
+      "currentTowards": "Flowing towards the {{direction}}",
+      "seaLevel": "Sea level",
+      "seaLevelHint": "Water level relative to mean sea level (including tides).",
+      "stale": "Old data",
+      "chartTitle": "Waves, next {{hours}} hours (m)",
+      "noSeries": "No wave series available yet.",
+      "dailyTitle": "Highest waves in the coming days",
+      "source": "Source: Open-Meteo Marine (wave and ocean current models)",
+      "series": {
+        "wave": "Waves (significant height)",
+        "swell": "Swell",
+        "windWave": "Wind waves",
+        "seaLevel": "Sea level (m)"
+      },
+      "seaState": {
+        "CALM": "Calm",
+        "SMOOTH": "Smooth",
+        "SLIGHT": "Slight",
+        "MODERATE": "Moderate",
+        "ROUGH": "Rough",
+        "VERY_ROUGH": "Very rough",
+        "HIGH": "High",
+        "VERY_HIGH": "Very high",
+        "PHENOMENAL": "Phenomenal"
+      },
+      "warning": {
+        "WARNING": "Rough sea",
+        "DANGER": "Dangerous"
+      },
+      "alert": {
+        "WARNING": "Rough sea in the next 48 hours: highest waves around {{height}} (at {{time}}). Boats and fish cages should take care.",
+        "DANGER": "Dangerous waves in the next 48 hours: up to about {{height}} (at {{time}}). Boats should not go out to sea and should shelter safely."
+      }
+    },
+    "agri": {
+      "title": "Agriculture",
+      "subtitle": "Today",
+      "noData": "No agricultural data (evapotranspiration, soil moisture) for this area yet.",
+      "et0": "Evapotranspiration ET0",
+      "et0Sub": "Water crops need replaced today",
+      "balance": "Water balance",
+      "balanceSub": "Rain {{rain}} − ET0",
+      "soilMoisture": "Soil moisture 0–1 cm",
+      "soilMoistureSub": "1–3 cm layer: {{value}}",
+      "soilTemp": "Surface soil temperature",
+      "soilTempSub": "Now",
+      "vpd": "Current VPD",
+      "vpdSub": "Highest in next 24 h: {{value}}",
+      "note": "Model data at a representative point, for reference only; ET0 by the FAO-56 Penman-Monteith method.",
+      "vpdLevel": {
+        "LOW": "Too humid",
+        "OPTIMAL": "Favourable",
+        "HIGH": "Dry, plants lose water fast"
+      },
+      "soilLevel": {
+        "DRY": "Dry",
+        "ADEQUATE": "Adequate",
+        "WET": "Very wet, waterlogging risk"
+      },
+      "advice": {
+        "rainCovers": "Today's forecast rain ({{rain}}) covers evapotranspiration ({{et0}}): irrigation can be reduced or paused.",
+        "irrigate": "The topsoil is dry and rain won't cover evapotranspiration (short by {{deficit}}): irrigate, preferably early morning or late afternoon.",
+        "highDemand": "Crop water demand is high (ET0 {{et0}}/day): watch soil moisture and irrigate when needed.",
+        "waterlogging": "The topsoil is close to saturation: limit irrigation and clear drainage ditches to avoid root waterlogging.",
+        "vpdHigh": "Dry air in the sunny hours (VPD up to {{value}}): plants lose water fast; avoid spraying and foliar feeding around midday.",
+        "vpdLow": "Humid air all day (VPD no higher than {{value}}): high fungal disease risk; keep fields ventilated and watch for pests.",
+        "soilCold": "Cold soil ({{value}}): seeds germinate and seedlings grow slowly; consider delaying sowing.",
+        "soilHot": "Hot topsoil ({{value}}): mulch with straw to keep moisture in and cool the roots.",
+        "favorable": "Soil and air conditions are favourable for crop growth."
+      }
+    },
+    "storm": {
+      "unavailable": "Couldn't load tropical storm information.",
+      "title": "{{category}} {{name}} may affect Vietnam",
+      "windLevel": "Max sustained wind force {{level}} ({{wind}})",
+      "wind": "Max sustained wind {{wind}}",
+      "distance": "Closest approach to the mainland, Hoang Sa or Truong Sa about {{km}} km",
+      "position": "Position {{lat}}°N, {{lon}}°E at {{time}}",
+      "updated": "Updated {{time}}",
+      "viewMap": "View track on the map",
+      "more_one": "{{count}} more tropical system, see the map.",
+      "more_other": "{{count}} more tropical systems, see the map.",
+      "category": {
+        "LOW": "Low-pressure area",
+        "TROPICAL_DEPRESSION": "Tropical depression",
+        "STORM": "Tropical storm",
+        "SEVERE_STORM": "Severe tropical storm",
+        "VERY_SEVERE_STORM": "Typhoon",
+        "SUPER_TYPHOON": "Super typhoon"
       }
     }
   },

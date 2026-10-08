@@ -70,3 +70,25 @@ export function signed(value, digits = 0, unit = '') {
 
 /** Số kèm đơn vị (vd. formatMeasure(12.34, 1, ' mm') -> '12,3 mm'); null -> '-'. */
 export const formatMeasure = (value, digits = 0, unit = '') => (value == null ? '-' : `${formatNumber(value, digits)}${unit}`);
+
+/** Số rút gọn cho trục biểu đồ (vd. 12.500 -> '12,5 N' / '12.5K' theo ngôn ngữ); null -> '-'. */
+export const formatCompact = (value) =>
+  value == null
+    ? '-'
+    : Number(value).toLocaleString(currentIntl(), { notation: 'compact', maximumFractionDigits: 1 });
+
+/** Thứ (ngắn) + giờ theo ngôn ngữ hiện tại, vd. 'Th 5 15:00' / 'Thu 15:00'. */
+export const formatDayTime = (d) => (d ? `${formatWeekday(d)} ${formatTime(d)}` : '-');
+
+/**
+ * Thứ rút gọn + giờ cho nhãn trục biểu đồ nhiều ngày, vd. 'T5 04:00' / 'Thu 04:00': dùng dạng thứ hẹp khi không mơ hồ
+ * (tiếng Việt 'T5', 'CN'), dạng hẹp chỉ 1 chữ (tiếng Anh 'T' = Tue / Thu) thì dùng dạng ngắn.
+ */
+export function formatAxisDayTime(d) {
+  if (!d) return '-';
+  const narrow = fmt({ weekday: 'narrow' }).format(d);
+  return `${narrow.length > 1 ? narrow : formatWeekday(d)} ${formatTime(d)}`;
+}
+
+/** Ngày / tháng ngắn theo ngôn ngữ hiện tại, vd. '07/10' / '10/07'. */
+export const formatDayMonth = (d) => (d ? fmt({ day: '2-digit', month: '2-digit' }).format(d) : '-');

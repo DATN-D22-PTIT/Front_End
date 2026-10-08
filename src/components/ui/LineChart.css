@@ -4,6 +4,8 @@
 .line-chart {
   position: relative;
   width: 100%;
+  /* Kéo ngang trên biểu đồ để xem từng mốc, kéo dọc vẫn cuộn trang. */
+  touch-action: pan-y;
 }
 
 .line-chart svg {
@@ -63,9 +65,18 @@
   border-radius: 999px;
 }
 
+/* Nét đứt theo màu của đường: màu đặt qua `color` (style động); thiếu thì xám nhạt. */
 .line-chart__swatch--dashed {
-  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px) !important;
   color: var(--text-3);
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px);
+  border-radius: 0;
+}
+
+/* Ô màu của cột chồng (bars.stack) trong chú giải: ô vuông để phân biệt với đường. */
+.line-chart__swatch--block {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
 }
 
 /* Ô màu của cột (bars): nhạt hơn đường. */
@@ -75,4 +86,45 @@
 
 .line-chart__legend .line-chart__swatch--bars {
   opacity: 0.4;
+}
+
+.line-chart--selectable {
+  cursor: pointer;
+}
+
+/* Tooltip sát mép trái / phải không bị tràn khỏi khung. */
+.line-chart__tip--start {
+  transform: translateX(-12%);
+}
+
+.line-chart__tip--end {
+  transform: translateX(-88%);
+}
+
+/* Phần tô dưới đường (series.area). */
+.line-chart__area {
+  opacity: 0.14;
+}
+
+/* Cột chính trên trục Y (bars.axis). */
+.line-chart__bar {
+  opacity: 0.82;
+  transition: opacity 0.15s var(--ease);
+}
+
+.line-chart__bar--active {
+  opacity: 1;
+}
+
+/* Cột chồng: viền màu nền tạo khe giữa các phần chồng lên nhau. */
+.line-chart__bar--stacked {
+  stroke: var(--panel);
+  stroke-width: 1px;
+}
+
+/* Mũi tên hướng trong tooltip và chú giải (directions). */
+.line-chart__mini-arrow {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
 }

@@ -28,26 +28,52 @@ src/
 │   └── map/               VietnamMap, SovereigntyLabels; VietnamMap.css chỉ chứa phần dùng chung cho trang Bản đồ + Mô phỏng
 │                          (khung .vn-map, bảng nổi .map-float, nhãn chủ quyền, tooltip, chú thích nguồn)
 ├── pages/                 Mỗi trang một thư mục: <Tên>Page.jsx + components/ hooks/ utils/ constants/ + CSS riêng
-│   ├── map/               MapPage + MapPage.css (bảng lớp, tìm kiếm, chú giải, popup... của riêng trang Bản đồ)
+│   ├── map/               MapPage + MapPage.css (cột trái, trạng thái, tìm kiếm, chú giải, popup... của riêng trang Bản đồ)
 │   │   ├── components/    BasemapLayer, HeatmapLayer (bản đồ nhiệt UC1.5), ChoroplethLayer, RadarLayer, WindArrows,
-│   │   │                  LocationMarker, PlaceMarker, ViewTracker, MapAttributions, MapLayerPanel, MapLegend, MapControls,
-│   │   │                  MapSearch, MapStatus, ProvincePopup, PlacePopup, PopupHead, WeatherSummary, ObservedLine;
-│   │   │                  cảnh báo 48 giờ tới + Địa điểm của tôi: MapDockPanel (bảng thu gọn ở cột trái, màn rộng),
-│   │   │                  MapDockSheet (màn hẹp: bảng trượt từ dưới lên), AdvisoryList, FavoritesList, AdvisoryItem,
-│   │   │                  AdvisoryIcon, AdvisoryBadges (huy hiệu tại tâm tỉnh), AdvisoryForecast (mục "48 giờ tới" của
-│   │   │                  popup tỉnh), LoginHint
+│   │   │                  LocationMarker, PlaceMarker, ViewTracker, MapAttributions, MapLegend + OverlayLegend (chú giải
+│   │   │                  lớp đang xem + lớp phủ đang bật), MapControls, MapSearch, MapStatus, ProvincePopup, PlacePopup,
+│   │   │                  PopupHead, WeatherSummary, ObservedLine, DirectionArrow;
+│   │   │                  chọn lớp: MapLayerPanel (màn rộng: bảng "Lớp dữ liệu" đầu cột trái, 6 lớp chính 3 × 2 chọn một
+│   │   │                  lần bấm + dòng "Mở rộng" thu gọn mặc định, nhớ theo trình duyệt), MapLayerStrip (màn hẹp: dải chip
+│   │   │                  lớp chính dưới ô tìm kiếm + chip "⋯ Mở rộng"), MapLayerSheet (màn hẹp: bảng trượt Mở rộng),
+│   │   │                  MapLayerExtras (phần Mở rộng dùng chung: Nâng cao / Lớp phủ / Hiển thị), MapLayerButtons (nút lớp);
+│   │   │                  cảnh báo 48 giờ tới + Địa điểm của tôi: MapSidePanel (bảng 2 thẻ dưới Lớp dữ liệu, màn rộng),
+│   │   │                  MapDockSheet (màn hẹp: bảng trượt), MapSideTabs (hàng thẻ dùng chung), AdvisoryList (lọc
+│   │   │                  AdvisoryFilter "Hôm nay | 48 giờ" + "Chỉ nguy hiểm" + nút "Ẩn"; bão đang hoạt động ở đầu:
+│   │   │                  StormItem; một dòng mỗi tỉnh: AdvisoryRow, "+N" mở các cảnh báo còn lại), FavoritesList,
+│   │   │                  AdvisoryItem, AdvisoryIcon, AdvisoryBadges (một huy hiệu mỗi tỉnh, chỉ mức cảnh báo / nguy hiểm),
+│   │   │                  AdvisoryForecast (mục "48 giờ tới" của popup tỉnh), AlertsHiddenNote (thông báo đã ẩn cảnh báo +
+│   │   │                  "Hoàn tác"), LoginHint; công tắc "Cảnh báo thời tiết" (Mở rộng › Hiển thị, nhớ theo trình
+│   │   │                  duyệt) tắt cả huy hiệu lẫn thẻ Cảnh báo, không còn thẻ nào thì cột trái chỉ còn Lớp dữ liệu;
+│   │   │                  thanh thời gian (số giờ theo backend, hiện 24): MapTimeline; lớp phủ: StormLayer, StormTrack, StormPopup (bão / ATNĐ
+│   │   │                  đang hoạt động - GDACS), MarineLayer, MarinePopup (sóng biển), FloodLayer, FloodPopup (lưu lượng
+│   │   │                  sông - GloFAS)
 │   │   ├── hooks/         useMapConfig (GET /map/config), usePolling (tải lại định kỳ), useMapWeather, useGridWeather
 │   │   │                  (GET /map/weather/grid), useCommuneBoundaries, useCommuneProvinces, useChoroplethStyles,
 │   │   │                  useMapSelection (chọn tỉnh/xã, tìm kiếm, định vị, focusProvince), useSelectionPopup, useRainRadar,
 │   │   │                  useAdvisories (GET /map/advisories), useRegionAdvisory (GET /map/advisories/{code}, cache theo
-│   │   │                  tỉnh), useDockPanels (bảng đang mở, nhớ theo trình duyệt), useMediaQuery
+│   │   │                  tỉnh), useSidePanel (thẻ đang chọn / thu gọn của bảng 2 thẻ, Mở rộng của Lớp dữ liệu; nhớ theo trình duyệt),
+│   │   │                  useStoredToggle (công tắc nhớ theo trình duyệt, vd. cảnh báo thời tiết),
+│   │   │                  useMediaQuery, useWeatherTimes + useMapTimeline (GET /map/weather/times, giờ đang xem),
+│   │   │                  useStorms (chỉ bão đang hoạt động), useMarinePoints, useMarineSeries, useFloodStations,
+│   │   │                  useFloodSeries, useCachedResource, useElementSize
 │   │   ├── constants/     mapPanes (MAP_PANES: pane Leaflet + zIndex), mapConfig (DEFAULT_MAP_CONFIG, MAX_COMMUNE_PROVINCES,
-│   │   │                  chu kỳ tải lại, HEATMAP: tham số raster bản đồ nhiệt, FOCUS_PROVINCE, MAP_DOCK_PANELS),
-│   │   │                  advisory (mức / loại cảnh báo, icon, buổi của khung giờ đi làm, kích thước huy hiệu)
+│   │   │                  chu kỳ tải lại, HEATMAP: tham số raster bản đồ nhiệt, FOCUS_PROVINCE, MAP_SIDE_TABS),
+│   │   │                  advisory (mức / loại cảnh báo, icon, bộ lọc thẻ Cảnh báo, buổi của khung giờ đi làm, kích
+│   │   │                  thước huy hiệu),
+│   │   │                  overlays (công tắc lớp phủ), storm (cấp bão theo thang Việt Nam), marine (thang sóng Douglas),
+│   │   │                  flood (mức lũ); nhóm lớp chính / nâng cao: LAYER_GROUPS của constants/mapLayers
 │   │   └── utils/         mapView, heatmap (nội suy IDW + cắt theo ranh giới tỉnh), popupPlacement, placeInfo,
+│   │                      timeline, storm, marine, flood, overlayLegend, requestCache,
 │   │                      advisory (tên / giá trị đỉnh / khoảng thời gian cảnh báo, giờ đi làm, chống đè nhãn chủ quyền),
 │   │                      basemapStyle (tách style nền: lớp nền ở tilePane, lớp nhãn ở pane MAP_PANES.LABELS trên lớp tô màu)
-│   ├── forecast/          ForecastPage + components/ (LocationBar, CurrentHero, HourlyTab, DailyTab, CompareTab)
+│   ├── forecast/          ForecastPage + components/ (LocationBar, CurrentHero + MetricFx và các hiệu ứng ô chỉ số WindFx,
+│   │                      RainFx, PressureFx, VisibilityFx, HumidityFx, UvFx; HourlyTab, HourlyMetricSwitch, HourDetail,
+│   │                      MetricGroups, FactList, DailyTab, DailyDetail, CompareTab, AirQualityCard, AqiGauge, LevelScale,
+│   │                      MarineCard (biển & sóng của tỉnh ven biển), SunMoonCard + SunArc + MoonPhaseIcon, AgricultureCard,
+│   │                      StormBanner, WindArrow), hooks/ (useForecast, useAirQuality, useMarine, useStorms, useNow),
+│   │                      constants/ (hourlyMetrics, levels, metricFx, airQuality, marine, storm, sunMoon, agriculture),
+│   │                      utils/ (hourlyChart, levels, metricFx, airQuality, astronomy, marine, storm, agriculture, display)
 │   ├── simulation/        SimulationPage + components/ (ParamSlider, DrawLayer, SimulationResult)
 │   ├── data/              DataPage + components/ (IngestionTab, ModelsTab, SourcesTab)
 │   ├── account/           AccountPage + components/ (ProfileTab, PasswordTab, PreferencesTab, CommuteWindowsPanel)
