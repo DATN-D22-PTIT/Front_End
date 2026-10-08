@@ -1,0 +1,105 @@
+/* MarineCard.css - thẻ Biển của trang Dự báo (MarineCard.jsx). */
+
+.marine {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.marine__now {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.marine__wave {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.marine__wave-value {
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.marine__wave .wind-dir {
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+/* Trạng thái biển: chấm + chữ theo màu mức (--level-color đặt qua style vì tính từ dữ liệu) */
+.marine__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.marine__chart-title {
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* Cảnh báo sóng trong 48 giờ tới */
+.marine-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--alert-color);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--alert-color) 10%, var(--panel));
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.marine-alert .pi {
+  margin-top: 3px;
+  color: var(--alert-color);
+}
+
+.marine-alert--warning {
+  --alert-color: var(--advisory-warning, #c2410c);
+}
+
+.marine-alert--danger {
+  --alert-color: var(--advisory-danger, #dc2626);
+}
+
+/* Sóng cao nhất từng ngày */
+.marine__days {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.marine__day {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 96px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+
+.marine__day b {
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .marine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

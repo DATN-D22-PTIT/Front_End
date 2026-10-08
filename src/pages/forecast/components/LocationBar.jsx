@@ -13,6 +13,7 @@ const toOption = (r) => ({
   level: r.level,
   lat: r.lat,
   lon: r.lon,
+  parentId: r.parentId ?? null, // mã tỉnh của xã (lấy chất lượng không khí theo tỉnh)
 });
 
 /**

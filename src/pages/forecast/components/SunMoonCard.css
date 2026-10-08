@@ -1,0 +1,70 @@
+/* SunMoonCard.css - thẻ Mặt trời & Mặt trăng (SunMoonCard.jsx). */
+
+/* Thẻ đặt cạnh thẻ Nông nghiệp trên màn rộng: bố cục theo độ rộng của chính thẻ (container query) */
+.sun-moon-card {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.sun-moon {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.sun-moon__sun,
+.sun-moon__moon {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Giờ mọc (trái) - trạng thái mặt trời (giữa) - giờ lặn (phải), ngay dưới cung */
+.sun-moon__times {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.sun-moon__times b {
+  font-size: 18px;
+}
+
+.sun-moon__status {
+  padding-bottom: 2px;
+  font-size: 12px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.sun-moon__moon {
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+
+.sun-moon__moon-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0 6px;
+}
+
+.sun-moon__moon-name {
+  font-size: 16px;
+}
+
+@container (max-width: 640px) {
+  .sun-moon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sun-moon__moon {
+    padding-top: 16px;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    border-left: none;
+  }
+}

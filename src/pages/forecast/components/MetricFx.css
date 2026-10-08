@@ -1,0 +1,411 @@
+/*
+ * Hiệu ứng nền các ô chỉ số (MetricFx + WindFx, RainFx, PressureFx, VisibilityFx, HumidityFx, UvFx).
+ * Màu trắng trong suốt trên nền thẻ bầu trời (UV dùng màu mức qua --sun); số liệu động (vị trí, thời gian, góc...)
+ * truyền qua style / biến CSS. Mọi animation kết thúc bằng var(--mfx-play): chỉ chạy khi ô đang chọn, rê chuột hoặc
+ * focus, còn lại tạm dừng và ẩn.
+ */
+
+/* Ô chứa hiệu ứng: cắt hiệu ứng theo bo góc, nội dung của ô nằm trên hiệu ứng */
+.mfx-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.mfx-host > :not(.mfx) {
+  position: relative;
+  z-index: 1;
+}
+
+.mfx {
+  --mfx-play: paused;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+:is(.mfx--on, .mfx-host:hover > .mfx, .mfx-host:focus-visible > .mfx) {
+  --mfx-play: running;
+  opacity: 1;
+}
+
+.mfx-wind,
+.mfx-rain,
+.mfx-vis,
+.mfx-humid,
+.mfx-uv {
+  position: absolute;
+  inset: 0;
+}
+
+/* Trôi ngang qua ô (mây, sương) */
+@keyframes mfx-drift {
+  from {
+    left: -100%;
+  }
+  to {
+    left: 105%;
+  }
+}
+
+@keyframes mfx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Gió: vệt bay theo hướng gió thổi tới (--angle), quãng bay --travel ---- */
+.mfx-wind__streak {
+  position: absolute;
+  width: var(--len);
+  height: 1.5px;
+  margin-left: calc(var(--len) / -2);
+  border-radius: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff);
+  opacity: var(--o);
+  transform: rotate(var(--angle));
+  animation: mfx-blow 2s ease-in-out infinite var(--mfx-play);
+}
+
+@keyframes mfx-blow {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(calc(var(--travel) * -0.5));
+  }
+  25%,
+  70% {
+    opacity: var(--o);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(calc(var(--travel) * 0.5));
+  }
+}
+
+/* ---- Mưa: mây trôi, hạt rơi nghiêng theo gió (--slant), nước bắn ---- */
+.mfx-rain__cloud {
+  position: absolute;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: var(--o);
+  filter: blur(6px);
+  animation: mfx-drift 18s linear infinite var(--mfx-play);
+}
+
+/* Làn rơi cao bằng ô, hạt mưa ở đáy làn: dịch làn từ -100% tới 40% là hạt đi hết chiều cao ô */
+.mfx-rain__drop {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  opacity: var(--o);
+  transform: rotate(var(--slant)) translateY(var(--y));
+  animation: mfx-fall 1s linear infinite var(--mfx-play);
+}
+
+.mfx-rain__drop::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--len);
+  border-radius: 1px;
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff);
+}
+
+@keyframes mfx-fall {
+  from {
+    transform: rotate(var(--slant)) translateY(-100%);
+  }
+  to {
+    transform: rotate(var(--slant)) translateY(40%);
+  }
+}
+
+.mfx-rain__splash {
+  position: absolute;
+  bottom: 3px;
+  width: 12px;
+  height: 4px;
+  margin-left: -6px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  opacity: 0;
+  animation: mfx-splash 0.8s ease-out infinite var(--mfx-play);
+}
+
+@keyframes mfx-splash {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* ---- Khí áp: vòng lan ra (tăng / ổn định), vòng thu vào + xoáy ngược chiều kim đồng hồ (giảm) ---- */
+.mfx-press {
+  position: absolute;
+  top: 50%;
+  right: -42px;
+  width: 120px;
+  height: 120px;
+  margin-top: -60px;
+}
+
+.mfx-press__ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  opacity: 0.5;
+  transform: scale(var(--s));
+  animation: mfx-ring-out var(--ring-dur) linear infinite var(--mfx-play);
+}
+
+.mfx-press--falling .mfx-press__ring {
+  animation-name: mfx-ring-in;
+}
+
+.mfx-press--steady .mfx-press__ring {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.mfx-press__spiral {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: mfx-spin var(--spin-dur) linear infinite reverse var(--mfx-play);
+}
+
+@keyframes mfx-ring-out {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  20% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes mfx-ring-in {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+}
+
+/* ---- Tầm nhìn: núi hiện dần từ gần ra xa (độ rõ --layer-o theo tầm nhìn), sương trôi ---- */
+.mfx-vis__ridges {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 60%;
+}
+
+.mfx-vis__ridge {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+
+.mfx-vis__ridge--0 {
+  fill: rgba(255, 255, 255, 0.16);
+  transition-delay: 0.5s;
+}
+
+.mfx-vis__ridge--1 {
+  fill: rgba(255, 255, 255, 0.21);
+  transition-delay: 0.25s;
+}
+
+.mfx-vis__ridge--2 {
+  fill: rgba(255, 255, 255, 0.26);
+}
+
+:is(.mfx--on, .mfx-host:hover > .mfx, .mfx-host:focus-visible > .mfx) .mfx-vis__ridge {
+  opacity: var(--layer-o);
+}
+
+.mfx-vis__fog {
+  position: absolute;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: var(--o);
+  filter: blur(7px);
+  animation: mfx-drift 14s linear infinite var(--mfx-play);
+}
+
+/* ---- Độ ẩm: nước dâng tới --level, sóng gợn, bọt khí ---- */
+.mfx-humid__water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.11);
+  transition: height 1.2s var(--ease);
+}
+
+:is(.mfx--on, .mfx-host:hover > .mfx, .mfx-host:focus-visible > .mfx) .mfx-humid__water {
+  height: var(--level);
+}
+
+.mfx-humid__wave {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 200%;
+  height: 6px;
+  fill: rgba(255, 255, 255, 0.11);
+  animation: mfx-wave var(--wave) linear infinite var(--mfx-play);
+}
+
+.mfx-humid__wave--back {
+  bottom: calc(100% + 1px);
+  opacity: 0.6;
+  animation-direction: reverse;
+}
+
+@keyframes mfx-wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.mfx-humid__bubble {
+  position: absolute;
+  bottom: var(--y);
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) / -2);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  animation: mfx-rise 3s ease-in infinite var(--mfx-play);
+}
+
+@keyframes mfx-rise {
+  0% {
+    bottom: 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    bottom: 100%;
+    opacity: 0;
+  }
+}
+
+/* ---- UV: mặt trời màu theo mức (--sun), quầng sáng --glow, quay --spin; ban đêm trăng + sao ---- */
+.mfx-uv__glow,
+.mfx-uv__sun {
+  position: absolute;
+  top: 50%;
+  right: -26px;
+  width: 104px;
+  height: 104px;
+  margin-top: -52px;
+}
+
+.mfx-uv__glow {
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sun) 0%, transparent 65%);
+  opacity: var(--glow);
+  animation: mfx-pulse 3.2s ease-in-out infinite var(--mfx-play);
+}
+
+.mfx-uv__sun {
+  opacity: 0.85;
+  animation: mfx-spin var(--spin) linear infinite var(--mfx-play);
+}
+
+.mfx-uv__sun line {
+  stroke: var(--sun);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.mfx-uv__sun circle {
+  fill: var(--sun);
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 2;
+}
+
+@keyframes mfx-pulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.mfx-uv__moon.pi {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  margin-top: -15px;
+  font-size: 30px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mfx-uv__star {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.6;
+  animation: mfx-twinkle 2.6s ease-in-out infinite var(--mfx-play);
+}
+
+@keyframes mfx-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Máy bật "giảm chuyển động": giữ khung hình tĩnh của hiệu ứng */
+@media (prefers-reduced-motion: reduce) {
+  .mfx,
+  .mfx * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

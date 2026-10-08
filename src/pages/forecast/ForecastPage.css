@@ -61,10 +61,40 @@
   backdrop-filter: blur(4px);
 }
 
-.hero__stat i {
+.hero__stat > i {
   grid-row: span 2;
   font-size: 1.1rem;
   opacity: 0.9;
+}
+
+/* Ô chỉ số là nút: bấm để xem biểu đồ theo giờ của chỉ số đó */
+button.hero__stat {
+  width: 100%;
+  border: 1px solid transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+button.hero__stat:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+button.hero__stat:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.hero__stat--active,
+button.hero__stat--active:hover {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .hero__stat-label {
@@ -100,15 +130,41 @@
 }
 
 .hour-cell {
+  position: relative;
   display: flex;
-  flex: 0 0 78px;
+  flex: 0 0 82px;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 12px 4px;
+  padding: 12px 4px 10px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--panel-2);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+
+.hour-cell:hover {
+  border-color: var(--border-strong);
+  background: var(--panel-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.hour-cell:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Giờ đang chọn (xem ở "Chi tiết giờ") */
+.hour-cell--active,
+.hour-cell--active:hover {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
 }
 
 .hour-cell--now {
@@ -137,6 +193,271 @@
 
 .hour-cell__rain .pi {
   font-size: 10px;
+}
+
+/* Biểu tượng sét ở góc thẻ giờ có nguy cơ dông từ mức Trung bình (--level-color đặt qua style theo mức) */
+.hour-cell__thunder {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 11px;
+  color: var(--level-color, var(--warning));
+}
+
+/* Dòng thứ hai của thẻ giờ: mũi tên hướng gió + tốc độ */
+.hour-cell__wind {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* Mũi tên hướng gió thổi tới (WindArrow): ô vuông cố định để mũi tên xoay không lấn sang chữ; góc xoay đặt qua style
+   vì tính từ dữ liệu */
+.wind-dir {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  line-height: 1;
+}
+
+.wind-dir .pi {
+  font-size: 0.8em;
+  transition: transform 0.2s var(--ease);
+}
+
+/* ---------- Biểu đồ theo giờ: nút chọn chỉ số (cuộn ngang trên màn hẹp) ---------- */
+.metric-switch.p-selectbutton {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.metric-switch.p-selectbutton .p-button {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.8rem;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Màn rộng: 13 chỉ số xuống dòng để thấy hết, không phải cuộn ngang */
+@media (min-width: 768px) {
+  .metric-switch.p-selectbutton {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    overflow-x: visible;
+  }
+}
+
+/* ---------- Mức UV / AQI: chấm màu + chú giải ----------
+   --level-color đặt qua style (màu theo mức, tính từ dữ liệu) */
+.level-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--level-color, var(--text-3));
+}
+
+.level-scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.level-scale__title {
+  font-weight: 600;
+}
+
+.level-scale__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Biểu đồ theo giờ: tiêu đề từng biểu đồ khi một chỉ số có nhiều biểu đồ ---------- */
+.hourly-chart__title {
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* ---------- Chip AQI trên thẻ thời tiết hiện tại ---------- */
+.hero__aqi {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.hero__aqi:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.hero__aqi .level-dot {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Các thẻ dưới tab: Mặt trời & Mặt trăng | Nông nghiệp ---------- */
+.forecast-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1199px) {
+  .forecast-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Chân thẻ (nguồn số liệu / ghi chú) của thẻ Biển, Nông nghiệp */
+.forecast-card__footer {
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Thẻ Chất lượng không khí (AirQualityCard) ---------- */
+.forecast-anchor {
+  scroll-margin-top: 16px;
+}
+
+.aq-card {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.aq-card__gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.aq-card__level {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.aq-card__footer {
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.aq-gauge {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+.aq-gauge__seg {
+  fill: none;
+  stroke-width: 14;
+  opacity: 0.3;
+}
+
+.aq-gauge__seg--active {
+  opacity: 1;
+}
+
+.aq-gauge__marker {
+  stroke-width: 4;
+}
+
+.aq-gauge__value {
+  fill: var(--text);
+  font-family: var(--font);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.aq-gauge__unit {
+  fill: var(--text-3);
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.aq-advice {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--level-color, var(--border-strong));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--level-color, var(--text-3)) 10%, var(--panel));
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.aq-advice .pi {
+  margin-top: 3px;
+  color: var(--text-2);
+}
+
+.aq-pollutants {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+
+.aq-pollutant {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+
+.aq-pollutant b {
+  font-size: 16px;
+}
+
+.aq-pollutant__symbol {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* Chất ô nhiễm chính: viền theo màu mức */
+.aq-pollutant--dominant {
+  border-color: var(--level-color, var(--brand));
+  box-shadow: inset 0 0 0 1px var(--level-color, var(--brand));
+}
+
+@media (max-width: 767px) {
+  .aq-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .temp-range {

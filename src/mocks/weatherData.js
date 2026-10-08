@@ -157,11 +157,3 @@ export const CONFIDENCE = {
   MEDIUM: { labelKey: 'forecast:confidence.MEDIUM', tone: 'warning' },
   LOW: { labelKey: 'forecast:confidence.LOW', tone: 'danger' },
 };
-
-export function uvLevel(uv) {
-  if (uv >= 11) return { labelKey: 'weather:uv.extreme', tone: 'danger' };
-  if (uv >= 8) return { labelKey: 'weather:uv.veryHigh', tone: 'danger' };
-  if (uv >= 6) return { labelKey: 'weather:uv.high', tone: 'warning' };
-  if (uv >= 3) return { labelKey: 'weather:uv.moderate', tone: 'warning' };
-  return { labelKey: 'weather:uv.low', tone: 'success' };
-}

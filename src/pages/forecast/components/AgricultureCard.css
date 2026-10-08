@@ -1,0 +1,87 @@
+/* AgricultureCard.css - mục Nông nghiệp của trang Dự báo (AgricultureCard.jsx). */
+
+.agri-card {
+  min-width: 0;
+}
+
+.agri-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.agri-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+.agri-tile__label {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.agri-tile__value {
+  font-size: 18px;
+}
+
+.agri-tile__level {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.agri-tile__sub {
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+/* Gợi ý: mỗi dòng một biểu tượng tô theo tone (info / warning / success) */
+.agri-advice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agri-advice__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--advice-color);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--advice-color) 8%, var(--panel));
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.agri-advice__item .pi {
+  margin-top: 3px;
+  color: var(--advice-color);
+}
+
+.agri-advice__item--info {
+  --advice-color: var(--info);
+}
+
+.agri-advice__item--warning {
+  --advice-color: var(--warning);
+}
+
+.agri-advice__item--success {
+  --advice-color: var(--success);
+}
+
+@media (max-width: 575px) {
+  .agri-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

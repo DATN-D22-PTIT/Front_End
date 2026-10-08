@@ -1,0 +1,21 @@
+/* MoonPhaseIcon.css - đĩa trăng theo pha (MoonPhaseIcon.jsx). */
+
+.moon-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+.moon-icon__shadow {
+  fill: var(--moon-shadow, #475569);
+}
+
+.moon-icon__lit {
+  fill: var(--moon-lit, #f6d365);
+}
+
+.moon-icon__rim {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 0.8;
+}

@@ -1,0 +1,15 @@
+/* DailyDetail.css - chi tiết một ngày khi mở rộng dòng ở bảng 7 ngày (DailyDetail.jsx). */
+
+.daily-detail {
+  padding: 4px 4px 8px;
+}
+
+/* Màn hẹp: bảng cuộn ngang nhưng phần chi tiết bám mép trái khung nhìn và vừa bề rộng màn hình (390px: trừ đệm trang
+   16px × 2, viền bảng, đệm ô 10px × 2) để không phải cuộn ngang mới đọc được giá trị. */
+@media (max-width: 767px) {
+  .daily-detail {
+    position: sticky;
+    left: 0;
+    max-width: calc(100vw - 54px);
+  }
+}

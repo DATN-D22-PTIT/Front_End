@@ -1,0 +1,89 @@
+/* StormBanner.css - băng cảnh báo bão trên trang Dự báo (StormBanner.jsx). */
+
+/* Khối băng nằm giữa thanh vị trí và thẻ thời tiết hiện tại */
+.storm-banners {
+  margin-bottom: 16px;
+}
+
+.storm-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--storm-color) 40%, transparent);
+  border-left: 4px solid var(--storm-color);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--storm-color) 10%, var(--panel));
+  color: var(--text);
+}
+
+.storm-banner--danger {
+  --storm-color: var(--advisory-danger, #dc2626);
+}
+
+.storm-banner--warning {
+  --storm-color: var(--advisory-warning, #c2410c);
+}
+
+.storm-banner--info {
+  --storm-color: var(--advisory-info, #0369a1);
+}
+
+.storm-banner__icon {
+  flex: 0 0 auto;
+  font-size: 1.4rem;
+  color: var(--storm-color);
+}
+
+.storm-banner__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.storm-banner__details {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.storm-banner__meta {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.storm-banner .storm-banner__action {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* API bão lỗi: một dòng nhỏ, không chiếm chỗ */
+.storm-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.storm-note__retry {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  cursor: pointer;
+}
+
+.storm-note__retry:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 575px) {
+  .storm-banner {
+    flex-wrap: wrap;
+  }
+
+  .storm-banner .storm-banner__action {
+    width: 100%;
+  }
+}

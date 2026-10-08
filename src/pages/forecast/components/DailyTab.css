@@ -1,0 +1,70 @@
+/* DailyTab.css - bảng dự báo 7-10 ngày (DailyTab.jsx); thanh nhiệt độ (.temp-range, .daily-temp) ở ForecastPage.css. */
+
+/* Bảng nhiều cột: thu gọn đệm ô để vừa màn rộng, màn hẹp cuộn ngang (khung bảng của PrimeReact có overflow: auto). */
+.daily-table .p-datatable-thead > tr > th,
+.daily-table .p-datatable-tbody > tr > td {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.daily-table .p-datatable-tbody > tr.daily-table__row {
+  cursor: pointer;
+}
+
+/* Dòng mở rộng (chi tiết ngày) */
+.daily-table .p-datatable-tbody > tr.p-datatable-row-expansion > td {
+  background: var(--panel);
+}
+
+.daily-table__hint {
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* Nút mở / đóng chi tiết ở cột Ngày */
+.daily-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.daily-toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.daily-toggle b {
+  white-space: nowrap;
+}
+
+.daily-toggle__icon {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* Huy hiệu nguy cơ dông (--level-color đặt qua style vì tính từ dữ liệu) */
+.thunder-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--level-color) 16%, transparent);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.thunder-badge .pi {
+  font-size: 11px;
+  color: var(--level-color);
+}
