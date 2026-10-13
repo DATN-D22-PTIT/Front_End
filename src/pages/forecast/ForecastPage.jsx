@@ -47,13 +47,13 @@ export default function ForecastPage() {
     regionParam
       ? { id: regionParam, name: null, lat: null, lon: null, level: null, parentId: null }
       : {
-          id: prefs.defaultRegion.code,
-          name: prefs.defaultRegion.name,
-          lat: prefs.defaultRegion.lat,
-          lon: prefs.defaultRegion.lon,
-          level: null,
-          parentId: null,
-        },
+        id: prefs.defaultRegion.code,
+        name: prefs.defaultRegion.name,
+        lat: prefs.defaultRegion.lat,
+        lon: prefs.defaultRegion.lon,
+        level: null,
+        parentId: null,
+      },
   );
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export default function ForecastPage() {
       .then((d) => {
         if (active) setLocation((prev) => (prev.id === location.id ? toLocation(d) : prev));
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       active = false;
     };
@@ -81,7 +81,7 @@ export default function ForecastPage() {
           setSource('default');
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       active = false;
     };
@@ -94,7 +94,7 @@ export default function ForecastPage() {
     setSource(from);
     setLocation(loc);
     setParams({ [QUERY_PARAMS.REGION]: loc.id });
-    if (isAuthenticated && loc.id) forecastApi.addRecent(loc.id).catch(() => {});
+    if (isAuthenticated && loc.id) forecastApi.addRecent(loc.id).catch(() => { });
   };
 
   const locate = () => {
@@ -407,21 +407,33 @@ function ForecastHistoryPanel({ stations, selectedId, onSelect }) {
             <small>(Sắp xếp theo thời gian mới nhất)</small>
           </div>
         </div>
-        <button type="button" className="forecast-history-more" title="Tùy chọn lịch sử"><i className="pi pi-ellipsis-h" /></button>
+        <div className="forecast-history-actions">
+          <div className="forecast-history-theme-tag" title="Tự động đồng bộ theo chế độ hiển thị">
+            <i className="pi pi-sun" />
+            <span>Theo Web (Sáng)</span>
+          </div>
+          <button type="button" className="forecast-history-more" title="Tùy chọn lịch sử"><i className="pi pi-ellipsis-h" /></button>
+        </div>
       </div>
       <div className="forecast-history-grid">
         {stations.map((station) => (
           <button key={station.id} type="button" className={`forecast-city-card ${selectedId === station.id ? 'is-active' : ''}`} onClick={() => onSelect(station)}>
-            {selectedId === station.id && <span className="forecast-city-card__active">Đang xem</span>}
-            <span>
-              <b>{station.province}</b>
-              <small>{station.region}</small>
+            {selectedId === station.id && (
+              <span className="forecast-city-card__active">
+                <i className="pi pi-circle-fill" /> Đang xem
+              </span>
+            )}
+            <div className="forecast-city-card__info">
+              <div className="forecast-city-card__top">
+                <b>{station.province}</b>
+                <small>{station.region || 'Vị trí đã tìm'}</small>
+              </div>
               <em>{station.forecastSummary}</em>
-            </span>
-            <span className="forecast-city-card__temp">
-              {station.temp}°
+            </div>
+            <div className="forecast-city-card__temp">
+              <b>{station.temp}°</b>
               <small>C:{station.temp + 2}° T:{station.temp - 5}°</small>
-            </span>
+            </div>
           </button>
         ))}
       </div>

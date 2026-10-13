@@ -790,6 +790,7 @@ button.hero__stat--active:hover {
   align-items: center;
   justify-content: space-between;
   margin-top: 12px;
+  margin-bottom: 24px;
   padding: 24px;
   overflow: hidden;
   color: var(--text);
@@ -1149,6 +1150,10 @@ button.hero__stat--active:hover {
   white-space: nowrap;
 }
 
+.forecast-tabs-section {
+  margin-top: 24px;
+}
+
 .forecast-tabs {
   display: flex;
   gap: 24px;
@@ -1156,7 +1161,7 @@ button.hero__stat--active:hover {
 }
 
 .forecast-tabs button {
-  padding: 0 0 10px;
+  padding: 4px 0 10px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
@@ -1164,6 +1169,7 @@ button.hero__stat--active:hover {
   font-family: inherit;
   font-weight: 700;
   cursor: pointer;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
 }
 
 .forecast-tabs button:hover,
@@ -1632,6 +1638,31 @@ button.hero__stat--active:hover {
   white-space: nowrap;
 }
 
+.forecast-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.forecast-history-theme-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.forecast-history-theme-tag i {
+  color: var(--warning, #f59e0b);
+  font-size: 13px;
+}
+
 .forecast-history-more {
   display: inline-flex;
   width: 34px;
@@ -1644,11 +1675,13 @@ button.hero__stat--active:hover {
   color: var(--text-2);
   font-family: inherit;
   cursor: pointer;
+  transition: all 0.18s var(--ease);
 }
 
 .forecast-history-more:hover {
   background: var(--panel-hover);
   color: var(--text);
+  border-color: var(--border-strong);
 }
 
 .forecast-history-grid {
@@ -1666,53 +1699,64 @@ button.hero__stat--active:hover {
   justify-content: space-between;
   gap: 16px;
   overflow: hidden;
-  padding: 18px;
+  padding: 18px 20px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--panel);
   color: var(--text);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.05));
   transition:
     transform 0.18s var(--ease),
     border-color 0.18s var(--ease),
+    background-color 0.18s var(--ease),
     box-shadow 0.18s var(--ease);
 }
 
 .forecast-city-card:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+  border-color: color-mix(in srgb, var(--brand) 40%, var(--border));
+  background: var(--panel-hover);
   box-shadow: var(--shadow-sm);
 }
 
 .forecast-city-card.is-active {
   border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 5%, white);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent);
+  background: color-mix(in srgb, var(--brand) 6%, var(--panel));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 20%, transparent);
 }
 
-.forecast-city-card > span:first-of-type {
+.forecast-city-card__info {
   display: flex;
   min-width: 0;
+  flex: 1 1 auto;
   flex-direction: column;
   justify-content: space-between;
-  gap: 5px;
+  gap: 8px;
+}
+
+.forecast-city-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
 }
 
 .forecast-city-card b {
   overflow: hidden;
   color: var(--text);
-  font-size: 20px;
-  line-height: 1.1;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .forecast-city-card small {
   overflow: hidden;
-  color: var(--text-2);
+  color: var(--text-3);
   font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1720,10 +1764,10 @@ button.hero__stat--active:hover {
 
 .forecast-city-card em {
   overflow: hidden;
-  color: #475569;
+  color: var(--text-2);
   font-size: 13px;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1734,30 +1778,45 @@ button.hero__stat--active:hover {
   flex-direction: column;
   align-items: flex-end;
   justify-content: space-between;
-  color: #0f172a;
-  font-size: 44px;
+  color: var(--text);
+  text-align: right;
+}
+
+.forecast-city-card__temp b {
+  font-size: 42px;
   font-weight: 300;
   line-height: 1;
+  color: var(--text);
 }
 
 .forecast-city-card__temp small {
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .forecast-city-card__active {
   position: absolute;
   top: 12px;
   right: 12px;
-  padding: 3px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
   border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--brand) 10%, white);
+  background: color-mix(in srgb, var(--brand) 10%, var(--panel));
   color: var(--brand);
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.forecast-city-card__active i {
+  font-size: 6px;
+  color: var(--brand);
 }
 
 .forecast-page .compare-row {
