@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import WeatherIcon from '@/components/ui/WeatherIcon';
-import { CONDITIONS } from '@/mocks/weatherData';
+import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatMeasure, formatNumber, formatTemp, formatTime, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { humidityLevelOf, pressureTrendOf, rainLevelOf, uvLevelOf, visibilityLevelOf } from '../utils/levels';
@@ -98,7 +98,7 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
         </span>
         <div>
           <div className="hero__temp tabular">{formatTemp(c.temp, prefs.tempUnit)}</div>
-          <div className="hero__cond">{t(CONDITIONS[c.condition].labelKey)}</div>
+          <div className="hero__cond">{t(WEATHER_CONDITIONS[c.condition].labelKey)}</div>
           <div className="hero__meta">
             {t('forecast:hero.meta', { feelsLike: formatTemp(c.feelsLike, prefs.tempUnit), time: formatTime(weather.observedAt) })}
           </div>

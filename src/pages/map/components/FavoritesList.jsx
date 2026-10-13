@@ -11,9 +11,10 @@ import LoginHint from './LoginHint';
 /**
  * Nội dung bảng "Địa điểm của tôi": tỉnh yêu thích kèm thời tiết hiện tại (đơn vị theo tùy chọn, UC6.4) và icon cảnh báo;
  * bấm một tỉnh để bay tới và mở popup. Khách: lời nhắc đăng nhập.
- * favorites: kết quả useFavorites(); advisoryByRegion: cảnh báo toàn quốc (dự phòng khi response thiếu advisories).
+ * favorites: kết quả useFavorites(); advisoryByRegion: cảnh báo toàn quốc (dự phòng khi response thiếu advisories);
+ * showAdvisories: false khi người dùng tắt "Cảnh báo thời tiết" (không hiện icon cảnh báo, giống huy hiệu / popup tỉnh).
  */
-export default function FavoritesList({ favorites, advisoryByRegion, prefs, nameOf, onSelect }) {
+export default function FavoritesList({ favorites, advisoryByRegion, showAdvisories = true, prefs, nameOf, onSelect }) {
   const { t } = useTranslation('map');
 
   if (favorites.initializing || favorites.loading) {
@@ -53,7 +54,9 @@ export default function FavoritesList({ favorites, advisoryByRegion, prefs, name
       {favorites.regions.map((r) => {
         const w = r.weather || {};
         const cond = w.weatherCode != null ? describeWeather(w.weatherCode, w.isDay) : null;
-        const advisories = sortAdvisories(Array.isArray(r.advisories) ? r.advisories : advisoryByRegion[r.regionCode]?.items);
+        const advisories = showAdvisories
+          ? sortAdvisories(Array.isArray(r.advisories) ? r.advisories : advisoryByRegion[r.regionCode]?.items)
+          : [];
         const name = r.regionName || nameOf(r.regionCode);
         const meta = [
           cond?.label,

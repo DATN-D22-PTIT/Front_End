@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import WeatherIcon from '@/components/ui/WeatherIcon';
-import { CONDITIONS } from '@/mocks/weatherData';
+import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatNumber, formatTemp, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { CONCENTRATION_UNIT } from '../constants/airQuality';
@@ -170,7 +170,7 @@ export default function HourDetail({ hour, isNow, air, airStatus, prefs }) {
         <h3 className="panel__title">{t('hourly.detailTitle', { time: hour.label })}</h3>
         <span className="row gap-6px faint text-12-5">
           <WeatherIcon condition={hour.condition} size={22} />
-          {t(CONDITIONS[hour.condition].labelKey)} · {isNow ? t('common:time.now') : dayText(hour.time)}
+          {t(WEATHER_CONDITIONS[hour.condition].labelKey)} · {isNow ? t('common:time.now') : dayText(hour.time)}
         </span>
       </div>
       <div className="panel__body">

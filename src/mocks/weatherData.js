@@ -1,19 +1,8 @@
 /**
- * Dữ liệu thời tiết GIẢ LẬP cho 34 tỉnh/thành, dùng khi chưa có service dự báo thật.
+ * Dữ liệu thời tiết GIẢ LẬP cho 34 tỉnh/thành (trang Mô phỏng chưa có service thật).
  * Sinh theo mã tỉnh làm seed nên mỗi tỉnh luôn cho cùng bộ số liệu trong một ngày.
- * Cấu trúc trả về giống dữ liệu API sau này để thay thế không phải sửa component.
+ * Mã tình trạng (condition) / độ tin cậy (confidence) dùng chung danh mục thật ở constants/weatherConditions.
  */
-
-/** Trạng thái thời tiết; nhãn hiển thị theo khóa labelKey (dịch lúc render). */
-export const CONDITIONS = {
-  sunny: { labelKey: 'weather:conditions.sunny' },
-  partly: { labelKey: 'weather:conditions.partly' },
-  cloudy: { labelKey: 'weather:conditions.cloudy' },
-  rain: { labelKey: 'weather:conditions.rain' },
-  storm: { labelKey: 'weather:conditions.storm' },
-  clear_night: { labelKey: 'weather:conditions.clear_night' },
-  cloudy_night: { labelKey: 'weather:conditions.cloudy_night' },
-};
 
 // Vùng núi / cao nguyên mát hơn.
 const HIGHLAND_OFFSET = {
@@ -151,9 +140,3 @@ export function getProvinceWeather(province) {
   cache.set(key, weather);
   return weather;
 }
-
-export const CONFIDENCE = {
-  HIGH: { labelKey: 'forecast:confidence.HIGH', tone: 'success' },
-  MEDIUM: { labelKey: 'forecast:confidence.MEDIUM', tone: 'warning' },
-  LOW: { labelKey: 'forecast:confidence.LOW', tone: 'danger' },
-};

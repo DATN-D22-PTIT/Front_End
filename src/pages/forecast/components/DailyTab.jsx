@@ -5,7 +5,7 @@ import { Column } from 'primereact/column';
 import { SelectButton } from 'primereact/selectbutton';
 import WeatherIcon from '@/components/ui/WeatherIcon';
 import Pill from '@/components/ui/Pill';
-import { CONDITIONS, CONFIDENCE } from '@/mocks/weatherData';
+import { FORECAST_CONFIDENCE, WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { currentIntl, formatNumber, formatTemp, formatTime, formatWeekday, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { mm, pct, shortDate } from '../utils/display';
@@ -103,7 +103,7 @@ export default function DailyTab({ weather, prefs }) {
               <span className="row gap-10">
                 <WeatherIcon condition={d.condition} size={30} />
                 <span className="stack align-items-start gap-6px">
-                  <span>{t(CONDITIONS[d.condition].labelKey)}</span>
+                  <span>{t(WEATHER_CONDITIONS[d.condition].labelKey)}</span>
                   {thunder && (
                     <span className="thunder-badge" style={{ '--level-color': thunder.color }} title={t('thunder.riskValue', { level: t(thunder.labelKey) })}>
                       <i className="pi pi-bolt" />
@@ -215,7 +215,7 @@ export default function DailyTab({ weather, prefs }) {
         />
         <Column
           header={t('daily.columns.confidence')}
-          body={(d) => <Pill tone={CONFIDENCE[d.confidence].tone}>{t(CONFIDENCE[d.confidence].labelKey)}</Pill>}
+          body={(d) => <Pill tone={FORECAST_CONFIDENCE[d.confidence].tone}>{t(FORECAST_CONFIDENCE[d.confidence].labelKey)}</Pill>}
         />
       </DataTable>
       <p className="faint text-12 m-0 daily-table__hint">{t('daily.hint')}</p>

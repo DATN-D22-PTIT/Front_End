@@ -27,7 +27,7 @@ export default function ThemeSwitcher() {
           <i className={mode === 'auto' ? phaseInfo.icon : current.icon} />
         </span>
         <span className="hidden sm:inline">{t(mode === 'auto' ? phaseInfo.labelKey : current.labelKey)}</span>
-        <i className="pi pi-angle-down text-11" />
+        <i className="pi pi-angle-down text-11 sky-chip__caret" />
       </button>
 
       <OverlayPanel ref={panelRef} className="theme-panel">

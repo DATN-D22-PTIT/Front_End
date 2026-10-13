@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import WeatherIcon from '@/components/ui/WeatherIcon';
 import LineChart from '@/components/ui/LineChart';
-import { CONDITIONS } from '@/mocks/weatherData';
+import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatTemp, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { airAt } from '../utils/airQuality';
@@ -119,7 +119,7 @@ export default function HourlyTab({ weather, prefs, airQuality, metric, onMetric
                 type="button"
                 key={`${i}-${h.label}`}
                 className={`hour-cell ${i === 0 ? 'hour-cell--now' : ''} ${i === selected ? 'hour-cell--active' : ''}`}
-                title={t(CONDITIONS[h.condition].labelKey)}
+                title={t(WEATHER_CONDITIONS[h.condition].labelKey)}
                 aria-pressed={i === selected}
                 onClick={() => setSelected(i)}
               >

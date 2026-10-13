@@ -18,9 +18,9 @@ export default function LanguageSwitcher() {
         aria-label={t('language.choose')}
         title={t('language.choose')}
       >
-        <i className="pi pi-globe" />
+        <i className="pi pi-globe lang-chip__icon" />
         <span className="lang-chip__code">{current.short}</span>
-        <i className="pi pi-angle-down text-11" />
+        <i className="pi pi-angle-down text-11 sky-chip__caret" />
       </button>
 
       <OverlayPanel ref={panelRef} className="theme-panel">

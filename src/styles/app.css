@@ -55,6 +55,8 @@ h4 {
 /* ---------- Khung ---------- */
 .app-shell {
   display: grid;
+  /* minmax(0, 1fr): nội dung topbar / trang không thể nới khung rộng hơn màn hình (gây cuộn ngang trên điện thoại). */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: var(--topbar-h) 1fr;
   height: 100vh;
   overflow: hidden;
@@ -113,12 +115,22 @@ h4 {
   opacity: 0.9;
 }
 
+.topbar__start {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .topbar__brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  overflow: hidden;
   font-size: 17px;
   font-weight: 700;
+  white-space: nowrap;
   color: var(--brand);
   text-decoration: none;
   letter-spacing: -0.02em;
@@ -131,6 +143,7 @@ h4 {
 
 .topbar__actions {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 4px;
 }
@@ -240,9 +253,39 @@ h4 {
   background: var(--panel-hover);
 }
 
+/* Màn hẹp (điện thoại 360–575px): bỏ chỉ báo trực tuyến, nút ngôn ngữ / giao diện chỉ còn mã ngôn ngữ / biểu tượng pha
+   trời (bỏ mũi tên), nút người dùng chỉ còn ảnh đại diện, nút Đăng nhập chỉ còn biểu tượng. Tổng bề rộng ≤ 360px. */
 @media (max-width: 575px) {
   .topbar {
+    gap: 8px;
     padding: 0 8px;
+  }
+  .topbar__start {
+    gap: 4px;
+  }
+  .topbar__brand {
+    gap: 5px;
+    font-size: 15px;
+  }
+  .topbar__actions {
+    gap: 2px;
+  }
+  .topbar__live,
+  .topbar .sky-chip__caret,
+  .topbar .lang-chip__icon {
+    display: none;
+  }
+  .topbar .sky-chip {
+    padding: 0 5px;
+  }
+  .topbar .lang-chip {
+    min-width: 36px;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .topbar .user-chip {
+    margin-left: 0;
+    padding: 0 2px;
   }
   .topbar-login .p-button-label {
     display: none;
@@ -443,12 +486,13 @@ h4 {
   font-weight: 600;
 }
 
+/* bottom: 0 (không lấn xuống đường kẻ): .u-tabs cuộn ngang (overflow-x: auto) nên phần lấn 1px làm hiện thanh cuộn dọc. */
 .u-tab.active::after {
   content: '';
   position: absolute;
   left: 10px;
   right: 10px;
-  bottom: -1px;
+  bottom: 0;
   height: 2px;
   border-radius: 2px;
   background: var(--brand);
@@ -635,6 +679,23 @@ h4 {
 
 .p-toast {
   z-index: 2000 !important;
+}
+
+/* Theme lara-light-teal của PrimeReact 10.9 tô mục đang chọn (p-highlight) cùng một màu cho nền và chữ (#0f766e) nên chữ /
+   số biến mất: mục đã chọn của Dropdown / MultiSelect, ngày chọn của Calendar, trang hiện tại của bảng... Dùng token (sáng + tối). */
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight,
+.p-multiselect-panel .p-multiselect-items .p-multiselect-item.p-highlight,
+.p-autocomplete-panel .p-autocomplete-items .p-autocomplete-item.p-highlight,
+.p-listbox .p-listbox-list .p-listbox-item.p-highlight,
+.p-datepicker table td > span.p-highlight,
+.p-datepicker table td.p-datepicker-today > span.p-highlight,
+.p-datepicker .p-monthpicker .p-monthpicker-month.p-highlight,
+.p-datepicker .p-yearpicker .p-yearpicker-year.p-highlight,
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight,
+.p-menu .p-menuitem.p-highlight > .p-menuitem-content {
+  background: var(--brand-soft);
+  border-color: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 /* ---------- Tiện ích ---------- */

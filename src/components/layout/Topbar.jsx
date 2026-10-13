@@ -44,7 +44,7 @@ export default function Topbar({ onToggleMenu }) {
 
   return (
     <header className="topbar">
-      <div className="row gap-10">
+      <div className="topbar__start">
         <button type="button" className="icon-btn lg:hidden" aria-label={t('topbar.openMenu')} onClick={onToggleMenu}>
           <i className="pi pi-bars" />
         </button>
@@ -53,15 +53,17 @@ export default function Topbar({ onToggleMenu }) {
         </Link>
       </div>
 
+      {/* Màn hẹp (app.css): ẩn chỉ báo trực tuyến, thu gọn nút ngôn ngữ / giao diện / người dùng để topbar vừa 360px. */}
       <div className="topbar__actions">
         <Tooltip target=".live-indicator" position="bottom" />
-        <span className="icon-btn live-indicator" data-pr-tooltip={t('topbar.live')} role="status">
+        <span className="icon-btn live-indicator topbar__live" data-pr-tooltip={t('topbar.live')} role="status">
           <i className="pi pi-wifi" />
           <span className="live-dot" />
         </span>
         <LanguageSwitcher />
         <ThemeSwitcher />
-        {isAuthenticated && <NotificationBell />}
+        {/* Khách: chuông tự hiện gợi ý đăng nhập (NotificationBell). */}
+        <NotificationBell />
 
         {isAuthenticated ? (
           <>

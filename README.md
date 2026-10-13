@@ -24,7 +24,10 @@ file nội bộ bằng đường dẫn tương đối (`./components/...`), impo
 src/
 ├── components/            Component DÙNG CHUNG (không chứa logic riêng của trang nào)
 │   ├── ui/                AppLogo, BrandMark, FormField, LineChart, PageHeader, PageLoader, Pill, UnderlineTabs, UserAvatar, WeatherIcon
-│   ├── layout/            Topbar, SidebarNav, ThemeSwitcher, LanguageSwitcher, NotificationBell
+│   ├── layout/            Topbar, SidebarNav, ThemeSwitcher, LanguageSwitcher, NotificationBell (+ NotificationBell.css)
+│   ├── notifications/     NotificationIcon (ô icon theo loại / màu theo mức, dùng ở chuông + trang Thông báo); phần trong
+│   │                      bảng của chuông: NotificationBellList, NotificationBellItem, NotificationMuteSwitch (công tắc
+│   │                      "Nhận thông báo" có Hoàn tác), NotificationGuestHint (khách: mời đăng nhập, không gọi API)
 │   └── map/               VietnamMap, SovereigntyLabels; VietnamMap.css chỉ chứa phần dùng chung cho trang Bản đồ + Mô phỏng
 │                          (khung .vn-map, bảng nổi .map-float, nhãn chủ quyền, tooltip, chú thích nguồn)
 ├── pages/                 Mỗi trang một thư mục: <Tên>Page.jsx + components/ hooks/ utils/ constants/ + CSS riêng
@@ -43,8 +46,9 @@ src/
 │   │   │                  StormItem; một dòng mỗi tỉnh: AdvisoryRow, "+N" mở các cảnh báo còn lại), FavoritesList,
 │   │   │                  AdvisoryItem, AdvisoryIcon, AdvisoryBadges (một huy hiệu mỗi tỉnh, chỉ mức cảnh báo / nguy hiểm),
 │   │   │                  AdvisoryForecast (mục "48 giờ tới" của popup tỉnh), AlertsHiddenNote (thông báo đã ẩn cảnh báo +
-│   │   │                  "Hoàn tác"), LoginHint; công tắc "Cảnh báo thời tiết" (Mở rộng › Hiển thị, nhớ theo trình
-│   │   │                  duyệt) tắt cả huy hiệu lẫn thẻ Cảnh báo, không còn thẻ nào thì cột trái chỉ còn Lớp dữ liệu;
+│   │   │                  "Hoàn tác", toast hiện TOAST_LIFE.UNDO), LoginHint; công tắc "Cảnh báo thời tiết" (Mở rộng ›
+│   │   │                  Hiển thị, nhớ theo trình duyệt) tắt cả huy hiệu, thẻ Cảnh báo lẫn icon cảnh báo trong Địa điểm
+│   │   │                  của tôi, không còn thẻ nào thì cột trái chỉ còn Lớp dữ liệu;
 │   │   │                  thanh thời gian (số giờ theo backend, hiện 24): MapTimeline; lớp phủ: StormLayer, StormTrack, StormPopup (bão / ATNĐ
 │   │   │                  đang hoạt động - GDACS), MarineLayer, MarinePopup (sóng biển), FloodLayer, FloodPopup (lưu lượng
 │   │   │                  sông - GloFAS)
@@ -76,28 +80,45 @@ src/
 │   │                      utils/ (hourlyChart, levels, metricFx, airQuality, astronomy, marine, storm, agriculture, display)
 │   ├── simulation/        SimulationPage + components/ (ParamSlider, DrawLayer, SimulationResult)
 │   ├── data/              DataPage + components/ (IngestionTab, ModelsTab, SourcesTab)
-│   ├── account/           AccountPage + components/ (ProfileTab, PasswordTab, PreferencesTab, CommuteWindowsPanel)
-│   ├── admin/             AdminPage + components/ (UsersTab, RolesTab, AuditTab)
+│   ├── account/           AccountPage + components/ (ProfileTab, PasswordTab, PreferencesTab, CommuteWindowsPanel,
+│   │                      NotificationSettingsPanel + QuietHoursField: cài đặt thông báo theo tài khoản GET/PUT
+│   │                      /notifications/settings, nút lưu riêng), utils/ (notificationSettings: so sánh, kiểm tra, body PUT)
+│   ├── admin/             AdminPage (thẻ thống kê + 4 thẻ, thẻ đang mở trên URL ?tab=) + components/ (AdminStats,
+│   │                      UsersTab + UserDetailDialog, UserRolesDialog, UserStatusDialog, UserCreateDialog, UserRoles,
+│   │                      UserStatusPill; RolesTab (ma trận quyền, cột Khách); AuditTab + AuditDetail; BroadcastTab +
+│   │                      BroadcastForm, BroadcastList; AdminErrorState: lỗi 401 / 403 / khác), hooks/ (useAdminQuery,
+│   │                      useDebouncedValue, useLastValue), constants/ (admin), utils/ (adminError, adminForms, audit,
+│   │                      permissions: nhãn quyền dịch theo mã 'map.view' → admin:permissions.items.mapView)
 │   ├── auth/              LoginPage, RegisterPage, OAuth2CallbackPage + components/ (form đăng nhập/đăng ký, SSO)
-│   ├── notifications/     NotificationsPage
+│   ├── notifications/     NotificationsPage (lọc Tất cả / Chưa đọc + theo loại, "Tải thêm", đọc / xóa từng mục, đọc tất cả)
+│   │                      + components/ (NotificationsToolbar, NotificationCard, NotificationCardSkeleton,
+│   │                      NotificationsEmpty, NotificationsMutedBanner), hooks/ (useNotificationList)
 │   └── not-found/         NotFoundPage
 ├── layouts/               AppLayout (topbar + sidebar), AuthLayout
 ├── router/                AppRouter, RequireAccess (chặn theo đăng nhập / vai trò), GuestRoute
-├── services/              axiosClient (Bearer token, tự refresh khi 401), authApi, mapApi, geoApi, tokenStorage
-├── context/               Auth, Theme, Toast, Preferences, Notification (mỗi file chỉ gồm context + Provider)
+├── services/              axiosClient (Bearer token, tự refresh khi 401 hoặc 403 token hết hạn `constants/authErrors`; refresh thất bại thì đăng xuất và gọi lại như khách), authApi, mapApi, geoApi, tokenStorage,
+│                          notificationApi (/notifications/**: danh sách, đếm chưa đọc, đọc / xóa, cài đặt),
+│                          adminApi (/auth/admin/**: người dùng, thống kê, vai trò, nhật ký; /notifications/broadcast(s))
+├── context/               Auth, Theme, Toast, Preferences, Notification (mỗi file chỉ gồm context + Provider; Notification:
+│                          đếm chưa đọc 60 giây / lần khi tab đang hiện, danh sách của chuông, cài đặt tải ngay khi đăng
+│                          nhập; defaultRegionCode của cài đặt = vị trí mặc định của trình duyệt: gửi kèm khi lưu ở Tùy
+│                          chọn, gửi một lần nếu server còn null, cập nhật khi đổi vị trí mặc định; khách không gọi API)
 ├── hooks/                 Hook dùng chung: useAuth, useTheme, useToast, usePreferences, useProvinceBoundaries, useLanguage,
 │                          useFavorites (Địa điểm của tôi + giờ đi làm: GET/PUT /geo/favorites)...
 ├── constants/             routes (route + QUERY_PARAMS + withRegion/withQuery), storageKeys, navigation (menu + quyền),
 │                          mapLayers (thang màu, đơn vị hiển thị của lớp), mapSources (nguồn, khung Việt Nam, radar,
-│                          nhãn chủ quyền mặc định), theme (THEME_MODES), notifications (SEVERITY_TONE),
-│                          preferences (DEFAULT_PREFS), commute (DEFAULT_COMMUTE_WINDOWS, COMMUTE_WINDOW_LIMITS)
+│                          nhãn chủ quyền mặc định), theme (THEME_MODES), notifications (loại / mức / phạm vi, chu kỳ đếm,
+│                          kích thước trang, SEVERITY_TONE),
+│                          preferences (DEFAULT_PREFS), commute (DEFAULT_COMMUTE_WINDOWS, COMMUTE_WINDOW_LIMITS),
+│                          weatherConditions (WEATHER_CONDITIONS, FORECAST_CONFIDENCE), toast (TOAST_LIFE)
 ├── config/                env
-├── mocks/                 weatherData, systemData (dữ liệu giả lập cho các module chưa có backend)
+├── mocks/                 weatherData (Mô phỏng), systemData (Dữ liệu & AI) - dữ liệu giả lập cho các module chưa có backend
 ├── styles/                theme.css (token màu, gồm --map-*, --wi-* của icon thời tiết), app.css (khung),
 │                          components.css (thành phần dùng chung + thành phần nhỏ không có file CSS riêng)
 ├── locales/               Đa ngôn ngữ: index.js (danh sách ngôn ngữ), i18n.js (khởi tạo i18next), vi/translation.json, en/translation.json (file dịch)
 └── utils/                 format (ngày giờ, số, đổi đơn vị nhiệt/gió), geo, sun (vị trí mặt trời), weatherCode, exportCsv,
-                           validators (trả khóa lỗi, dịch lúc render), apiError, province, dom (cssVar)
+                           validators (trả khóa lỗi, dịch lúc render), apiError, province, dom (cssVar),
+                           notifications (chuẩn hóa thông báo / cài đặt, thời gian tương đối, đích của link, chữ huy hiệu)
 ```
 
 ### Quy ước đặt tên
@@ -184,7 +205,14 @@ lấy trực tiếp từ RainViewer theo cấu hình service1 trả về; cảnh
 mưa lớn, gió mạnh, nồm ẩm, sương mù: bảng Cảnh báo, huy hiệu tại tâm tỉnh, mục "48 giờ tới" của popup tỉnh kèm khả năng mưa
 giờ đi làm hôm nay / ngày mai); Địa điểm của tôi (ngôi sao trong popup tỉnh, cần đăng nhập) và giờ đi làm / tan làm
 (Tài khoản → Tùy chọn). Backend chưa có các API này thì bảng / popup hiện "chưa tải được", phần còn lại của bản đồ không đổi.
-Dữ liệu giả lập: trang Dự báo, Mô phỏng, dữ liệu khí tượng, model AI, người dùng và nhật ký ở màn Quản trị, thông báo.
+Thông báo (service1 `/api/v1/notifications/**`, cần đăng nhập): chuông ở topbar (số chưa đọc, các thông báo mới nhất, công tắc
+nhanh "Nhận thông báo"), trang Thông báo, cài đặt ở Tài khoản → Tùy chọn (bật / tắt tổng và từng loại, phạm vi địa điểm, mức tối
+thiểu, giờ yên lặng). Khách thấy lời mời đăng nhập ở chuông.
+Quản trị (chỉ Quản trị viên; authen-service `/api/v1/auth/admin/**`, service1 `/api/v1/notifications/broadcast(s)`): thống kê
+tài khoản, người dùng (tìm kiếm, lọc, phân trang phía server, đổi vai trò, khóa / mở khóa kèm lý do, tạo người dùng), vai trò &
+quyền, nhật ký thao tác, gửi thông báo hệ thống.
+Dự báo (service2 `/api/v1/forecast/**`): theo giờ, 7-10 ngày, đối chiếu hôm qua; biển, bão, chất lượng không khí từ service1.
+Dữ liệu giả lập: trang Mô phỏng và Dữ liệu & AI (nguồn dữ liệu, model AI) - chờ phần model AI.
 
 ## Các cách đăng nhập
 

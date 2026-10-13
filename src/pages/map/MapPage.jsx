@@ -14,6 +14,7 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { DEFAULT_LAYER, LAYER_QUANTITY, getLayer } from '@/constants/mapLayers';
 import { NAV_ITEMS, canAccess } from '@/constants/navigation';
 import { STORAGE_KEYS } from '@/constants/storageKeys';
+import { TOAST_LIFE } from '@/constants/toast';
 import { getErrorMessage } from '@/utils/apiError';
 import { formatDayTime } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
@@ -328,7 +329,7 @@ export default function MapPage() {
   const hideAlerts = () => {
     setSheet(false);
     setAlertsOn(false);
-    toast.info(<AlertsHiddenNote onUndo={() => setAlertsOn(true)} />);
+    toast.info(<AlertsHiddenNote onUndo={() => setAlertsOn(true)} />, null, { life: TOAST_LIFE.UNDO });
   };
   // Tắt cảnh báo: bỏ thẻ Cảnh báo; thẻ Địa điểm của tôi chỉ hiện khi có nội dung (đã đăng nhập và có địa điểm) - không còn
   // thẻ nào thì ẩn cả bảng bên trái / nút mở bảng trên màn hẹp.
@@ -365,6 +366,7 @@ export default function MapPage() {
         <FavoritesList
           favorites={favorites}
           advisoryByRegion={advisories.byRegion}
+          showAdvisories={alertsOn}
           prefs={prefs}
           nameOf={nameOf}
           onSelect={selectFromDock}
