@@ -2,6 +2,7 @@ import axios from 'axios';
 import { ENV } from '@/config/env';
 import { tokenStorage } from '@/services/tokenStorage';
 import i18n from '@/locales/i18n';
+import { isTokenExpiredError } from '@/utils/apiError';
 
 export const AUTH_LOGOUT_EVENT = 'auth:logout';
 
@@ -21,7 +22,7 @@ axiosClient.interceptors.request.use((config) => {
   return config;
 });
 
-// Nhiều request cùng bị 401 chỉ gọi refresh 1 lần.
+// Nhiều request cùng bị 401 / token hết hạn chỉ gọi refresh 1 lần.
 let refreshPromise = null;
 
 function refreshTokens() {
@@ -44,26 +45,35 @@ axiosClient.interceptors.response.use(
   (response) => response,
   async (error) => {
     const original = error.config;
-    const canRefresh =
-      error.response?.status === 401 &&
-      original &&
-      !original._retry &&
-      !original.skipAuthRefresh &&
-      tokenStorage.getRefreshToken();
-
-    if (!canRefresh) {
+    // Token hết hạn -> 403 (gateway.token.expired / auth.token.expired); thiếu / sai token -> 401. Cả hai đều thử làm mới token.
+    const expired = isTokenExpiredError(error);
+    const authFailed = error.response?.status === 401 || expired;
+    if (!authFailed || !original || original._retry || original.skipAuthRefresh) {
       return Promise.reject(error);
     }
-
     original._retry = true;
+
+    // Hết phiên hẳn (không làm mới được): đăng xuất rồi gọi lại một lần như khách để trang public (bản đồ, dự báo) vẫn chạy;
+    // endpoint cần đăng nhập sẽ trả 401.
+    const endSession = (cause) => {
+      tokenStorage.clear();
+      window.dispatchEvent(new Event(AUTH_LOGOUT_EVENT));
+      if (expired) {
+        delete original.headers.Authorization;
+        return axiosClient(original);
+      }
+      return Promise.reject(cause);
+    };
+
+    if (!tokenStorage.getRefreshToken()) {
+      return expired ? endSession(error) : Promise.reject(error);
+    }
     try {
       const data = await refreshTokens();
       original.headers.Authorization = `Bearer ${data.accessToken}`;
       return axiosClient(original);
     } catch (refreshError) {
-      tokenStorage.clear();
-      window.dispatchEvent(new Event(AUTH_LOGOUT_EVENT));
-      return Promise.reject(refreshError);
+      return endSession(refreshError);
     }
   },
 );

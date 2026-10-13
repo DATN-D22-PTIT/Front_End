@@ -1,4 +1,5 @@
 import i18n from '@/locales/i18n';
+import { TOKEN_EXPIRED_CODES } from '@/constants/authErrors';
 
 // Thông báo dự phòng theo HTTP status khi backend không trả message.
 const STATUS_KEYS = {
@@ -33,6 +34,11 @@ export function getErrorMessage(error, fallback) {
   if (fallback) return fallback;
   const key = statusKey(status);
   return i18n.t(key || 'common:errors.unknown');
+}
+
+/** true nếu lỗi axios là access token hết hạn (403 + mã TOKEN_EXPIRED_CODES), khác với 403 không có quyền. */
+export function isTokenExpiredError(error) {
+  return error?.response?.status === 403 && TOKEN_EXPIRED_CODES.includes(error.response.data?.code);
 }
 
 /** Lỗi validate theo từng field do backend trả về: { email: '...', password: '...' } */
