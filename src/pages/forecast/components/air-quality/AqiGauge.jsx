@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/utils/format';
-import { AQI_LEVELS } from '../constants/levels';
-import { aqiGaugePosition } from '../utils/levels';
+import { AQI_LEVELS } from '../../constants/levels';
+import { aqiGaugePosition } from '../../utils/levels';
 
 const CX = 100;
 const CY = 100;

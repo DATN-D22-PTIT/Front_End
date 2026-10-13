@@ -2,10 +2,10 @@ import { useTranslation } from 'react-i18next';
 import { Button } from 'primereact/button';
 import Pill from '@/components/ui/Pill';
 import { formatNumber, formatTime } from '@/utils/format';
-import { CONCENTRATION_UNIT, POLLUTANTS } from '../constants/airQuality';
-import { AQI_LEVELS } from '../constants/levels';
+import { CONCENTRATION_UNIT, POLLUTANTS } from '../../constants/airQuality';
+import { AQI_LEVELS } from '../../constants/levels';
 import AqiGauge from './AqiGauge';
-import LevelScale from './LevelScale';
+import LevelScale from '../common/LevelScale';
 
 /**
  * Thẻ "Chất lượng không khí" của tỉnh chứa vị trí đang xem: đồng hồ AQI, mức + lời khuyên sức khỏe,

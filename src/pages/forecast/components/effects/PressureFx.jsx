@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { pressureFx, spiralPath } from '../utils/metricFx';
+import { pressureFx, spiralPath } from '../../utils/metricFx';
 
 /**
  * Hiệu ứng khí áp theo xu hướng (trend = pressureTrendOf): áp giảm -> xoáy quay ngược chiều kim đồng hồ, các vòng

@@ -8,11 +8,11 @@ import Pill from '@/components/ui/Pill';
 import { FORECAST_CONFIDENCE, WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { currentIntl, formatNumber, formatTemp, formatTime, formatWeekday, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
-import { mm, pct, shortDate } from '../utils/display';
-import { notableThunderOf, uvLevelOf } from '../utils/levels';
+import { mm, pct, shortDate } from '../../utils/display';
+import { notableThunderOf, uvLevelOf } from '../../utils/levels';
 import DailyDetail from './DailyDetail';
-import MoonPhaseIcon from './MoonPhaseIcon';
-import WindArrow from './WindArrow';
+import MoonPhaseIcon from '../sun-moon/MoonPhaseIcon';
+import WindArrow from '../common/WindArrow';
 import './DailyTab.css';
 
 const RANGES = [7, 10];

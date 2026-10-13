@@ -1,4 +1,4 @@
-import { rainFx } from '../utils/metricFx';
+import { rainFx } from '../../utils/metricFx';
 
 /**
  * Hiệu ứng mưa theo cường độ (level = rainLevelOf): mưa càng to hạt càng dày, dài, rơi nhanh và có nước bắn; hạt

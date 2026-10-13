@@ -1,5 +1,5 @@
-import { VISIBILITY_RIDGES } from '../constants/metricFx';
-import { visibilityFx } from '../utils/metricFx';
+import { VISIBILITY_RIDGES } from '../../constants/metricFx';
+import { visibilityFx } from '../../utils/metricFx';
 
 /**
  * Hiệu ứng tầm nhìn: ba lớp núi hiện dần từ gần ra xa; tầm nhìn càng kém lớp xa càng khuất và sương trôi càng đậm.

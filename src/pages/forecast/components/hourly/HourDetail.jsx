@@ -3,8 +3,8 @@ import WeatherIcon from '@/components/ui/WeatherIcon';
 import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatNumber, formatTemp, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
-import { CONCENTRATION_UNIT } from '../constants/airQuality';
-import { dayText, hpa, jkg, km, kpa, meters, minutesText, mm, pct, wm2 } from '../utils/display';
+import { CONCENTRATION_UNIT } from '../../constants/airQuality';
+import { dayText, hpa, jkg, km, kpa, meters, minutesText, mm, pct, wm2 } from '../../utils/display';
 import {
   humidityLevelOf,
   rainLevelOf,
@@ -13,9 +13,9 @@ import {
   uvLevelOf,
   visibilityLevelOf,
   vpdLevelOf,
-} from '../utils/levels';
-import { windFromText } from '../utils/hourlyChart';
-import MetricGroups from './MetricGroups';
+} from '../../utils/levels';
+import { windFromText } from '../../utils/hourlyChart';
+import MetricGroups from '../common/MetricGroups';
 
 const label = (t, level) => (level ? t(level.labelKey) : null);
 

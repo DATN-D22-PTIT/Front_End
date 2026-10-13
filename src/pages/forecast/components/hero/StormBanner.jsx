@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from 'primereact/button';
 import { ROUTES } from '@/constants/routes';
 import { formatNumber, formatTime, formatWind } from '@/utils/format';
-import { STORM_ALERT_TONE, STORM_BANNER_MAX, STORM_CATEGORIES } from '../constants/storm';
-import { beaufortLevel } from '../utils/storm';
-import { dayText } from '../utils/display';
+import { STORM_ALERT_TONE, STORM_BANNER_MAX, STORM_CATEGORIES } from '../../constants/storm';
+import { beaufortLevel } from '../../utils/storm';
+import { dayText } from '../../utils/display';
 import './StormBanner.css';
 
 /**

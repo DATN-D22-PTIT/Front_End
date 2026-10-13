@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { formatMeasure, formatNumber, formatTemp, formatTime, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
-import { durationText, hpa, jkg, km, mm, pct } from '../utils/display';
-import { thunderLevelOf, uvLevelOf } from '../utils/levels';
-import MetricGroups from './MetricGroups';
+import { durationText, hpa, jkg, km, mm, pct } from '../../utils/display';
+import { thunderLevelOf, uvLevelOf } from '../../utils/levels';
+import MetricGroups from '../common/MetricGroups';
 import './DailyDetail.css';
 
 /**

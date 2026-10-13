@@ -4,9 +4,9 @@ import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatMeasure, formatNumber, formatTemp, formatTime, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { forecastMockCurrent } from '@/mocks/forecastMockData';
-import { humidityLevelOf, pressureTrendOf, rainLevelOf, uvLevelOf } from '../utils/levels';
-import UvFx from './UvFx';
-import WindArrow from './WindArrow';
+import { humidityLevelOf, pressureTrendOf, rainLevelOf, uvLevelOf } from '../../utils/levels';
+import UvFx from '../effects/UvFx';
+import WindArrow from '../common/WindArrow';
 
 export default function CurrentHero({ weather, prefs, air, onAirClick, activeMetric, onMetricClick }) {
   const { t } = useTranslation('weather');

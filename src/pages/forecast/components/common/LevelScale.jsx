@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { levelRange } from '../utils/levels';
+import { levelRange } from '../../utils/levels';
 
 /**
  * Chú giải thang màu theo mức (UV / AQI / nguy cơ dông...): chấm màu + tên mức + khoảng giá trị.

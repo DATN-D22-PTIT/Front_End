@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { SelectButton } from 'primereact/selectbutton';
-import { HOURLY_METRICS } from '../constants/hourlyMetrics';
+import { HOURLY_METRICS } from '../../constants/hourlyMetrics';
 
 /** Nút chọn chỉ số hiển thị trên biểu đồ theo giờ; màn hẹp cuộn ngang. */
 export default function HourlyMetricSwitch({ value, onChange }) {

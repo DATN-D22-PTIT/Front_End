@@ -1,4 +1,4 @@
-import { windFx } from '../utils/metricFx';
+import { windFx } from '../../utils/metricFx';
 
 /** Hiệu ứng gió: vệt gió bay theo hướng gió thổi tới; gió càng mạnh vệt càng nhiều, dài và nhanh. */
 export default function WindFx({ speed, degrees }) {

@@ -71,11 +71,13 @@ src/
 │   │                      timeline, storm, marine, flood, overlayLegend, requestCache,
 │   │                      advisory (tên / giá trị đỉnh / khoảng thời gian cảnh báo, giờ đi làm, chống đè nhãn chủ quyền),
 │   │                      basemapStyle (tách style nền: lớp nền ở tilePane, lớp nhãn ở pane MAP_PANES.LABELS trên lớp tô màu)
-│   ├── forecast/          ForecastPage + components/ (LocationBar, CurrentHero + MetricFx và các hiệu ứng ô chỉ số WindFx,
-│   │                      RainFx, PressureFx, VisibilityFx, HumidityFx, UvFx; HourlyTab, HourlyMetricSwitch, HourDetail,
-│   │                      MetricGroups, FactList, DailyTab, DailyDetail, CompareTab, AirQualityCard, AqiGauge, LevelScale,
-│   │                      MarineCard (biển & sóng của tỉnh ven biển), SunMoonCard + SunArc + MoonPhaseIcon, AgricultureCard,
-│   │                      StormBanner, WindArrow), hooks/ (useForecast, useAirQuality, useMarine, useStorms, useNow),
+│   ├── forecast/          ForecastPage + components/ nhóm theo thư mục: hero/ (LocationBar, CurrentHero, StormBanner),
+│   │                      hourly/ (HourlyTab, HourlyMetricSwitch, HourDetail), daily/ (DailyTab, DailyDetail),
+│   │                      compare/ (CompareTab), air-quality/ (AirQualityCard, AqiGauge), marine/ (MarineCard),
+│   │                      sun-moon/ (SunMoonCard, SunArc, MoonPhaseIcon), agriculture/ (AgricultureCard),
+│   │                      effects/ (MetricFx, WindFx, RainFx, PressureFx, VisibilityFx, HumidityFx, UvFx),
+│   │                      common/ (FactList, LevelScale, MetricGroups, WindArrow);
+│   │                      hooks/ (useForecast, useAirQuality, useMarine, useStorms, useNow),
 │   │                      constants/ (hourlyMetrics, levels, metricFx, airQuality, marine, storm, sunMoon, agriculture),
 │   │                      utils/ (hourlyChart, levels, metricFx, airQuality, astronomy, marine, storm, agriculture, display)
 │   ├── simulation/        SimulationPage + components/ (ParamSlider, DrawLayer, SimulationResult)

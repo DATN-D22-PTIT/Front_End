@@ -1,4 +1,4 @@
-import { uvFx } from '../utils/metricFx';
+import { uvFx } from '../../utils/metricFx';
 
 /**
  * Hiệu ứng UV: mặt trời màu theo mức UV (color = token của UV_LEVELS), tia dài hơn, nhiều hơn và quay nhanh hơn khi

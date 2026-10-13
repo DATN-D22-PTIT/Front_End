@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatTemp, signed } from '@/utils/format';
-import { AGRI_ADVICE_STYLE } from '../constants/agriculture';
-import { buildAgriculture } from '../utils/agriculture';
-import { kpa, mm, pct } from '../utils/display';
-import { soilMoistureLevelOf, vpdLevelOf } from '../utils/levels';
+import { AGRI_ADVICE_STYLE } from '../../constants/agriculture';
+import { buildAgriculture } from '../../utils/agriculture';
+import { kpa, mm, pct } from '../../utils/display';
+import { soilMoistureLevelOf, vpdLevelOf } from '../../utils/levels';
 import './AgricultureCard.css';
 
 /**

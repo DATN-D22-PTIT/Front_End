@@ -5,14 +5,14 @@ import LineChart from '@/components/ui/LineChart';
 import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatTemp, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
-import { airAt } from '../utils/airQuality';
-import { buildHourlyCharts } from '../utils/hourlyChart';
-import { notableThunderOf } from '../utils/levels';
+import { airAt } from '../../utils/airQuality';
+import { buildHourlyCharts } from '../../utils/hourlyChart';
+import { notableThunderOf } from '../../utils/levels';
 import HourlyMetricSwitch from './HourlyMetricSwitch';
-import { HOURLY_CHART_ANCHOR } from '../constants/hourlyMetrics';
+import { HOURLY_CHART_ANCHOR } from '../../constants/hourlyMetrics';
 import HourDetail from './HourDetail';
-import LevelScale from './LevelScale';
-import WindArrow from './WindArrow';
+import LevelScale from '../common/LevelScale';
+import WindArrow from '../common/WindArrow';
 
 /**
  * Dự báo theo giờ trong ngày (UC2.3): dải thẻ giờ, biểu đồ theo chỉ số chọn (nhiệt độ & mưa, lượng mưa, điểm sương,

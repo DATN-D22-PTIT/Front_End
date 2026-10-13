@@ -1,4 +1,4 @@
-import { SUN_ARC } from '../constants/sunMoon';
+import { SUN_ARC } from '../../constants/sunMoon';
 import './SunArc.css';
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));

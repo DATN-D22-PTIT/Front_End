@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber, formatTime } from '@/utils/format';
-import { DAYLIGHT_SAME_SEC, MOON_TARGETS } from '../constants/sunMoon';
+import { DAYLIGHT_SAME_SEC, MOON_TARGETS } from '../../constants/sunMoon';
 import {
   daysFromToday,
   moonIlluminationOf,
@@ -11,10 +11,10 @@ import {
   sunAltitudeNow,
   sunArcFraction,
   sunDay,
-} from '../utils/astronomy';
-import { dayText, durationText } from '../utils/display';
-import { useNow } from '../hooks/useNow';
-import FactList from './FactList';
+} from '../../utils/astronomy';
+import { dayText, durationText } from '../../utils/display';
+import { useNow } from '../../hooks/useNow';
+import FactList from '../common/FactList';
 import MoonPhaseIcon from './MoonPhaseIcon';
 import SunArc from './SunArc';
 import './SunMoonCard.css';

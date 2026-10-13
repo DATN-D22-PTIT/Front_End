@@ -1,5 +1,5 @@
-import { WAVE_PATH } from '../constants/metricFx';
-import { humidityFx } from '../utils/metricFx';
+import { WAVE_PATH } from '../../constants/metricFx';
+import { humidityFx } from '../../utils/metricFx';
 
 /** Hiệu ứng độ ẩm: nước dâng tới mực = độ ẩm %, mặt sóng gợn và bọt khí nổi lên; ẩm càng cao sóng càng nhanh. */
 export default function HumidityFx({ humidity }) {
