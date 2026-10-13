@@ -163,7 +163,9 @@
     "otpLength": "Vui lòng nhập đủ {{count}} số",
     "commuteTimeRequired": "Nhập đủ giờ bắt đầu và kết thúc (HH:mm)",
     "commuteTimeOrder": "Giờ bắt đầu phải trước giờ kết thúc",
-    "commuteCount": "Cần từ {{min}} đến {{max}} khung giờ"
+    "commuteCount": "Cần từ {{min}} đến {{max}} khung giờ",
+    "quietHoursRequired": "Nhập đủ giờ bắt đầu và kết thúc (HH:mm)",
+    "quietHoursSame": "Giờ bắt đầu và giờ kết thúc phải khác nhau"
   },
   "auth": {
     "layout": {
@@ -335,28 +337,6 @@
       "windUnit": "Đơn vị tốc độ gió",
       "theme": "Giao diện",
       "applyNow": "Áp dụng ngay, không cần bấm lưu.",
-      "notifyTitle": "Cấu hình thông báo",
-      "notify": {
-        "severeWeather": {
-          "title": "Cảnh báo thời tiết bất thường",
-          "desc": "Bão, lũ, nắng nóng, mưa lớn tại vị trí mặc định."
-        },
-        "simulationDone": {
-          "title": "Hoàn tất mô phỏng",
-          "desc": "Nhận thông báo khi kịch bản what-if chạy xong."
-        },
-        "systemUpdate": {
-          "title": "Cập nhật dữ liệu hệ thống",
-          "desc": "Thông báo về bảo trì, cập nhật model AI."
-        }
-      },
-      "channelsTitle": "Kênh nhận thông báo",
-      "channels": {
-        "inApp": "Trong ứng dụng",
-        "email": "Email",
-        "sms": "SMS"
-      },
-      "smsHint": "Thêm số điện thoại ở tab Thông tin cá nhân để nhận SMS.",
       "commute": {
         "title": "Giờ đi làm / tan làm",
         "desc": "Bản đồ báo khả năng mưa trong các khung giờ này cho hôm nay và ngày mai (popup tỉnh/thành, mục 48 giờ tới). Lưu theo tài khoản.",
@@ -373,6 +353,60 @@
         "loading": "Đang tải giờ đi làm...",
         "loadError": "Không tải được giờ đã lưu, đang hiển thị giờ mặc định.",
         "limit": "Từ {{min}} đến {{max}} khung giờ."
+      },
+      "notifications": {
+        "title": "Thông báo",
+        "enabled": {
+          "title": "Nhận thông báo trong ứng dụng",
+          "desc": "Tắt để tạm dừng mọi thông báo mới (chuông và trang Thông báo)."
+        },
+        "typesTitle": "Loại thông báo",
+        "types": {
+          "SEVERE_WEATHER": {
+            "title": "Cảnh báo thời tiết nguy hiểm",
+            "desc": "Dông, mưa lớn, gió mạnh, bão, lũ, biển động, băng giá, sương mù."
+          },
+          "TEMPERATURE_ALERT": {
+            "title": "Nắng nóng / rét",
+            "desc": "Nắng nóng, rét đậm, rét hại."
+          },
+          "RAIN_ALERT": {
+            "title": "Mưa giờ đi làm",
+            "desc": "Khả năng mưa cao trong khung giờ đi làm / tan làm sắp tới (đặt ở mục Giờ đi làm / tan làm bên dưới)."
+          },
+          "DAILY_SUMMARY": {
+            "title": "Bản tin sáng {{time}}",
+            "desc": "Nhiệt độ thấp / cao, khả năng mưa và cảnh báo nổi bật trong ngày tại vị trí mặc định."
+          },
+          "SYSTEM": {
+            "title": "Thông báo hệ thống",
+            "desc": "Bảo trì, cập nhật dữ liệu và thông báo từ quản trị viên."
+          }
+        },
+        "scope": {
+          "title": "Phạm vi địa điểm",
+          "FAVORITES": "Địa điểm yêu thích + vị trí mặc định",
+          "DEFAULT": "Chỉ vị trí mặc định",
+          "hint": "Áp dụng cho cảnh báo thời tiết, mưa giờ đi làm và bản tin sáng. Thêm địa điểm yêu thích bằng ngôi sao trong popup tỉnh trên trang Bản đồ.",
+          "noDefault": "Chưa có vị trí mặc định: chọn ở thẻ Tùy chọn cá nhân để dùng phạm vi này và bản tin sáng."
+        },
+        "minLevel": {
+          "title": "Mức tối thiểu",
+          "hint": "Chỉ báo cảnh báo từ mức \"{{level}}\" trở lên."
+        },
+        "quiet": {
+          "title": "Giờ yên lặng",
+          "desc": "Trong khung giờ này chỉ báo cảnh báo mức Nguy hiểm.",
+          "from": "Từ",
+          "to": "đến",
+          "start": "Giờ bắt đầu yên lặng",
+          "end": "Giờ kết thúc yên lặng"
+        },
+        "save": "Lưu cài đặt thông báo",
+        "saved": "Đã lưu cài đặt thông báo",
+        "saveError": "Không lưu được cài đặt thông báo, vui lòng thử lại",
+        "loading": "Đang tải cài đặt thông báo...",
+        "loadError": "Không tải được cài đặt thông báo."
       }
     }
   },
@@ -1537,82 +1571,123 @@
     "tabs": {
       "users": "Danh sách người dùng",
       "roles": "Vai trò & Quyền",
-      "audit": "Lịch sử thao tác"
+      "audit": "Lịch sử thao tác",
+      "broadcast": "Thông báo hệ thống"
     },
     "titles": {
       "users": "Quản lý người dùng",
       "roles": "Vai trò & Quyền",
-      "audit": "Lịch sử thao tác hệ thống"
+      "audit": "Lịch sử thao tác hệ thống",
+      "broadcast": "Thông báo hệ thống"
     },
     "userStatus": {
       "ACTIVE": "Hoạt động",
       "LOCKED": "Đã khóa"
     },
     "users": {
-      "searchPlaceholder": "Tìm theo tên, email...",
-      "allOrganizations": "Tất cả đơn vị",
       "allRoles": "Tất cả vai trò",
       "allStatuses": "Tất cả trạng thái",
       "add": "Thêm người dùng",
       "empty": "Không tìm thấy người dùng",
       "pageReport": "Hiển thị {first}–{last} của {totalRecords} người dùng",
-      "lastLogin": "Đăng nhập: {{time}}",
       "actionsFor": "Thao tác với {{name}}",
       "columns": {
         "user": "Người dùng",
-        "email": "Email",
-        "organization": "Đơn vị",
-        "role": "Vai trò",
         "status": "Trạng thái",
-        "actions": "Thao tác"
+        "actions": "Thao tác",
+        "roles": "Vai trò",
+        "lastLogin": "Đăng nhập gần nhất",
+        "createdAt": "Ngày tạo"
       },
       "menu": {
-        "changeRole": "Đổi vai trò",
         "lock": "Khóa tài khoản",
-        "unlock": "Mở khóa"
+        "unlock": "Mở khóa",
+        "details": "Xem chi tiết",
+        "changeRoles": "Đổi vai trò",
+        "auditLog": "Xem nhật ký"
       },
       "lock": {
         "header": "Khóa tài khoản",
         "message": "Khóa tài khoản {{name}}? Người dùng sẽ bị đăng xuất khỏi mọi thiết bị.",
         "accept": "Khóa",
-        "done": "Đã khóa {{name}}"
+        "done": "Đã khóa {{name}}",
+        "failed": "Không khóa được tài khoản"
       },
       "unlock": {
         "header": "Mở khóa tài khoản",
         "message": "Mở khóa tài khoản {{name}}?",
         "accept": "Mở khóa",
-        "done": "Đã mở khóa {{name}}"
+        "done": "Đã mở khóa {{name}}",
+        "failed": "Không mở khóa được tài khoản"
       },
-      "roleDialog": {
+      "searchAnyPlaceholder": "Tìm theo tên, email, SĐT...",
+      "you": "Bạn",
+      "never": "Chưa đăng nhập",
+      "statusReason": "Lý do",
+      "statusReasonHint": "Không bắt buộc, được ghi vào nhật ký thao tác.",
+      "rolesDialog": {
         "header": "Đổi vai trò",
         "user": "Người dùng:",
-        "done": "{{name}} giờ là {{role}}"
+        "roles": "Vai trò",
+        "selfHint": "Bạn không thể tự bỏ vai trò Quản trị viên của chính mình.",
+        "done": "Đã cập nhật vai trò của {{name}}",
+        "failed": "Không đổi được vai trò"
       },
-      "addDialog": {
-        "header": "Thêm người dùng",
+      "detail": {
+        "header": "Thông tin người dùng",
+        "id": "Mã: {{id}}",
+        "verified": "Đã xác thực",
+        "unverified": "Chưa xác thực",
+        "noProviders": "Chưa liên kết",
+        "noReason": "Không ghi lý do",
+        "fields": {
+          "email": "Email",
+          "phone": "Số điện thoại",
+          "organization": "Đơn vị",
+          "roles": "Vai trò",
+          "status": "Trạng thái",
+          "lockedAt": "Khóa lúc",
+          "lockReason": "Lý do khóa",
+          "providers": "Đăng nhập liên kết",
+          "lastLoginAt": "Đăng nhập gần nhất",
+          "createdAt": "Ngày tạo"
+        }
+      },
+      "create": {
+        "header": "Tạo người dùng",
         "fullName": "Họ và tên",
         "email": "Email",
+        "phone": "Số điện thoại",
+        "contactHint": "Cần ít nhất email hoặc số điện thoại.",
         "organization": "Đơn vị",
-        "organizationPlaceholder": "Chọn đơn vị",
-        "role": "Vai trò",
-        "invalid": "Nhập họ tên và email hợp lệ",
-        "done": "Đã thêm {{name}}. Email mời kích hoạt sẽ được gửi khi có backend."
+        "roles": "Vai trò",
+        "password": "Mật khẩu",
+        "confirmPassword": "Nhập lại mật khẩu",
+        "passwordRules": "Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số. Người dùng nên đổi mật khẩu sau lần đăng nhập đầu tiên.",
+        "contactRequired": "Nhập email hoặc số điện thoại",
+        "rolesRequired": "Chọn ít nhất một vai trò",
+        "submit": "Tạo tài khoản",
+        "done": "Đã tạo tài khoản {{name}}",
+        "failed": "Không tạo được tài khoản"
       }
     },
     "roles": {
       "title": "Vai trò & Quyền",
-      "hint": "Quyền được cấp theo vai trò, vai trò cao hơn có toàn bộ quyền của vai trò thấp hơn.",
       "permission": "Quyền",
       "guest": "Khách",
       "granted": "Có quyền",
-      "denied": "Không có quyền"
+      "denied": "Không có quyền",
+      "summary": "{{users}} người dùng · {{permissions}} quyền",
+      "serverHint": "Quyền cấp theo vai trò, một người có thể có nhiều vai trò. Ma trận do hệ thống quy định.",
+      "empty": "Chưa có danh mục quyền"
     },
     "permissions": {
       "groups": {
         "mapForecast": "Bản đồ & Dự báo",
         "simulation": "Mô phỏng",
         "dataAi": "Dữ liệu & AI",
-        "admin": "Quản trị"
+        "admin": "Quản trị",
+        "personal": "Cá nhân"
       },
       "items": {
         "mapView": "Xem bản đồ, dự báo",
@@ -1624,7 +1699,10 @@
         "modelView": "Xem phiên bản model AI",
         "modelManage": "Quản lý model AI, nguồn dữ liệu",
         "userManage": "Quản lý người dùng, phân quyền",
-        "auditAll": "Xem nhật ký toàn hệ thống"
+        "auditAll": "Xem nhật ký toàn hệ thống",
+        "favoriteManage": "Lưu địa điểm yêu thích, giờ đi làm",
+        "notificationReceive": "Nhận thông báo, cài đặt thông báo",
+        "notificationBroadcast": "Gửi thông báo hệ thống"
       }
     },
     "audit": {
@@ -1632,16 +1710,16 @@
         "range": "Khoảng thời gian",
         "rangePlaceholder": "Chọn ngày",
         "who": "Người thực hiện",
-        "whoPlaceholder": "Tìm kiếm người dùng",
         "action": "Loại hành động",
         "allActions": "Tất cả hành động",
         "result": "Kết quả",
-        "allResults": "Tất cả kết quả"
+        "allResults": "Tất cả kết quả",
+        "whoAnyPlaceholder": "Tên, email hoặc mã người dùng",
+        "userChip": "Người dùng: {{name}}",
+        "clearUser": "Bỏ lọc theo người dùng"
       },
       "empty": "Không có thao tác phù hợp",
       "pageReport": "Hiển thị {first}–{last} của {totalRecords} bản ghi",
-      "system": "Hệ thống",
-      "automatic": "Tự động",
       "columns": {
         "at": "Thời điểm",
         "user": "Người thực hiện",
@@ -1649,6 +1727,14 @@
         "target": "Đối tượng",
         "ip": "IP",
         "result": "Kết quả"
+      },
+      "unknownUser": "Không xác định",
+      "detail": {
+        "before": "Trước",
+        "after": "Sau / chi tiết",
+        "targetId": "Mã đối tượng",
+        "errorCode": "Mã lỗi",
+        "userAgent": "Trình duyệt (User-Agent)"
       }
     },
     "auditResult": {
@@ -1657,19 +1743,96 @@
     },
     "auditActions": {
       "LOGIN": "Đăng nhập",
-      "MODEL_DEPLOY": "Kích hoạt model",
       "ROLE_CHANGE": "Đổi vai trò người dùng",
-      "DATA_EXPORT": "Xuất dữ liệu",
-      "SCENARIO_RUN": "Chạy mô phỏng",
       "USER_LOCK": "Khóa tài khoản",
       "USER_UNLOCK": "Mở khóa tài khoản",
       "USER_CREATE": "Thêm người dùng",
-      "SOURCE_SYNC": "Đồng bộ nguồn dữ liệu"
+      "LOGOUT": "Đăng xuất",
+      "REGISTER": "Đăng ký",
+      "PASSWORD_CHANGE": "Đổi mật khẩu",
+      "PROFILE_UPDATE": "Cập nhật hồ sơ"
     },
-    "auditTargets": {
-      "roleChange": "{{user}} → {{role}}",
-      "rainfallExport": "Lượng mưa tháng {{month}} ({{place}})",
-      "sourceTimeout": "{{source}} - hết thời gian chờ"
+    "stats": {
+      "total": "Tổng tài khoản",
+      "active": "Đang hoạt động",
+      "locked": "Đã khóa",
+      "newLast7Days": "Mới trong 7 ngày",
+      "activeLast24h": "Đăng nhập trong 24 giờ",
+      "roleCount": "{{role}}: {{count}}"
+    },
+    "errors": {
+      "loadFailed": "Không tải được dữ liệu quản trị, vui lòng thử lại.",
+      "forbiddenTitle": "Không có quyền quản trị",
+      "forbiddenHint": "Chỉ tài khoản có vai trò Quản trị viên đang hoạt động mới dùng được trang này. Liên hệ quản trị viên khác nếu bạn cần được cấp quyền.",
+      "unauthorizedTitle": "Phiên đăng nhập đã hết hạn",
+      "otherTitle": "Không tải được dữ liệu"
+    },
+    "loginMethods": {
+      "PASSWORD": "Mật khẩu",
+      "OTP": "Mã OTP",
+      "GOOGLE": "Google",
+      "MICROSOFT": "Microsoft"
+    },
+    "auditEntities": {
+      "USER": "Tài khoản"
+    },
+    "auditFields": {
+      "method": "Cách đăng nhập",
+      "identifier": "Tên đăng nhập",
+      "allDevices": "Mọi thiết bị",
+      "firstPassword": "Đặt mật khẩu lần đầu",
+      "roles": "Vai trò",
+      "status": "Trạng thái",
+      "reason": "Lý do",
+      "fullName": "Họ tên",
+      "email": "Email",
+      "phone": "SĐT",
+      "organization": "Đơn vị"
+    },
+    "broadcast": {
+      "formTitle": "Soạn thông báo",
+      "hint": "Thông báo được gửi tới mọi người dùng đang bật loại \"Thông báo hệ thống\" và hiện trong chuông thông báo của họ.",
+      "fields": {
+        "title": "Tiêu đề",
+        "content": "Nội dung",
+        "severity": "Mức độ",
+        "expiresIn": "Hiển thị trong",
+        "link": "Liên kết"
+      },
+      "linkHint": "Không bắt buộc. Đường dẫn trong ứng dụng, bắt đầu bằng \"/\".",
+      "linkPlaceholder": "Vd: /forecast?region=01",
+      "severity": {
+        "INFO": "Thông tin",
+        "WARNING": "Cảnh báo",
+        "DANGER": "Nguy hiểm"
+      },
+      "expiry": {
+        "hours": "{{count}} giờ",
+        "days": "{{count}} ngày"
+      },
+      "submit": "Gửi thông báo",
+      "confirm": {
+        "header": "Gửi thông báo hệ thống",
+        "message": "Gửi \"{{title}}\" tới mọi người dùng? Thông báo đã gửi không thể thu hồi.",
+        "accept": "Gửi"
+      },
+      "sent": "Đã gửi thông báo \"{{title}}\"",
+      "failed": "Không gửi được thông báo",
+      "errors": {
+        "titleRequired": "Nhập tiêu đề",
+        "contentRequired": "Nhập nội dung",
+        "linkInvalid": "Liên kết phải là đường dẫn trong ứng dụng, bắt đầu bằng \"/\""
+      },
+      "listTitle": "Đã gửi",
+      "empty": "Chưa gửi thông báo nào",
+      "pageReport": "{first}–{last} / {totalRecords}",
+      "columns": {
+        "title": "Thông báo",
+        "severity": "Mức độ",
+        "createdAt": "Thời điểm gửi"
+      },
+      "by": "bởi {{name}}",
+      "byYou": "bởi bạn"
     }
   },
   "notifications": {
@@ -1679,44 +1842,57 @@
     "markAllRead": "Đánh dấu tất cả đã đọc",
     "markRead": "Đánh dấu đã đọc",
     "tabs": {
-      "all": "Tất cả ({{count}})",
       "unread": "Chưa đọc ({{count}})"
     },
-    "empty": "Không có thông báo",
     "delete": "Xóa thông báo",
     "severity": {
       "DANGER": "Nguy hiểm",
       "WARNING": "Cảnh báo",
       "INFO": "Thông tin"
     },
-    "types": {
+    "typeNames": {
       "SEVERE_WEATHER": "Thời tiết nguy hiểm",
-      "RAIN_ALERT": "Cảnh báo mưa",
-      "TEMPERATURE_ALERT": "Cảnh báo nhiệt",
+      "TEMPERATURE_ALERT": "Nắng nóng / rét",
+      "RAIN_ALERT": "Mưa giờ đi làm",
+      "DAILY_SUMMARY": "Bản tin sáng",
+      "SYSTEM": "Hệ thống",
       "SIMULATION": "Mô phỏng",
-      "SYSTEM": "Hệ thống"
+      "OTHER": "Khác"
     },
-    "samples": {
-      "heavyRain": {
-        "title": "Cảnh báo mưa lớn diện rộng",
-        "body": "Từ đêm nay đến ngày mai, {{areas}} có mưa to 100–200 mm, nguy cơ lũ quét và sạt lở đất."
-      },
-      "heatwave": {
-        "title": "Nắng nóng tại {{place}}",
-        "body": "Nhiệt độ cao nhất 36–37°C từ 11h đến 15h. Hạn chế ra ngoài trời."
-      },
-      "simulationDone": {
-        "title": "Mô phỏng \"{{name}}\" đã hoàn tất",
-        "body": "Phiên chạy với model {{model}} xong sau {{minutes}} phút {{seconds}} giây."
-      },
-      "thunderstorm": {
-        "title": "Mưa dông chiều tối",
-        "body": "{{place}} có mưa rào và dông vào chiều tối, cục bộ mưa to."
-      },
-      "boundaries": {
-        "title": "Cập nhật ranh giới 34 tỉnh/thành",
-        "body": "Bản đồ đã cập nhật theo Nghị quyết {{resolution}}."
-      }
+    "unreadDot": "Chưa đọc",
+    "bellLabel": "Thông báo, {{count}} chưa đọc",
+    "receive": "Nhận thông báo",
+    "mute": {
+      "justOff": "Đã tắt thông báo, bạn sẽ không nhận thông báo mới.",
+      "off": "Thông báo đang tắt.",
+      "undo": "Hoàn tác",
+      "turnOn": "Bật lại",
+      "pageBanner": "Bạn đang tắt thông báo nên sẽ không nhận cảnh báo mới. Các thông báo trước đó vẫn ở bên dưới."
+    },
+    "guest": {
+      "title": "Nhận cảnh báo thời tiết",
+      "text": "Đăng nhập để nhận cảnh báo thời tiết nguy hiểm, mưa giờ đi làm và bản tin sáng cho các địa điểm bạn quan tâm."
+    },
+    "list": {
+      "loadError": "Không tải được thông báo",
+      "emptyAll": "Chưa có thông báo nào",
+      "emptyAllHint": "Cảnh báo thời tiết cho các địa điểm bạn quan tâm và thông báo hệ thống sẽ hiện ở đây.",
+      "emptyUnread": "Bạn đã đọc hết thông báo",
+      "emptyType": "Không có thông báo loại \"{{type}}\"",
+      "allTypes": "Tất cả loại",
+      "typeFilter": "Lọc theo loại thông báo",
+      "newArrivals": "Có thông báo mới",
+      "loadMore": "Tải thêm",
+      "viewDetail": "Xem chi tiết",
+      "openLink": "Mở liên kết"
+    },
+    "errors": {
+      "markRead": "Không đánh dấu được thông báo đã đọc, vui lòng thử lại",
+      "markAllRead": "Không đánh dấu được tất cả đã đọc, vui lòng thử lại",
+      "remove": "Không xóa được thông báo, vui lòng thử lại",
+      "settingsLoad": "Không tải được cài đặt thông báo.",
+      "settingsSave": "Không lưu được cài đặt thông báo, vui lòng thử lại",
+      "defaultRegionSync": "Không cập nhật được vị trí mặc định cho thông báo, vui lòng thử lại"
     }
   },
   "primereact": {

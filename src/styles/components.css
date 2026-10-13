@@ -37,8 +37,7 @@
   .live-dot { animation: none; }
 }
 
-.theme-panel .p-overlaypanel-content,
-.notif-panel .p-overlaypanel-content {
+.theme-panel .p-overlaypanel-content {
   padding: 12px;
 }
 
@@ -115,47 +114,23 @@
 .phase-strip__item[data-phase='dusk'] { background: linear-gradient(135deg, #7c3aed, #db2777); }
 .phase-strip__item[data-phase='night'] { background: linear-gradient(135deg, #1e3a8a, #4338ca); }
 
-.notif-panel {
-  width: 360px;
-}
-
-.notif-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 8px;
-  border: none;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.notif-item:hover {
-  background: var(--panel-hover);
-}
-
-.notif-item.unread .notif-item__title {
-  font-weight: 700;
-}
-
-.notif-item__title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.notif-item__icon {
+/* NotificationIcon: ô icon của thông báo (chuông + trang Thông báo), màu theo class tone-<tông> bên dưới. */
+.notif-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+}
+
+.notif-icon.notif-icon--compact {
+  width: 32px;
+  height: 32px;
   border-radius: 10px;
+  font-size: 0.9rem;
 }
 
 .tone-danger { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
@@ -213,11 +188,6 @@
 .text-13 { font-size: 13px !important; }
 
 /* ---------- Thành phần nhỏ không có file CSS riêng ---------- */
-/* NotificationBell: đầu bảng thông báo. */
-.notif-panel__head {
-  padding: 4px 4px 10px;
-}
-
 /* Topbar: tên + vai trò trong nút người dùng. */
 .user-chip__meta {
   line-height: 1.2;

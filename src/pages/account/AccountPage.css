@@ -112,15 +112,6 @@
   color: var(--success);
 }
 
-.notify-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-}
-
 /* ---------- Thẻ hồ sơ (ProfileTab) ---------- */
 .profile-card__name {
   margin: 12px 0 2px;
@@ -135,14 +126,189 @@
   margin: 4px 0 12px;
 }
 
-/* ---------- Tùy chọn (PreferencesTab): kênh nhận thông báo ---------- */
-.pref-channel {
+/* ---------- Tùy chọn (NotificationSettingsPanel, QuietHoursField): cài đặt thông báo ---------- */
+.notif-settings__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.notif-settings__row--master {
+  padding: 0 0 14px;
+}
+
+.notif-settings__row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.notif-settings__row-title {
+  font-weight: 600;
   cursor: pointer;
 }
 
-.pref-channel.is-disabled {
-  cursor: not-allowed;
+.notif-settings__row-desc {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.notif-settings__type-icon {
+  flex: none;
+  width: 18px;
+  color: var(--text-3);
+  text-align: center;
+}
+
+.notif-settings__deps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: opacity 0.15s;
+}
+
+.notif-settings__deps.is-off {
   opacity: 0.55;
+}
+
+.notif-settings__deps.is-off .notif-settings__row-title {
+  cursor: default;
+}
+
+.notif-settings__group {
+  display: flex;
+  flex-direction: column;
+}
+
+.notif-settings__group > .field-label {
+  margin-bottom: 2px;
+}
+
+.notif-settings__group > .notif-settings__row:last-child {
+  border-bottom: none;
+}
+
+.notif-settings__options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notif-settings__option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.notif-settings__option-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.notif-settings__option-meta .pi {
+  font-size: 11px;
+}
+
+.notif-settings__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--warning);
+}
+
+.notif-settings__note .pi {
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.notif-settings__option label {
+  cursor: pointer;
+}
+
+.notif-level-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.notif-level-dot--info { background: var(--info); }
+.notif-level-dot--warning { background: var(--warning); }
+.notif-level-dot--danger { background: var(--danger); }
+
+.notif-settings__quiet {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notif-settings__quiet > .notif-settings__row {
+  padding-top: 0;
+  border-bottom: none;
+}
+
+.notif-quiet-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.notif-quiet-range__label {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.p-inputtext.notif-quiet-time {
+  width: 128px;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='dark'] .p-inputtext.notif-quiet-time {
+  color-scheme: dark;
+}
+
+.p-progress-spinner.notif-settings-spinner {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+@media (max-width: 575px) {
+  /* Ô giờ rộng theo nội dung (đủ chỗ cho SA/CH, AM/PM) để hai ô cùng một hàng. */
+  .p-inputtext.notif-quiet-time {
+    width: auto;
+    padding-inline: 8px;
+  }
+
+  /* Mức tối thiểu: 3 nút chia đều một hàng thay vì xuống dòng. */
+  .notif-level-select.p-selectbutton {
+    display: flex;
+  }
+
+  .notif-level-select.p-selectbutton .p-button {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+
+  /* Chân thẻ: nút không ngắt chữ, không đủ chỗ thì mỗi nút một hàng đầy chiều rộng. */
+  .notif-settings .panel__footer {
+    flex-wrap: wrap;
+  }
+
+  .notif-settings .panel__footer .p-button {
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: nowrap;
+  }
 }
 
 /* ---------- Tùy chọn (CommuteWindowsPanel): giờ đi làm / tan làm ---------- */
@@ -192,13 +358,29 @@
 }
 
 @media (max-width: 575px) {
+  /* Nút xóa lên cùng dòng với nhãn "Khung N", hai ô giờ chia đều cả bề ngang (ô cố định 112px cắt mất "SA/CH", "AM/PM"). */
   .commute-row {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 4px 6px;
   }
   .commute-row__error {
-    grid-column: 1;
+    grid-column: 1 / -1;
+  }
+  .commute-row__label {
+    grid-row: 1;
+    grid-column: 1 / 3;
+  }
+  .commute-row__inputs {
+    display: contents;
+  }
+  .commute-row__inputs > .p-button {
+    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
   }
   .p-inputtext.commute-time {
-    width: 112px;
+    width: 100%;
+    min-width: 0;
+    padding-inline: 8px;
   }
 }

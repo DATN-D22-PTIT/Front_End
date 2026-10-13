@@ -2,13 +2,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dropdown } from 'primereact/dropdown';
 import { SelectButton } from 'primereact/selectbutton';
-import { InputSwitch } from 'primereact/inputswitch';
-import { Checkbox } from 'primereact/checkbox';
 import { Button } from 'primereact/button';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/hooks/useLanguage';
 import { THEME_MODES } from '@/constants/theme';
 import CommuteWindowsPanel from './CommuteWindowsPanel';
+import NotificationSettingsPanel from './NotificationSettingsPanel';
 
 const TEMP_UNITS = [
   { label: '°C', value: 'C' },
@@ -18,13 +17,12 @@ const WIND_UNITS = [
   { label: 'km/h', value: 'kmh' },
   { label: 'm/s', value: 'ms' },
 ];
-// Tiêu đề / mô tả: account:preferences.notify.<key>.title|desc
-const NOTIFY_KEYS = ['severeWeather', 'simulationDone', 'systemUpdate'];
-// Nhãn: account:preferences.channels.<key>
-const CHANNEL_KEYS = ['inApp', 'email', 'sms'];
 
-/** Tùy chọn cá nhân và cấu hình thông báo (UC6.4, UC6.5). */
-export default function PreferencesTab({ user, prefs, updatePrefs, provinces, toast }) {
+/**
+ * Tùy chọn cá nhân (UC6.4, lưu ở trình duyệt, nút lưu ở chân thẻ) và cài đặt thông báo (UC6.5, lưu theo tài khoản qua
+ * API, nút lưu riêng), giờ đi làm / tan làm (lưu theo tài khoản, nút lưu riêng).
+ */
+export default function PreferencesTab({ prefs, updatePrefs, provinces, toast }) {
   const { t } = useTranslation('account');
   const { mode, setMode } = useTheme();
   const { language, languages, setLanguage } = useLanguage();
@@ -106,48 +104,14 @@ export default function PreferencesTab({ user, prefs, updatePrefs, provinces, to
               <small className="faint">{t('preferences.applyNow')}</small>
             </div>
           </div>
-        </div>
-
-        <div className="panel">
-          <div className="panel__header">
-            <h3 className="panel__title">
-              <i className="pi pi-bell mr-2 faint" />
-              {t('preferences.notifyTitle')}
-            </h3>
-          </div>
-          <div className="panel__body stack gap-16">
-            {NOTIFY_KEYS.map((key) => (
-              <div key={key} className="notify-row">
-                <div className="stack">
-                  <b>{t(`preferences.notify.${key}.title`)}</b>
-                  <span className="faint text-12-5">{t(`preferences.notify.${key}.desc`)}</span>
-                </div>
-                <InputSwitch checked={draft.notify[key]} onChange={(e) => set({ notify: { ...draft.notify, [key]: e.value } })} aria-label={t(`preferences.notify.${key}.title`)} />
-              </div>
-            ))}
-
-            <div className="field">
-              <span className="field-label">{t('preferences.channelsTitle')}</span>
-              <div className="row gap-20 flex-wrap">
-                {CHANNEL_KEYS.map((key) => {
-                  const disabled = key === 'sms' && !user.phone;
-                  return (
-                    <label key={key} className={`row gap-6px pref-channel ${disabled ? 'is-disabled' : ''}`}>
-                      <Checkbox checked={draft.channels[key]} disabled={disabled} onChange={(e) => set({ channels: { ...draft.channels, [key]: e.checked } })} />
-                      {t(`preferences.channels.${key}`)}
-                    </label>
-                  );
-                })}
-              </div>
-              {!user.phone && <small className="faint">{t('preferences.smsHint')}</small>}
-            </div>
+          <div className="panel__footer">
+            <Button label={t('common:actions.reset')} text disabled={!dirty} onClick={() => setDraft(prefs)} />
+            <Button label={t('common:actions.saveChanges')} icon="pi pi-check" disabled={!dirty} onClick={save} />
           </div>
         </div>
-      </div>
 
-      <div className="row gap-10 mt-4 justify-content-end">
-        <Button label={t('common:actions.reset')} text disabled={!dirty} onClick={() => setDraft(prefs)} />
-        <Button label={t('common:actions.saveChanges')} icon="pi pi-check" disabled={!dirty} onClick={save} />
+        {/* Cài đặt thông báo: lưu theo tài khoản qua API, có nút lưu riêng. */}
+        <NotificationSettingsPanel toast={toast} />
       </div>
 
       {/* Giờ đi làm / tan làm: lưu theo tài khoản qua API, có nút lưu riêng. */}
