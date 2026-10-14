@@ -6,6 +6,10 @@ import { windDirectionText } from '@/utils/weatherCode';
 import { forecastMockCurrent } from '@/mocks/forecastMockData';
 import { humidityLevelOf, pressureTrendOf, rainLevelOf, uvLevelOf } from '../../utils/levels';
 import UvFx from '../effects/UvFx';
+import WindFx from '../effects/WindFx';
+import HumidityFx from '../effects/HumidityFx';
+import PressureFx from '../effects/PressureFx';
+import '../effects/MetricFx.css';
 import WindArrow from '../common/WindArrow';
 
 export default function CurrentHero({ weather, prefs, air, onAirClick, activeMetric, onMetricClick }) {
@@ -62,9 +66,21 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
     pressure: `Áp suất khí quyển ${formatMeasure(c.pressure ?? forecastMockCurrent.pressure, 0, ' hPa')}`,
   };
 
+  const ambientProps = {
+    metric: activeMetric,
+    windSpeed: c.windSpeed ?? forecastMockCurrent.windSpeed,
+    windDegrees: c.windDegrees,
+    uv: c.uvIndex ?? (c.isDay === false ? 0 : forecastMockCurrent.uvIndex),
+    isDay: c.isDay ?? true,
+    uvColor: uv?.color,
+    humidity: c.humidity ?? forecastMockCurrent.humidity,
+    pressure: c.pressure ?? forecastMockCurrent.pressure,
+    trend,
+  };
+
   return (
     <section className={`forecast-summary hero forecast-summary--${activeMetric || 'idle'}`}>
-      <Ambient metric={activeMetric} uv={c.uvIndex ?? forecastMockCurrent.uvIndex} isDay={c.isDay ?? true} uvColor={uv?.color} />
+      <Ambient {...ambientProps} />
 
       <div className="hero__main">
         <span className="hero__icon">
@@ -111,6 +127,7 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
       </div>
 
       <div className="hero__stats">
+        <Ambient {...ambientProps} />
         {stats.map((s) => (
           <button
             type="button"
@@ -134,47 +151,50 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
   );
 }
 
-function Ambient({ metric, uv, isDay, uvColor }) {
+function Ambient({ metric, windSpeed, windDegrees, uv, isDay, uvColor, humidity, pressure, trend }) {
+  const night = isDay === false && Number(uv) < 0.5;
+  const uvStrength = Math.min(1, Math.max(0, Number(uv) / 11 || 0));
+  const windStrength = Math.min(1, Math.max(0, Number(windSpeed) / 60 || 0));
+  const pressureKind = trend?.key?.toLowerCase() || 'steady';
+
   return (
     <div className="forecast-ambient" aria-hidden="true">
       {metric === 'wind' && (
-        <div className="forecast-ambient__wind">
-          <span style={{ top: '14%', animationDuration: '2.1s' }} />
-          <span style={{ top: '28%', animationDuration: '1.7s', animationDelay: '.45s' }} />
-          <span style={{ top: '46%', animationDuration: '2.3s', animationDelay: '1s' }} />
-          <span style={{ top: '64%', animationDuration: '1.9s', animationDelay: '.2s' }} />
-          <span style={{ top: '82%', animationDuration: '2.4s', animationDelay: '.8s' }} />
+        <div className="forecast-ambient__wind" style={{ '--leaf-duration': `${7 - windStrength * 4}s` }}>
+          <div className="forecast-ambient__wind-glow" />
+          <WindFx speed={windSpeed} degrees={windDegrees} />
+          <span className="forecast-ambient__wind-leaf leaf-1" />
+          <span className="forecast-ambient__wind-leaf leaf-2" />
+          <span className="forecast-ambient__wind-leaf leaf-3" />
         </div>
       )}
       {metric === 'uv' && (
-        <div className="forecast-ambient__uv">
+        <div className={`forecast-ambient__uv ${night ? 'forecast-ambient__uv--night' : ''}`} style={{ '--uv-color': uvColor || '#f59e0b', '--uv-glow-opacity': 0.18 + uvStrength * 0.45, '--uv-sun-opacity': 0.35 + uvStrength * 0.5, '--uv-ray-opacity': 0.12 + uvStrength * 0.55 }}>
           <UvFx uv={uv} isDay={isDay} color={uvColor} />
-          <span className="ray ray-1" />
-          <span className="ray ray-2" />
-          <span className="ray ray-3" />
-          <span className="sparkle s1" />
-          <span className="sparkle s2" />
-          <span className="sparkle s3" />
+          {!night && <>
+            <span className="ray ray-1" />
+            <span className="ray ray-2" />
+            <span className="ray ray-3" />
+            <span className="sparkle s1" />
+            <span className="sparkle s2" />
+            <span className="sparkle s3" />
+          </>}
         </div>
       )}
       {metric === 'humidity' && (
-        <div className="forecast-ambient__rain">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <span key={i} style={{ left: `${6 + i * 8}%`, animationDelay: `${(i % 5) * 0.14}s` }} />
-          ))}
-          <i />
+        <div className="forecast-ambient__humidity">
+          <HumidityFx humidity={humidity} />
+          <span className="forecast-ambient__humidity-mist" />
         </div>
       )}
       {metric === 'pressure' && (
-        <div className="forecast-ambient__pressure">
-          <svg viewBox="0 0 800 200" preserveAspectRatio="none">
-            <path d="M 0,45 Q 200,15 400,60 T 800,35" />
-            <path d="M 0,100 Q 250,65 500,125 T 800,85" />
-            <path d="M 0,155 Q 180,180 420,130 T 800,165" />
-          </svg>
-          <span className="ring r1" />
-          <span className="ring r2" />
-          <span className="ring r3" />
+        <div className={`forecast-ambient__pressure forecast-ambient__pressure--${pressureKind}`}>
+          <PressureFx trend={trend || { key: 'STEADY', delta: 0 }} />
+          <div className="forecast-ambient__barometer">
+            <span className="forecast-ambient__barometer-face" />
+            <span className="forecast-ambient__barometer-needle" style={{ '--needle-angle': `${Math.max(-70, Math.min(70, (Number(pressure) - 1013) * 4))}deg` }} />
+            <span className="forecast-ambient__barometer-pin" />
+          </div>
         </div>
       )}
     </div>
