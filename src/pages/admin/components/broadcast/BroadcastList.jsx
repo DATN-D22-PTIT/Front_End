@@ -8,9 +8,9 @@ import { adminApi } from '@/services/adminApi';
 import { formatDateTime } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
 import Pill from '@/components/ui/Pill';
-import { ADMIN_PAGE, BROADCAST_SEVERITY } from '../constants/admin';
-import { useAdminQuery } from '../hooks/useAdminQuery';
-import AdminErrorState from './AdminErrorState';
+import { ADMIN_PAGE, BROADCAST_SEVERITY } from '../../constants/admin';
+import { useAdminQuery } from '../../hooks/useAdminQuery';
+import AdminErrorState from '../common/AdminErrorState';
 
 /**
  * Thông báo hệ thống đã gửi (GET /notifications/broadcasts), mới nhất trước, phân trang phía server. createdBy là mã

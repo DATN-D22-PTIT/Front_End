@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Skeleton } from 'primereact/skeleton';
 import { ROLES, roleLabelKey } from '@/constants/navigation';
 import { formatNumber } from '@/utils/format';
-import { ADMIN_STAT_CARDS } from '../constants/admin';
+import { ADMIN_STAT_CARDS } from '../../constants/admin';
 import AdminErrorState from './AdminErrorState';
 
 const valueAt = (data, path) => path.reduce((v, k) => (v == null ? v : v[k]), data);

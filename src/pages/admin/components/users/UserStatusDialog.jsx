@@ -7,8 +7,8 @@ import { useToast } from '@/hooks/useToast';
 import { adminApi } from '@/services/adminApi';
 import { getErrorMessage } from '@/utils/apiError';
 import FormField from '@/components/ui/FormField';
-import { USER_STATUS_REASON_MAX } from '../constants/admin';
-import { useLastValue } from '../hooks/useLastValue';
+import { USER_STATUS_REASON_MAX } from '../../constants/admin';
+import { useLastValue } from '../../hooks/useLastValue';
 
 /**
  * Xác nhận khóa / mở khóa tài khoản (PUT /admin/users/{id}/status) kèm lý do (không bắt buộc, ghi vào nhật ký).

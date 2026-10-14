@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ROLES, roleLabelKey } from '@/constants/navigation';
 import Pill from '@/components/ui/Pill';
-import { ROLE_TONE } from '../constants/admin';
+import { ROLE_TONE } from '../../constants/admin';
 
 const order = (r) => (ROLES.includes(r) ? ROLES.indexOf(r) : ROLES.length);
 

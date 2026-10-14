@@ -9,12 +9,12 @@ import UnderlineTabs from '@/components/ui/UnderlineTabs';
 import { ADMIN_TABS } from './constants/admin';
 import { useAdminQuery } from './hooks/useAdminQuery';
 import { accessErrorKind } from './utils/adminError';
-import AdminErrorState from './components/AdminErrorState';
-import AdminStats from './components/AdminStats';
-import UsersTab from './components/UsersTab';
-import RolesTab from './components/RolesTab';
-import AuditTab from './components/AuditTab';
-import BroadcastTab from './components/BroadcastTab';
+import AdminErrorState from './components/common/AdminErrorState';
+import AdminStats from './components/common/AdminStats';
+import UsersTab from './components/users/UsersTab';
+import RolesTab from './components/roles/RolesTab';
+import AuditTab from './components/audit/AuditTab';
+import BroadcastTab from './components/broadcast/BroadcastTab';
 import './AdminPage.css';
 
 const fetchStats = (_params, options) => adminApi.stats(options);

@@ -10,8 +10,8 @@ import { adminApi } from '@/services/adminApi';
 import { ROLES, roleLabelKey } from '@/constants/navigation';
 import { getErrorMessage, getFieldErrors } from '@/utils/apiError';
 import FormField from '@/components/ui/FormField';
-import { CREATE_USER_ERROR_FIELDS } from '../constants/admin';
-import { validateNewUser } from '../utils/adminForms';
+import { CREATE_USER_ERROR_FIELDS } from '../../constants/admin';
+import { validateNewUser } from '../../utils/adminForms';
 
 const INITIAL = { fullName: '', email: '', phone: '', organization: '', roles: ['USER'], password: '', confirmPassword: '' };
 

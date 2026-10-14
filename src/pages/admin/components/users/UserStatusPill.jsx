@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import Pill from '@/components/ui/Pill';
-import { USER_STATUS } from '../constants/admin';
+import { USER_STATUS } from '../../constants/admin';
 
 /**
  * Nhãn trạng thái tài khoản (Hoạt động / Đã khóa); mã lạ hiện nguyên mã.

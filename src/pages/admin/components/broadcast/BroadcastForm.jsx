@@ -10,8 +10,8 @@ import { useToast } from '@/hooks/useToast';
 import { adminApi } from '@/services/adminApi';
 import { getErrorMessage, getFieldErrors } from '@/utils/apiError';
 import FormField from '@/components/ui/FormField';
-import { BROADCAST_FORM, BROADCAST_SEVERITY } from '../constants/admin';
-import { validateBroadcast } from '../utils/adminForms';
+import { BROADCAST_FORM, BROADCAST_SEVERITY } from '../../constants/admin';
+import { validateBroadcast } from '../../utils/adminForms';
 
 const INITIAL = {
   title: '',

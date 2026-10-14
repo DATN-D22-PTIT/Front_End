@@ -5,10 +5,10 @@ import { adminApi } from '@/services/adminApi';
 import { roleLabelKey } from '@/constants/navigation';
 import { formatNumber } from '@/utils/format';
 import Pill from '@/components/ui/Pill';
-import { GUEST_ROLE, ROLE_TONE } from '../constants/admin';
-import { useAdminQuery } from '../hooks/useAdminQuery';
-import { groupPermissions, normalizeRoles, permissionGroupLabel, permissionLabel } from '../utils/permissions';
-import AdminErrorState from './AdminErrorState';
+import { GUEST_ROLE, ROLE_TONE } from '../../constants/admin';
+import { useAdminQuery } from '../../hooks/useAdminQuery';
+import { groupPermissions, normalizeRoles, permissionGroupLabel, permissionLabel } from '../../utils/permissions';
+import AdminErrorState from '../common/AdminErrorState';
 
 const fetchRoles = (_params, options) => adminApi.roles(options);
 

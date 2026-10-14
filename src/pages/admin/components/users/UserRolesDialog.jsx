@@ -8,8 +8,8 @@ import { adminApi } from '@/services/adminApi';
 import { ROLES, roleLabelKey } from '@/constants/navigation';
 import { getErrorMessage } from '@/utils/apiError';
 import FormField from '@/components/ui/FormField';
-import { ADMIN_ROLE } from '../constants/admin';
-import { useLastValue } from '../hooks/useLastValue';
+import { ADMIN_ROLE } from '../../constants/admin';
+import { useLastValue } from '../../hooks/useLastValue';
 
 /**
  * Đổi vai trò (PUT /admin/users/{id}/roles), chọn nhiều. Quản trị viên không tự bỏ được vai trò Quản trị viên của mình

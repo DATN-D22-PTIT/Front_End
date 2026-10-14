@@ -12,11 +12,11 @@ import { adminApi } from '@/services/adminApi';
 import { formatDateTime } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
 import Pill from '@/components/ui/Pill';
-import { ADMIN_PAGE, AUDIT_ACTIONS, AUDIT_RESULT, FILTER_ALL, SEARCH_DEBOUNCE_MS } from '../constants/admin';
-import { useAdminQuery } from '../hooks/useAdminQuery';
-import { useDebouncedValue } from '../hooks/useDebouncedValue';
-import { auditChanges, auditValueText, dateRangeParams } from '../utils/audit';
-import AdminErrorState from './AdminErrorState';
+import { ADMIN_PAGE, AUDIT_ACTIONS, AUDIT_RESULT, FILTER_ALL, SEARCH_DEBOUNCE_MS } from '../../constants/admin';
+import { useAdminQuery } from '../../hooks/useAdminQuery';
+import { useDebouncedValue } from '../../hooks/useDebouncedValue';
+import { auditChanges, auditValueText, dateRangeParams } from '../../utils/audit';
+import AdminErrorState from '../common/AdminErrorState';
 import AuditDetail from './AuditDetail';
 
 /**

@@ -6,10 +6,10 @@ import { adminApi } from '@/services/adminApi';
 import { formatDateTime } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
 import UserAvatar from '@/components/ui/UserAvatar';
-import { PROVIDERS } from '../constants/admin';
-import { useAdminQuery } from '../hooks/useAdminQuery';
-import { useLastValue } from '../hooks/useLastValue';
-import AdminErrorState from './AdminErrorState';
+import { PROVIDERS } from '../../constants/admin';
+import { useAdminQuery } from '../../hooks/useAdminQuery';
+import { useLastValue } from '../../hooks/useLastValue';
+import AdminErrorState from '../common/AdminErrorState';
 import UserRoles from './UserRoles';
 import UserStatusPill from './UserStatusPill';
 

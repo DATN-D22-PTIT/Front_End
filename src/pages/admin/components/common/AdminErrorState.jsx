@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from 'primereact/button';
 import { ROUTES } from '@/constants/routes';
 import { getErrorMessage } from '@/utils/apiError';
-import { accessErrorKind } from '../utils/adminError';
+import { accessErrorKind } from '../../utils/adminError';
 
 const ICONS = { forbidden: 'pi pi-lock', unauthorized: 'pi pi-sign-in', other: 'pi pi-exclamation-circle' };
 
