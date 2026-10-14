@@ -39,6 +39,7 @@ export default function ForecastPage() {
   const [locating, setLocating] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [activeHeroMetric, setActiveHeroMetric] = useState(null);
+  const [selectedHour, setSelectedHour] = useState(null);
   const [chartMetric, setChartMetric] = useState('humidity');
   const [chartRange, setChartRange] = useState('hourly');
 
@@ -91,6 +92,7 @@ export default function ForecastPage() {
   const airQuality = useAirQuality(provinceCodeOf(location), reloadKey);
 
   const changeLocation = (loc, from = 'manual') => {
+    setSelectedHour(null);
     setSource(from);
     setLocation(loc);
     setParams({ [QUERY_PARAMS.REGION]: loc.id });
@@ -140,6 +142,18 @@ export default function ForecastPage() {
   );
 
   const layoutData = useMemo(() => buildLayoutData(displayWeather, prefs, t), [displayWeather, prefs, t]);
+  const selectedHourIndex = selectedHour?.hourly === displayWeather.hourly ? selectedHour.index : 0;
+  const selectedForecast = selectedHourIndex > 0
+    ? displayWeather.hourly[selectedHourIndex] || forecastMockHourly[selectedHourIndex]
+    : null;
+  const heroWeather = selectedForecast
+    ? {
+      ...displayWeather,
+      current: displayWeather.hourly.length
+        ? selectedForecast
+        : { ...forecastMockCurrent, ...selectedForecast, condition: selectedForecast.icon, rainChance: selectedForecast.rain },
+    }
+    : displayWeather;
   const chartData = useMemo(() => buildMetricChartData(displayWeather, prefs, chartRange), [displayWeather, prefs, chartRange]);
   const noData = forecast.weather && (forecast.weather.current == null || (forecast.weather.warnings || []).includes('NO_DATA'));
 
@@ -172,9 +186,10 @@ export default function ForecastPage() {
       )}
 
       <CurrentHero
-        weather={displayWeather}
+        weather={heroWeather}
+        selectedTime={selectedForecast?.time || selectedForecast?.label}
         prefs={prefs}
-        air={airQuality.data?.current}
+        air={selectedForecast ? null : airQuality.data?.current}
         activeMetric={activeHeroMetric}
         onMetricClick={(metric) => setActiveHeroMetric((prev) => (prev === metric ? null : metric))}
       />
@@ -187,7 +202,13 @@ export default function ForecastPage() {
             {t('errors.noData')} · đang dùng mock data cho phần thiếu
           </div>
         )}
-        {tab === 'hourly' && <LayoutHourly rows={layoutData.hourly} />}
+        {tab === 'hourly' && (
+          <LayoutHourly
+            rows={layoutData.hourly}
+            selectedIndex={selectedHourIndex}
+            onSelect={(index) => setSelectedHour({ hourly: displayWeather.hourly, index })}
+          />
+        )}
         {tab === 'daily' && <LayoutWeekly rows={layoutData.weekly} />}
         {tab === 'compare' && <LayoutCompare rows={layoutData.compare} />}
       </div>
@@ -221,15 +242,22 @@ function ForecastTabs({ value, onChange, t }) {
   );
 }
 
-function LayoutHourly({ rows }) {
+function LayoutHourly({ rows, selectedIndex, onSelect }) {
   return (
     <section className="forecast-panel forecast-hourly-panel">
       <h3>Dự báo thời tiết theo vị trí</h3>
       <div className="forecast-hourly-wrap">
         <span className="forecast-edge forecast-edge--left" />
         <div className="forecast-hourly-strip">
-          {rows.map((item) => (
-            <div key={item.time} className={`forecast-hour-card ${item.active ? 'is-active' : ''}`}>
+          {rows.map((item, index) => (
+            <button
+              key={`${index}-${item.time}`}
+              type="button"
+              className={`forecast-hour-card ${index === selectedIndex ? 'is-active' : ''}`}
+              aria-pressed={index === selectedIndex}
+              aria-label={`${item.time}, ${item.temp}, mưa ${item.rain}`}
+              onClick={() => onSelect(index)}
+            >
               <span className="forecast-hour-card__time">{item.time}</span>
               <WeatherGlyph condition={item.icon} />
               <b>{item.temp}</b>
@@ -237,7 +265,7 @@ function LayoutHourly({ rows }) {
                 <i className="pi pi-cloud" />
                 {item.rain}
               </span>
-            </div>
+            </button>
           ))}
         </div>
         <span className="forecast-edge forecast-edge--right" />

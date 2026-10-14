@@ -1120,6 +1120,9 @@ button.hero__stat--active:hover {
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
   transition:
     background 0.15s var(--ease),
     border-color 0.15s var(--ease);
@@ -1127,6 +1130,11 @@ button.hero__stat--active:hover {
 
 .forecast-hour-card:hover {
   background: var(--panel-hover);
+}
+
+.forecast-hour-card:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 
 .forecast-hour-card.is-active {

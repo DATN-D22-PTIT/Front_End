@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import WeatherIcon from '@/components/ui/WeatherIcon';
 import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
-import { formatMeasure, formatNumber, formatTemp, formatTime, formatWind } from '@/utils/format';
+import { formatDate, formatMeasure, formatNumber, formatTemp, formatTime, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { forecastMockCurrent } from '@/mocks/forecastMockData';
 import { humidityLevelOf, pressureTrendOf, rainLevelOf, uvLevelOf } from '../../utils/levels';
@@ -12,7 +12,7 @@ import PressureFx from '../effects/PressureFx';
 import '../effects/MetricFx.css';
 import WindArrow from '../common/WindArrow';
 
-export default function CurrentHero({ weather, prefs, air, onAirClick, activeMetric, onMetricClick }) {
+export default function CurrentHero({ weather, prefs, air, onAirClick, activeMetric, onMetricClick, selectedTime }) {
   const { t } = useTranslation('weather');
   const c = weather.current || forecastMockCurrent;
   const uv = uvLevelOf(c.uvIndex ?? forecastMockCurrent.uvIndex);
@@ -21,6 +21,9 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
   const humidity = humidityLevelOf(c.humidity ?? forecastMockCurrent.humidity);
   const pct = (v) => (v == null ? '-' : `${v}%`);
   const conditionLabel = c.condition && WEATHER_CONDITIONS[c.condition] ? t(WEATHER_CONDITIONS[c.condition].labelKey) : forecastMockCurrent.condition;
+  const forecastTime = selectedTime instanceof Date
+    ? `${formatTime(selectedTime)} ngày ${formatDate(selectedTime)}`
+    : selectedTime;
 
   const stats = [
     {
@@ -103,7 +106,9 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
             <span>{activeMetric ? activeText[activeMetric] : conditionLabel}</span>
           </div>
           <div className="hero__meta">
-            {t('forecast:hero.meta', { feelsLike: formatTemp(c.feelsLike ?? c.temp ?? forecastMockCurrent.temp, prefs.tempUnit), time: formatTime(weather.observedAt) })}
+            {selectedTime
+              ? `Dự báo lúc ${forecastTime} · Cảm giác như ${formatTemp(c.feelsLike ?? c.temp ?? forecastMockCurrent.temp, prefs.tempUnit)}`
+              : t('forecast:hero.meta', { feelsLike: formatTemp(c.feelsLike ?? c.temp ?? forecastMockCurrent.temp, prefs.tempUnit), time: formatTime(weather.observedAt) })}
           </div>
           {air?.aqi != null && (
             <button
