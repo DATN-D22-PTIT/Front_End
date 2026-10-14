@@ -1,38 +1,128 @@
+import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Tooltip } from 'primereact/tooltip';
 import { useAuth } from '@/hooks/useAuth';
 import { NAV_ITEMS, canAccess } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
 import AppLogo from '@/components/ui/AppLogo';
 
+const STORAGE_KEY = 'wt_sidebar_collapsed';
+
 /** Menu trái. Mục chưa có quyền vẫn hiện (kèm ổ khóa) để người dùng biết hệ thống có gì. */
-export default function SidebarNav({ onNavigate, className = '' }) {
+export default function SidebarNav({
+  onNavigate,
+  className = '',
+  collapsed: controlledCollapsed,
+  onToggleCollapse,
+}) {
   const { t } = useTranslation('layout');
   const { user } = useAuth();
 
+  // Kiểm tra xem có đang ở trong drawer mobile hay không
+  const isMobile = Boolean(onNavigate);
+
+  const [internalCollapsed, setInternalCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const isControlled = controlledCollapsed !== undefined;
+  const isCollapsed = isMobile ? false : (isControlled ? controlledCollapsed : internalCollapsed);
+
+  const handleToggle = () => {
+    const next = !isCollapsed;
+    if (isControlled) {
+      onToggleCollapse?.(next);
+    } else {
+      setInternalCollapsed(next);
+      try {
+        localStorage.setItem(STORAGE_KEY, String(next));
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  // Kích hoạt event resize sau khi hiệu ứng mở/thu kết thúc để các biểu đồ và bản đồ thích ứng mượt mà
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [isCollapsed]);
+
+  const toggleTitle = isCollapsed ? t('sidebar.expand') : t('sidebar.collapse');
+
   return (
-    <nav className={`sidebar ${className}`} aria-label={t('sidebar.ariaLabel')}>
+    <nav
+      className={`sidebar ${isCollapsed ? 'sidebar--collapsed' : ''} ${className}`}
+      aria-label={t('sidebar.ariaLabel')}
+    >
+      {/* Tooltip khi thu gọn cho các mục menu và nút toggle */}
+      {isCollapsed && (
+        <Tooltip
+          target=".sidebar--collapsed .nav-item, .sidebar--collapsed .sidebar__toggle, .sidebar--collapsed .sidebar__brand-main"
+          position="right"
+          showDelay={120}
+          hideDelay={50}
+        />
+      )}
+
+      {!isMobile && (
+        <button
+          type="button"
+          className="sidebar__toggle"
+          onClick={handleToggle}
+          aria-label={toggleTitle}
+          data-pr-tooltip={toggleTitle}
+          data-pr-position="right"
+          title={!isCollapsed ? toggleTitle : undefined}
+        >
+          <i className="pi pi-chevron-left sidebar__toggle-icon" />
+        </button>
+      )}
+
       <div className="sidebar__brand">
-        <AppLogo />
+        <div
+          className="sidebar__brand-main"
+          onClick={isCollapsed ? handleToggle : undefined}
+          style={{ cursor: isCollapsed ? 'pointer' : 'default' }}
+          data-pr-tooltip={isCollapsed ? t('sidebar.expand') : undefined}
+          data-pr-position="right"
+        >
+          <AppLogo />
+        </div>
       </div>
 
-      {NAV_ITEMS.map((item) => {
-        const allowed = canAccess(item, user);
-        return (
-          <NavLink
-            key={item.key}
-            to={item.to}
-            end={item.to === ROUTES.MAP}
-            className="nav-item"
-            onClick={onNavigate}
-            title={allowed ? undefined : t('sidebar.locked')}
-          >
-            <i className={item.icon} />
-            <span>{t(item.labelKey)}</span>
-            {!allowed && <i className="pi pi-lock nav-item__lock" />}
-          </NavLink>
-        );
-      })}
+      <div className="sidebar__menu">
+        {NAV_ITEMS.map((item) => {
+          const allowed = canAccess(item, user);
+          const label = t(item.labelKey);
+          const tooltipText = allowed ? label : `${label} (${t('sidebar.locked')})`;
+
+          return (
+            <NavLink
+              key={item.key}
+              to={item.to}
+              end={item.to === ROUTES.MAP}
+              className="nav-item"
+              onClick={onNavigate}
+              data-pr-tooltip={isCollapsed ? tooltipText : undefined}
+              data-pr-position="right"
+              title={!isCollapsed && !allowed ? t('sidebar.locked') : undefined}
+              aria-label={label}
+            >
+              <i className={item.icon} />
+              <span className="nav-item__label">{label}</span>
+              {!allowed && <i className="pi pi-lock nav-item__lock" />}
+            </NavLink>
+          );
+        })}
+      </div>
 
       <div className="sidebar__footer">
         {t('sidebar.footer.map')}

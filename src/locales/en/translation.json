@@ -94,6 +94,8 @@
     },
     "sidebar": {
       "ariaLabel": "Main menu",
+      "collapse": "Collapse navigation",
+      "expand": "Expand navigation",
       "locked": "Sign in or the right permission is required",
       "footer": {
         "map": "Map: live weather from Open-Meteo.",

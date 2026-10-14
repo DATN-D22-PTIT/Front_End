@@ -163,8 +163,13 @@
 }
 
 .mobile-nav .sidebar {
+  width: 100%;
   height: 100%;
   border-right: none;
+}
+
+.mobile-nav .sidebar__toggle {
+  display: none !important;
 }
 
 .sun-rise-icon { color: var(--sun-rise); }

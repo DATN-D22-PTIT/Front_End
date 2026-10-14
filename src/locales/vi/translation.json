@@ -91,6 +91,8 @@
     },
     "sidebar": {
       "ariaLabel": "Menu chính",
+      "collapse": "Thu gọn thanh điều hướng",
+      "expand": "Mở rộng thanh điều hướng",
       "locked": "Cần đăng nhập hoặc quyền phù hợp",
       "footer": {
         "map": "Bản đồ: thời tiết thực từ Open-Meteo.",
