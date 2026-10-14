@@ -34,11 +34,11 @@ export default function StormLayer({ storms, maxBounds, zoom, prefs, onSelect })
   const map = useMap();
 
   useEffect(() => {
-    const extra = storms.length ? stormsBounds(storms) : null;
-    if (!extra || !Array.isArray(maxBounds)) return undefined;
+    if (!Array.isArray(maxBounds)) return;
     const base = L.latLngBounds(maxBounds);
-    map.setMaxBounds(extendAroundCenter(base, extra, STORM_BOUNDS.PAD_DEGREES));
-    return () => map.setMaxBounds(base);
+    const extra = storms.length ? stormsBounds(storms) : null;
+    // Khi rời trang, MapContainer tự tháo map; không gọi setMaxBounds trong cleanup.
+    map.setMaxBounds(extra ? extendAroundCenter(base, extra, STORM_BOUNDS.PAD_DEGREES) : base);
   }, [map, storms, maxBounds]);
 
   return storms.map((s) => <StormTrack key={s.id} storm={s} zoom={zoom} prefs={prefs} onSelect={onSelect} />);
