@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import WeatherIcon from '@/components/ui/WeatherIcon';
 import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatDate, formatMeasure, formatNumber, formatTemp, formatTime, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
@@ -11,6 +10,8 @@ import HumidityFx from '../effects/HumidityFx';
 import PressureFx from '../effects/PressureFx';
 import '../effects/MetricFx.css';
 import WindArrow from '../common/WindArrow';
+import HeroAnimatedIcon from './HeroAnimatedIcon';
+import './CurrentHero.css';
 
 export default function CurrentHero({ weather, prefs, air, onAirClick, activeMetric, onMetricClick, selectedTime }) {
   const { t } = useTranslation('weather');
@@ -86,18 +87,8 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
       <Ambient {...ambientProps} />
 
       <div className="hero__main">
-        <span className="hero__icon">
-          {activeMetric === 'wind' ? (
-            <i className="pi pi-compass" />
-          ) : activeMetric === 'uv' ? (
-            <i className="pi pi-sun" />
-          ) : activeMetric === 'humidity' ? (
-            <i className="pi pi-cloud" />
-          ) : activeMetric === 'pressure' ? (
-            <i className="pi pi-gauge" />
-          ) : (
-            <WeatherIcon condition={c.condition || 'partly'} size={72} />
-          )}
+        <span className={`hero__icon hero__icon--${activeMetric || c.condition || 'partly'}`}>
+          <HeroAnimatedIcon kind={activeMetric || c.condition || 'partly'} />
         </span>
         <div className="hero__copy">
           <div className="hero__temp tabular">{formatTemp(c.temp ?? forecastMockCurrent.temp, prefs.tempUnit)}</div>
@@ -137,12 +128,12 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
           <button
             type="button"
             key={s.key}
-            className={`hero__stat ${activeMetric === s.metric ? 'hero__stat--active' : ''}`}
+            className={`hero__stat hero__stat--${s.metric} ${activeMetric === s.metric ? 'hero__stat--active' : ''}`}
             aria-pressed={activeMetric === s.metric}
             title={s.label}
             onClick={() => onMetricClick?.(s.metric)}
           >
-            <i className={s.icon} />
+            <span className="hero__stat-icon"><HeroAnimatedIcon kind={s.metric} /></span>
             <span className="hero__stat-label">{s.label}</span>
             <b className="tabular row gap-6px">
               {s.value}
