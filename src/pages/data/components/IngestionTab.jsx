@@ -93,26 +93,75 @@ export default function IngestionTab({ provinces, toast }) {
     <div className="stack gap-16">
       <div className="panel">
         <div className="panel__body">
-          <div className="filter-bar">
+          <div className="filter-bar data-filter-bar">
             <div className="field">
               <label htmlFor="f-range">{t('ingestion.filters.range')}</label>
-              <Calendar inputId="f-range" value={range} onChange={(e) => setRange(e.value)} selectionMode="range" placeholder={t('ingestion.filters.rangePlaceholder')} showIcon readOnlyInput showButtonBar />
+              <Calendar
+                inputId="f-range"
+                value={range}
+                onChange={(e) => setRange(e.value)}
+                selectionMode="range"
+                placeholder={t('ingestion.filters.rangePlaceholder')}
+                showIcon
+                readOnlyInput
+                showButtonBar
+                className="w-full"
+              />
             </div>
             <div className="field">
               <label htmlFor="f-region">{t('ingestion.filters.region')}</label>
-              <Dropdown inputId="f-region" value={region} options={regionOptions} optionLabel="name" optionValue="code" filter onChange={(e) => setRegion(e.value)} />
+              <Dropdown
+                inputId="f-region"
+                value={region}
+                options={regionOptions}
+                optionLabel="name"
+                optionValue="code"
+                filter
+                onChange={(e) => setRegion(e.value)}
+                className="w-full"
+              />
             </div>
             <div className="field">
               <label htmlFor="f-source">{t('ingestion.filters.source')}</label>
-              <Dropdown inputId="f-source" value={source} options={sourceOptions} optionLabel="name" optionValue="id" onChange={(e) => setSource(e.value)} />
+              <Dropdown
+                inputId="f-source"
+                value={source}
+                options={sourceOptions}
+                optionLabel="name"
+                optionValue="id"
+                onChange={(e) => setSource(e.value)}
+                className="w-full"
+              />
             </div>
             <div className="field">
               <label htmlFor="f-status">{t('ingestion.filters.status')}</label>
-              <Dropdown inputId="f-status" value={status} options={statusOptions} onChange={(e) => setStatus(e.value)} />
+              <Dropdown
+                inputId="f-status"
+                value={status}
+                options={statusOptions}
+                onChange={(e) => setStatus(e.value)}
+                className="w-full"
+              />
             </div>
-            <div className="row gap-6px">
-              <Button label={t('ingestion.filters.apply')} icon="pi pi-filter" className="flex-1" onClick={() => setApplied({ range, region, source, status })} />
-              <Button icon="pi pi-filter-slash" outlined onClick={reset} aria-label={t('common:actions.clearFilter')} tooltip={t('common:actions.clearFilter')} tooltipOptions={{ position: 'top' }} />
+            <div className="field data-filter-bar__actions-field">
+              <label className="data-filter-bar__label-placeholder" aria-hidden="true">&nbsp;</label>
+              <div className="data-filter-bar__actions row">
+                <Button
+                  label={t('ingestion.filters.apply')}
+                  icon="pi pi-filter"
+                  className="data-filter-bar__btn-apply"
+                  onClick={() => setApplied({ range, region, source, status })}
+                />
+                <Button
+                  icon="pi pi-filter-slash"
+                  outlined
+                  className="data-filter-bar__btn-reset"
+                  onClick={reset}
+                  aria-label={t('common:actions.clearFilter')}
+                  tooltip={t('common:actions.clearFilter')}
+                  tooltipOptions={{ position: 'top' }}
+                />
+              </div>
             </div>
           </div>
         </div>
