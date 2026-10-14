@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next';
 import Pill from '@/components/ui/Pill';
 import { formatDateTime, formatDayTime, formatMeasure, formatWind } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
-import { STORM_ALERT_TONE, STORM_FORECAST_ROWS } from '../constants/storm';
-import { categoryLabel, categoryLevels, categoryTone, coordText, stormWindText } from '../utils/storm';
-import PopupHead from './PopupHead';
+import { STORM_ALERT_TONE, STORM_FORECAST_ROWS } from '../../constants/storm';
+import { categoryLabel, categoryLevels, categoryTone, coordText, stormWindText } from '../../utils/storm';
+import PopupHead from '../place/PopupHead';
 import './StormPopup.css';
 
 /**

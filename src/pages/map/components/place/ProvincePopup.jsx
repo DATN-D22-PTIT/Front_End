@@ -6,7 +6,7 @@ import { formatDayTime } from '@/utils/format';
 import PopupHead from './PopupHead';
 import ObservedLine from './ObservedLine';
 import WeatherSummary from './WeatherSummary';
-import AdvisoryForecast from './AdvisoryForecast';
+import AdvisoryForecast from '../advisory/AdvisoryForecast';
 
 /**
  * Popup khi bấm vào một tỉnh (UC1.4) - số liệu thật từ /map/weather/all.

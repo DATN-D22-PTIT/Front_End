@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { advisoryType, levelTone } from '../utils/advisory';
+import { advisoryType, levelTone } from '../../utils/advisory';
 
 /**
  * Ô icon của một cảnh báo: icon theo loại (ADVISORY_TYPES), màu theo mức INFO / WARNING / DANGER (token --advisory-*).

@@ -3,9 +3,9 @@ import { Button } from 'primereact/button';
 import WeatherIcon from '@/components/ui/WeatherIcon';
 import { formatNumber, formatTemp } from '@/utils/format';
 import { describeWeather } from '@/utils/weatherCode';
-import { FAVORITE_ADVISORY_ICONS } from '../constants/advisory';
-import { advisoryTitle, sortAdvisories } from '../utils/advisory';
-import AdvisoryIcon from './AdvisoryIcon';
+import { FAVORITE_ADVISORY_ICONS } from '../../constants/advisory';
+import { advisoryTitle, sortAdvisories } from '../../utils/advisory';
+import AdvisoryIcon from '../advisory/AdvisoryIcon';
 import LoginHint from './LoginHint';
 
 /**

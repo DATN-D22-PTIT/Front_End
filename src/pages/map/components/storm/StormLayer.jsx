@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import L from 'leaflet';
 import { useMap } from 'react-leaflet';
-import { STORM_BOUNDS } from '../constants/storm';
-import { stormsBounds } from '../utils/storm';
+import { STORM_BOUNDS } from '../../constants/storm';
+import { stormsBounds } from '../../utils/storm';
 import StormTrack from './StormTrack';
 import './StormLayer.css';
 

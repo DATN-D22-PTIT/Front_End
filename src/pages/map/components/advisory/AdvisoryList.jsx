@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { Button } from 'primereact/button';
 import { formatDateTime } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
-import { ADVISORY_RANGES } from '../constants/advisory';
+import { ADVISORY_RANGES } from '../../constants/advisory';
 import AdvisoryFilter from './AdvisoryFilter';
 import AdvisoryRow from './AdvisoryRow';
-import StormItem from './StormItem';
+import StormItem from '../storm/StormItem';
 
 /** Khóa câu báo trống theo bộ lọc: khoảng thời gian × chỉ nguy hiểm. */
 const emptyKey = ({ range, dangerOnly }) =>

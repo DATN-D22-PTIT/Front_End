@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { advisoryRange, advisoryTitle, levelTone, peakText } from '../utils/advisory';
+import { advisoryRange, advisoryTitle, levelTone, peakText } from '../../utils/advisory';
 import AdvisoryIcon from './AdvisoryIcon';
 import AdvisoryItem from './AdvisoryItem';
 import './AdvisoryRow.css';

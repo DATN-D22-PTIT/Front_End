@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
 import { Marker, useMap } from 'react-leaflet';
-import { BADGE_PLACEMENTS } from '../constants/advisory';
-import { MAP_PANES } from '../constants/mapPanes';
+import { BADGE_PLACEMENTS } from '../../constants/advisory';
+import { MAP_PANES } from '../../constants/mapPanes';
 import {
   BADGE_SIZE,
   advisoryTitle,
@@ -14,7 +14,7 @@ import {
   isBadgeLevel,
   levelTone,
   sovereigntyBoxes,
-} from '../utils/advisory';
+} from '../../utils/advisory';
 
 const iconCache = new Map();
 

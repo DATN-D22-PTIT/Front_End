@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDayTime, formatTime, formatWeekday } from '@/utils/format';
-import { TIMELINE } from '../constants/mapConfig';
-import { dayMarks, hoursAhead } from '../utils/timeline';
+import { TIMELINE } from '../../constants/mapConfig';
+import { dayMarks, hoursAhead } from '../../utils/timeline';
 import './MapTimeline.css';
 
 /** Vị trí tâm nút kéo của bước ở vị trí pos (0..1) trên thanh trượt (nút không vượt ra ngoài 2 đầu thanh). */

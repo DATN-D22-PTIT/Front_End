@@ -1,5 +1,5 @@
 import { TileLayer } from 'react-leaflet';
-import { MAP_PANES } from '../constants/mapPanes';
+import { MAP_PANES } from '../../constants/mapPanes';
 
 /** Lớp radar mưa RainViewer (tile PNG, phóng to quá maxNativeZoom thì kéo giãn). */
 export default function RadarLayer({ url, radar, withAttribution = true }) {

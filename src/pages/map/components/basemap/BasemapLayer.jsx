@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useMap } from 'react-leaflet';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { MAP_PANES } from '../constants/mapPanes';
-import { basemapBaseStyle, basemapLabelStyle } from '../utils/basemapStyle';
+import { MAP_PANES } from '../../constants/mapPanes';
+import { basemapBaseStyle, basemapLabelStyle } from '../../utils/basemapStyle';
 import './BasemapLayer.css';
 
 const LABELS_PANE_CLASS = 'basemap-labels-pane';

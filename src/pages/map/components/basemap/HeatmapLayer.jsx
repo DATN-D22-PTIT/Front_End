@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ImageOverlay } from 'react-leaflet';
-import { MAP_PANES } from '../constants/mapPanes';
-import { VIETNAM_BOUNDS } from '../utils/mapView';
-import { heatmapSignature, renderHeatmap } from '../utils/heatmap';
+import { MAP_PANES } from '../../constants/mapPanes';
+import { VIETNAM_BOUNDS } from '../../utils/mapView';
+import { heatmapSignature, renderHeatmap } from '../../utils/heatmap';
 
 /**
  * Bản đồ nhiệt (UC1.5): ảnh nội suy từ giá trị lưới thời tiết, tô theo thang màu của lớp, cắt theo ranh giới 34 tỉnh

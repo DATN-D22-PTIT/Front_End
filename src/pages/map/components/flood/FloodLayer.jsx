@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
 import { Marker, Tooltip } from 'react-leaflet';
-import { MAP_PANES } from '../constants/mapPanes';
-import { floodIcon, floodLevelLabel, floodMarkerSize, formatDischarge, peakAbove } from '../utils/flood';
-import { ariaLabelOnAdd } from '../utils/mapView';
+import { MAP_PANES } from '../../constants/mapPanes';
+import { floodIcon, floodLevelLabel, floodMarkerSize, formatDischarge, peakAbove } from '../../utils/flood';
+import { ariaLabelOnAdd } from '../../utils/mapView';
 import './FloodLayer.css';
 
 /**

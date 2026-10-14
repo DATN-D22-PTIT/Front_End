@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
 import { CircleMarker, GeoJSON, Marker, Polyline, Tooltip } from 'react-leaflet';
 import { formatDayTime } from '@/utils/format';
-import { MAP_PANES } from '../constants/mapPanes';
-import { STORM_MARKER } from '../constants/storm';
-import { categoryLabel, categoryTone, splitTrack, stormIcon, stormWindText } from '../utils/storm';
+import { MAP_PANES } from '../../constants/mapPanes';
+import { STORM_MARKER } from '../../constants/storm';
+import { categoryLabel, categoryTone, splitTrack, stormIcon, stormWindText } from '../../utils/storm';
 
 // Màu / nét qua lớp CSS (StormLayer.css, token --storm-*): đổi sáng / tối không cần vẽ lại.
 const CONE_STYLE = { className: 'map-storm-cone', weight: 1.5 };

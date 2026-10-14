@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { levelTone } from '../utils/advisory';
+import { levelTone } from '../../utils/advisory';
 import './MapSideTabs.css';
 
 /**

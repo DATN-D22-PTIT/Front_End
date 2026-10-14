@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ADVISORY_RANGES } from '../constants/advisory';
+import { ADVISORY_RANGES } from '../../constants/advisory';
 import './AdvisoryFilter.css';
 
 /**

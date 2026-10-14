@@ -2,11 +2,11 @@ import { useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Popup } from 'react-leaflet';
 import { ROUTES, withRegion } from '@/constants/routes';
-import ProvincePopup from '../components/ProvincePopup';
-import PlacePopup from '../components/PlacePopup';
-import StormPopup from '../components/StormPopup';
-import MarinePopup from '../components/MarinePopup';
-import FloodPopup from '../components/FloodPopup';
+import ProvincePopup from '../components/place/ProvincePopup';
+import PlacePopup from '../components/place/PlacePopup';
+import StormPopup from '../components/storm/StormPopup';
+import MarinePopup from '../components/marine/MarinePopup';
+import FloodPopup from '../components/flood/FloodPopup';
 import { flipBelow, popupPlacement } from '../utils/popupPlacement';
 
 // Popup có biểu đồ (điểm biển, trạm lũ) rộng hơn popup tỉnh để biểu đồ đủ chỗ (LineChart tối thiểu 280 px).

@@ -4,8 +4,8 @@ import { ProgressSpinner } from 'primereact/progressspinner';
 import LineChart from '@/components/ui/LineChart';
 import { formatCompact, formatDate, formatDateTime, formatDayMonth, formatNumber } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
-import { floodLevelLabel, floodTone, formatDischarge, peakAbove } from '../utils/flood';
-import PopupHead from './PopupHead';
+import { floodLevelLabel, floodTone, formatDischarge, peakAbove } from '../../utils/flood';
+import PopupHead from '../place/PopupHead';
 import './FloodPopup.css';
 
 const isNum = (v) => v != null && Number.isFinite(Number(v));

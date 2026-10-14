@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
 import { Marker, Tooltip } from 'react-leaflet';
-import { MAP_PANES } from '../constants/mapPanes';
-import { ariaLabelOnAdd } from '../utils/mapView';
-import { formatWave, marineIcon, marineMarkerSize, seaStateLabel } from '../utils/marine';
+import { MAP_PANES } from '../../constants/mapPanes';
+import { ariaLabelOnAdd } from '../../utils/mapView';
+import { formatWave, marineIcon, marineMarkerSize, seaStateLabel } from '../../utils/marine';
 import './MarineLayer.css';
 
 /**

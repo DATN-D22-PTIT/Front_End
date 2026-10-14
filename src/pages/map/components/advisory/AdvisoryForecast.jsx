@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ProgressSpinner } from 'primereact/progressspinner';
-import { COMMUTE_DAYS, COMMUTE_VERDICT_TONE } from '../constants/advisory';
-import { commuteVerdictText, commuteWindowLabel, isCommutePast, sortAdvisories } from '../utils/advisory';
+import { COMMUTE_DAYS, COMMUTE_VERDICT_TONE } from '../../constants/advisory';
+import { commuteVerdictText, commuteWindowLabel, isCommutePast, sortAdvisories } from '../../utils/advisory';
 import AdvisoryItem from './AdvisoryItem';
 
 /**

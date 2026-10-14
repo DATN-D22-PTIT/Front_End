@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { categoryLabel, categoryTone, stormWindText } from '../utils/storm';
+import { categoryLabel, categoryTone, stormWindText } from '../../utils/storm';
 import './StormItem.css';
 
 /**

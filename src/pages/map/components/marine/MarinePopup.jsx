@@ -5,10 +5,10 @@ import Pill from '@/components/ui/Pill';
 import LineChart from '@/components/ui/LineChart';
 import { formatAxisDayTime, formatDateTime, formatMeasure, formatNumber, formatTemp, formatWeekday } from '@/utils/format';
 import { toDate, windDirectionLabel } from '@/utils/weatherCode';
-import { MARINE_WARNING_TONE } from '../constants/marine';
-import { formatSeaLevel, formatWave, seaStateLabel, seaStateTone, towards, waveColor } from '../utils/marine';
+import { MARINE_WARNING_TONE } from '../../constants/marine';
+import { formatSeaLevel, formatWave, seaStateLabel, seaStateTone, towards, waveColor } from '../../utils/marine';
 import DirectionArrow from './DirectionArrow';
-import PopupHead from './PopupHead';
+import PopupHead from '../place/PopupHead';
 import './MarinePopup.css';
 
 const isNum = (v) => v != null && Number.isFinite(Number(v));

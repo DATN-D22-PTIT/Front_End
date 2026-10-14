@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import L from 'leaflet';
 import { Marker } from 'react-leaflet';
-import { MAP_PANES } from '../constants/mapPanes';
+import { MAP_PANES } from '../../constants/mapPanes';
 
 const ARROW_SVG =
   '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">' +
