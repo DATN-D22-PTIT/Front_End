@@ -1,0 +1,103 @@
+import { useCallback, useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useMap } from 'react-leaflet';
+import L from 'leaflet';
+import { usePreferences } from '@/hooks/usePreferences';
+import { useTheme } from '@/hooks/useTheme';
+import { RESULT_MAP, RESULT_MODES } from '@/constants/simulation';
+import { cssVar } from '@/utils/dom';
+import VietnamMap from '@/components/map/VietnamMap';
+import ChoroplethLayer from '@/pages/map/components/basemap/ChoroplethLayer';
+import MapLegend from '@/pages/map/components/layers/MapLegend';
+import '@/pages/map/MapPage.css';
+import { deltaLayer, metricLabel, metricMeta, predictedLayer, toDisplayDelta, toLayerValue } from '../utils/metrics';
+
+/** Khung nhìn ôm các tỉnh của kịch bản (khi tập tỉnh đổi). */
+function FitToFeatures({ data, fitKey }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!data.features.length) return;
+    const bounds = L.geoJSON(data).getBounds();
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: RESULT_MAP.FIT_PADDING, maxZoom: RESULT_MAP.FIT_MAX_ZOOM });
+    // fitKey: chỉ căn lại khi tập tỉnh đổi
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, fitKey]);
+  return null;
+}
+
+/**
+ * Bản đồ kết quả mô phỏng (UC3.3) dựng bằng các khối của trang Bản đồ: các tỉnh của kịch bản tô màu theo chỉ số đang chọn
+ * (ChoroplethLayer + MapLegend), tỉnh khác tô nhạt. Chế độ "giá trị mô phỏng" dùng thang màu lớp tương ứng của trang Bản đồ;
+ * chế độ "chênh lệch" dùng thang phân kỳ quanh 0 theo đơn vị người dùng chọn. Bấm tỉnh để xem biểu đồ của tỉnh đó.
+ *
+ * @param rows   kết quả của giờ đang xem [{ regionCode, regionName, baseline, predicted }]
+ * @param mode   RESULT_MODES
+ */
+export default function ResultMap({ geojson, rows, metric, mode, selectedCode, onSelect }) {
+  const { t } = useTranslation('simulation');
+  const { prefs } = usePreferences();
+  const { resolved } = useTheme();
+  const meta = metricMeta(metric);
+  const isDelta = mode === RESULT_MODES.DELTA;
+
+  const layer = useMemo(
+    () => (isDelta ? deltaLayer(meta, prefs, t('result.deltaLayer', { metric: metricLabel(meta) })) : predictedLayer(meta)),
+    [isDelta, meta, prefs, t],
+  );
+
+  const byCode = useMemo(() => new Map(rows.map((r) => [r.regionCode, r])), [rows]);
+  const codesKey = useMemo(() => [...byCode.keys()].sort().join(','), [byCode]);
+  const data = useMemo(() => {
+    const codes = new Set(codesKey.split(','));
+    return { type: 'FeatureCollection', features: (geojson?.features || []).filter((f) => codes.has(f.properties.code)) };
+  }, [geojson, codesKey]);
+
+  const getValue = useCallback(
+    (code) => {
+      const r = byCode.get(code);
+      if (!r) return undefined;
+      const p = r.predicted?.[metric];
+      const b = r.baseline?.[metric];
+      if (isDelta) return { value: p != null && b != null ? toDisplayDelta(meta, p - b, prefs) : null };
+      return { value: toLayerValue(meta, p) };
+    },
+    [byCode, metric, isDelta, meta, prefs],
+  );
+
+  const styleBase = useCallback(
+    (_feature, { selected, hasValue }) => ({
+      fillOpacity: hasValue ? RESULT_MAP.FILL_OPACITY : RESULT_MAP.NO_DATA_OPACITY,
+      weight: selected ? RESULT_MAP.SELECTED_WEIGHT : RESULT_MAP.WEIGHT,
+      opacity: 1,
+      color: selected ? cssVar('--text') : cssVar('--map-stroke'),
+    }),
+    // resolved: đọc lại biến CSS khi đổi sáng/tối
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [resolved],
+  );
+  const mutedFill = useCallback(() => cssVar('--map-muted-fill'), [resolved]); // eslint-disable-line react-hooks/exhaustive-deps
+  const getTitle = useCallback((f) => byCode.get(f.properties.code)?.regionName || f.properties.name, [byCode]);
+
+  return (
+    <div className="sim-result-map">
+      <VietnamMap geojson={geojson} layer={layer} fillFor={mutedFill} interactive={false} theme={resolved}>
+        {data.features.length > 0 && (
+          <ChoroplethLayer
+            key={codesKey}
+            data={data}
+            layer={layer}
+            getValue={getValue}
+            styleBase={styleBase}
+            getTitle={getTitle}
+            selectedCode={selectedCode}
+            onSelect={(f) => onSelect(f.properties.code)}
+            styleKey={resolved}
+            prefs={prefs}
+          />
+        )}
+        <FitToFeatures data={data} fitKey={codesKey} />
+      </VietnamMap>
+      <MapLegend layer={layer} prefs={prefs} />
+    </div>
+  );
+}

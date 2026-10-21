@@ -1,11 +1,21 @@
-/* SimulationPage.css – style riêng của trang Mô phỏng what-if (SimulationPage.jsx). */
+/* SimulationPage.css – style riêng của trang Mô phỏng what-if (SimulationPage.jsx và components/*).
+ * Bản đồ kết quả dùng lại chú giải (MapPage.css) và thanh thời gian (MapTimeline.css) của trang Bản đồ. */
 
-/* ---------- Mô phỏng ---------- */
+:root {
+  --sim-area-fill: #f97316; /* tỉnh thuộc vùng áp dụng trên bản đồ chọn vùng */
+}
+
+[data-theme='dark'] {
+  --sim-area-fill: #fb923c;
+}
+
+/* ---------- Thẻ Kịch bản mới: form + bản đồ ---------- */
 .sim-layout {
   display: grid;
   gap: 16px;
-  grid-template-columns: 380px minmax(0, 1fr);
+  grid-template-columns: 400px minmax(0, 1fr);
   align-items: stretch;
+  margin-top: 16px;
 }
 
 @media (max-width: 1199px) {
@@ -55,21 +65,73 @@
   width: 14px;
   height: 14px;
   border-radius: 4px;
-  background: #f97316;
+  background: var(--sim-area-fill);
 }
 
-.area-box {
+.sim-area-type.p-selectbutton {
+  display: flex;
+}
+
+.sim-area-type.p-selectbutton .p-button {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  padding: 8px 6px;
+  font-size: 13px;
+  white-space: normal;
+  text-align: center;
+}
+
+.sim-custom-area {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
   border: 1px dashed var(--brand);
   border-radius: 10px;
   background: var(--brand-soft);
+}
+
+.sim-custom-area__icon {
+  color: var(--brand);
+}
+
+.sim-drawing-hint {
   color: var(--brand);
   font-weight: 600;
 }
 
+.sim-period {
+  display: grid;
+  gap: 0 12px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+.sim-period .p-calendar,
+.sim-period .p-inputnumber {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.sim-period .p-calendar .p-inputtext,
+.sim-period .p-inputnumber .p-inputnumber-input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.sim-period__hint {
+  margin-top: -18px;
+}
+
+.sim-actions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- Thanh chỉnh tham số ---------- */
 .param {
   padding: 12px 14px;
   border: 1px solid var(--border);
@@ -85,6 +147,10 @@
   color: var(--brand);
 }
 
+.param__kind {
+  font-weight: 500;
+}
+
 .param__value--up {
   color: var(--danger);
 }
@@ -93,16 +159,367 @@
   color: var(--info);
 }
 
+.param__reset {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.param__reset:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.param__reset .pi {
+  font-size: 11px;
+}
+
 .param__range {
   margin-top: 8px;
   font-size: 11px;
   color: var(--text-3);
 }
 
-.timeline {
-  padding: 4px 4px 8px;
+/* ---------- Trạng thái model AI / tiến độ chạy ---------- */
+.sim-availability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.sim-availability--ok {
+  color: var(--success);
+}
+
+.sim-availability--checking {
+  color: var(--text-3);
+}
+
+.sim-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.sim-banner--warning {
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+}
+
+.sim-banner__icon {
+  margin-top: 2px;
+  color: var(--warning);
+}
+
+.sim-banner__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sim-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.sim-banner__link {
+  color: var(--brand-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sim-banner__link:hover {
+  text-decoration: underline;
+}
+
+.sim-run {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+.sim-run--failed {
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
 }
 
 .p-progressbar.sim-progress {
   height: 8px;
+}
+
+/* ---------- Chung ---------- */
+.sim-panel-header {
+  flex-wrap: wrap;
+}
+
+.sim-metric-switch.p-selectbutton {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sim-metric-switch.p-selectbutton .p-button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.sim-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.sim-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sim-chip .pi {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.sim-chip--up b {
+  color: var(--danger);
+}
+
+.sim-chip--down b {
+  color: var(--info);
+}
+
+.sim-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.sim-filter-chip__close {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sim-filter-chip__close:hover {
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.sim-filter-chip__close .pi {
+  font-size: 10px;
+}
+
+.sim-all-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-end;
+  margin: 12px 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sim-row-link {
+  cursor: pointer;
+}
+
+.sim-actions-cell {
+  white-space: nowrap;
+}
+
+.sim-ellipsis {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p-progress-spinner.sim-spinner {
+  width: 36px;
+  height: 36px;
+}
+
+.sim-dim {
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+/* ---------- Chi tiết phiên ---------- */
+.sim-summary {
+  display: grid;
+  gap: 12px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 0;
+}
+
+.sim-summary dt {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sim-summary dd {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.sim-summary + .sim-run {
+  margin-top: 16px;
+}
+
+.sim-result-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  min-height: 520px;
+}
+
+.sim-result-grid__map {
+  position: relative;
+  min-height: 520px;
+  border-right: 1px solid var(--border);
+}
+
+.sim-result-grid__table {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 520px;
+}
+
+.sim-result-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sim-result-map .vn-map.leaflet-container {
+  position: absolute;
+  inset: 0;
+}
+
+.sim-result-map .map-legend {
+  left: 14px;
+  bottom: 18px;
+}
+
+.sim-result-error {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 900;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  font-size: 12.5px;
+}
+
+.sim-region-table {
+  flex: 1;
+  min-height: 0;
+}
+
+.sim-region-table .p-datatable-tbody > tr.p-highlight {
+  background: var(--brand-soft);
+  color: var(--text);
+}
+
+.sim-timeline-wrap {
+  padding: 10px 16px 6px;
+  border-top: 1px solid var(--border);
+}
+
+.map-timeline.sim-timeline {
+  position: static;
+  max-width: none;
+  margin: 0;
+  padding: 4px 0;
+}
+
+.sim-detail-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.sim-stat {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-2);
+  font-size: 12px;
+}
+
+.sim-stat b {
+  font-size: 16px;
+}
+
+@media (max-width: 1199px) {
+  .sim-result-grid,
+  .sim-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .sim-result-grid__map {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .sim-result-grid__table {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sim-period,
+  .sim-actions {
+    grid-template-columns: 1fr;
+  }
+  .sim-map,
+  .sim-result-grid__map {
+    min-height: 420px;
+  }
 }
