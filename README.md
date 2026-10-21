@@ -80,11 +80,24 @@ src/
 │   │                      hooks/ (useForecast, useAirQuality, useMarine, useStorms, useNow),
 │   │                      constants/ (hourlyMetrics, levels, metricFx, airQuality, marine, storm, sunMoon, agriculture),
 │   │                      utils/ (hourlyChart, levels, metricFx, airQuality, astronomy, marine, storm, agriculture, display)
-│   ├── simulation/        SimulationPage + components/ (ParamSlider, DrawLayer, SimulationResult)
-│   ├── data/              DataPage + components/ (IngestionTab, ModelsTab, SourcesTab)
-│   ├── account/           AccountPage + components/ (ProfileTab, PasswordTab, PreferencesTab, CommuteWindowsPanel,
+│   ├── simulation/        SimulationPage (thẻ "Kịch bản mới" / "Phiên đã lưu", trạng thái trên URL ?tab= ?scenario= ?session=)
+│   │                      + components/ (ScenarioEditor, AreaField, ScenarioMap + DrawLayer, ParamSlider, ParamChips,
+│   │                      BaselinePreview, AvailabilityBanner, RunProgress; SavedTab, ScenariosTable, SessionsTable,
+│   │                      StatusPill; SessionDetail, SessionResults, ResultMap, SimTimeline, MetricSwitch, RegionTable,
+│   │                      RegionChart, EvaluationPanel, NotePanel), hooks/ (useSimulationMeta, useAvailability,
+│   │                      useSessionPoll, useResultsAt, usePlayback, useExportJob), utils/ (areaIntersect, scenario, run,
+│   │                      metrics, errors)
+│   ├── data/              DataPage (5 thẻ, thẻ đang mở trên URL ?tab=) + components/ ingestion/ (IngestionTab,
+│   │                      IngestionSummary), observations/ (ObservationsTab, ObservationChart), exports/ (ExportsTab,
+│   │                      ExportForm, ExportJobs), models/ (ModelsTab, EngineStatusCard, ModelFormDialog,
+│   │                      ModelDetailDialog), sources/ (SourcesTab, SourceFormDialog), common/ (DataErrorState,
+│   │                      FilterActions, KeyValueEditor, StatusPill); hooks/ (usePolling), utils/ (dates, exports, forms,
+│   │                      keyValue, metrics)
+│   ├── account/           AccountPage + components/ (ProfileTab, PasswordTab, PreferencesTab, ActivityTab +
+│   │                      ActivityDetailDialog: lịch sử hoạt động của chính mình GET /auth/me/audit-logs, CommuteWindowsPanel,
 │   │                      NotificationSettingsPanel + QuietHoursField: cài đặt thông báo theo tài khoản GET/PUT
-│   │                      /notifications/settings, nút lưu riêng), utils/ (notificationSettings: so sánh, kiểm tra, body PUT)
+│   │                      /notifications/settings, nút lưu riêng), constants/ (activity), utils/ (notificationSettings: so
+│   │                      sánh, kiểm tra, body PUT; userAgent: "Chrome · Windows")
 │   ├── admin/             AdminPage (thẻ thống kê + 4 thẻ, thẻ đang mở trên URL ?tab=) + components/ (AdminStats,
 │   │                      UsersTab + UserDetailDialog, UserRolesDialog, UserStatusDialog, UserCreateDialog, UserRoles,
 │   │                      UserStatusPill; RolesTab (ma trận quyền, cột Khách); AuditTab + AuditDetail; BroadcastTab +
@@ -100,11 +113,16 @@ src/
 ├── router/                AppRouter, RequireAccess (chặn theo đăng nhập / vai trò), GuestRoute
 ├── services/              axiosClient (Bearer token, tự refresh khi 401 hoặc 403 token hết hạn `constants/authErrors`; refresh thất bại thì đăng xuất và gọi lại như khách), authApi, mapApi, geoApi, tokenStorage,
 │                          notificationApi (/notifications/**: danh sách, đếm chưa đọc, đọc / xóa, cài đặt),
-│                          adminApi (/auth/admin/**: người dùng, thống kê, vai trò, nhật ký; /notifications/broadcast(s))
+│                          adminApi (/auth/admin/**: người dùng, thống kê, vai trò, nhật ký; /notifications/broadcast(s)),
+│                          forecastApi (/forecast/**, /locations/**), preferencesApi (/preferences: tùy chọn theo tài khoản),
+│                          simulationApi (/simulation/**), dataApi (/data/**: dữ liệu đầu vào, tra cứu, xuất Excel, model AI,
+│                          nguồn dữ liệu; tải file xuất bằng blob để gửi kèm token)
 ├── context/               Auth, Theme, Toast, Preferences, Notification (mỗi file chỉ gồm context + Provider; Notification:
 │                          đếm chưa đọc 60 giây / lần khi tab đang hiện, danh sách của chuông, cài đặt tải ngay khi đăng
 │                          nhập; defaultRegionCode của cài đặt = vị trí mặc định của trình duyệt: gửi kèm khi lưu ở Tùy
-│                          chọn, gửi một lần nếu server còn null, cập nhật khi đổi vị trí mặc định; khách không gọi API)
+│                          chọn, gửi một lần nếu server còn null, cập nhật khi đổi vị trí mặc định; khách không gọi API),
+│                          PreferencesSync (không render: đăng nhập thì tải tùy chọn từ server, giá trị server thắng; đổi
+│                          tùy chọn thì PUT /preferences sau 800 ms; khách / đăng xuất dùng localStorage)
 ├── hooks/                 Hook dùng chung: useAuth, useTheme, useToast, usePreferences, useProvinceBoundaries, useLanguage,
 │                          useFavorites (Địa điểm của tôi + giờ đi làm: GET/PUT /geo/favorites)...
 ├── constants/             routes (route + QUERY_PARAMS + withRegion/withQuery), storageKeys, navigation (menu + quyền),
@@ -114,11 +132,10 @@ src/
 │                          preferences (DEFAULT_PREFS), commute (DEFAULT_COMMUTE_WINDOWS, COMMUTE_WINDOW_LIMITS),
 │                          weatherConditions (WEATHER_CONDITIONS, FORECAST_CONFIDENCE), toast (TOAST_LIFE)
 ├── config/                env
-├── mocks/                 weatherData (Mô phỏng), systemData (Dữ liệu & AI) - dữ liệu giả lập cho các module chưa có backend
 ├── styles/                theme.css (token màu, gồm --map-*, --wi-* của icon thời tiết), app.css (khung),
 │                          components.css (thành phần dùng chung + thành phần nhỏ không có file CSS riêng)
 ├── locales/               Đa ngôn ngữ: index.js (danh sách ngôn ngữ), i18n.js (khởi tạo i18next), vi/translation.json, en/translation.json (file dịch)
-└── utils/                 format (ngày giờ, số, đổi đơn vị nhiệt/gió), geo, sun (vị trí mặt trời), weatherCode, exportCsv,
+└── utils/                 format (ngày giờ, số, đổi đơn vị nhiệt/gió), geo, sun (vị trí mặt trời), weatherCode,
                            validators (trả khóa lỗi, dịch lúc render), apiError, province, dom (cssVar),
                            notifications (chuẩn hóa thông báo / cài đặt, thời gian tương đối, đích của link, chữ huy hiệu)
 ```
@@ -214,7 +231,14 @@ Quản trị (chỉ Quản trị viên; authen-service `/api/v1/auth/admin/**`, 
 tài khoản, người dùng (tìm kiếm, lọc, phân trang phía server, đổi vai trò, khóa / mở khóa kèm lý do, tạo người dùng), vai trò &
 quyền, nhật ký thao tác, gửi thông báo hệ thống.
 Dự báo (service2 `/api/v1/forecast/**`): theo giờ, 7-10 ngày, đối chiếu hôm qua; biển, bão, chất lượng không khí từ service1.
-Dữ liệu giả lập: trang Mô phỏng và Dữ liệu & AI (nguồn dữ liệu, model AI) - chờ phần model AI.
+Mô phỏng (simulation-service `/api/v1/simulation/**`, Nhà nghiên cứu / Quản trị viên): kịch bản theo tỉnh, vùng khí hậu hoặc
+vùng tự vẽ; thông số điều chỉnh và giới hạn lấy từ server; nền so sánh là dự báo Open-Meteo; nút Chạy chỉ bật khi đã có model AI
+mô phỏng được triển khai và ai-engine đang chạy (không có model thì hiện lý do); phiên đã lưu, bản đồ kết quả tua theo giờ, biểu
+đồ theo tỉnh, so sánh với thực đo (MAE / RMSE / bias), xuất Excel.
+Dữ liệu & AI (simulation-service `/api/v1/data/**`; Nhà nghiên cứu chỉ xem, Quản trị viên quản lý): dữ liệu đầu vào (lọc, phân
+trang phía server), tra cứu dữ liệu thực đo, xuất Excel (.xlsx, job chạy nền), model AI (đăng ký, đổi trạng thái, triển khai,
+trạng thái ai-engine), nguồn dữ liệu (thêm / sửa, bật / tắt, đồng bộ ngay).
+Tài khoản: tùy chọn (đơn vị, ngôn ngữ, giao diện, vị trí mặc định) lưu theo tài khoản; lịch sử hoạt động của chính mình.
 
 ## Các cách đăng nhập
 
@@ -222,7 +246,7 @@ Dữ liệu giả lập: trang Mô phỏng và Dữ liệu & AI (nguồn dữ li
 |---|---|
 | Email hoặc SĐT + mật khẩu | Đăng ký tại `/register` |
 | SĐT + OTP | Mặc định `SMS_PROVIDER=console`: OTP in ra log authen-service và hiện trên form. Đặt `SMS_PROVIDER=twilio` + `TWILIO_*` để gửi SMS thật |
-| Google (Gmail) | Đặt `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` cho authen-service |
+| Google (Gmail) | Đặt `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` và `FRONTEND_URL` (đúng cổng FE, vd. `http://localhost:5174`) cho authen-service; Gmail phải nằm trong *Test users* khi app Google còn ở chế độ Testing. Hướng dẫn đầy đủ: README backend, mục "Đăng nhập Google (SSO)" |
 | Microsoft (Outlook/Hotmail/Office 365) | Đặt `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET` cho authen-service |
 
 Nút SSO sẽ bị vô hiệu hóa nếu backend chưa cấu hình client-id.

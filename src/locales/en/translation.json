@@ -24,7 +24,8 @@
       "viewAll": "View all",
       "login": "Sign in",
       "logout": "Sign out",
-      "register": "Sign up"
+      "register": "Sign up",
+      "clear": "Clear"
     },
     "state": {
       "loading": "Loading...",
@@ -100,13 +101,13 @@
       "footer": {
         "map": "Map: live weather from Open-Meteo.",
         "forecast": "Forecast: live data from Open-Meteo, air quality: Open-Meteo / CAMS.",
-        "demo": "Simulation: sample data.",
+        "demo": "Simulation: runs on the deployed AI model (Data & AI).",
         "boundaries": "Boundaries: 34 provinces, 3,321 communes (2025)."
       }
     },
     "access": {
       "or": " or ",
-      "demoBanner": "Demo mode: your account does not have the {{roles}} role. Data on this page is simulated.",
+      "demoBanner": "Demo mode: your account does not have the {{roles}} role. You can browse the page with real data, but actions that need the role will be rejected by the server.",
       "exitDemo": "Exit demo",
       "deniedTitle": "Access denied",
       "deniedText": "This feature is for <b>{{roles}}</b>. Contact an administrator to request access.",
@@ -285,12 +286,14 @@
     "titles": {
       "profile": "Personal information",
       "password": "Change password",
-      "preferences": "Preferences & Notifications"
+      "preferences": "Preferences & Notifications",
+      "activity": "Activity history"
     },
     "tabs": {
       "profile": "General",
       "password": "Change password",
-      "preferences": "Preferences & Notifications"
+      "preferences": "Preferences & Notifications",
+      "activity": "Activity history"
     },
     "profile": {
       "saved": "Personal information saved",
@@ -416,6 +419,26 @@
         "saveError": "Could not save notification settings, please try again",
         "loading": "Loading notification settings...",
         "loadError": "Could not load notification settings."
+      },
+      "syncHint": "Saved to your account and used on every device you sign in to.",
+      "syncError": "Could not save your preferences to your account; the change only applies in this browser."
+    },
+    "activity": {
+      "title": "Account activity",
+      "hint": "Actions you have performed: sign-ins, sign-outs, password changes, profile updates... Click a row to see the details.",
+      "empty": "No matching activity yet",
+      "loadError": "Could not load your activity history, please try again.",
+      "view": "View details",
+      "columns": {
+        "details": "Details",
+        "device": "Device"
+      },
+      "detail": {
+        "changes": "Before / after",
+        "field": "Field",
+        "before": "Before",
+        "after": "After",
+        "noChanges": "This action has no recorded changes."
       }
     }
   },
@@ -986,14 +1009,29 @@
       "isDefault": "Default location",
       "setDefault": "Set as default",
       "searchPlaceholder": "Search province, ward/commune...",
-      "recent": "Recent"
+      "recent": "Recent",
+      "results": "Search results",
+      "recentTitle": "Recently viewed",
+      "area": "Area"
     },
     "hero": {
       "meta": "Feels like {{feelsLike}} · Updated {{time}}",
       "aqi": "AQI {{value}}",
       "aqiHint": "View air quality details",
       "viewChart": "View the hourly {{metric}} chart",
-      "pressureMsl": "Sea-level pressure"
+      "pressureMsl": "Sea-level pressure",
+      "atTime": "{{time}} on {{date}}",
+      "selectedMeta": "Forecast for {{time}} · Feels like {{feelsLike}}",
+      "hintActive": "Click the metric again to turn the effect off",
+      "hintIdle": "Click one of the 4 metrics on the right to see a full-card animation",
+      "active": {
+        "wind": "Wind {{value}}",
+        "windWithDirection": "Wind {{value}} ({{direction}})",
+        "uv": "UV index {{value}}",
+        "uvWithLevel": "UV index {{value}} · {{level}}",
+        "humidity": "Air humidity {{value}}",
+        "pressure": "Atmospheric pressure {{value}}"
+      }
     },
     "hourly": {
       "title": "Hourly forecast",
@@ -1396,18 +1434,120 @@
         "VERY_SEVERE_STORM": "Typhoon",
         "SUPER_TYPHOON": "Super typhoon"
       }
+    },
+    "layout": {
+      "hourlyTitle": "Forecast for this location",
+      "weeklyTitle": "Next 7 days",
+      "now": "Now",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "hourAria": "{{time}}, {{temp}}, rain {{rain}}",
+      "columns": {
+        "day": "Day",
+        "weather": "Weather",
+        "temperature": "Temperature",
+        "rain": "Rain",
+        "humidity": "Humidity",
+        "wind": "Wind",
+        "confidence": "Confidence",
+        "yesterday": "Yesterday",
+        "today": "Today",
+        "trend": "Trend"
+      },
+      "trend": {
+        "up": "Up {{value}}",
+        "down": "Down {{value}}",
+        "flat": "No change"
+      },
+      "hourDetailHint": "Click to see details for this hour",
+      "dayDetailHint": "Click to see details for this day"
+    },
+    "chart": {
+      "kicker": "IN-DEPTH WEATHER ANALYSIS",
+      "title": "Trend chart:",
+      "subtitle": {
+        "rain": "Rainfall and probability bar chart",
+        "wind": "Wind speed and direction chart",
+        "temp": "Day–night temperature cycle",
+        "humidity": "Humidity variation area chart"
+      },
+      "rangeButton": {
+        "hourly": "24 Hours",
+        "daily": "7 Days"
+      },
+      "range": {
+        "hourly": "24 hours",
+        "daily": "7 days"
+      },
+      "caption": "{{metric}} forecast over {{range}}.",
+      "aria": "{{metric}} chart",
+      "stats": {
+        "max": "Highest value",
+        "maxSub": "Peak of the period",
+        "min": "Lowest value",
+        "minSub": "Minimum level",
+        "total": "Expected total rain",
+        "avg": "Period average",
+        "within": {
+          "hourly": "Within 24 hours",
+          "daily": "Within 7 days"
+        },
+        "assessment": "AI Twin assessment",
+        "assessmentSub": "High-resolution model forecast"
+      },
+      "assessment": {
+        "showers": "Showers expected",
+        "gusts": "Gusty in the evening",
+        "stable": "Stable"
+      }
+    },
+    "history": {
+      "kicker": "SEARCHED AREAS (HISTORY)",
+      "title": "Weather",
+      "count_one": "{{count}} place",
+      "count_other": "{{count}} places",
+      "sorted": "Newest first",
+      "themeHint": "Follows the display mode automatically",
+      "theme": "Follow web ({{mode}})",
+      "options": "History options",
+      "clear": "Clear history",
+      "cleared": "Search history cleared",
+      "clearFailed": "Couldn't clear the search history",
+      "viewing": "Viewing",
+      "searched": "Searched location",
+      "highLow": "H:{{max}} L:{{min}}",
+      "guest": "Sign in to save and revisit the areas you searched.",
+      "empty": "No areas yet. Search for a place in the box above.",
+      "loadFailed": "Couldn't load the search history."
     }
   },
   "simulation": {
     "toast": {
-      "minPoints": "At least 3 points are needed to create an area",
-      "done": "Simulation completed",
-      "saved": "Simulation session saved (demo)"
+      "minPoints": "At least {{count}} points are needed to create an area",
+      "saved": "Simulation session saved (demo)",
+      "saved_one": "Scenario saved · covers {{count}} province/city",
+      "saved_other": "Scenario saved · covers {{count}} provinces/cities",
+      "saveFailed": "Couldn't save the scenario",
+      "loadScenarioFailed": "Couldn't load the scenario",
+      "runStarted": "Simulation started",
+      "runDone": "Simulation completed",
+      "runFailed": "Couldn't run the simulation",
+      "sessionDeleted": "Simulation session deleted",
+      "scenarioDeleted": "Scenario and its sessions deleted",
+      "deleteFailed": "Couldn't delete, please try again"
     },
     "errors": {
       "nameRequired": "Please enter a scenario name",
-      "periodRequired": "Choose a start and end time",
-      "areaEmpty": "The drawn area doesn't cover any province/city"
+      "areaEmpty": "The area doesn't cover any province/city",
+      "nameTooLong": "Scenario name must be at most {{max}} characters",
+      "provinceRequired": "Choose a province/city",
+      "zoneRequired": "Choose a climate zone",
+      "customRequired": "Draw at least one area on the map",
+      "tooManyRegions": "The area covers more than {{max}} provinces/cities",
+      "startRequired": "Choose a start time",
+      "startTooEarly": "The start can't be earlier than {{days}} days ago",
+      "hoursRange": "Simulation hours must be between 1 and {{max}}",
+      "endTooLate": "The simulation must end within the next {{days}} days"
     },
     "form": {
       "modeBadge": "Scenario setup mode",
@@ -1415,124 +1555,424 @@
       "subtitle": "Set environmental parameters to assess local impact.",
       "name": "Scenario name",
       "namePlaceholder": "Heatwave scenario Oct 2026",
-      "area": "Area",
-      "useProvince": "Use a province/city",
-      "drawArea": "Draw area",
-      "customAreaSummary_one": "Custom area · {{count}} province/city",
-      "customAreaSummary_other": "Custom area · {{count}} provinces/cities",
-      "period": "Time period",
       "model": "AI model",
-      "chooseModel": "Choose a model",
       "adjust": "Adjust parameters",
-      "running": "Running simulation... {{progress}}%",
-      "run": "Run simulation"
+      "run": "Run simulation",
+      "editBadge": "Editing a saved scenario",
+      "newScenario": "New scenario",
+      "description": "Description",
+      "start": "Start",
+      "hours": "Hours",
+      "hoursSuffix": "h",
+      "periodHint": "Ends: {{end}} · up to {{maxHours}} hours, between {{past}} days ago and {{future}} days ahead.",
+      "autoModel": "Deployed simulation model (default)",
+      "modelNotLoaded": "Not loaded",
+      "modelsFailed": "Couldn't load the model list; the deployed model will be used.",
+      "save": "Save scenario"
     },
     "params": {
-      "base": "Baseline"
+      "base": "Baseline",
+      "none": "No adjustments",
+      "kindDelta": "added",
+      "kindPercent": "% of baseline",
+      "reset": "Reset {{name}} to default"
     },
     "tools": {
       "clickToAdd": "Click to add points ({{count}})",
       "finish": "Finish",
       "cancel": "Cancel",
-      "redraw": "Redraw",
-      "clearArea": "Clear area"
+      "drawingHint": "Drawing: click on the map to add vertices, double-click or \"Finish\" to close the area."
     },
     "areaInfo": {
       "selected": "Selected area: {{name}}",
-      "customArea": "Custom area",
       "size": "Area: {{value}}",
-      "noProvince": "no province covered yet"
+      "estimated": "estimated, the server determines it exactly on save"
     },
     "result": {
-      "title": "Simulation results",
-      "done": "Completed",
-      "compareActual": "Compare with actuals",
-      "compareTooltip": "Requires observed data after the simulation period ends",
-      "save": "Save session",
-      "timeline": "Scrub through time",
-      "hourN": "(hour {{hour}})",
-      "vsBase": "{{value}} vs. baseline",
-      "province": "Province / city"
+      "province": "Province / city",
+      "metric": "Metric",
+      "mode": "Display mode",
+      "modes": {
+        "predicted": "Simulated value",
+        "delta": "Change vs. baseline"
+      },
+      "deltaLayer": "Change in {{metric}}",
+      "baseline": "Baseline",
+      "predicted": "Simulated",
+      "delta": "Change",
+      "noRows": "No results for this hour yet",
+      "noTimeline": "The session has no results yet",
+      "loadFailed": "Couldn't load the simulation results"
+    },
+    "page": {
+      "title": "What-if simulation",
+      "subtitle": "Set up scenarios that change weather conditions, run them with an AI model and compare against baseline and observed data.",
+      "loading": "Loading simulation data...",
+      "boundariesFailed": "Couldn't load province/city boundaries",
+      "catalogFailed": "Couldn't load the simulation settings (parameters, limits)"
+    },
+    "tabs": {
+      "new": "New scenario",
+      "edit": "Edit scenario",
+      "saved": "Saved sessions"
+    },
+    "pageReport": "Showing {first}–{last} of {totalRecords}",
+    "area": {
+      "label": "Area",
+      "types": {
+        "PROVINCE": "Province/city",
+        "ZONE": "Climate zone",
+        "CUSTOM": "Draw"
+      },
+      "chooseProvince": "Choose a province/city",
+      "chooseZone": "Choose a climate zone",
+      "zonesFailed": "Couldn't load climate zones",
+      "provinceCount_one": "{{count}} province/city",
+      "provinceCount_other": "{{count}} provinces/cities",
+      "customSummary_one": "{{count}} drawn area",
+      "customSummary_other": "{{count}} drawn areas",
+      "customName": "Area {{index}}",
+      "customNameLabel": "Name of area {{index}}",
+      "customHint": "Click \"Draw area\", then click on the map to place the area's vertices.",
+      "ownParams": "has its own parameters",
+      "addArea": "Draw area",
+      "removeArea": "Remove area"
+    },
+    "availability": {
+      "checking": "Checking the simulation AI model...",
+      "ready": "Ready to run with model {{model}}",
+      "unavailableTitle": "Simulation can't run yet",
+      "noModel": "No simulation AI model is deployed yet — go to Data & AI to register/deploy one.",
+      "engineDown": "The AI server (ai-engine) is offline, please try again later.",
+      "modelNotLoaded": "Model {{model}} isn't loaded on the AI server — check the model status in Data & AI.",
+      "unknown": "The simulation can't run right now.",
+      "checkFailed": "Couldn't check the AI model status",
+      "recheck": "Check again",
+      "openData": "Open Data & AI"
+    },
+    "run": {
+      "running": "Running simulation... {{progress}}%",
+      "done": "Simulation completed",
+      "failed": "Simulation failed",
+      "open": "View session"
+    },
+    "status": {
+      "QUEUED": "Queued",
+      "RUNNING": "Running",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed"
+    },
+    "modelStatus": {
+      "DEPLOYED": "Deployed",
+      "TESTING": "Testing",
+      "DRAFT": "Draft",
+      "RETIRED": "Retired"
+    },
+    "baseline": {
+      "title": "Baseline data",
+      "subtitle": "Hourly data for the selected area and period that the AI model starts from.",
+      "chooseArea": "Choose an area and a period to see the baseline data.",
+      "empty": "No baseline data for this area and period yet.",
+      "failed": "Couldn't load the baseline data",
+      "mean_one": "Average of {{count}} province/city",
+      "mean_other": "Average of {{count}} provinces/cities",
+      "sources": "Sources:",
+      "source": {
+        "FORECAST": "Forecast",
+        "FORECAST_ARCHIVE": "Forecast archive",
+        "OBSERVED": "Observed",
+        "MISSING": "Missing"
+      },
+      "unit": "{{metric}} ({{unit}})",
+      "chartLabel": "Baseline data chart: {{metric}}"
+    },
+    "saved": {
+      "showAll": "All users"
+    },
+    "sessions": {
+      "title": "Simulation sessions",
+      "subtitle": "Simulation runs; click a row to see the results.",
+      "allStatuses": "All statuses",
+      "statusFilter": "Filter by status",
+      "scenarioChip": "Scenario: {{name}}",
+      "clearScenario": "Clear scenario filter",
+      "refresh": "Reload",
+      "empty": "No simulation sessions yet",
+      "loadFailed": "Couldn't load the sessions",
+      "open": "View results",
+      "deleteTitle": "Delete simulation session",
+      "deleteMessage": "Delete the session of scenario \"{{name}}\" with its results and evaluation? This can't be undone.",
+      "columns": {
+        "scenario": "Scenario",
+        "model": "Model",
+        "status": "Status",
+        "hours": "Hours",
+        "createdAt": "Created",
+        "evaluation": "Evaluated"
+      }
+    },
+    "scenarios": {
+      "title": "Saved scenarios",
+      "subtitle": "Run again, edit or see the sessions of each scenario.",
+      "empty": "No scenarios yet",
+      "loadFailed": "Couldn't load the scenarios",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "rerun": "Run again",
+      "showSessions": "Show sessions",
+      "deleteTitle": "Delete scenario",
+      "deleteMessage": "Delete scenario \"{{name}}\" with all its sessions, results and evaluations? This can't be undone.",
+      "columns": {
+        "name": "Scenario name",
+        "area": "Area",
+        "period": "Period",
+        "params": "Adjustments",
+        "updatedAt": "Updated"
+      }
+    },
+    "detail": {
+      "back": "Back to list",
+      "untitled": "Simulation session",
+      "meta": "Model {{model}} · created {{created}} · {{hours}} h",
+      "area": "Area",
+      "period": "Period",
+      "params": "Adjustments",
+      "timing": "Run time",
+      "startedFinished": "Started {{started}} · finished {{finished}}",
+      "editScenario": "Edit scenario",
+      "notFound": "The simulation session doesn't exist or was deleted",
+      "loadFailed": "Couldn't load the simulation session"
+    },
+    "timeline": {
+      "title": "Simulation time",
+      "play": "Play",
+      "pause": "Pause",
+      "hourN": "hour {{hour}}/{{total}}",
+      "slider": "Choose the simulation hour",
+      "loading": "Loading results for the simulation hour"
+    },
+    "chart": {
+      "title": "Baseline and simulation · {{name}}",
+      "titleEmpty": "Hourly baseline and simulation",
+      "subtitle": "{{metric}} ({{unit}}); click the chart to jump to that hour",
+      "choose": "Choose a province on the map or in the table",
+      "failed": "Couldn't load the province's results"
+    },
+    "evaluation": {
+      "title": "Compare with actuals",
+      "subtitle": "Compares simulated values with hourly observations for hours that have passed.",
+      "run": "Compare with actuals",
+      "rerun": "Compare again",
+      "futureOnly": "The simulation period has no past hours to compare yet",
+      "empty": "Not compared with observations yet.",
+      "done": "Compared with observations",
+      "noObservations": "No observations for this simulation period yet",
+      "failed": "Couldn't compare with observations",
+      "loadFailed": "Couldn't load the comparison",
+      "hours": "Hours compared",
+      "regions": "Provinces/cities",
+      "noMetrics": "No metric could be compared",
+      "byRegion": "By province/city · {{metric}}",
+      "columns": {
+        "metric": "Metric",
+        "mae": "MAE",
+        "rmse": "RMSE",
+        "bias": "Mean bias",
+        "n": "Samples"
+      }
+    },
+    "note": {
+      "title": "Session note",
+      "placeholder": "Remarks, assumptions or conclusions of this simulation session...",
+      "saved": "Note saved",
+      "failed": "Couldn't save the note"
+    },
+    "export": {
+      "button": "Export Excel",
+      "generating": "Generating the Excel file...",
+      "done": "Simulation results Excel file downloaded",
+      "failed": "Couldn't export the Excel file",
+      "timeout": "The file is taking longer than expected; download it later in Data & AI → Export data"
     }
   },
   "data": {
     "page": {
-      "title": "Weather data explorer",
-      "subtitle": "Monitor input data, AI model versions and data sources."
+      "title": "Data & AI",
+      "subtitle": "Monitor collected data, explore and export observations, manage AI models and data sources.",
+      "readOnly": "Read-only"
     },
     "tabs": {
-      "ingestion": "Data explorer",
+      "ingestion": "Input data",
       "models": "AI models",
-      "sources": "Data sources"
+      "sources": "Data sources",
+      "observations": "Data explorer",
+      "exports": "Data export"
     },
     "ingestion": {
-      "filters": {
-        "range": "Date range",
-        "rangePlaceholder": "Select dates",
-        "region": "Region",
-        "allRegions": "All regions",
-        "source": "Data source",
-        "allSources": "All sources",
-        "status": "Status",
-        "allStatuses": "All statuses",
-        "apply": "Apply filters"
-      },
       "records_one": "{{count}} record",
       "records_other": "{{count}} records",
       "empty": "No records match the filters",
-      "pageReport": "Showing {first}–{last} of {totalRecords} results",
-      "exported_one": "Exported {{count}} record",
-      "exported_other": "Exported {{count}} records",
-      "exportFile": "weather-data-{{date}}.csv",
       "columns": {
-        "id": "ID",
         "source": "Source",
-        "dataKind": "Data type",
         "region": "Region",
-        "time": "Time",
-        "status": "Status"
+        "status": "Status",
+        "dataType": "Data type",
+        "collectedAt": "Collected at",
+        "processedAt": "Processed at"
+      },
+      "allRegions": "System-wide",
+      "exportHint": "Create an Excel file for the filtered date range and region",
+      "summary": {
+        "total": "Total records",
+        "processed": "Succeeded",
+        "failed": "Failed",
+        "pending": "Pending / processing",
+        "bySource": "By data source",
+        "failureRate": "Failure rate",
+        "lastCollectedAt": "Last collected",
+        "empty": "No data collected in this period"
       }
     },
     "models": {
       "title": "AI model versions",
-      "add": "Add version",
-      "addPending": "Model upload is under development",
-      "activate": "Activate",
-      "activated": "Activated {{name}} {{version}} (demo)",
+      "add": "Register model",
       "columns": {
-        "model": "Model",
+        "model": "Model"
+      },
+      "empty": "No model versions yet",
+      "loaded": "Loaded",
+      "versionLabel": "Version {{version}}",
+      "moreMetrics": "+{{count}} more",
+      "noMetrics": "No metrics",
+      "noTrainingInfo": "No information",
+      "fields": {
+        "id": "ID",
+        "name": "Model name",
+        "version": "Version",
         "purpose": "Purpose",
         "status": "Status",
-        "mae": "Error (MAE)",
-        "deployedAt": "Deployed",
-        "changelog": "Changelog"
+        "framework": "Framework",
+        "artifactPath": "Artifact path",
+        "metrics": "Evaluation metrics",
+        "trainingInfo": "Training info",
+        "changelog": "Changelog",
+        "deployedAt": "Deployed at",
+        "createdBy": "Created by",
+        "createdAt": "Created at",
+        "updatedAt": "Updated at"
+      },
+      "form": {
+        "createHeader": "Register a model version",
+        "editHeader": "Edit model version",
+        "createHint": "New models start as Draft; move them to Testing / Deployed after checking.",
+        "submit": "Register",
+        "created": "Registered {{name}} {{version}}",
+        "updated": "Updated {{name}} {{version}}",
+        "failed": "Couldn't save the model version",
+        "choosePurpose": "Select a purpose",
+        "versionPlaceholder": "e.g. 1.0.0",
+        "frameworkPlaceholder": "e.g. PyTorch 2.3",
+        "artifactHint": "Directory on the AI engine server containing model.json, the weights and stats.json (created by training/export.py).",
+        "artifactLocked": "This model is deployed: its artifact path can't be changed.",
+        "metricsHint": "Test-set metrics, e.g. rmse_temp = 0.92. Values are numbers or JSON.",
+        "metricKeyPlaceholder": "Metric name",
+        "metricValuePlaceholder": "Value"
+      },
+      "statusChange": {
+        "TESTING": {
+          "menu": "Move to testing",
+          "header": "Move to testing",
+          "message": "Move {{name}} {{version}} to Testing?",
+          "accept": "Move",
+          "done": "Moved {{name}} {{version}} to testing"
+        },
+        "DEPLOYED": {
+          "menu": "Deploy",
+          "header": "Deploy model",
+          "message": "Deploy {{name}} {{version}} for {{purpose}}? The model currently deployed for the same purpose (if any) will be retired and the AI engine will reload its models.",
+          "retire": "Deploy {{name}} {{version}} for {{purpose}}? The currently deployed {{currentName}} {{currentVersion}} will be retired and the AI engine will reload its models.",
+          "accept": "Deploy",
+          "done": "Deployed {{name}} {{version}}"
+        },
+        "RETIRED": {
+          "menu": "Retire",
+          "header": "Retire model",
+          "message": "Retire {{name}} {{version}}? It will no longer be used for {{purpose}}.",
+          "accept": "Retire",
+          "done": "Retired {{name}} {{version}}"
+        },
+        "failed": "Couldn't change the model status"
+      },
+      "delete": {
+        "header": "Delete model version",
+        "message": "Delete {{name}} {{version}}? This can't be undone.",
+        "done": "Deleted {{name}} {{version}}",
+        "failed": "Couldn't delete the model version"
       }
     },
     "sources": {
       "title": "Data sources",
       "add": "Add source",
-      "addPending": "Adding sources is under development",
-      "syncNow": "Sync now",
-      "syncRequested": "Sync requested for {{name}} (demo)",
       "columns": {
         "source": "Source",
-        "type": "Type",
-        "method": "Connection",
-        "coverage": "Coverage",
         "status": "Status",
-        "lastSync": "Last sync"
+        "lastSync": "Last sync",
+        "kind": "Type / connection",
+        "lastIngestion": "Last collected",
+        "actions": "Actions"
+      },
+      "empty": "No data sources yet",
+      "syncSupported": "Sync job available",
+      "syncUnsupported": "No sync job",
+      "noIngestion": "None yet",
+      "fields": {
+        "code": "Source code",
+        "name": "Source name",
+        "type": "Source type",
+        "connectionMethod": "Connection method",
+        "endpointUrl": "Endpoint URL",
+        "coverageArea": "Coverage",
+        "config": "Configuration"
+      },
+      "form": {
+        "createHeader": "Add data source",
+        "editHeader": "Edit source {{code}}",
+        "submit": "Add source",
+        "created": "Added source {{name}}",
+        "updated": "Updated source {{name}}",
+        "failed": "Couldn't save the data source",
+        "choose": "Select",
+        "codeHint": "Uppercase letters, digits and underscores, e.g. RADAR_PHULIEN. Can't be changed later.",
+        "codeInvalid": "Use only uppercase letters (A–Z), digits and underscores",
+        "urlHint": "An http(s), ftp or ws(s) URL; optional.",
+        "urlInvalid": "Invalid address (must start with http://, https://, ftp://, ws:// or wss://)",
+        "coveragePlaceholder": "e.g. Nationwide",
+        "configHint": "Connection parameters as key / value pairs; values are text, numbers or JSON (e.g. [95, 0, 140, 30]). Don't store passwords or API keys here."
+      },
+      "status": {
+        "toggle": "Enable / pause {{name}}",
+        "activate": "Enable source",
+        "deactivate": "Pause source",
+        "ACTIVE": "Enabled source {{name}}",
+        "INACTIVE": "Paused source {{name}}",
+        "failed": "Couldn't change the source status",
+        "confirmHeader": "Pause data source",
+        "confirmMessage": "Pause {{name}}? Scheduled collection jobs will skip this source until it is enabled again.",
+        "confirmAccept": "Pause"
+      },
+      "sync": {
+        "action": "Sync now",
+        "started": "Started syncing {{name}}, data will update in a few minutes",
+        "alreadyRunning": "{{name}} was just synced, please try again in a few minutes",
+        "failed": "Couldn't sync the data source"
+      },
+      "delete": {
+        "header": "Delete data source",
+        "message": "Delete source {{name}} ({{code}})? This can't be undone.",
+        "done": "Deleted source {{name}}",
+        "failed": "Couldn't delete the data source",
+        "inUse": "Delete (source in use)"
       }
-    },
-    "sourceNames": {
-      "himawari": "Himawari-9 satellite",
-      "rainCentral": "Central rain gauge network",
-      "iotT2": "IoT sensors (T2)"
-    },
-    "coverage": {
-      "nationwide": "Nationwide",
-      "north": "Northern Vietnam",
-      "northCentral": "North Central",
-      "eastSea": "East Sea"
     },
     "sourceTypes": {
       "EXTERNAL_API": "External API",
@@ -1546,38 +1986,158 @@
       "INACTIVE": "Paused",
       "ERROR": "Connection error"
     },
-    "dataKinds": {
-      "tempHumidityWind": "Temperature, humidity, wind",
-      "forecast10d": "10-day forecast",
-      "tempStormWarning": "Temperature, storm warnings",
-      "radarReflectivity": "Radar reflectivity (dBZ)",
-      "infraredCloud": "Infrared cloud imagery",
-      "visibleCloud": "Visible cloud imagery",
-      "rainfall": "Rainfall (mm)",
-      "airQuality": "Air quality (AQI)"
-    },
     "ingestionStatus": {
       "PROCESSED": "Succeeded",
       "PROCESSING": "Processing",
-      "FAILED": "Connection error"
+      "FAILED": "Failed",
+      "PENDING": "Pending"
     },
     "modelStatus": {
       "DEPLOYED": "Deployed",
       "TESTING": "Testing",
       "TRAINING": "Training",
-      "RETIRED": "Retired"
+      "RETIRED": "Retired",
+      "DRAFT": "Draft"
+    },
+    "pageReport": "Showing {first}–{last} of {totalRecords} results",
+    "actions": {
+      "refresh": "Refresh",
+      "details": "View details",
+      "actionsFor": "Actions for {{name}}"
+    },
+    "errors": {
+      "loadTitle": "Couldn't load data",
+      "loadFailed": "Couldn't load the data. Please try again.",
+      "forbiddenTitle": "Access denied"
+    },
+    "forms": {
+      "required": "This field is required"
+    },
+    "filters": {
+      "range": "Date range",
+      "rangePlaceholder": "Select dates",
+      "region": "Region",
+      "allRegions": "All regions",
+      "province": "Province",
+      "provincePlaceholder": "Select a province",
+      "allProvinces": "All provinces",
+      "source": "Data source",
+      "allSources": "All sources",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "allPurposes": "All purposes",
+      "granularity": "Resolution",
+      "apply": "Apply filters"
+    },
+    "observations": {
+      "search": "Search",
+      "chartTitle": "Time series",
+      "metric": "Metric",
+      "chartUnit": "Unit: {{unit}}",
+      "empty": "No observations in this period",
+      "truncated": "The chart shows the first {{count}} of {{total}} points",
+      "records_one": "{{count}} observation",
+      "records_other": "{{count}} observations",
+      "rangeHint": "Up to {{count}} days per query. Temperature and wind speed are shown in the units chosen in your Account.",
+      "rangeRequired": "Please select a date range",
+      "rangeTooLong": "The date range can be at most {{count}} days",
+      "chooseProvince": "Select a province to explore observations",
+      "columns": {
+        "time": "Time",
+        "source": "Source"
+      }
+    },
+    "granularity": {
+      "HOURLY": "Hourly",
+      "DAILY": "Daily"
+    },
+    "exports": {
+      "formTitle": "Create an Excel file",
+      "hint": "The .xlsx file is generated in the background and may take a few minutes for large datasets. Click Download once the status is Completed. Files are deleted automatically after the system's retention period.",
+      "fields": {
+        "dataset": "Dataset",
+        "regions": "Provinces",
+        "metrics": "Metrics"
+      },
+      "regionsHint": "Leave empty to export all provinces",
+      "regionsSelected_one": "{{count}} province",
+      "regionsSelected_other": "{{count}} provinces",
+      "rangeHint": "Leave empty to export the whole period",
+      "rangeAll": "Whole period",
+      "metricsHint": "Leave empty to export all metrics",
+      "allMetrics": "All metrics",
+      "submit": "Create Excel file",
+      "created": "Export requested, the file is being prepared",
+      "createFailed": "Couldn't create the export",
+      "listTitle": "Recent exports",
+      "allUsers": "All users",
+      "autoRefresh": "Auto-refreshing",
+      "empty": "No exports yet",
+      "session": "Simulation session {{id}}",
+      "expiresAt": "Expires {{date}}",
+      "download": "Download",
+      "downloaded": "Downloaded {{name}}",
+      "downloadFailed": "Couldn't download the file",
+      "ready": "The {{dataset}} Excel file is ready to download",
+      "columns": {
+        "dataset": "Dataset",
+        "requestedBy": "Requested by",
+        "createdAt": "Created at",
+        "status": "Status",
+        "rows": "Rows"
+      }
+    },
+    "datasets": {
+      "OBSERVATIONS": "Observations",
+      "INGESTIONS": "Ingestion log",
+      "SIMULATION_RESULTS": "Simulation results"
+    },
+    "exportStatus": {
+      "PENDING": "Pending",
+      "RUNNING": "Generating",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed",
+      "EXPIRED": "Expired"
+    },
+    "dataTypes": {
+      "TABLE": "Table",
+      "TEXT": "Text",
+      "JSON": "JSON",
+      "IMAGE": "Image",
+      "FILE": "File"
+    },
+    "connectionMethods": {
+      "REST": "REST API",
+      "FTP": "FTP",
+      "FILE_UPLOAD": "File upload",
+      "STREAM": "Stream",
+      "MANUAL": "Manual"
     },
     "modelPurposes": {
-      "hourly": "Hourly forecast",
-      "daily10": "10-day forecast",
-      "whatIf": "What-if simulation"
+      "FORECAST": "Forecast",
+      "SIMULATION": "Simulation",
+      "NOWCAST": "Nowcast"
     },
-    "modelChangelogs": {
-      "m4": "Added radar data to the inputs",
-      "m5": "Retrained on the 34-province boundaries",
-      "m3": "Tuned for the Central rainy season",
-      "m6": "Urban heat diffusion model",
-      "m1": "Version based on the former 63 provinces"
+    "engine": {
+      "title": "AI engine",
+      "status": "Status",
+      "online": "Online",
+      "offline": "Unreachable",
+      "version": "Version",
+      "checkedAt": "Checked at",
+      "loadedModels": "Loaded models ({{count}})",
+      "noLoaded": "No model loaded. Deploy a model version to have the AI engine load it.",
+      "offlineHint": "The AI engine is not running or unreachable; simulation is temporarily unavailable."
+    },
+    "keyValue": {
+      "key": "Key",
+      "value": "Value",
+      "keyN": "Key, row {{n}}",
+      "valueN": "Value, row {{n}}",
+      "remove": "Remove row",
+      "add": "Add row",
+      "keyRequired": "Every row with a value needs a key",
+      "keyDuplicate": "Duplicate key \"{{key}}\""
     }
   },
   "admin": {

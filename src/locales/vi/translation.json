@@ -24,7 +24,8 @@
       "viewAll": "Xem tất cả",
       "login": "Đăng nhập",
       "logout": "Đăng xuất",
-      "register": "Đăng ký"
+      "register": "Đăng ký",
+      "clear": "Xóa"
     },
     "state": {
       "loading": "Đang tải...",
@@ -97,13 +98,13 @@
       "footer": {
         "map": "Bản đồ: thời tiết thực từ Open-Meteo.",
         "forecast": "Dự báo: dữ liệu thật từ Open-Meteo, không khí: Open-Meteo / CAMS.",
-        "demo": "Mô phỏng: dữ liệu minh họa.",
+        "demo": "Mô phỏng: chạy bằng model AI đã triển khai (Dữ liệu & AI).",
         "boundaries": "Ranh giới: 34 tỉnh, 3.321 xã (2025)."
       }
     },
     "access": {
       "or": " hoặc ",
-      "demoBanner": "Chế độ xem demo: tài khoản của bạn chưa có quyền {{roles}}. Dữ liệu trên trang là dữ liệu giả lập.",
+      "demoBanner": "Chế độ xem demo: tài khoản của bạn chưa có quyền {{roles}}. Bạn xem được giao diện với dữ liệu thật, nhưng các thao tác cần quyền sẽ bị máy chủ từ chối.",
       "exitDemo": "Thoát demo",
       "deniedTitle": "Bạn chưa có quyền truy cập",
       "deniedText": "Chức năng này dành cho <b>{{roles}}</b>. Liên hệ quản trị viên để được cấp quyền.",
@@ -278,12 +279,14 @@
     "titles": {
       "profile": "Thông tin cá nhân",
       "password": "Đổi mật khẩu",
-      "preferences": "Tùy chọn & Thông báo"
+      "preferences": "Tùy chọn & Thông báo",
+      "activity": "Lịch sử hoạt động"
     },
     "tabs": {
       "profile": "Thông tin chung",
       "password": "Đổi mật khẩu",
-      "preferences": "Tùy chọn & Thông báo"
+      "preferences": "Tùy chọn & Thông báo",
+      "activity": "Lịch sử hoạt động"
     },
     "profile": {
       "saved": "Đã lưu thông tin cá nhân",
@@ -409,6 +412,26 @@
         "saveError": "Không lưu được cài đặt thông báo, vui lòng thử lại",
         "loading": "Đang tải cài đặt thông báo...",
         "loadError": "Không tải được cài đặt thông báo."
+      },
+      "syncHint": "Lưu theo tài khoản, dùng trên mọi thiết bị bạn đăng nhập.",
+      "syncError": "Không lưu được tùy chọn vào tài khoản, thay đổi chỉ áp dụng trên trình duyệt này."
+    },
+    "activity": {
+      "title": "Hoạt động của tài khoản",
+      "hint": "Các thao tác bạn đã thực hiện: đăng nhập, đăng xuất, đổi mật khẩu, cập nhật hồ sơ... Bấm một dòng để xem chi tiết.",
+      "empty": "Chưa có hoạt động phù hợp",
+      "loadError": "Không tải được lịch sử hoạt động, vui lòng thử lại.",
+      "view": "Xem chi tiết",
+      "columns": {
+        "details": "Chi tiết",
+        "device": "Thiết bị"
+      },
+      "detail": {
+        "changes": "Dữ liệu trước / sau",
+        "field": "Thông tin",
+        "before": "Trước",
+        "after": "Sau",
+        "noChanges": "Thao tác này không kèm dữ liệu thay đổi."
       }
     }
   },
@@ -979,14 +1002,29 @@
       "isDefault": "Vị trí mặc định",
       "setDefault": "Đặt làm mặc định",
       "searchPlaceholder": "Tìm tỉnh, phường/xã...",
-      "recent": "Gần đây"
+      "recent": "Gần đây",
+      "results": "Kết quả tìm kiếm",
+      "recentTitle": "Xem gần đây",
+      "area": "Khu vực"
     },
     "hero": {
       "meta": "Cảm giác như {{feelsLike}} · Cập nhật {{time}}",
       "aqi": "AQI {{value}}",
       "aqiHint": "Xem chi tiết chất lượng không khí",
       "viewChart": "Xem biểu đồ {{metric}} theo giờ",
-      "pressureMsl": "Áp suất mực biển"
+      "pressureMsl": "Áp suất mực biển",
+      "atTime": "{{time}} ngày {{date}}",
+      "selectedMeta": "Dự báo lúc {{time}} · Cảm giác như {{feelsLike}}",
+      "hintActive": "Nhấp lại chỉ số để tắt hiệu ứng",
+      "hintIdle": "Bấm vào 4 chỉ số bên phải để xem hiệu ứng động toàn card",
+      "active": {
+        "wind": "Gió {{value}}",
+        "windWithDirection": "Gió {{value}} ({{direction}})",
+        "uv": "Chỉ số UV {{value}}",
+        "uvWithLevel": "Chỉ số UV {{value}} · {{level}}",
+        "humidity": "Độ ẩm không khí {{value}}",
+        "pressure": "Áp suất khí quyển {{value}}"
+      }
     },
     "hourly": {
       "title": "Dự báo thời tiết theo giờ",
@@ -1385,18 +1423,117 @@
         "VERY_SEVERE_STORM": "Bão rất mạnh",
         "SUPER_TYPHOON": "Siêu bão"
       }
+    },
+    "layout": {
+      "hourlyTitle": "Dự báo thời tiết theo vị trí",
+      "weeklyTitle": "Dự báo 7 ngày tới",
+      "now": "Bây giờ",
+      "today": "Hôm nay",
+      "tomorrow": "Ngày mai",
+      "hourAria": "{{time}}, {{temp}}, mưa {{rain}}",
+      "columns": {
+        "day": "Ngày",
+        "weather": "Thời tiết",
+        "temperature": "Nhiệt độ",
+        "rain": "Mưa",
+        "humidity": "Độ ẩm",
+        "wind": "Gió",
+        "confidence": "Độ tin cậy",
+        "yesterday": "Hôm qua",
+        "today": "Hôm nay",
+        "trend": "Xu hướng"
+      },
+      "trend": {
+        "up": "Tăng {{value}}",
+        "down": "Giảm {{value}}",
+        "flat": "Không đổi"
+      },
+      "hourDetailHint": "Bấm để xem chi tiết giờ này",
+      "dayDetailHint": "Bấm để xem chi tiết ngày này"
+    },
+    "chart": {
+      "kicker": "PHÂN TÍCH CHUYÊN SÂU THEO DÕI KHÍ TƯỢNG",
+      "title": "Biểu đồ diễn biến:",
+      "subtitle": {
+        "rain": "Biểu đồ cột lượng mưa & xác suất",
+        "wind": "Biểu đồ vận tốc & vector hướng gió",
+        "temp": "Biểu đồ nhiệt độ chu kỳ ngày đêm",
+        "humidity": "Biểu đồ miền sóng biến thiên độ ẩm"
+      },
+      "rangeButton": {
+        "hourly": "24 Giờ",
+        "daily": "7 Ngày"
+      },
+      "range": {
+        "hourly": "24 giờ",
+        "daily": "7 ngày"
+      },
+      "caption": "{{metric}} dự báo theo chu kỳ {{range}}.",
+      "aria": "Biểu đồ {{metric}}",
+      "stats": {
+        "max": "Giá trị cao nhất",
+        "maxSub": "Đỉnh trong chu kỳ",
+        "min": "Giá trị thấp nhất",
+        "minSub": "Mức tối thiểu",
+        "total": "Tổng mưa dự kiến",
+        "avg": "Trung bình chu kỳ",
+        "within": {
+          "hourly": "Trong 24 giờ",
+          "daily": "Trong 7 ngày"
+        },
+        "assessment": "Đánh giá từ AI Twin",
+        "assessmentSub": "Dự báo mô hình phân giải cao"
+      },
+      "assessment": {
+        "showers": "Có đợt mưa rào",
+        "gusts": "Gió giật chiều tối",
+        "stable": "Ổn định"
+      }
+    },
+    "history": {
+      "kicker": "KHU VỰC ĐÃ TÌM KIẾM (LỊCH SỬ)",
+      "title": "Thời tiết",
+      "count": "{{count}} địa điểm",
+      "sorted": "Sắp xếp theo thời gian mới nhất",
+      "themeHint": "Tự động đồng bộ theo chế độ hiển thị",
+      "theme": "Theo Web ({{mode}})",
+      "options": "Tùy chọn lịch sử",
+      "clear": "Xóa lịch sử",
+      "cleared": "Đã xóa lịch sử tìm kiếm",
+      "clearFailed": "Không xóa được lịch sử tìm kiếm",
+      "viewing": "Đang xem",
+      "searched": "Vị trí đã tìm",
+      "highLow": "C:{{max}} T:{{min}}",
+      "guest": "Đăng nhập để lưu và xem lại các khu vực đã tìm kiếm.",
+      "empty": "Chưa có khu vực nào. Hãy tìm một địa điểm ở ô tìm kiếm phía trên.",
+      "loadFailed": "Không tải được lịch sử tìm kiếm."
     }
   },
   "simulation": {
     "toast": {
-      "minPoints": "Cần ít nhất 3 điểm để tạo vùng",
-      "done": "Mô phỏng hoàn tất",
-      "saved": "Đã lưu phiên mô phỏng (demo)"
+      "minPoints": "Cần ít nhất {{count}} điểm để tạo vùng",
+      "saved": "Đã lưu kịch bản · áp dụng cho {{count}} tỉnh/thành",
+      "saveFailed": "Không lưu được kịch bản",
+      "loadScenarioFailed": "Không tải được kịch bản",
+      "runStarted": "Đã bắt đầu chạy mô phỏng",
+      "runDone": "Mô phỏng hoàn tất",
+      "runFailed": "Không chạy được mô phỏng",
+      "sessionDeleted": "Đã xóa phiên mô phỏng",
+      "scenarioDeleted": "Đã xóa kịch bản và các phiên của kịch bản",
+      "deleteFailed": "Không xóa được, vui lòng thử lại"
     },
     "errors": {
       "nameRequired": "Vui lòng nhập tên kịch bản",
-      "periodRequired": "Chọn thời điểm bắt đầu và kết thúc",
-      "areaEmpty": "Vùng vẽ chưa phủ tỉnh/thành nào"
+      "areaEmpty": "Vùng áp dụng chưa phủ tỉnh/thành nào",
+      "nameTooLong": "Tên kịch bản tối đa {{max}} ký tự",
+      "provinceRequired": "Chọn tỉnh/thành áp dụng",
+      "zoneRequired": "Chọn vùng khí hậu áp dụng",
+      "customRequired": "Vẽ ít nhất một vùng trên bản đồ",
+      "tooManyRegions": "Vùng áp dụng vượt quá {{max}} tỉnh/thành",
+      "startRequired": "Chọn thời điểm bắt đầu",
+      "startTooEarly": "Thời điểm bắt đầu không được sớm hơn {{days}} ngày trước",
+      "hoursRange": "Số giờ mô phỏng từ 1 đến {{max}}",
+      "endTooLate": "Kỳ mô phỏng phải kết thúc trong vòng {{days}} ngày tới"
     },
     "form": {
       "modeBadge": "Chế độ thiết lập kịch bản",
@@ -1404,121 +1541,419 @@
       "subtitle": "Thiết lập tham số môi trường để đánh giá tác động cục bộ.",
       "name": "Tên kịch bản",
       "namePlaceholder": "Kịch bản sóng nhiệt T10/2026",
-      "area": "Vùng áp dụng",
-      "useProvince": "Dùng tỉnh/thành",
-      "drawArea": "Vẽ vùng",
-      "customAreaSummary": "Vùng vẽ tay · {{count}} tỉnh/thành",
-      "period": "Thời gian áp dụng",
       "model": "Model AI",
-      "chooseModel": "Chọn model",
       "adjust": "Điều chỉnh thông số",
-      "running": "Đang chạy mô phỏng... {{progress}}%",
-      "run": "Chạy mô phỏng"
+      "run": "Chạy mô phỏng",
+      "editBadge": "Đang sửa kịch bản đã lưu",
+      "newScenario": "Kịch bản mới",
+      "description": "Mô tả",
+      "start": "Bắt đầu",
+      "hours": "Số giờ",
+      "hoursSuffix": "giờ",
+      "periodHint": "Kết thúc: {{end}} · tối đa {{maxHours}} giờ, trong khoảng {{past}} ngày trước đến {{future}} ngày tới.",
+      "autoModel": "Model mô phỏng đang triển khai (mặc định)",
+      "modelNotLoaded": "Chưa nạp",
+      "modelsFailed": "Không tải được danh sách model, sẽ dùng model đang triển khai.",
+      "save": "Lưu kịch bản"
     },
     "params": {
-      "base": "Gốc"
+      "base": "Gốc",
+      "none": "Không điều chỉnh",
+      "kindDelta": "cộng thêm",
+      "kindPercent": "% so với nền",
+      "reset": "Đưa {{name}} về mặc định"
     },
     "tools": {
       "clickToAdd": "Bấm để thêm điểm ({{count}})",
       "finish": "Hoàn tất",
       "cancel": "Hủy",
-      "redraw": "Vẽ lại",
-      "clearArea": "Xóa vùng"
+      "drawingHint": "Đang vẽ: bấm lên bản đồ để thêm đỉnh, bấm đúp hoặc \"Hoàn tất\" để đóng vùng."
     },
     "areaInfo": {
       "selected": "Vùng chọn: {{name}}",
-      "customArea": "Vùng vẽ tay",
       "size": "Diện tích: {{value}}",
-      "noProvince": "chưa phủ tỉnh nào"
+      "estimated": "ước tính, máy chủ xác định chính xác khi lưu"
     },
     "result": {
-      "title": "Kết quả mô phỏng",
-      "done": "Hoàn tất",
-      "compareActual": "So sánh với thực tế",
-      "compareTooltip": "Cần dữ liệu thực đo sau khi kết thúc kỳ mô phỏng",
-      "save": "Lưu phiên",
-      "timeline": "Tua theo thời gian",
-      "hourN": "(giờ thứ {{hour}})",
-      "vsBase": "{{value}} so với gốc",
-      "province": "Tỉnh / thành"
+      "province": "Tỉnh / thành",
+      "metric": "Chỉ số",
+      "mode": "Chế độ hiển thị",
+      "modes": {
+        "predicted": "Giá trị mô phỏng",
+        "delta": "Chênh lệch so với nền"
+      },
+      "deltaLayer": "Chênh lệch {{metric}}",
+      "baseline": "Nền",
+      "predicted": "Mô phỏng",
+      "delta": "Chênh lệch",
+      "noRows": "Chưa có kết quả cho giờ này",
+      "noTimeline": "Phiên chưa có kết quả",
+      "loadFailed": "Không tải được kết quả mô phỏng"
+    },
+    "page": {
+      "title": "Mô phỏng giả định What-if",
+      "subtitle": "Thiết lập kịch bản thay đổi điều kiện khí tượng, chạy bằng model AI và so sánh với số liệu nền, số liệu thực đo.",
+      "loading": "Đang tải dữ liệu mô phỏng...",
+      "boundariesFailed": "Không tải được ranh giới tỉnh/thành",
+      "catalogFailed": "Không tải được cấu hình mô phỏng (tham số, giới hạn)"
+    },
+    "tabs": {
+      "new": "Kịch bản mới",
+      "edit": "Sửa kịch bản",
+      "saved": "Phiên đã lưu"
+    },
+    "pageReport": "Hiển thị {first}–{last} của {totalRecords}",
+    "area": {
+      "label": "Vùng áp dụng",
+      "types": {
+        "PROVINCE": "Tỉnh/thành",
+        "ZONE": "Vùng khí hậu",
+        "CUSTOM": "Tự vẽ"
+      },
+      "chooseProvince": "Chọn tỉnh/thành",
+      "chooseZone": "Chọn vùng khí hậu",
+      "zonesFailed": "Không tải được danh sách vùng khí hậu",
+      "provinceCount": "{{count}} tỉnh/thành",
+      "customSummary": "{{count}} vùng vẽ tay",
+      "customName": "Vùng {{index}}",
+      "customNameLabel": "Tên vùng {{index}}",
+      "customHint": "Bấm \"Vẽ vùng\" rồi bấm lên bản đồ để đặt các đỉnh của vùng.",
+      "ownParams": "có tham số riêng",
+      "addArea": "Vẽ vùng",
+      "removeArea": "Xóa vùng"
+    },
+    "availability": {
+      "checking": "Đang kiểm tra model AI mô phỏng...",
+      "ready": "Sẵn sàng chạy với model {{model}}",
+      "unavailableTitle": "Chưa chạy được mô phỏng",
+      "noModel": "Chưa có model AI mô phỏng được triển khai — vào Dữ liệu & AI để đăng ký/triển khai.",
+      "engineDown": "Máy chủ AI (ai-engine) đang ngoại tuyến, vui lòng thử lại sau.",
+      "modelNotLoaded": "Model {{model}} chưa được nạp vào máy chủ AI — kiểm tra trạng thái model ở Dữ liệu & AI.",
+      "unknown": "Không chạy được mô phỏng lúc này.",
+      "checkFailed": "Không kiểm tra được trạng thái model AI",
+      "recheck": "Kiểm tra lại",
+      "openData": "Mở Dữ liệu & AI"
+    },
+    "run": {
+      "running": "Đang chạy mô phỏng... {{progress}}%",
+      "done": "Mô phỏng hoàn tất",
+      "failed": "Mô phỏng thất bại",
+      "open": "Xem phiên"
+    },
+    "status": {
+      "QUEUED": "Đang chờ",
+      "RUNNING": "Đang chạy",
+      "COMPLETED": "Hoàn tất",
+      "FAILED": "Thất bại"
+    },
+    "modelStatus": {
+      "DEPLOYED": "Đang triển khai",
+      "TESTING": "Đang kiểm thử",
+      "DRAFT": "Bản nháp",
+      "RETIRED": "Ngừng sử dụng"
+    },
+    "baseline": {
+      "title": "Dữ liệu nền (baseline)",
+      "subtitle": "Số liệu theo giờ của vùng và thời gian đã chọn mà model AI dùng làm điểm xuất phát.",
+      "chooseArea": "Chọn vùng áp dụng và thời gian để xem dữ liệu nền.",
+      "empty": "Chưa có dữ liệu nền cho vùng và thời gian này.",
+      "failed": "Không tải được dữ liệu nền",
+      "mean": "Trung bình {{count}} tỉnh/thành",
+      "sources": "Nguồn:",
+      "source": {
+        "FORECAST": "Dự báo",
+        "FORECAST_ARCHIVE": "Lưu trữ dự báo",
+        "OBSERVED": "Thực đo",
+        "MISSING": "Thiếu số liệu"
+      },
+      "unit": "{{metric}} ({{unit}})",
+      "chartLabel": "Biểu đồ dữ liệu nền: {{metric}}"
+    },
+    "saved": {
+      "showAll": "Của mọi người dùng"
+    },
+    "sessions": {
+      "title": "Phiên mô phỏng",
+      "subtitle": "Các lần chạy mô phỏng; bấm một dòng để xem kết quả.",
+      "allStatuses": "Tất cả trạng thái",
+      "statusFilter": "Lọc theo trạng thái",
+      "scenarioChip": "Kịch bản: {{name}}",
+      "clearScenario": "Bỏ lọc theo kịch bản",
+      "refresh": "Tải lại",
+      "empty": "Chưa có phiên mô phỏng nào",
+      "loadFailed": "Không tải được danh sách phiên",
+      "open": "Xem kết quả",
+      "deleteTitle": "Xóa phiên mô phỏng",
+      "deleteMessage": "Xóa phiên của kịch bản \"{{name}}\" cùng kết quả và đánh giá? Không thể hoàn tác.",
+      "columns": {
+        "scenario": "Kịch bản",
+        "model": "Model",
+        "status": "Trạng thái",
+        "hours": "Số giờ",
+        "createdAt": "Tạo lúc",
+        "evaluation": "Đã đối chiếu"
+      }
+    },
+    "scenarios": {
+      "title": "Kịch bản đã lưu",
+      "subtitle": "Chạy lại, sửa hoặc xem các phiên của từng kịch bản.",
+      "empty": "Chưa có kịch bản nào",
+      "loadFailed": "Không tải được danh sách kịch bản",
+      "hours": "{{count}} giờ",
+      "rerun": "Chạy lại",
+      "showSessions": "Xem các phiên",
+      "deleteTitle": "Xóa kịch bản",
+      "deleteMessage": "Xóa kịch bản \"{{name}}\" cùng mọi phiên, kết quả và đánh giá của kịch bản? Không thể hoàn tác.",
+      "columns": {
+        "name": "Tên kịch bản",
+        "area": "Vùng áp dụng",
+        "period": "Thời gian",
+        "params": "Điều chỉnh",
+        "updatedAt": "Cập nhật"
+      }
+    },
+    "detail": {
+      "back": "Về danh sách",
+      "untitled": "Phiên mô phỏng",
+      "meta": "Model {{model}} · tạo lúc {{created}} · {{hours}} giờ",
+      "area": "Vùng áp dụng",
+      "period": "Thời gian",
+      "params": "Điều chỉnh",
+      "timing": "Thời gian chạy",
+      "startedFinished": "Bắt đầu {{started}} · kết thúc {{finished}}",
+      "editScenario": "Sửa kịch bản",
+      "notFound": "Phiên mô phỏng không tồn tại hoặc đã bị xóa",
+      "loadFailed": "Không tải được phiên mô phỏng"
+    },
+    "timeline": {
+      "title": "Thời gian mô phỏng",
+      "play": "Phát",
+      "pause": "Dừng",
+      "hourN": "giờ {{hour}}/{{total}}",
+      "slider": "Chọn giờ mô phỏng",
+      "loading": "Đang tải kết quả giờ mô phỏng"
+    },
+    "chart": {
+      "title": "Nền và mô phỏng · {{name}}",
+      "titleEmpty": "Nền và mô phỏng theo giờ",
+      "subtitle": "{{metric}} ({{unit}}); bấm biểu đồ để tua tới giờ đó",
+      "choose": "Chọn một tỉnh trên bản đồ hoặc trong bảng",
+      "failed": "Không tải được chuỗi kết quả của tỉnh"
+    },
+    "evaluation": {
+      "title": "So sánh với thực tế",
+      "subtitle": "Đối chiếu giá trị mô phỏng với số liệu thực đo theo giờ của các giờ đã qua.",
+      "run": "So sánh với thực tế",
+      "rerun": "Đối chiếu lại",
+      "futureOnly": "Kỳ mô phỏng chưa có giờ nào trong quá khứ để đối chiếu",
+      "empty": "Chưa đối chiếu với số liệu thực đo.",
+      "done": "Đã đối chiếu với số liệu thực đo",
+      "noObservations": "Chưa có số liệu thực đo cho kỳ mô phỏng này",
+      "failed": "Không đối chiếu được với số liệu thực đo",
+      "loadFailed": "Không tải được kết quả đối chiếu",
+      "hours": "Số giờ đối chiếu",
+      "regions": "Số tỉnh/thành",
+      "noMetrics": "Không có chỉ số nào đối chiếu được",
+      "byRegion": "Theo tỉnh/thành · {{metric}}",
+      "columns": {
+        "metric": "Chỉ số",
+        "mae": "MAE",
+        "rmse": "RMSE",
+        "bias": "Sai lệch TB",
+        "n": "Số mẫu"
+      }
+    },
+    "note": {
+      "title": "Ghi chú phiên",
+      "placeholder": "Nhận xét, giả định hoặc kết luận của phiên mô phỏng...",
+      "saved": "Đã lưu ghi chú",
+      "failed": "Không lưu được ghi chú"
+    },
+    "export": {
+      "button": "Xuất Excel",
+      "generating": "Đang tạo tệp Excel...",
+      "done": "Đã tải tệp Excel kết quả mô phỏng",
+      "failed": "Không xuất được tệp Excel",
+      "timeout": "Tệp đang được tạo lâu hơn dự kiến, tải lại sau ở Dữ liệu & AI → Xuất dữ liệu"
     }
   },
   "data": {
     "page": {
-      "title": "Tra cứu dữ liệu khí tượng",
-      "subtitle": "Theo dõi dữ liệu đầu vào, phiên bản model AI và nguồn dữ liệu."
+      "title": "Dữ liệu & AI",
+      "subtitle": "Theo dõi dữ liệu thu thập, tra cứu và xuất dữ liệu thực đo, quản lý model AI và nguồn dữ liệu.",
+      "readOnly": "Chỉ xem"
     },
     "tabs": {
-      "ingestion": "Tra cứu dữ liệu",
+      "ingestion": "Dữ liệu đầu vào",
       "models": "Model AI",
-      "sources": "Nguồn dữ liệu"
+      "sources": "Nguồn dữ liệu",
+      "observations": "Tra cứu dữ liệu",
+      "exports": "Xuất dữ liệu"
     },
     "ingestion": {
-      "filters": {
-        "range": "Khoảng thời gian",
-        "rangePlaceholder": "Chọn ngày",
-        "region": "Khu vực",
-        "allRegions": "Tất cả khu vực",
-        "source": "Nguồn dữ liệu",
-        "allSources": "Tất cả nguồn",
-        "status": "Trạng thái",
-        "allStatuses": "Tất cả trạng thái",
-        "apply": "Lọc dữ liệu"
-      },
       "records": "{{count}} bản ghi",
       "empty": "Không có bản ghi phù hợp bộ lọc",
-      "pageReport": "Hiển thị {first}–{last} của {totalRecords} kết quả",
-      "exported": "Đã xuất {{count}} bản ghi",
-      "exportFile": "du-lieu-khi-tuong-{{date}}.csv",
       "columns": {
-        "id": "Mã",
         "source": "Nguồn",
-        "dataKind": "Loại dữ liệu",
-        "region": "Vùng",
-        "time": "Thời gian",
-        "status": "Trạng thái"
+        "region": "Khu vực",
+        "status": "Trạng thái",
+        "dataType": "Loại dữ liệu",
+        "collectedAt": "Thu thập lúc",
+        "processedAt": "Xử lý xong"
+      },
+      "allRegions": "Toàn hệ thống",
+      "exportHint": "Tạo file Excel theo khoảng thời gian và khu vực đang lọc",
+      "summary": {
+        "total": "Tổng bản ghi",
+        "processed": "Thành công",
+        "failed": "Thất bại",
+        "pending": "Đang chờ / xử lý",
+        "bySource": "Theo nguồn dữ liệu",
+        "failureRate": "Tỉ lệ lỗi",
+        "lastCollectedAt": "Thu thập gần nhất",
+        "empty": "Chưa có dữ liệu thu thập trong khoảng thời gian này"
       }
     },
     "models": {
       "title": "Phiên bản model AI",
-      "add": "Thêm phiên bản",
-      "addPending": "Chức năng tải model lên đang phát triển",
-      "activate": "Kích hoạt",
-      "activated": "Đã kích hoạt {{name}} {{version}} (demo)",
+      "add": "Đăng ký model",
       "columns": {
-        "model": "Model",
+        "model": "Model"
+      },
+      "empty": "Chưa có phiên bản model nào",
+      "loaded": "Đã nạp",
+      "versionLabel": "Phiên bản {{version}}",
+      "moreMetrics": "+{{count}} chỉ số khác",
+      "noMetrics": "Chưa có chỉ số",
+      "noTrainingInfo": "Chưa có thông tin",
+      "fields": {
+        "id": "Mã",
+        "name": "Tên model",
+        "version": "Phiên bản",
         "purpose": "Mục đích",
         "status": "Trạng thái",
-        "mae": "Sai số (MAE)",
-        "deployedAt": "Triển khai",
-        "changelog": "Ghi chú thay đổi"
+        "framework": "Framework",
+        "artifactPath": "Thư mục artifact",
+        "metrics": "Chỉ số đánh giá",
+        "trainingInfo": "Thông tin huấn luyện",
+        "changelog": "Ghi chú thay đổi",
+        "deployedAt": "Triển khai lúc",
+        "createdBy": "Người tạo",
+        "createdAt": "Tạo lúc",
+        "updatedAt": "Cập nhật lúc"
+      },
+      "form": {
+        "createHeader": "Đăng ký phiên bản model",
+        "editHeader": "Sửa phiên bản model",
+        "createHint": "Model mới ở trạng thái Nháp; chuyển sang Kiểm thử / Triển khai sau khi kiểm tra.",
+        "submit": "Đăng ký",
+        "created": "Đã đăng ký {{name}} {{version}}",
+        "updated": "Đã cập nhật {{name}} {{version}}",
+        "failed": "Không lưu được phiên bản model",
+        "choosePurpose": "Chọn mục đích",
+        "versionPlaceholder": "vd. 1.0.0",
+        "frameworkPlaceholder": "vd. PyTorch 2.3",
+        "artifactHint": "Thư mục trên máy chủ AI engine chứa model.json, trọng số và stats.json (do training/export.py tạo).",
+        "artifactLocked": "Model đang triển khai: không đổi được thư mục artifact.",
+        "metricsHint": "Chỉ số trên tập kiểm tra, vd. rmse_temp = 0.92. Giá trị là số hoặc JSON.",
+        "metricKeyPlaceholder": "Tên chỉ số",
+        "metricValuePlaceholder": "Giá trị"
+      },
+      "statusChange": {
+        "TESTING": {
+          "menu": "Chuyển sang kiểm thử",
+          "header": "Chuyển sang kiểm thử",
+          "message": "Chuyển {{name}} {{version}} sang trạng thái Đang kiểm thử?",
+          "accept": "Chuyển",
+          "done": "Đã chuyển {{name}} {{version}} sang kiểm thử"
+        },
+        "DEPLOYED": {
+          "menu": "Triển khai",
+          "header": "Triển khai model",
+          "message": "Triển khai {{name}} {{version}} cho mục đích {{purpose}}? Model đang triển khai cùng mục đích (nếu có) sẽ chuyển sang Ngừng sử dụng và AI engine sẽ nạp lại model.",
+          "retire": "Triển khai {{name}} {{version}} cho mục đích {{purpose}}? {{currentName}} {{currentVersion}} đang triển khai sẽ chuyển sang Ngừng sử dụng và AI engine sẽ nạp lại model.",
+          "accept": "Triển khai",
+          "done": "Đã triển khai {{name}} {{version}}"
+        },
+        "RETIRED": {
+          "menu": "Ngừng sử dụng",
+          "header": "Ngừng sử dụng model",
+          "message": "Ngừng sử dụng {{name}} {{version}}? Model sẽ không còn được dùng cho mục đích {{purpose}}.",
+          "accept": "Ngừng sử dụng",
+          "done": "Đã ngừng sử dụng {{name}} {{version}}"
+        },
+        "failed": "Không đổi được trạng thái model"
+      },
+      "delete": {
+        "header": "Xóa phiên bản model",
+        "message": "Xóa {{name}} {{version}}? Thao tác này không thể hoàn tác.",
+        "done": "Đã xóa {{name}} {{version}}",
+        "failed": "Không xóa được phiên bản model"
       }
     },
     "sources": {
       "title": "Nguồn dữ liệu",
       "add": "Thêm nguồn",
-      "addPending": "Chức năng thêm nguồn đang phát triển",
-      "syncNow": "Đồng bộ ngay",
-      "syncRequested": "Đã gửi yêu cầu đồng bộ {{name}} (demo)",
       "columns": {
         "source": "Nguồn",
-        "type": "Loại",
-        "method": "Kết nối",
-        "coverage": "Phạm vi",
         "status": "Trạng thái",
-        "lastSync": "Đồng bộ gần nhất"
+        "lastSync": "Đồng bộ gần nhất",
+        "kind": "Loại / kết nối",
+        "lastIngestion": "Thu thập gần nhất",
+        "actions": "Thao tác"
+      },
+      "empty": "Chưa có nguồn dữ liệu",
+      "syncSupported": "Có job đồng bộ",
+      "syncUnsupported": "Không có job đồng bộ",
+      "noIngestion": "Chưa có",
+      "fields": {
+        "code": "Mã nguồn",
+        "name": "Tên nguồn",
+        "type": "Loại nguồn",
+        "connectionMethod": "Cách kết nối",
+        "endpointUrl": "Địa chỉ kết nối",
+        "coverageArea": "Phạm vi",
+        "config": "Cấu hình"
+      },
+      "form": {
+        "createHeader": "Thêm nguồn dữ liệu",
+        "editHeader": "Sửa nguồn {{code}}",
+        "submit": "Thêm nguồn",
+        "created": "Đã thêm nguồn {{name}}",
+        "updated": "Đã cập nhật nguồn {{name}}",
+        "failed": "Không lưu được nguồn dữ liệu",
+        "choose": "Chọn",
+        "codeHint": "Chữ in hoa, số và dấu gạch dưới, vd. RADAR_PHULIEN. Không đổi được sau khi tạo.",
+        "codeInvalid": "Mã chỉ gồm chữ in hoa (A–Z), số và dấu gạch dưới",
+        "urlHint": "URL http(s), ftp hoặc ws(s); có thể bỏ trống.",
+        "urlInvalid": "Địa chỉ không hợp lệ (cần bắt đầu bằng http://, https://, ftp://, ws:// hoặc wss://)",
+        "coveragePlaceholder": "vd. Toàn quốc",
+        "configHint": "Tham số kết nối dạng khóa / giá trị; giá trị là chữ, số hoặc JSON (vd. [95, 0, 140, 30]). Không lưu mật khẩu hay khóa API ở đây."
+      },
+      "status": {
+        "toggle": "Bật / tạm dừng {{name}}",
+        "activate": "Bật lại nguồn",
+        "deactivate": "Tạm dừng nguồn",
+        "ACTIVE": "Đã bật lại nguồn {{name}}",
+        "INACTIVE": "Đã tạm dừng nguồn {{name}}",
+        "failed": "Không đổi được trạng thái nguồn",
+        "confirmHeader": "Tạm dừng nguồn dữ liệu",
+        "confirmMessage": "Tạm dừng {{name}}? Các job thu thập theo lịch sẽ bỏ qua nguồn này cho tới khi bật lại.",
+        "confirmAccept": "Tạm dừng"
+      },
+      "sync": {
+        "action": "Đồng bộ ngay",
+        "started": "Đã bắt đầu đồng bộ {{name}}, dữ liệu sẽ cập nhật sau ít phút",
+        "alreadyRunning": "{{name}} vừa được đồng bộ, vui lòng thử lại sau ít phút",
+        "failed": "Không đồng bộ được nguồn dữ liệu"
+      },
+      "delete": {
+        "header": "Xóa nguồn dữ liệu",
+        "message": "Xóa nguồn {{name}} ({{code}})? Thao tác này không thể hoàn tác.",
+        "done": "Đã xóa nguồn {{name}}",
+        "failed": "Không xóa được nguồn dữ liệu",
+        "inUse": "Xóa (nguồn đang được sử dụng)"
       }
-    },
-    "sourceNames": {
-      "himawari": "Vệ tinh Himawari-9",
-      "rainCentral": "Trạm đo lượng mưa TW",
-      "iotT2": "Cảm biến IoT (T2)"
-    },
-    "coverage": {
-      "nationwide": "Toàn quốc",
-      "north": "Bắc Bộ",
-      "northCentral": "Bắc Trung Bộ",
-      "eastSea": "Biển Đông"
     },
     "sourceTypes": {
       "EXTERNAL_API": "API bên ngoài",
@@ -1532,38 +1967,156 @@
       "INACTIVE": "Tạm dừng",
       "ERROR": "Lỗi kết nối"
     },
-    "dataKinds": {
-      "tempHumidityWind": "Nhiệt độ, Độ ẩm, Gió",
-      "forecast10d": "Dự báo 10 ngày",
-      "tempStormWarning": "Nhiệt độ, Cảnh báo bão",
-      "radarReflectivity": "Phản hồi vô tuyến (dBZ)",
-      "infraredCloud": "Ảnh mây hồng ngoại",
-      "visibleCloud": "Ảnh mây thị phổ",
-      "rainfall": "Lượng mưa (mm)",
-      "airQuality": "Chất lượng không khí (AQI)"
-    },
     "ingestionStatus": {
       "PROCESSED": "Thành công",
       "PROCESSING": "Đang xử lý",
-      "FAILED": "Lỗi kết nối"
+      "FAILED": "Thất bại",
+      "PENDING": "Đang chờ"
     },
     "modelStatus": {
       "DEPLOYED": "Đang triển khai",
       "TESTING": "Đang kiểm thử",
       "TRAINING": "Đang huấn luyện",
-      "RETIRED": "Ngừng sử dụng"
+      "RETIRED": "Ngừng sử dụng",
+      "DRAFT": "Nháp"
+    },
+    "pageReport": "Hiển thị {first}–{last} của {totalRecords} kết quả",
+    "actions": {
+      "refresh": "Làm mới",
+      "details": "Xem chi tiết",
+      "actionsFor": "Thao tác cho {{name}}"
+    },
+    "errors": {
+      "loadTitle": "Không tải được dữ liệu",
+      "loadFailed": "Không tải được dữ liệu, vui lòng thử lại.",
+      "forbiddenTitle": "Không có quyền truy cập"
+    },
+    "forms": {
+      "required": "Vui lòng nhập thông tin này"
+    },
+    "filters": {
+      "range": "Khoảng thời gian",
+      "rangePlaceholder": "Chọn ngày",
+      "region": "Khu vực",
+      "allRegions": "Tất cả khu vực",
+      "province": "Tỉnh / thành",
+      "provincePlaceholder": "Chọn tỉnh / thành",
+      "allProvinces": "Tất cả tỉnh / thành",
+      "source": "Nguồn dữ liệu",
+      "allSources": "Tất cả nguồn",
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái",
+      "allPurposes": "Tất cả mục đích",
+      "granularity": "Độ phân giải",
+      "apply": "Lọc dữ liệu"
+    },
+    "observations": {
+      "search": "Tra cứu",
+      "chartTitle": "Biểu đồ theo thời gian",
+      "metric": "Chỉ số",
+      "chartUnit": "Đơn vị: {{unit}}",
+      "empty": "Không có dữ liệu thực đo trong khoảng thời gian này",
+      "truncated": "Biểu đồ hiển thị {{count}} / {{total}} điểm đầu tiên",
+      "records": "{{count}} bản ghi thực đo",
+      "rangeHint": "Tối đa {{count}} ngày mỗi lần tra cứu. Nhiệt độ và tốc độ gió hiển thị theo đơn vị bạn chọn trong Tài khoản.",
+      "rangeRequired": "Vui lòng chọn khoảng thời gian",
+      "rangeTooLong": "Khoảng thời gian tối đa {{count}} ngày",
+      "chooseProvince": "Chọn tỉnh / thành để tra cứu dữ liệu thực đo",
+      "columns": {
+        "time": "Thời gian",
+        "source": "Nguồn"
+      }
+    },
+    "granularity": {
+      "HOURLY": "Theo giờ",
+      "DAILY": "Theo ngày"
+    },
+    "exports": {
+      "formTitle": "Tạo file Excel",
+      "hint": "File .xlsx được tạo nền, có thể mất vài phút với dữ liệu lớn. Khi trạng thái là Hoàn tất, bấm Tải về. File tự xóa sau thời gian lưu trữ của hệ thống.",
+      "fields": {
+        "dataset": "Bộ dữ liệu",
+        "regions": "Tỉnh / thành",
+        "metrics": "Chỉ số"
+      },
+      "regionsHint": "Bỏ trống để xuất tất cả tỉnh / thành",
+      "regionsSelected": "{{count}} tỉnh / thành",
+      "rangeHint": "Bỏ trống để xuất toàn bộ thời gian",
+      "rangeAll": "Toàn bộ thời gian",
+      "metricsHint": "Bỏ trống để xuất tất cả chỉ số",
+      "allMetrics": "Tất cả chỉ số",
+      "submit": "Tạo file Excel",
+      "created": "Đã gửi yêu cầu xuất Excel, file đang được chuẩn bị",
+      "createFailed": "Không tạo được yêu cầu xuất dữ liệu",
+      "listTitle": "Yêu cầu xuất gần đây",
+      "allUsers": "Của mọi người dùng",
+      "autoRefresh": "Đang tự cập nhật",
+      "empty": "Chưa có yêu cầu xuất dữ liệu nào",
+      "session": "Phiên mô phỏng {{id}}",
+      "expiresAt": "Hết hạn {{date}}",
+      "download": "Tải về",
+      "downloaded": "Đã tải {{name}}",
+      "downloadFailed": "Không tải được file",
+      "ready": "File Excel {{dataset}} đã sẵn sàng để tải về",
+      "columns": {
+        "dataset": "Bộ dữ liệu",
+        "requestedBy": "Người yêu cầu",
+        "createdAt": "Tạo lúc",
+        "status": "Trạng thái",
+        "rows": "Số dòng"
+      }
+    },
+    "datasets": {
+      "OBSERVATIONS": "Dữ liệu thực đo",
+      "INGESTIONS": "Nhật ký thu thập",
+      "SIMULATION_RESULTS": "Kết quả mô phỏng"
+    },
+    "exportStatus": {
+      "PENDING": "Đang chờ",
+      "RUNNING": "Đang tạo file",
+      "COMPLETED": "Hoàn tất",
+      "FAILED": "Thất bại",
+      "EXPIRED": "Đã hết hạn"
+    },
+    "dataTypes": {
+      "TABLE": "Bảng số liệu",
+      "TEXT": "Văn bản",
+      "JSON": "JSON",
+      "IMAGE": "Ảnh",
+      "FILE": "Tệp"
+    },
+    "connectionMethods": {
+      "REST": "REST API",
+      "FTP": "FTP",
+      "FILE_UPLOAD": "Tải tệp lên",
+      "STREAM": "Luồng dữ liệu",
+      "MANUAL": "Nhập tay"
     },
     "modelPurposes": {
-      "hourly": "Dự báo theo giờ",
-      "daily10": "Dự báo 10 ngày",
-      "whatIf": "Mô phỏng what-if"
+      "FORECAST": "Dự báo",
+      "SIMULATION": "Mô phỏng",
+      "NOWCAST": "Dự báo cực ngắn"
     },
-    "modelChangelogs": {
-      "m4": "Bổ sung dữ liệu radar vào đầu vào",
-      "m5": "Huấn luyện lại theo ranh giới 34 tỉnh",
-      "m3": "Hiệu chỉnh mùa mưa miền Trung",
-      "m6": "Mô hình khuếch tán nhiệt đô thị",
-      "m1": "Phiên bản dùng 63 tỉnh cũ"
+    "engine": {
+      "title": "AI engine",
+      "status": "Trạng thái",
+      "online": "Đang hoạt động",
+      "offline": "Không kết nối được",
+      "version": "Phiên bản",
+      "checkedAt": "Kiểm tra lúc",
+      "loadedModels": "Model đang nạp ({{count}})",
+      "noLoaded": "Chưa nạp model nào. Triển khai một phiên bản model để AI engine nạp.",
+      "offlineHint": "AI engine chưa chạy hoặc không kết nối được; chức năng mô phỏng tạm thời không khả dụng."
+    },
+    "keyValue": {
+      "key": "Khóa",
+      "value": "Giá trị",
+      "keyN": "Khóa dòng {{n}}",
+      "valueN": "Giá trị dòng {{n}}",
+      "remove": "Xóa dòng",
+      "add": "Thêm dòng",
+      "keyRequired": "Nhập khóa cho mọi dòng có giá trị",
+      "keyDuplicate": "Khóa \"{{key}}\" bị trùng"
     }
   },
   "admin": {
