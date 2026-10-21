@@ -1,11 +1,22 @@
-/* DataPage.css – style riêng của trang Dữ liệu & mô hình (DataPage.jsx). */
+/* DataPage.css – style riêng của trang Dữ liệu & AI (DataPage.jsx và components/ của trang). */
 
-/* ---------- Bộ lọc tra cứu dữ liệu (IngestionTab) ---------- */
+/* ---------- Thanh lọc (IngestionTab, ObservationsTab) ----------
+   Ô khoảng ngày rộng hơn, --data-filter-fields ô chọn bằng nhau, cột cuối là nút Lọc / Xóa bộ lọc (FilterActions). */
 .data-filter-bar {
+  --data-filter-fields: 3;
   display: grid;
-  grid-template-columns: minmax(230px, 1.35fr) repeat(3, minmax(160px, 1fr)) auto;
+  grid-template-columns: minmax(230px, 1.35fr) repeat(var(--data-filter-fields), minmax(160px, 1fr)) auto;
   gap: 14px;
   align-items: flex-end;
+}
+
+.data-filter-bar--2 {
+  --data-filter-fields: 2;
+}
+
+.data-filter-bar__error {
+  display: block;
+  margin-top: 10px;
 }
 
 .data-filter-bar .p-inputtext,
@@ -108,7 +119,280 @@
   }
 }
 
-/* ---------- Mô hình (ModelsTab) ---------- */
-.models-table__changelog {
+/* ---------- Tiện ích của trang ---------- */
+.data-ellipsis {
+  display: block;
   max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.data-wrap {
+  overflow-wrap: anywhere;
+}
+
+.data-prewrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.data-panel-sub {
+  font-weight: 500;
+}
+
+.panel__header.data-panel-header--wrap {
+  flex-wrap: wrap;
+}
+
+.data-col--wide {
+  min-width: 220px;
+}
+
+.data-col--status {
+  min-width: 140px;
+}
+
+.data-col--icon {
+  width: 64px;
+}
+
+.data-col--actions {
+  width: 72px;
+  text-align: right;
+}
+
+.data-actions {
+  flex-wrap: nowrap;
+}
+
+.data-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.data-loading {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.p-progress-spinner.data-loading__spinner {
+  width: 40px;
+  height: 40px;
+}
+
+/* ---------- Lỗi tải dữ liệu (DataErrorState) ---------- */
+.data-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+  padding: 16px 20px;
+}
+
+.data-error__icon {
+  flex: none;
+  font-size: 1.6rem;
+  color: var(--danger);
+}
+
+.data-error__text {
+  flex: 1 1 240px;
+}
+
+/* ---------- Tổng hợp dữ liệu đầu vào (IngestionSummary) ---------- */
+.data-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.data-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.data-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.data-stat__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+}
+
+.data-stat__icon.tone-brand {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.data-stat__label {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.data-stat__value {
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.p-skeleton.data-stat__skeleton {
+  width: 56px;
+  height: 26px;
+  margin-top: 2px;
+}
+
+@media (max-width: 1100px) {
+  .data-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .data-stats {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+}
+
+/* ---------- Xuất dữ liệu (ExportsTab) ---------- */
+.data-exports {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1199px) {
+  .data-exports {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.data-select-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.data-form__actions {
+  justify-content: flex-end;
+}
+
+.data-form__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+
+/* ---------- Model AI (ModelsTab, EngineStatusCard, ModelDetailDialog) ---------- */
+.data-engine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 16px 24px;
+}
+
+.data-engine__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .data-engine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.data-kv-table {
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.data-kv-table th,
+.data-kv-table td {
+  padding: 3px 12px 3px 0;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.data-kv-table th {
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* ---------- Ô nhập khóa / giá trị (KeyValueEditor) ---------- */
+.data-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.data-kv__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.p-button.data-kv__add {
+  align-self: flex-start;
+}
+
+/* ---------- Hộp thoại ---------- */
+.p-dialog.data-dialog {
+  width: min(480px, calc(100vw - 32px));
+}
+
+.p-dialog.data-dialog--form,
+.p-dialog.data-dialog--detail {
+  width: min(600px, calc(100vw - 32px));
+}
+
+.data-detail {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.data-detail__row {
+  display: grid;
+  grid-template-columns: minmax(120px, 30%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-detail__row dt {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.data-detail__row dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 575px) {
+  .data-form__pair,
+  .data-detail__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .data-detail__row {
+    gap: 2px;
+  }
 }
