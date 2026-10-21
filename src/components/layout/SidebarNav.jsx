@@ -5,9 +5,24 @@ import { Tooltip } from 'primereact/tooltip';
 import { useAuth } from '@/hooks/useAuth';
 import { NAV_ITEMS, canAccess } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
+import { LEGACY_STORAGE_KEYS, STORAGE_KEYS } from '@/constants/storageKeys';
 import AppLogo from '@/components/ui/AppLogo';
 
-const STORAGE_KEY = 'wt_sidebar_collapsed';
+/** Trạng thái thu gọn đã lưu; giá trị còn ở khóa cũ (wt_) được chuyển sang khóa mới một lần rồi xóa. */
+function readCollapsed() {
+  try {
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEYS.SIDEBAR_COLLAPSED);
+    if (legacy != null) {
+      if (localStorage.getItem(STORAGE_KEYS.SIDEBAR_COLLAPSED) == null) {
+        localStorage.setItem(STORAGE_KEYS.SIDEBAR_COLLAPSED, legacy);
+      }
+      localStorage.removeItem(LEGACY_STORAGE_KEYS.SIDEBAR_COLLAPSED);
+    }
+    return localStorage.getItem(STORAGE_KEYS.SIDEBAR_COLLAPSED) === 'true';
+  } catch {
+    return false;
+  }
+}
 
 /** Menu trái. Mục chưa có quyền vẫn hiện (kèm ổ khóa) để người dùng biết hệ thống có gì. */
 export default function SidebarNav({
@@ -22,13 +37,7 @@ export default function SidebarNav({
   // Kiểm tra xem có đang ở trong drawer mobile hay không
   const isMobile = Boolean(onNavigate);
 
-  const [internalCollapsed, setInternalCollapsed] = useState(() => {
-    try {
-      return localStorage.getItem(STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [internalCollapsed, setInternalCollapsed] = useState(readCollapsed);
 
   const isControlled = controlledCollapsed !== undefined;
   const isCollapsed = isMobile ? false : (isControlled ? controlledCollapsed : internalCollapsed);
@@ -40,7 +49,7 @@ export default function SidebarNav({
     } else {
       setInternalCollapsed(next);
       try {
-        localStorage.setItem(STORAGE_KEY, String(next));
+        localStorage.setItem(STORAGE_KEYS.SIDEBAR_COLLAPSED, String(next));
       } catch {
         // ignore
       }

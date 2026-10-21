@@ -31,6 +31,13 @@ export const authApi = {
 
   changePassword: (payload) => axiosClient.post('/auth/change-password', payload).then(unwrap),
 
+  /**
+   * Nhật ký thao tác của chính người dùng (UC6.6). params: { action, from, to (ISO), page, size } →
+   * { items: [{ id, userId, userName, action, targetEntity, targetId, targetName, result, errorCode, before, after,
+   * ipAddress, userAgent, createdAt }], page, size, total } (cùng dạng với nhật ký của trang Quản trị).
+   */
+  myAuditLogs: (params, { signal } = {}) => axiosClient.get('/auth/me/audit-logs', { params, signal }).then(unwrap),
+
   providers: () => axiosClient.get('/auth/providers', PUBLIC).then(unwrap),
 
   /** Chuyển trình duyệt sang trang đăng nhập Google/Microsoft (qua api-gateway). */

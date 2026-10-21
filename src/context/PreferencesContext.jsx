@@ -3,7 +3,10 @@ import { DEFAULT_PREFS } from '@/constants/preferences';
 import { STORAGE_KEYS } from '@/constants/storageKeys';
 
 /**
- * Tùy chọn cá nhân (UC6.4). Lưu ở localStorage của trình duyệt (mặc định: DEFAULT_PREFS của constants/preferences).
+ * Tùy chọn cá nhân (UC6.4): vị trí mặc định, đơn vị nhiệt độ / tốc độ gió. Luôn lưu ở localStorage của trình duyệt (mặc
+ * định: DEFAULT_PREFS của constants/preferences) - là giá trị dùng khi chưa đăng nhập và được giữ lại khi đăng xuất.
+ * Đăng nhập thì PreferencesSync (context/PreferencesSync.jsx, đặt bên trong AuthProvider) tải / lưu các giá trị này cùng
+ * ngôn ngữ và chế độ giao diện theo tài khoản (GET / PUT /preferences) và áp dụng giá trị của tài khoản qua updatePrefs.
  * Cài đặt thông báo (UC6.5) lưu theo tài khoản qua API (NotificationContext).
  */
 

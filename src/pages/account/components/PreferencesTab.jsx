@@ -6,27 +6,26 @@ import { Button } from 'primereact/button';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/hooks/useLanguage';
 import { THEME_MODES } from '@/constants/theme';
+import { TEMP_UNITS, WIND_UNITS } from '@/constants/preferences';
 import CommuteWindowsPanel from './CommuteWindowsPanel';
 import NotificationSettingsPanel from './NotificationSettingsPanel';
 
-const TEMP_UNITS = [
-  { label: '°C', value: 'C' },
-  { label: '°F', value: 'F' },
-];
-const WIND_UNITS = [
-  { label: 'km/h', value: 'kmh' },
-  { label: 'm/s', value: 'ms' },
-];
-
 /**
- * Tùy chọn cá nhân (UC6.4, lưu ở trình duyệt, nút lưu ở chân thẻ) và cài đặt thông báo (UC6.5, lưu theo tài khoản qua
- * API, nút lưu riêng), giờ đi làm / tan làm (lưu theo tài khoản, nút lưu riêng).
+ * Tùy chọn cá nhân (UC6.4, nút lưu ở chân thẻ; ngôn ngữ và giao diện áp dụng ngay) - lưu ở trình duyệt và đồng bộ theo tài
+ * khoản (PreferencesSync, lỗi thì báo toast); cài đặt thông báo (UC6.5, lưu theo tài khoản qua API, nút lưu riêng), giờ đi
+ * làm / tan làm (lưu theo tài khoản, nút lưu riêng).
  */
 export default function PreferencesTab({ prefs, updatePrefs, provinces, toast }) {
   const { t } = useTranslation('account');
   const { mode, setMode } = useTheme();
   const { language, languages, setLanguage } = useLanguage();
   const [draft, setDraft] = useState(prefs);
+  const [shown, setShown] = useState(prefs);
+  // Tùy chọn đổi từ nơi khác khi thẻ đang mở (vd. vừa tải xong tùy chọn của tài khoản): bản nháp chưa sửa thì theo giá trị mới.
+  if (shown !== prefs) {
+    setShown(prefs);
+    if (JSON.stringify(draft) === JSON.stringify(shown)) setDraft(prefs);
+  }
   const dirty = JSON.stringify(draft) !== JSON.stringify(prefs);
   // Nhãn đã dịch: SelectButton lấy optionLabel làm aria-label của từng nút (trình đọc màn hình), nút chỉ hiện nhãn ngắn.
   const themeOptions = THEME_MODES.map((m) => ({
@@ -104,7 +103,11 @@ export default function PreferencesTab({ prefs, updatePrefs, provinces, toast })
               <small className="faint">{t('preferences.applyNow')}</small>
             </div>
           </div>
-          <div className="panel__footer">
+          <div className="panel__footer account-prefs__footer">
+            <small className="faint account-prefs__sync">
+              <i className="pi pi-cloud mr-1" />
+              {t('preferences.syncHint')}
+            </small>
             <Button label={t('common:actions.reset')} text disabled={!dirty} onClick={() => setDraft(prefs)} />
             <Button label={t('common:actions.saveChanges')} icon="pi pi-check" disabled={!dirty} onClick={save} />
           </div>

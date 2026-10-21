@@ -11,9 +11,10 @@ import UnderlineTabs from '@/components/ui/UnderlineTabs';
 import ProfileTab from './components/ProfileTab';
 import PasswordTab from './components/PasswordTab';
 import PreferencesTab from './components/PreferencesTab';
+import ActivityTab from './components/ActivityTab';
 import './AccountPage.css';
 
-const TAB_KEYS = ['profile', 'password', 'preferences'];
+const TAB_KEYS = ['profile', 'password', 'preferences', 'activity'];
 
 /** Quản lý tài khoản và cài đặt cá nhân (Module 6). */
 export default function AccountPage() {
@@ -34,6 +35,7 @@ export default function AccountPage() {
       {tab === 'password' && <PasswordTab user={user} changePassword={changePassword} toast={toast} />}
       {tab === 'preferences' &&
         (loading ? <PageLoader /> : <PreferencesTab user={user} prefs={prefs} updatePrefs={updatePrefs} provinces={provinces} toast={toast} />)}
+      {tab === 'activity' && <ActivityTab key={user.id} />}
     </div>
   );
 }

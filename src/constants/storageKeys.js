@@ -16,7 +16,16 @@ export const STORAGE_KEYS = {
   // Cảnh báo thời tiết trên trang Bản đồ (huy hiệu + thẻ Cảnh báo) bật / tắt. Giữ giá trị khóa cũ của công tắc huy hiệu
   // để lựa chọn đã lưu được dùng tiếp (không cần chuyển dữ liệu).
   MAP_ALERTS: 'wf_map_advisory_badges',
+  SIDEBAR_COLLAPSED: 'wf_sidebar_collapsed', // menu trái (desktop) đang thu gọn: 'true' | 'false'
   // sessionStorage
   DEMO_ACCESS: 'wf_demo_access',
   SESSION_ID: 'wf_session_id',
+};
+
+/**
+ * Khóa cũ đã đổi tên: nơi đọc khóa mới chuyển giá trị còn ở khóa cũ sang một lần rồi xóa khóa cũ.
+ * SIDEBAR_COLLAPSED: bản trước dùng tiền tố 'wt_' khác với các khóa còn lại.
+ */
+export const LEGACY_STORAGE_KEYS = {
+  SIDEBAR_COLLAPSED: 'wt_sidebar_collapsed',
 };
