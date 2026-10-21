@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Button } from 'primereact/button';
 import WeatherIcon from '@/components/ui/WeatherIcon';
 import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatNumber, formatTemp, formatWind } from '@/utils/format';
@@ -23,8 +24,9 @@ const label = (t, level) => (level ? t(level.labelKey) : null);
  * "Chi tiết giờ HH:00": mọi chỉ số của giờ đang chọn / đang rê chuột trên biểu đồ, chia nhóm Nhiệt & ẩm, Mưa, Gió,
  * Mây & tầm nhìn, Áp suất & khí quyển, Dông sét, Bức xạ & UV, Nông nghiệp, Không khí.
  * air: dữ liệu không khí cùng giờ (null nếu chưa có); airStatus: trạng thái tải của useAirQuality.
+ * showHint: hiện dòng gợi ý cách chọn giờ; onClose: có thì hiện nút đóng ở đầu thẻ.
  */
-export default function HourDetail({ hour, isNow, air, airStatus, prefs }) {
+export default function HourDetail({ hour, isNow, air, airStatus, prefs, showHint = true, onClose }) {
   const { t } = useTranslation('forecast');
   const temp = (v) => formatTemp(v, prefs.tempUnit);
   const wind = (v) => formatWind(v, prefs.windUnit);
@@ -171,11 +173,14 @@ export default function HourDetail({ hour, isNow, air, airStatus, prefs }) {
         <span className="row gap-6px faint text-12-5">
           <WeatherIcon condition={hour.condition} size={22} />
           {t(WEATHER_CONDITIONS[hour.condition].labelKey)} · {isNow ? t('common:time.now') : dayText(hour.time)}
+          {onClose && (
+            <Button icon="pi pi-times" rounded text size="small" onClick={onClose} aria-label={t('common:actions.close')} title={t('common:actions.close')} />
+          )}
         </span>
       </div>
       <div className="panel__body">
         <MetricGroups groups={groups} />
-        <p className="faint text-12 mt-3 mb-0">{t('hourly.hint')}</p>
+        {showHint && <p className="faint text-12 mt-3 mb-0">{t('hourly.hint')}</p>}
       </div>
     </div>
   );

@@ -1648,6 +1648,11 @@ button.hero__stat--active:hover {
   text-align: right;
 }
 
+/* Thẻ đang xem: nhãn "Đang xem" nằm góc phải trên -> đẩy cột nhiệt độ xuống để không bị đè. */
+.forecast-city-card.is-active .forecast-city-card__temp {
+  padding-top: 22px;
+}
+
 .forecast-city-card__temp b {
   font-size: 42px;
   font-weight: 300;
@@ -2053,4 +2058,47 @@ button.hero__stat--active:hover {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- Chi tiết khi bấm (thẻ giờ, dòng ngày, nút AQI) ---------- */
+.forecast-hour-detail {
+  margin-top: 16px;
+}
+
+.forecast-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.forecast-table tbody tr.is-clickable:hover > td,
+.forecast-table tbody tr.is-expanded > td {
+  background: var(--panel-hover);
+}
+
+.forecast-table tbody tr.is-clickable:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.forecast-table tbody tr.forecast-day-detail-row > td {
+  padding: 12px 14px 16px;
+  background: var(--panel-2);
+  white-space: normal;
+}
+
+.forecast-air-dialog .p-dialog-content {
+  position: relative;
+  padding: 0;
+  border-radius: 12px;
+}
+
+.forecast-air-dialog__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+}
+
+/* Chừa chỗ cho nút đóng ở góc phải tiêu đề thẻ chất lượng không khí. */
+.forecast-air-dialog .panel__header {
+  padding-right: 56px;
 }

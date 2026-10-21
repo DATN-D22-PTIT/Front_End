@@ -3,9 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from 'primereact/button';
 import Pill from '@/components/ui/Pill';
 import { forecastApi } from '@/services/forecastApi';
-import { forecastMockStations } from '@/mocks/forecastMockData';
-
-const MIN_QUERY = 2;
+import { LOCATION_SEARCH } from '@/constants/location';
 
 const toOption = (r) => ({
   id: r.locationId,
@@ -19,15 +17,18 @@ const toOption = (r) => ({
 /**
  * Thanh chọn vị trí dự báo (UC2.1/UC2.2):
  *  - gõ >= 2 ký tự: autocomplete địa điểm hành chính qua service2 /locations/search
- *  - focus khi ô trống: gợi ý địa điểm xem gần đây (/locations/recent, cần đăng nhập)
+ *  - focus khi ô trống: gợi ý địa điểm xem gần đây (/locations/recent, cần đăng nhập; khách không có gợi ý)
+ *  - chọn kết quả tìm kiếm: gửi kèm từ khóa đã gõ để lưu lịch sử tìm kiếm
  *  - nút GPS: /locations/resolve
  */
-export default function LocationBar({ location, source, isDefault, onChange, onLocate, locating, onSetDefault, authenticated }) {
+export default function LocationBar({ location, source, isDefault, canSetDefault = true, onChange, onLocate, locating, onSetDefault, authenticated }) {
   const { t } = useTranslation('forecast');
   const [suggestions, setSuggestions] = useState([]);
   const [query, setQuery] = useState(location?.name || '');
   const [open, setOpen] = useState(false);
   const recentRef = useRef([]);
+  // Từ khóa của lần tìm gần nhất: gửi kèm khi chọn kết quả tìm kiếm để lưu lịch sử tìm kiếm (UC2.2).
+  const searchedRef = useRef('');
 
   useEffect(() => {
     setQuery(location?.name || '');
@@ -35,27 +36,32 @@ export default function LocationBar({ location, source, isDefault, onChange, onL
 
   const complete = useCallback(async (value) => {
     const q = (value || '').trim();
-    if (q.length < MIN_QUERY) {
-      setSuggestions(recentRef.current.length ? recentRef.current : forecastMockStations.map((s) => ({ ...s, name: s.province, fullName: s.province })));
+    if (q.length < LOCATION_SEARCH.MIN_QUERY) {
+      // Ô trống / quá ngắn: gợi ý địa điểm xem gần đây (đã đăng nhập), khách không có gợi ý.
+      setSuggestions(recentRef.current);
       return;
     }
+    searchedRef.current = q.slice(0, LOCATION_SEARCH.MAX_QUERY);
     try {
       const results = await forecastApi.searchLocations(q, { limit: 8 });
-      const mapped = results.map(toOption);
-      setSuggestions(mapped.length ? mapped : forecastMockStations.filter((s) => `${s.name} ${s.province} ${s.region}`.toLowerCase().includes(q.toLowerCase())).map((s) => ({ id: s.id, name: s.province, level: 'PROVINCE', mock: s })));
+      setSuggestions(results.map(toOption));
     } catch {
-      setSuggestions(forecastMockStations.filter((s) => `${s.name} ${s.province} ${s.region}`.toLowerCase().includes(q.toLowerCase())).map((s) => ({ id: s.id, name: s.province, level: 'PROVINCE', mock: s })));
+      setSuggestions([]);
     }
   }, []);
 
   const loadRecent = useCallback(async () => {
-    if (!authenticated || recentRef.current.length) return;
+    if (!authenticated) return;
     try {
       const recent = await forecastApi.getRecent();
       recentRef.current = recent.map((r) => ({ ...toOption(r), recent: true }));
     } catch {
       recentRef.current = [];
     }
+  }, [authenticated]);
+
+  useEffect(() => {
+    if (!authenticated) recentRef.current = [];
   }, [authenticated]);
 
   const handleInput = (e) => {
@@ -66,10 +72,8 @@ export default function LocationBar({ location, source, isDefault, onChange, onL
   };
 
   const handleSelect = (item) => {
-    const picked = item.mock
-      ? { id: item.id, name: item.name, lat: null, lon: null, level: 'PROVINCE', parentId: null }
-      : item;
-    onChange(picked, 'manual');
+    const { recent, ...picked } = item;
+    onChange(picked, 'manual', recent ? undefined : searchedRef.current);
     setQuery(picked.name || '');
     setOpen(false);
   };
@@ -92,9 +96,10 @@ export default function LocationBar({ location, source, isDefault, onChange, onL
           <input
             value={query}
             onChange={handleInput}
-            onFocus={() => {
+            onFocus={async () => {
               setOpen(true);
-              loadRecent();
+              // Tải danh sách gần đây trước rồi mới gợi ý, để lần focus đầu đã có mục gần đây.
+              await loadRecent();
               complete(query);
             }}
             onBlur={() => setTimeout(() => setOpen(false), 180)}
@@ -109,7 +114,7 @@ export default function LocationBar({ location, source, isDefault, onChange, onL
             <button
               type="button"
               className="forecast-search__clear"
-              title={t('common:actions.clear', 'Xóa')}
+              title={t('common:actions.clear')}
               onMouseDown={(e) => {
                 e.preventDefault();
                 setQuery('');
@@ -122,20 +127,17 @@ export default function LocationBar({ location, source, isDefault, onChange, onL
           {open && suggestions.length > 0 && (
             <div className="forecast-search__menu">
               <div className="forecast-search__menu-head">
-                <span>{query ? 'Kết quả tìm kiếm' : 'Trạm quan trắc gợi ý'}</span>
-                <span>{suggestions.length} địa điểm</span>
+                <span>{query.trim().length >= LOCATION_SEARCH.MIN_QUERY ? t('location.results') : t('location.recentTitle')}</span>
+                <span>{t('history.count', { count: suggestions.length })}</span>
               </div>
               {suggestions.map((item) => (
                 <button type="button" key={`${item.id}-${item.name}`} className="forecast-search__item" onMouseDown={() => handleSelect(item)}>
                   <span className="forecast-search__pin"><i className="pi pi-map-marker" /></span>
                   <span className="forecast-search__text">
-                    <b>{item.mock?.province || item.name}</b>
-                    <small>{item.mock ? `${item.mock.region} · ${item.mock.forecastSummary}` : item.recent ? t('location.recent') : item.level || 'Khu vực'}</small>
+                    <b>{item.name}</b>
+                    <small>{item.recent ? t('location.recent') : t(`map:search.groups.${item.level}`, { defaultValue: t('location.area') })}</small>
                   </span>
-                  <span className="forecast-search__temp">
-                    {item.mock?.temp != null ? `${item.mock.temp}°C` : ''}
-                    {item.mock?.humidity != null && <small>{item.mock.humidity}% ẩm</small>}
-                  </span>
+                  <span className="forecast-search__temp" />
                 </button>
               ))}
             </div>
@@ -160,7 +162,7 @@ export default function LocationBar({ location, source, isDefault, onChange, onL
           icon={isDefault ? 'pi pi-check' : 'pi pi-star'}
           outlined={!isDefault}
           severity={isDefault ? 'success' : undefined}
-          disabled={isDefault}
+          disabled={isDefault || !canSetDefault}
           onClick={onSetDefault}
         />
       </div>

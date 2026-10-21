@@ -37,9 +37,9 @@ export const forecastApi = {
     return axiosClient.get('/locations/recent', { signal }).then(unwrap);
   },
 
-  /** Ghi nhận lượt chọn địa điểm (yêu cầu đăng nhập). */
-  addRecent(locationId) {
-    return axiosClient.post('/locations/recent', { locationId }).then(unwrap);
+  /** Ghi nhận lượt chọn địa điểm (yêu cầu đăng nhập); query = từ khóa người dùng đã gõ (nếu chọn từ kết quả tìm kiếm). */
+  addRecent(locationId, query) {
+    return axiosClient.post('/locations/recent', query ? { locationId, query } : { locationId }).then(unwrap);
   },
 
   deleteRecent(locationId) {

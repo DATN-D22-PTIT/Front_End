@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatDate, formatMeasure, formatNumber, formatTemp, formatTime, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
-import { forecastMockCurrent } from '@/mocks/forecastMockData';
 import { humidityLevelOf, pressureTrendOf, rainLevelOf, uvLevelOf } from '../../utils/levels';
 import UvFx from '../effects/UvFx';
 import WindFx from '../effects/WindFx';
@@ -13,17 +12,22 @@ import WindArrow from '../common/WindArrow';
 import HeroAnimatedIcon from './HeroAnimatedIcon';
 import './CurrentHero.css';
 
+/** Áp suất khí quyển chuẩn (hPa): vị trí giữa của kim áp kế khi chưa có số liệu. */
+const STANDARD_PRESSURE_HPA = 1013;
+
 export default function CurrentHero({ weather, prefs, air, onAirClick, activeMetric, onMetricClick, selectedTime }) {
   const { t } = useTranslation('weather');
-  const c = weather.current || forecastMockCurrent;
-  const uv = uvLevelOf(c.uvIndex ?? forecastMockCurrent.uvIndex);
+  // Thiếu số liệu (đang tải / API lỗi / backend chưa trả) -> các ô hiện '-', không thay bằng số giả.
+  const c = weather.current || {};
+  const uv = uvLevelOf(c.uvIndex);
   const rain = rainLevelOf(c.precipitation, c.rainChance);
   const trend = pressureTrendOf(weather.hourly || []);
-  const humidity = humidityLevelOf(c.humidity ?? forecastMockCurrent.humidity);
-  const pct = (v) => (v == null ? '-' : `${v}%`);
-  const conditionLabel = c.condition && WEATHER_CONDITIONS[c.condition] ? t(WEATHER_CONDITIONS[c.condition].labelKey) : forecastMockCurrent.condition;
+  const humidity = humidityLevelOf(c.humidity);
+  const pct = (v) => (v == null ? '-' : `${formatNumber(v, 0)}%`);
+  const conditionLabel = c.condition && WEATHER_CONDITIONS[c.condition] ? t(WEATHER_CONDITIONS[c.condition].labelKey) : '-';
+  const windDir = c.windDirection ? windDirectionText(c.windDirection) : null;
   const forecastTime = selectedTime instanceof Date
-    ? `${formatTime(selectedTime)} ngày ${formatDate(selectedTime)}`
+    ? t('forecast:hero.atTime', { time: formatTime(selectedTime), date: formatDate(selectedTime) })
     : selectedTime;
 
   const stats = [
@@ -32,24 +36,24 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
       metric: 'wind',
       icon: 'pi pi-compass',
       label: t('metrics.wind'),
-      value: formatWind(c.windSpeed ?? forecastMockCurrent.windSpeed, prefs.windUnit),
+      value: formatWind(c.windSpeed, prefs.windUnit),
       arrow: c.windDegrees,
-      sub: c.windDirection ? windDirectionText(c.windDirection) : forecastMockCurrent.windDirection,
+      sub: windDir,
     },
     {
       key: 'uv',
       metric: 'uv',
       icon: 'pi pi-sun',
       label: t('metrics.uv'),
-      value: formatNumber(c.uvIndex ?? forecastMockCurrent.uvIndex, 1),
-      sub: uv ? t(uv.labelKey) : 'Nắng trung bình',
+      value: formatNumber(c.uvIndex, 1),
+      sub: uv ? t(uv.labelKey) : null,
     },
     {
       key: 'humidity',
       metric: 'humidity',
       icon: 'pi pi-cloud',
       label: t('metrics.humidity'),
-      value: pct(c.humidity ?? forecastMockCurrent.humidity),
+      value: pct(c.humidity),
       sub: humidity ? t(humidity.labelKey) : null,
     },
     {
@@ -57,28 +61,33 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
       metric: 'pressure',
       icon: 'pi pi-gauge',
       label: t('forecast:hero.pressureMsl'),
-      value: formatMeasure(c.pressure ?? forecastMockCurrent.pressure, 0, ' hPa'),
+      value: formatMeasure(c.pressure, 0, ' hPa'),
       sub: trend ? t(trend.labelKey, { value: formatNumber(Math.abs(trend.delta), 1) }) : null,
     },
   ];
 
   const activeStat = stats.find((s) => s.metric === activeMetric);
   const activeText = {
-    wind: `${t('metrics.wind')} ${formatWind(c.windSpeed ?? forecastMockCurrent.windSpeed, prefs.windUnit)} (${c.windDirection ? windDirectionText(c.windDirection) : forecastMockCurrent.windDirection})`,
-    uv: `Chỉ số UV ${formatNumber(c.uvIndex ?? forecastMockCurrent.uvIndex, 1)} · ${uv ? t(uv.labelKey) : 'Nắng trung bình'}`,
-    humidity: `Độ ẩm không khí ${pct(c.humidity ?? forecastMockCurrent.humidity)}`,
-    pressure: `Áp suất khí quyển ${formatMeasure(c.pressure ?? forecastMockCurrent.pressure, 0, ' hPa')}`,
+    wind: windDir
+      ? t('forecast:hero.active.windWithDirection', { value: formatWind(c.windSpeed, prefs.windUnit), direction: windDir })
+      : t('forecast:hero.active.wind', { value: formatWind(c.windSpeed, prefs.windUnit) }),
+    uv: uv
+      ? t('forecast:hero.active.uvWithLevel', { value: formatNumber(c.uvIndex, 1), level: t(uv.labelKey) })
+      : t('forecast:hero.active.uv', { value: formatNumber(c.uvIndex, 1) }),
+    humidity: t('forecast:hero.active.humidity', { value: pct(c.humidity) }),
+    pressure: t('forecast:hero.active.pressure', { value: formatMeasure(c.pressure, 0, ' hPa') }),
   };
 
+  // Hiệu ứng nền: thiếu số liệu thì vẽ ở mức trung tính (gió lặng, UV 0, kim áp kế ở giữa), không hiển thị số.
   const ambientProps = {
     metric: activeMetric,
-    windSpeed: c.windSpeed ?? forecastMockCurrent.windSpeed,
+    windSpeed: c.windSpeed ?? 0,
     windDegrees: c.windDegrees,
-    uv: c.uvIndex ?? (c.isDay === false ? 0 : forecastMockCurrent.uvIndex),
+    uv: c.uvIndex ?? 0,
     isDay: c.isDay ?? true,
     uvColor: uv?.color,
-    humidity: c.humidity ?? forecastMockCurrent.humidity,
-    pressure: c.pressure ?? forecastMockCurrent.pressure,
+    humidity: c.humidity ?? 0,
+    pressure: c.pressure ?? STANDARD_PRESSURE_HPA,
     trend,
   };
 
@@ -91,15 +100,15 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
           <HeroAnimatedIcon kind={activeMetric || c.condition || 'partly'} />
         </span>
         <div className="hero__copy">
-          <div className="hero__temp tabular">{formatTemp(c.temp ?? forecastMockCurrent.temp, prefs.tempUnit)}</div>
+          <div className="hero__temp tabular">{formatTemp(c.temp, prefs.tempUnit)}</div>
           <div className={`hero__cond ${activeMetric ? `hero__cond--${activeMetric}` : ''}`}>
             <i className={activeStat?.icon || (rain?.min > 0 ? 'pi pi-cloud' : 'pi pi-cloud-sun')} />
             <span>{activeMetric ? activeText[activeMetric] : conditionLabel}</span>
           </div>
           <div className="hero__meta">
             {selectedTime
-              ? `Dự báo lúc ${forecastTime} · Cảm giác như ${formatTemp(c.feelsLike ?? c.temp ?? forecastMockCurrent.temp, prefs.tempUnit)}`
-              : t('forecast:hero.meta', { feelsLike: formatTemp(c.feelsLike ?? c.temp ?? forecastMockCurrent.temp, prefs.tempUnit), time: formatTime(weather.observedAt) })}
+              ? t('forecast:hero.selectedMeta', { time: forecastTime, feelsLike: formatTemp(c.feelsLike ?? c.temp, prefs.tempUnit) })
+              : t('forecast:hero.meta', { feelsLike: formatTemp(c.feelsLike ?? c.temp, prefs.tempUnit), time: formatTime(weather.observedAt) })}
           </div>
           {air?.aqi != null && (
             <button
@@ -117,7 +126,7 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
           )}
           <div className="hero__hint">
             <i className="pi pi-hand-pointer" />
-            <span>{activeMetric ? 'Nhấp lại chỉ số để tắt hiệu ứng' : 'Bấm vào 4 chỉ số bên phải để xem hiệu ứng động toàn card'}</span>
+            <span>{activeMetric ? t('forecast:hero.hintActive') : t('forecast:hero.hintIdle')}</span>
           </div>
         </div>
       </div>
@@ -188,7 +197,7 @@ function Ambient({ metric, windSpeed, windDegrees, uv, isDay, uvColor, humidity,
           <PressureFx trend={trend || { key: 'STEADY', delta: 0 }} />
           <div className="forecast-ambient__barometer">
             <span className="forecast-ambient__barometer-face" />
-            <span className="forecast-ambient__barometer-needle" style={{ '--needle-angle': `${Math.max(-70, Math.min(70, (Number(pressure) - 1013) * 4))}deg` }} />
+            <span className="forecast-ambient__barometer-needle" style={{ '--needle-angle': `${Math.max(-70, Math.min(70, (Number(pressure) - STANDARD_PRESSURE_HPA) * 4))}deg` }} />
             <span className="forecast-ambient__barometer-pin" />
           </div>
         </div>
