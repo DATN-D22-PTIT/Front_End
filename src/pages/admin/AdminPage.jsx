@@ -20,7 +20,7 @@ import './AdminPage.css';
 const fetchStats = (_params, options) => adminApi.stats(options);
 
 /**
- * Quản trị hệ thống (UC6.3, UC6.6), chỉ Quản trị viên (RequireAccess + backend trả 403): thẻ thống kê, người dùng,
+ * Quản trị hệ thống (UC6.3, UC6.6), chỉ Quản trị viên (RequireAccess + backend trả 401 error.forbidden): thẻ thống kê, người dùng,
  * vai trò & quyền, nhật ký thao tác, thông báo hệ thống. Thẻ đang mở nằm trên URL (?tab=).
  */
 export default function AdminPage() {
@@ -39,7 +39,7 @@ export default function AdminPage() {
   };
   const tabs = ADMIN_TABS.map((key) => ({ key, label: t(`tabs.${key}`) }));
 
-  // 401 / 403: mọi API quản trị đều bị từ chối, chỉ hiện thông báo lỗi quyền.
+  // Không đủ quyền / hết phiên: mọi API quản trị đều bị từ chối, chỉ hiện thông báo lỗi quyền.
   if (accessErrorKind(stats.error)) {
     return (
       <div className="page">

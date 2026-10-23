@@ -1,11 +1,11 @@
 import i18n from '@/locales/i18n';
-import { TOKEN_EXPIRED_CODES } from '@/constants/authErrors';
+import { FORBIDDEN_CODE, NO_REFRESH_CODES, TOKEN_EXPIRED_CODES } from '@/constants/authErrors';
 
 // Thông báo dự phòng theo HTTP status khi backend không trả message.
 const STATUS_KEYS = {
   400: 'errors:status.badRequest',
   401: 'common:errors.sessionExpired',
-  403: 'common:errors.forbidden',
+  403: 'common:errors.sessionExpired',
   404: 'errors:status.notFound',
   409: 'errors:status.conflict',
   413: 'errors:status.payloadTooLarge',
@@ -36,9 +36,19 @@ export function getErrorMessage(error, fallback) {
   return i18n.t(key || 'common:errors.unknown');
 }
 
-/** true nếu lỗi axios là access token hết hạn (403 + mã TOKEN_EXPIRED_CODES), khác với 403 không có quyền. */
+/** true nếu lỗi axios là access token hết hạn (403 + mã TOKEN_EXPIRED_CODES; backend chỉ trả 403 cho trường hợp này). */
 export function isTokenExpiredError(error) {
   return error?.response?.status === 403 && TOKEN_EXPIRED_CODES.includes(error.response.data?.code);
+}
+
+/** true nếu đã đăng nhập nhưng không đủ quyền (401 + code error.forbidden). */
+export function isForbiddenError(error) {
+  return error?.response?.data?.code === FORBIDDEN_CODE;
+}
+
+/** true nếu là 401 không do token (không đủ quyền, tài khoản bị khóa): làm mới token cũng không hết lỗi. */
+export function isNonTokenAuthError(error) {
+  return error?.response?.status === 401 && NO_REFRESH_CODES.includes(error.response.data?.code);
 }
 
 /** Lỗi validate theo từng field do backend trả về: { email: '...', password: '...' } */

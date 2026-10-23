@@ -2,7 +2,7 @@ import axios from 'axios';
 import { ENV } from '@/config/env';
 import { tokenStorage } from '@/services/tokenStorage';
 import i18n from '@/locales/i18n';
-import { isTokenExpiredError } from '@/utils/apiError';
+import { isNonTokenAuthError, isTokenExpiredError } from '@/utils/apiError';
 
 export const AUTH_LOGOUT_EVENT = 'auth:logout';
 
@@ -45,9 +45,10 @@ axiosClient.interceptors.response.use(
   (response) => response,
   async (error) => {
     const original = error.config;
-    // Token hết hạn -> 403 (gateway.token.expired / auth.token.expired); thiếu / sai token -> 401. Cả hai đều thử làm mới token.
+    // Quy ước: 403 chỉ khi token hết hạn (gateway.token.expired / auth.token.expired); thiếu / sai token -> 401. Cả hai đều thử
+    // làm mới token. 401 không do token (error.forbidden: không đủ quyền; auth.account.locked) thì trả lỗi luôn.
     const expired = isTokenExpiredError(error);
-    const authFailed = error.response?.status === 401 || expired;
+    const authFailed = (error.response?.status === 401 && !isNonTokenAuthError(error)) || expired;
     if (!authFailed || !original || original._retry || original.skipAuthRefresh) {
       return Promise.reject(error);
     }

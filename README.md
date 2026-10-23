@@ -111,7 +111,7 @@ src/
 │   └── not-found/         NotFoundPage
 ├── layouts/               AppLayout (topbar + sidebar), AuthLayout
 ├── router/                AppRouter, RequireAccess (chặn theo đăng nhập / vai trò), GuestRoute
-├── services/              axiosClient (Bearer token, tự refresh khi 401 hoặc 403 token hết hạn `constants/authErrors`; refresh thất bại thì đăng xuất và gọi lại như khách), authApi, mapApi, geoApi, tokenStorage,
+├── services/              axiosClient (Bearer token; quy ước backend: 403 chỉ khi token hết hạn, lỗi xác thực khác 401 phân biệt bằng code; tự refresh khi 403 hết hạn hoặc 401, trừ 401 `error.forbidden` / `auth.account.locked` (`constants/authErrors`); refresh thất bại thì đăng xuất và gọi lại như khách), authApi, mapApi, geoApi, tokenStorage,
 │                          notificationApi (/notifications/**: danh sách, đếm chưa đọc, đọc / xóa, cài đặt),
 │                          adminApi (/auth/admin/**: người dùng, thống kê, vai trò, nhật ký; /notifications/broadcast(s)),
 │                          forecastApi (/forecast/**, /locations/**), preferencesApi (/preferences: tùy chọn theo tài khoản),

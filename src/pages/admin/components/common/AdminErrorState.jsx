@@ -8,7 +8,7 @@ import { accessErrorKind } from '../../utils/adminError';
 const ICONS = { forbidden: 'pi pi-lock', unauthorized: 'pi pi-sign-in', other: 'pi pi-exclamation-circle' };
 
 /**
- * Trạng thái lỗi của trang / một thẻ Quản trị: 403 (không có quyền quản trị), 401 (hết phiên, kèm nút Đăng nhập),
+ * Trạng thái lỗi của trang / một thẻ Quản trị: không có quyền quản trị (401 error.forbidden), hết phiên (401 / 403 hết hạn, kèm nút Đăng nhập),
  * lỗi khác (message của backend hoặc thông báo chung) kèm nút Thử lại.
  * @param compact  dạng gọn trong một khung (thẻ thống kê, bảng)
  */

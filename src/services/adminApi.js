@@ -1,7 +1,7 @@
 import { axiosClient } from '@/services/axiosClient';
 
 /**
- * API quản trị (chỉ ADMIN; vai trò khác nhận 403 kèm message đã dịch):
+ * API quản trị (chỉ ADMIN; vai trò khác nhận 401 code error.forbidden kèm message đã dịch):
  * - authen-service `/auth/admin/**`: người dùng, thống kê, vai trò & quyền, nhật ký thao tác;
  * - service1 `/notifications/broadcast(s)`: thông báo hệ thống gửi tới mọi người dùng.
  * Danh sách phân trang trả `{ items, page, size, total }`. Lỗi được ném ra cho nơi gọi (getErrorMessage / adminErrorKind).
