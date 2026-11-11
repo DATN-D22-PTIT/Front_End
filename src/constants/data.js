@@ -86,8 +86,8 @@ export const MODEL_STATUS_TARGETS = [
 /** Trạng thái được xóa model (backend còn kiểm tra model không được phiên mô phỏng nào dùng). */
 export const MODEL_DELETABLE_STATUSES = ['DRAFT', 'RETIRED'];
 
-/** Mục đích model; nhãn = t(`data:modelPurposes.${code}`). */
-export const MODEL_PURPOSES = ['FORECAST', 'SIMULATION', 'NOWCAST'];
+/** Mục đích model (hệ thống chỉ dùng model AI để mô phỏng); nhãn = t(`data:modelPurposes.${code}`). */
+export const MODEL_PURPOSES = ['SIMULATION'];
 
 /** Số chỉ số model hiện gọn trong bảng (đầy đủ ở hộp thoại chi tiết). */
 export const MODEL_METRICS_PREVIEW = 2;

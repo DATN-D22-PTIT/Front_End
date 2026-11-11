@@ -1461,7 +1461,7 @@ button.hero__stat--active:hover {
 
 .forecast-stat-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   padding-top: 14px;
   border-top: 1px solid var(--border);

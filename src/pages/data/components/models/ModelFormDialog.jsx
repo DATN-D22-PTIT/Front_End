@@ -21,7 +21,7 @@ const ERROR_FIELDS = { 'data.model.duplicate': 'version' };
 const toForm = (m) => ({
   name: m?.name ?? '',
   version: m?.version ?? '',
-  purpose: m?.purpose ?? null,
+  purpose: m?.purpose ?? MODEL_PURPOSES[0],
   framework: m?.framework ?? '',
   artifactPath: m?.artifactPath ?? '',
   metrics: toRows(m?.metrics),

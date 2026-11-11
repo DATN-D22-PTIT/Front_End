@@ -1480,14 +1480,7 @@
         "within": {
           "hourly": "Trong 24 giờ",
           "daily": "Trong 7 ngày"
-        },
-        "assessment": "Đánh giá từ AI Twin",
-        "assessmentSub": "Dự báo mô hình phân giải cao"
-      },
-      "assessment": {
-        "showers": "Có đợt mưa rào",
-        "gusts": "Gió giật chiều tối",
-        "stable": "Ổn định"
+        }
       }
     },
     "history": {
@@ -2093,9 +2086,7 @@
       "MANUAL": "Nhập tay"
     },
     "modelPurposes": {
-      "FORECAST": "Dự báo",
-      "SIMULATION": "Mô phỏng",
-      "NOWCAST": "Dự báo cực ngắn"
+      "SIMULATION": "Mô phỏng"
     },
     "engine": {
       "title": "AI engine",

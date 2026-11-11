@@ -27,7 +27,7 @@ import { useAirQuality } from './hooks/useAirQuality';
 import { useSearchHistory } from './hooks/useSearchHistory';
 import { airAt, provinceCodeOf } from './utils/airQuality';
 import {
-  CHART_ASSESSMENT, CHART_DAILY_POINTS, CHART_HOURLY_POINTS, CHART_LABEL_EVERY_LIMIT, CHART_METRICS, COMPARE_DIGITS,
+  CHART_DAILY_POINTS, CHART_HOURLY_POINTS, CHART_LABEL_EVERY_LIMIT, CHART_METRICS, COMPARE_DIGITS,
   COMPARE_METRICS, FORECAST_TABS, HOURLY_CARD_COUNT, RAIN_CHANCE_BOLD, WEEKLY_DAY_COUNT,
 } from './constants/layout';
 import './ForecastPage.css';
@@ -458,7 +458,7 @@ function ForecastMetricPanel({ metric, range, onMetricChange, onRangeChange, dat
   const meta = CHART_METRICS.find((m) => m.id === metric) || CHART_METRICS[0];
   const label = t(meta.labelKey);
   const unit = metricUnit(metric, prefs);
-  const series = data[metric] || { points: [], rawMax: null };
+  const series = data[metric] || { points: [] };
   const points = series.points;
   const values = points.filter((p) => p.value != null).map((p) => p.value);
   const hasData = values.length > 0;
@@ -478,7 +478,6 @@ function ForecastMetricPanel({ metric, range, onMetricChange, onRangeChange, dat
   const avg = hasData ? total / values.length : null;
   const sparse = points.length > CHART_LABEL_EVERY_LIMIT;
   const rangeText = t(`chart.range.${range}`);
-  const assessment = assessmentKey(metric, series.rawMax);
 
   return (
     <section className="forecast-metric-panel">
@@ -541,7 +540,6 @@ function ForecastMetricPanel({ metric, range, onMetricChange, onRangeChange, dat
           value={formatMeasure(metric === 'rain' ? (hasData ? total : null) : avg, 1, ` ${unit}`)}
           sub={t(`chart.stats.within.${range}`)}
         />
-        <StatCard label={t('chart.stats.assessment')} icon="pi pi-sparkles" value={hasData ? t(`chart.assessment.${assessment}`) : '-'} sub={t('chart.stats.assessmentSub')} />
       </div>
     </section>
   );
@@ -724,23 +722,14 @@ function metricUnit(metric, prefs) {
   return '%';
 }
 
-/** Đánh giá nhanh theo ngưỡng (rawMax: mưa mm, gió km/h). */
-function assessmentKey(metric, rawMax) {
-  if (metric === 'rain' && rawMax > CHART_ASSESSMENT.RAIN_SHOWER_MM) return 'showers';
-  if (metric === 'wind' && rawMax > CHART_ASSESSMENT.WIND_GUST_KMH) return 'gusts';
-  return 'stable';
-}
-
 function buildMetricChartData(weather, prefs, range, t) {
   const daily = range === 'daily';
   const rows = daily ? (weather.daily || []).slice(0, CHART_DAILY_POINTS) : (weather.hourly || []).slice(0, CHART_HOURLY_POINTS);
   const label = (r, i) => (daily ? dayLabel(r, i, t) : i === 0 ? t('layout.now') : r.label);
   const series = (pick, convert = (v) => v) => {
     const raw = rows.map(pick);
-    const finite = raw.filter((v) => v != null);
     return {
       points: rows.map((r, i) => ({ key: `${range}-${i}`, index: i, label: label(r, i), value: raw[i] == null ? null : convert(raw[i]) })),
-      rawMax: finite.length ? Math.max(...finite) : null,
     };
   };
   return {

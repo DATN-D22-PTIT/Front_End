@@ -1491,14 +1491,7 @@
         "within": {
           "hourly": "Within 24 hours",
           "daily": "Within 7 days"
-        },
-        "assessment": "AI Twin assessment",
-        "assessmentSub": "High-resolution model forecast"
-      },
-      "assessment": {
-        "showers": "Showers expected",
-        "gusts": "Gusty in the evening",
-        "stable": "Stable"
+        }
       }
     },
     "history": {
@@ -2114,9 +2107,7 @@
       "MANUAL": "Manual"
     },
     "modelPurposes": {
-      "FORECAST": "Forecast",
-      "SIMULATION": "Simulation",
-      "NOWCAST": "Nowcast"
+      "SIMULATION": "Simulation"
     },
     "engine": {
       "title": "AI engine",

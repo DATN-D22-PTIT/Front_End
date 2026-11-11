@@ -22,9 +22,6 @@ export const CHART_METRICS = [
   { id: 'temp', labelKey: 'weather:metrics.temperature', icon: 'pi pi-sun', color: '#d97706' },
 ];
 
-/** Ngưỡng của thẻ đánh giá nhanh: mưa (mm) lớn nhất / gió (km/h) lớn nhất trong chu kỳ. */
-export const CHART_ASSESSMENT = { RAIN_SHOWER_MM: 2, WIND_GUST_KMH: 20 };
-
 /** Khả năng mưa (%) từ mức này trở lên thì in đậm trên thẻ giờ. */
 export const RAIN_CHANCE_BOLD = 60;
 
