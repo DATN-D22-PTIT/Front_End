@@ -6,6 +6,10 @@
   overflow: hidden;
   background: linear-gradient(180deg, #2878b4 0%, #559acf 36%, #a0c9e5 72%, #dce8ed 100%);
   --sky-cloud-opacity: 0.78;
+  --sky-cloud-brightness: 1;
+  --sky-drift-far: 240s;
+  --sky-drift-middle: 150s;
+  --sky-drift-near: 100s;
 }
 
 .weather-sky--cloudy {
@@ -13,9 +17,56 @@
   --sky-cloud-opacity: 1;
 }
 
+.weather-sky--sunrise {
+  background: radial-gradient(ellipse at 78% 92%, #ffc887 0%, #edbdab 23%, transparent 60%),
+    linear-gradient(180deg, #7197b7, #b7b9cb 55%, #f6ccb0);
+  --sky-cloud-opacity: 0.95;
+}
+
+.weather-sky--sunset {
+  background: radial-gradient(ellipse at 78% 96%, #ffc36b 0%, #d58c79 27%, transparent 64%),
+    linear-gradient(180deg, #395773, #8c819e 52%, #e6a07a);
+  --sky-cloud-opacity: 1;
+}
+
+.weather-sky--lightRain {
+  background: linear-gradient(180deg, #6c879c, #9eafbc 62%, #ccd5dc);
+  --sky-cloud-opacity: 1;
+  --sky-drift-far: 180s;
+  --sky-drift-middle: 110s;
+  --sky-drift-near: 75s;
+}
+
+.weather-sky--heavyRain {
+  background: linear-gradient(180deg, #344c60, #627b8e 60%, #a0b1bf);
+  --sky-cloud-opacity: 1;
+  --sky-cloud-brightness: 0.75;
+  --sky-drift-far: 145s;
+  --sky-drift-middle: 90s;
+  --sky-drift-near: 60s;
+}
+
+.weather-sky--thunderStorms,
+.weather-sky--lightningStorms {
+  background: linear-gradient(180deg, #152b3c, #354f62 55%, #718593);
+  --sky-cloud-opacity: 1;
+  --sky-drift-far: 125s;
+  --sky-drift-middle: 80s;
+  --sky-drift-near: 55s;
+}
+
+.weather-sky--fog {
+  background: linear-gradient(180deg, #849eaf, #bbc9d2 55%, #dbe2e6);
+  --sky-cloud-opacity: 0.9;
+  --sky-drift-far: 150s;
+  --sky-drift-middle: 90s;
+  --sky-drift-near: 60s;
+}
+
 .weather-sky--night {
   background: linear-gradient(180deg, #0c1c36 0%, #263e60 55%, #60738a 100%);
-  --sky-cloud-opacity: 0.32;
+  --sky-cloud-opacity: 0.45;
+  --sky-cloud-brightness: 0.55;
 }
 
 .weather-sky__light {
@@ -37,6 +88,19 @@
 }
 
 .weather-sky--cloudy .weather-sky__orb { opacity: 0.18; }
+.weather-sky--sunrise .weather-sky__orb,
+.weather-sky--sunset .weather-sky__orb {
+  top: auto;
+  bottom: 14%;
+  right: 20%;
+  background: #fff2cc;
+  box-shadow: 0 0 30px 18px #ffdb9ca6, 0 0 100px 55px #ffc67a55;
+}
+.weather-sky--sunset .weather-sky__orb { bottom: 8%; }
+.weather-sky--sunrise .weather-sky__light,
+.weather-sky--sunset .weather-sky__light {
+  background: radial-gradient(ellipse at 78% 87%, #ffe4b273, #ffc88a1a 30%, transparent 65%);
+}
 .weather-sky--night .weather-sky__light { opacity: 0.12; }
 .weather-sky--night .weather-sky__orb {
   width: clamp(36px, 4vw, 58px);
@@ -49,19 +113,28 @@
 .weather-sky__clouds {
   position: absolute;
   left: 0;
+  display: flex;
   width: max(200%, 1600px);
   height: 100%;
-  background: url('/images/weather/cloud-bank-realistic.png') repeat-x 0 center / 50% auto;
   opacity: var(--sky-cloud-opacity);
-  animation: weather-sky-drift 190s linear infinite;
+  filter: brightness(var(--sky-cloud-brightness));
+  animation: weather-sky-drift var(--sky-drift-middle) linear infinite;
+}
+
+/* Hai bản PNG nối tiếp; làm mờ mép từng bản để không lộ đường nối khi lặp. */
+.weather-sky__clouds span {
+  flex: 0 0 50%;
+  height: 100%;
+  background: var(--sky-cloud-image) no-repeat center / 100% auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 .weather-sky__clouds--far {
   top: -22%;
-  background-size: 25% auto;
   opacity: calc(var(--sky-cloud-opacity) * 0.42);
-  filter: blur(1px);
-  animation-duration: 280s;
+  filter: brightness(var(--sky-cloud-brightness)) blur(1px);
+  animation-duration: var(--sky-drift-far);
   animation-delay: -75s;
 }
 
@@ -74,7 +147,7 @@
   top: 35%;
   height: 100%;
   opacity: calc(var(--sky-cloud-opacity) * 0.85);
-  animation-duration: 130s;
+  animation-duration: var(--sky-drift-near);
   animation-delay: -18s;
 }
 
@@ -84,7 +157,15 @@
   background: linear-gradient(180deg, transparent 60%, #e9f0f34d);
 }
 
-.weather-sky--night .weather-sky__clouds { filter: brightness(0.6) saturate(0.65); }
+.weather-sky__clouds--far span { background-size: 72% auto; }
+
+.weather-sky--fog .weather-sky__clouds--far { top: -35%; }
+.weather-sky--fog .weather-sky__clouds--middle { top: 0; }
+.weather-sky--fog .weather-sky__clouds--near { top: 28%; }
+
+.weather-sky--heavyRain .weather-sky__clouds--far,
+.weather-sky--thunderStorms .weather-sky__clouds--far,
+.weather-sky--lightningStorms .weather-sky__clouds--far { opacity: 0.85; }
 
 .weather-sky--night .weather-sky__haze {
   background: linear-gradient(180deg, transparent 55%, #172b4655);
@@ -97,23 +178,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .weather-sky__clouds { animation-play-state: paused; }
-}
-
-/* Ảnh chụp mây làm nền; pan rất nhẹ để giữ được hình khối và chi tiết tự nhiên. */
-.weather-sky__photograph {
-  position: absolute;
-  inset: -7%;
-  background-position: center;
-  background-size: cover;
-  animation: weather-atmosphere-pan 85s ease-in-out infinite alternate;
-}
-
-.weather-sky--photographic.weather-sky--night .weather-sky__photograph {
-  filter: brightness(0.45) saturate(0.7);
-}
-
-.weather-sky--photographic .weather-sky__haze {
-  background: linear-gradient(180deg, transparent 60%, #c1cfdb15);
 }
 
 .weather-sky--sunrise .weather-sky__haze,
@@ -137,17 +201,16 @@
 .weather-sky__mist span {
   position: absolute;
   inset: 15% -25% -25%;
-  background:
-    radial-gradient(ellipse at 24% 64%, #e5ecf33b, transparent 48%),
-    radial-gradient(ellipse at 78% 78%, #ecf1f54d, transparent 52%);
-  filter: blur(24px);
-  animation: weather-mist-drift 42s ease-in-out infinite alternate;
+  background: url('/images/weather/fog-bank.png') no-repeat center / cover;
+  opacity: 0.35;
+  filter: blur(3px);
+  animation: weather-mist-drift 32s ease-in-out infinite alternate;
 }
 
 .weather-sky__mist span:nth-child(2) {
   inset: -10% -30% 0;
-  opacity: 0.6;
-  animation-duration: 61s;
+  opacity: 0.2;
+  animation-duration: 47s;
   animation-delay: -23s;
   animation-direction: alternate-reverse;
 }
@@ -169,11 +232,6 @@
   animation-duration: 13s;
 }
 
-@keyframes weather-atmosphere-pan {
-  from { transform: translate3d(-1.5%, 0, 0) scale(1); }
-  to { transform: translate3d(1.5%, 1%, 0) scale(1.035); }
-}
-
 @keyframes weather-mist-drift {
   from { transform: translate3d(-7%, 2%, 0); }
   to { transform: translate3d(7%, -2%, 0); }
@@ -187,7 +245,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .weather-sky__photograph,
   .weather-sky__mist span { animation-play-state: paused; }
   .weather-sky__lightning { display: none; }
 }

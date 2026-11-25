@@ -1,13 +1,13 @@
-/** Các nền ảnh và mức hiệu ứng dùng chung cho trang Dự báo. */
+/** Lớp PNG trong suốt và mức hiệu ứng dùng chung cho trang Dự báo. */
 export const WEATHER_SCENES = {
-  sky: {},
-  sunrise: { image: '/images/weather/sunrise.jpg' },
-  sunset: { image: '/images/weather/sunset.jpg' },
-  fog: { image: '/images/weather/fog.jpg', mist: true },
-  lightRain: { image: '/images/weather/light-rain.jpg', rain: 'light' },
-  heavyRain: { image: '/images/weather/heavy-rain.jpg', rain: 'heavy', mist: true },
-  thunderStorms: { image: '/images/weather/storm.jpg', rain: 'heavy', mist: true, lightning: true },
-  lightningStorms: { image: '/images/weather/storm.jpg', rain: 'heavy', mist: true, lightning: true },
+  sky: { clouds: '/images/weather/cloud-bank-realistic.png', sun: true },
+  sunrise: { clouds: '/images/weather/sunrise-clouds.png', sun: true },
+  sunset: { clouds: '/images/weather/sunset-clouds.png', sun: true },
+  fog: { clouds: '/images/weather/fog-bank.png', mist: true },
+  lightRain: { clouds: '/images/weather/rain-clouds.png', rain: 'light' },
+  heavyRain: { clouds: '/images/weather/rain-clouds.png', rain: 'heavy', mist: true },
+  thunderStorms: { clouds: '/images/weather/storm-clouds.png', rain: 'heavy', mist: true, lightning: true },
+  lightningStorms: { clouds: '/images/weather/storm-clouds.png', rain: 'heavy', mist: true, lightning: true },
 };
 
 export const RAIN_PARTICLES = {
