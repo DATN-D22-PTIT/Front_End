@@ -986,6 +986,26 @@
   },
   "forecast": {
     "loading": "Loading forecast...",
+    "backgroundPreview": {
+      "label": "Preview weather background",
+      "autoHint": "The background follows the weather for the selected hour.",
+      "previewHint": "Previewing a background. Forecast values still reflect the selected location.",
+      "options": {
+        "auto": "Follow actual weather",
+        "sunny": "Clear sky",
+        "partly": "Partly cloudy",
+        "cloudy": "Cloudy",
+        "clearNight": "Clear night",
+        "cloudyNight": "Cloudy night",
+        "sunrise": "Sunrise",
+        "sunset": "Sunset",
+        "fog": "Fog",
+        "lightRain": "Light rain",
+        "heavyRain": "Heavy rain",
+        "thunderStorms": "Thunderstorm",
+        "lightningStorms": "Severe thunderstorm"
+      }
+    },
     "tabs": {
       "hourly": "Hourly",
       "daily": "7 days",

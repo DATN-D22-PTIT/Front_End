@@ -10,6 +10,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { useToast } from '@/hooks/useToast';
 import { QUERY_PARAMS } from '@/constants/routes';
 import { THEME_MODES } from '@/constants/theme';
+import { WEATHER_BACKGROUND_OPTIONS } from '@/constants/weatherScenes';
 import { forecastApi } from '@/services/forecastApi';
 import { getErrorMessage } from '@/utils/apiError';
 import { WEATHER_CONDITIONS, FORECAST_CONFIDENCE } from '@/constants/weatherConditions';
@@ -55,6 +56,7 @@ export default function ForecastPage() {
   const [airOpen, setAirOpen] = useState(false);
   const [chartMetric, setChartMetric] = useState('humidity');
   const [chartRange, setChartRange] = useState('hourly');
+  const [backgroundPreview, setBackgroundPreview] = useState('auto');
 
   const regionParam = params.get(QUERY_PARAMS.REGION);
   const [location, setLocation] = useState(() =>
@@ -181,7 +183,9 @@ export default function ForecastPage() {
   const selectedHourIndex = selectedHour?.hourly === displayWeather.hourly ? selectedHour.index : 0;
   const selectedForecast = selectedHourIndex > 0 ? displayWeather.hourly[selectedHourIndex] || null : null;
   const heroWeather = selectedForecast ? { ...displayWeather, current: selectedForecast } : displayWeather;
-  const weatherScene = sceneForWeather(heroWeather.current, selectedForecast?.time || displayWeather.observedAt);
+  const previewBackground = WEATHER_BACKGROUND_OPTIONS.find((option) => option.value === backgroundPreview);
+  const weatherScene = previewBackground?.scene ?? sceneForWeather(heroWeather.current, selectedForecast?.time || displayWeather.observedAt);
+  const backgroundCondition = previewBackground?.condition ?? heroWeather.current?.condition;
   const detailHour = hourDetailOpen ? displayWeather.hourly[selectedHourIndex] || null : null;
 
   // Bấm thẻ giờ: hero chuyển sang giờ đó và mở bảng chi tiết; bấm lại đúng thẻ đang mở thì đóng.
@@ -196,7 +200,7 @@ export default function ForecastPage() {
     <div className="page forecast-page">
       {weatherScene && (
         <div className="forecast-page__weather-background" aria-hidden="true">
-          <WeatherSky condition={heroWeather.current.condition} scene={weatherScene} />
+          <WeatherSky condition={backgroundCondition} scene={weatherScene} />
         </div>
       )}
       <LocationBar
@@ -210,6 +214,26 @@ export default function ForecastPage() {
         onSetDefault={setDefault}
         authenticated={isAuthenticated}
       />
+
+      <div className="forecast-background-preview">
+        <label htmlFor="forecast-background-select">
+          <i className="pi pi-cloud" aria-hidden="true" />
+          {t('backgroundPreview.label')}
+        </label>
+        <select
+          id="forecast-background-select"
+          value={backgroundPreview}
+          onChange={(event) => setBackgroundPreview(event.target.value)}
+          aria-describedby="forecast-background-hint"
+        >
+          {WEATHER_BACKGROUND_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>{t(`backgroundPreview.options.${option.value}`)}</option>
+          ))}
+        </select>
+        <span id="forecast-background-hint" className="forecast-background-preview__hint" aria-live="polite">
+          {t(backgroundPreview === 'auto' ? 'backgroundPreview.autoHint' : 'backgroundPreview.previewHint')}
+        </span>
+      </div>
 
       {forecast.status === 'error' && (
         <div className="forecast-inline-alert">

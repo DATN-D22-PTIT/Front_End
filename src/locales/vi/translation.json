@@ -979,6 +979,26 @@
   },
   "forecast": {
     "loading": "Đang tải dự báo...",
+    "backgroundPreview": {
+      "label": "Xem thử nền thời tiết",
+      "autoHint": "Nền tự đổi theo thời tiết của giờ đang xem.",
+      "previewHint": "Đang xem thử nền. Số liệu dự báo vẫn theo vị trí đã chọn.",
+      "options": {
+        "auto": "Theo thời tiết thực tế",
+        "sunny": "Trời quang",
+        "partly": "Ít mây",
+        "cloudy": "Nhiều mây",
+        "clearNight": "Đêm quang đãng",
+        "cloudyNight": "Đêm nhiều mây",
+        "sunrise": "Bình minh",
+        "sunset": "Hoàng hôn",
+        "fog": "Sương mù",
+        "lightRain": "Mưa nhẹ",
+        "heavyRain": "Mưa lớn",
+        "thunderStorms": "Giông",
+        "lightningStorms": "Giông sét mạnh"
+      }
+    },
     "tabs": {
       "hourly": "Theo giờ",
       "daily": "7 ngày",
