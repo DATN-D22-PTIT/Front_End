@@ -582,14 +582,14 @@ button.hero__stat--active:hover {
   --forecast-glass-hover: color-mix(in srgb, var(--panel-hover) 48%, transparent);
 }
 
-.forecast-page > :not(.forecast-page__video-background) {
+.forecast-page > :not(.forecast-page__weather-background) {
   width: 100%;
   max-width: calc(72rem - 48px);
   margin-left: auto;
   margin-right: auto;
 }
 
-.forecast-page__video-background {
+.forecast-page__weather-background {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -597,24 +597,11 @@ button.hero__stat--active:hover {
   pointer-events: none;
 }
 
-.forecast-page__video-background video {
-  position: sticky;
-  top: 0;
-  display: block;
-  width: 100%;
-  height: calc(100vh - var(--topbar-h));
-  object-fit: cover;
-}
-
-.forecast-page__video-background::after {
+.forecast-page__weather-background::after {
   position: absolute;
   inset: 0;
   content: '';
   background: color-mix(in srgb, var(--app-bg) 18%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .forecast-page__video-background video { display: none; }
 }
 
 .forecast-location.page-header {
@@ -1812,7 +1799,7 @@ button.hero__stat--active:hover {
     padding: 16px;
   }
 
-  .forecast-page > :not(.forecast-page__video-background) {
+  .forecast-page > :not(.forecast-page__weather-background) {
     max-width: calc(72rem - 32px);
   }
 
