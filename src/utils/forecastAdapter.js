@@ -93,6 +93,7 @@ function toHourlyItem(h) {
     isDay,
     isCurrent: Boolean(h.isCurrent),
     condition: conditionKey(h.condition?.code, isDay),
+    weatherCode: h.condition?.code ?? null,
     // Nhiệt & ẩm
     temp: roundOrNull(h.temperature),
     feelsLike: roundOrNull(h.feelsLike),

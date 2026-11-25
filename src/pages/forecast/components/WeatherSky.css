@@ -1,0 +1,100 @@
+.weather-sky {
+  position: sticky;
+  top: 0;
+  height: calc(100vh - var(--topbar-h));
+  min-height: 420px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2878b4 0%, #559acf 36%, #a0c9e5 72%, #dce8ed 100%);
+  --sky-cloud-opacity: 0.78;
+}
+
+.weather-sky--cloudy {
+  background: linear-gradient(180deg, #658ba8 0%, #a6bdcc 52%, #dce3e6 100%);
+  --sky-cloud-opacity: 1;
+}
+
+.weather-sky--night {
+  background: linear-gradient(180deg, #0c1c36 0%, #263e60 55%, #60738a 100%);
+  --sky-cloud-opacity: 0.32;
+}
+
+.weather-sky__light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 78% 12%, #fff8eac4, #fff8ea24 24%, transparent 56%);
+}
+
+.weather-sky__orb {
+  position: absolute;
+  top: 10%;
+  right: 21%;
+  width: clamp(24px, 3vw, 42px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffdf3;
+  filter: blur(3px);
+  box-shadow: 0 0 25px 12px #fff9eac4, 0 0 75px 36px #fff4df66, 0 0 160px 85px #fff8e526;
+}
+
+.weather-sky--cloudy .weather-sky__orb { opacity: 0.18; }
+.weather-sky--night .weather-sky__light { opacity: 0.12; }
+.weather-sky--night .weather-sky__orb {
+  width: clamp(36px, 4vw, 58px);
+  background: #e2eafa;
+  filter: blur(1px);
+  box-shadow: 0 0 28px 8px #dbeafe33;
+}
+
+/* Mỗi dải gồm hai bản hình giống nhau: dịch nửa chiều rộng để lặp liền mạch. */
+.weather-sky__clouds {
+  position: absolute;
+  left: 0;
+  width: max(200%, 1600px);
+  height: 100%;
+  background: url('/images/weather/cloud-bank-realistic.png') repeat-x 0 center / 50% auto;
+  opacity: var(--sky-cloud-opacity);
+  animation: weather-sky-drift 190s linear infinite;
+}
+
+.weather-sky__clouds--far {
+  top: -22%;
+  background-size: 25% auto;
+  opacity: calc(var(--sky-cloud-opacity) * 0.42);
+  filter: blur(1px);
+  animation-duration: 280s;
+  animation-delay: -75s;
+}
+
+.weather-sky__clouds--middle {
+  top: -2%;
+  animation-delay: -45s;
+}
+
+.weather-sky__clouds--near {
+  top: 35%;
+  height: 100%;
+  opacity: calc(var(--sky-cloud-opacity) * 0.85);
+  animation-duration: 130s;
+  animation-delay: -18s;
+}
+
+.weather-sky__haze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, #e9f0f34d);
+}
+
+.weather-sky--night .weather-sky__clouds { filter: brightness(0.6) saturate(0.65); }
+
+.weather-sky--night .weather-sky__haze {
+  background: linear-gradient(180deg, transparent 55%, #172b4655);
+}
+
+@keyframes weather-sky-drift {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-sky__clouds { animation-play-state: paused; }
+}

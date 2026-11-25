@@ -26,6 +26,8 @@ import { useForecast } from './hooks/useForecast';
 import { useAirQuality } from './hooks/useAirQuality';
 import { useSearchHistory } from './hooks/useSearchHistory';
 import { airAt, provinceCodeOf } from './utils/airQuality';
+import { videoForWeather, weatherVideos } from './utils/weatherVideo';
+import WeatherSky from './components/WeatherSky';
 import {
   CHART_DAILY_POINTS, CHART_HOURLY_POINTS, CHART_LABEL_EVERY_LIMIT, CHART_METRICS, COMPARE_DIGITS,
   COMPARE_METRICS, FORECAST_TABS, HOURLY_CARD_COUNT, RAIN_CHANCE_BOLD, WEEKLY_DAY_COUNT,
@@ -179,6 +181,8 @@ export default function ForecastPage() {
   const selectedHourIndex = selectedHour?.hourly === displayWeather.hourly ? selectedHour.index : 0;
   const selectedForecast = selectedHourIndex > 0 ? displayWeather.hourly[selectedHourIndex] || null : null;
   const heroWeather = selectedForecast ? { ...displayWeather, current: selectedForecast } : displayWeather;
+  const videoSrc = videoForWeather(heroWeather.current, selectedForecast?.time || displayWeather.observedAt);
+  const useAnimatedSky = videoSrc === weatherVideos.partlyCloudy;
   const detailHour = hourDetailOpen ? displayWeather.hourly[selectedHourIndex] || null : null;
 
   // Bấm thẻ giờ: hero chuyển sang giờ đó và mở bảng chi tiết; bấm lại đúng thẻ đang mở thì đóng.
@@ -191,6 +195,17 @@ export default function ForecastPage() {
 
   return (
     <div className="page forecast-page">
+      {videoSrc && (
+        <div className="forecast-page__video-background" aria-hidden="true">
+          {useAnimatedSky ? (
+            <WeatherSky condition={heroWeather.current.condition} />
+          ) : (
+            <video key={videoSrc} autoPlay muted loop playsInline preload="metadata">
+              <source src={videoSrc} type="video/mp4" />
+            </video>
+          )}
+        </div>
+      )}
       <LocationBar
         location={location}
         source={source}
