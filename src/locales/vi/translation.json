@@ -1751,7 +1751,10 @@
       "titleEmpty": "Nền và mô phỏng theo giờ",
       "subtitle": "{{metric}} ({{unit}}); bấm biểu đồ để tua tới giờ đó",
       "choose": "Chọn một tỉnh trên bản đồ hoặc trong bảng",
-      "failed": "Không tải được chuỗi kết quả của tỉnh"
+      "failed": "Không tải được chuỗi kết quả của tỉnh",
+      "windDir": "Hướng gió",
+      "peakDelta": "Đỉnh chênh lệch",
+      "atTime": "lúc {{time}}"
     },
     "evaluation": {
       "title": "So sánh với thực tế",

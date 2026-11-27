@@ -499,6 +499,40 @@
   font-size: 16px;
 }
 
+.sim-chart-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sim-wind-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sim-wind-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.sim-wind-marker {
+  background: transparent;
+  border: none;
+}
+
+@media (max-width: 767px) {
+  .sim-chart-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1199px) {
   .sim-result-grid,
   .sim-detail-grid {

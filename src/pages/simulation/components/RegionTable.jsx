@@ -3,16 +3,35 @@ import { useTranslation } from 'react-i18next';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { usePreferences } from '@/hooks/usePreferences';
+import { windArrowAngle } from '@/utils/meteo';
+import { windDirectionLabel } from '@/utils/weatherCode';
 import { formatMetric, formatMetricDelta, metricMeta } from '../utils/metrics';
+
+function WindCell({ text, deg, bold }) {
+  const Tag = bold ? 'b' : 'span';
+  if (deg == null) return <Tag className={`tabular${bold ? '' : ' faint'}`}>{text}</Tag>;
+  const angle = windArrowAngle(deg);
+  return (
+    <span className="sim-wind-cell">
+      <Tag className={`tabular${bold ? '' : ' faint'}`}>{text}</Tag>
+      <span className="sim-wind-dir" title={`${windDirectionLabel(deg)} (${Math.round(deg)}°)`}>
+        <svg viewBox="-7 -7 14 14" width="12" height="12" aria-hidden="true">
+          <path d="M0,-6 L4.5,4.5 L0,2 L-4.5,4.5 Z" transform={`rotate(${angle})`} fill="currentColor" />
+        </svg>
+        {windDirectionLabel(deg)}
+      </span>
+    </span>
+  );
+}
 
 /**
  * Bảng theo tỉnh của giờ đang xem (UC3.3): giá trị nền, mô phỏng và chênh lệch của chỉ số đang chọn (đơn vị theo tùy chọn
- * người dùng); bấm một dòng để chọn tỉnh (biểu đồ, tô viền trên bản đồ).
- * Chữ hiển thị tính sẵn vào từng dòng: ô của DataTable chỉ vẽ lại khi dữ liệu dòng đổi (đổi chỉ số / đơn vị phải ra dòng mới).
+ * người dùng); bấm một dòng để chọn tỉnh (biểu đồ, tô viền trên bản đồ). Khi chọn gió hiển thị kèm mũi tên và hướng gió.
  */
 export default function RegionTable({ rows, metric, selectedCode, onSelect, loading }) {
   const { t } = useTranslation('simulation');
   const { prefs } = usePreferences();
+  const isWind = metric === 'windSpeed';
 
   const view = useMemo(() => {
     const meta = metricMeta(metric);
@@ -26,12 +45,14 @@ export default function RegionTable({ rows, metric, selectedCode, onSelect, load
           name: r.regionName || r.regionCode,
           baseline: formatMetric(meta, b, prefs),
           predicted: formatMetric(meta, p, prefs),
+          bDir: isWind ? r.baseline?.windDirection : null,
+          pDir: isWind ? r.predicted?.windDirection : null,
           delta: d == null ? null : formatMetricDelta(meta, d, prefs),
           tone: d > 0 ? 'tone-text-danger' : d < 0 ? 'tone-text-info' : 'faint',
         };
       })
       .sort((a, b) => String(a.name).localeCompare(String(b.name), 'vi'));
-  }, [rows, metric, prefs]);
+  }, [rows, metric, isWind, prefs]);
   const selection = view.find((r) => r.regionCode === selectedCode) || null;
 
   return (
@@ -51,8 +72,8 @@ export default function RegionTable({ rows, metric, selectedCode, onSelect, load
       rowHover
     >
       <Column header={t('result.province')} body={(r) => <b>{r.name}</b>} />
-      <Column header={t('result.baseline')} body={(r) => <span className="tabular faint">{r.baseline}</span>} />
-      <Column header={t('result.predicted')} body={(r) => <b className="tabular">{r.predicted}</b>} />
+      <Column header={t('result.baseline')} body={(r) => <WindCell text={r.baseline} deg={r.bDir} />} />
+      <Column header={t('result.predicted')} body={(r) => <WindCell text={r.predicted} deg={r.pDir} bold />} />
       <Column header={t('result.delta')} body={(r) => (r.delta == null ? <span className="faint">-</span> : <span className={`tabular ${r.tone}`}>{r.delta}</span>)} />
     </DataTable>
   );

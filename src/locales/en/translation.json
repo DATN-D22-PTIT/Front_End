@@ -1769,7 +1769,10 @@
       "titleEmpty": "Hourly baseline and simulation",
       "subtitle": "{{metric}} ({{unit}}); click the chart to jump to that hour",
       "choose": "Choose a province on the map or in the table",
-      "failed": "Couldn't load the province's results"
+      "failed": "Couldn't load the province's results",
+      "windDir": "Wind direction",
+      "peakDelta": "Peak difference",
+      "atTime": "at {{time}}"
     },
     "evaluation": {
       "title": "Compare with actuals",
