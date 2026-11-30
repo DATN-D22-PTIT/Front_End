@@ -2568,5 +2568,38 @@
       "otpLabel": "Nhập ký tự thứ {0} của mã OTP",
       "listLabel": "Danh sách lựa chọn"
     }
+  },
+  "chat": {
+    "title": "Trợ lý WeatherTwin AI",
+    "toggle": "Mở hoặc đóng trợ lý AI",
+    "close": "Đóng",
+    "newChat": "Cuộc trò chuyện mới",
+    "selectConversation": "Chọn cuộc trò chuyện",
+    "loginRequired": "Vui lòng đăng nhập để sử dụng trợ lý thời tiết và mô phỏng AI.",
+    "loginButton": "Đăng nhập",
+    "welcomeHint": "Hỏi mình về thời tiết, dự báo, AQI, cảnh báo, bão/lũ, hoặc đề xuất & giải thích kịch bản mô phỏng.",
+    "placeholder": "Nhập câu hỏi hoặc kịch bản mô phỏng...",
+    "send": "Gửi",
+    "thinking": "Đang phân tích dữ liệu...",
+    "action": {
+      "region": "Khu vực",
+      "horizon": "Thời lượng",
+      "params": "Tham số",
+      "confirm": "Xác nhận chạy",
+      "cancel": "Hủy",
+      "openSimulation": "Mở trang Mô phỏng"
+    },
+    "actionStatus": {
+      "PENDING": "Chờ xác nhận",
+      "CONFIRMED": "Đã chạy",
+      "CANCELLED": "Đã hủy",
+      "FAILED": "Thất bại"
+    },
+    "errors": {
+      "loadFailed": "Không tải được lịch sử trò chuyện",
+      "createFailed": "Không tạo được cuộc trò chuyện mới",
+      "sendFailed": "Không gửi được tin nhắn",
+      "actionFailed": "Không xử lý được thao tác mô phỏng"
+    }
   }
 }

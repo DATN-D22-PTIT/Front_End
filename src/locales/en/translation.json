@@ -2592,5 +2592,38 @@
       "otpLabel": "Please enter one time password character {0}",
       "listLabel": "Option list"
     }
+  },
+  "chat": {
+    "title": "WeatherTwin AI Assistant",
+    "toggle": "Toggle AI assistant",
+    "close": "Close",
+    "newChat": "New conversation",
+    "selectConversation": "Select conversation",
+    "loginRequired": "Please sign in to use the weather & simulation AI assistant.",
+    "loginButton": "Sign in",
+    "welcomeHint": "Ask about weather, forecasts, AQI, advisories, storms/floods, or propose & explain simulation scenarios.",
+    "placeholder": "Type a question or simulation scenario...",
+    "send": "Send",
+    "thinking": "Analyzing live data...",
+    "action": {
+      "region": "Region",
+      "horizon": "Horizon",
+      "params": "Parameters",
+      "confirm": "Confirm & Run",
+      "cancel": "Cancel",
+      "openSimulation": "Open Simulation page"
+    },
+    "actionStatus": {
+      "PENDING": "Pending",
+      "CONFIRMED": "Confirmed",
+      "CANCELLED": "Cancelled",
+      "FAILED": "Failed"
+    },
+    "errors": {
+      "loadFailed": "Could not load chat history",
+      "createFailed": "Could not create a new conversation",
+      "sendFailed": "Could not send message",
+      "actionFailed": "Could not process simulation action"
+    }
   }
 }
