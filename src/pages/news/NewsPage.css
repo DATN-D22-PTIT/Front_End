@@ -1,0 +1,207 @@
+/* NewsPage.css – style riêng của trang Tin thời tiết (NewsPage.jsx và pages/news/components); dùng biến màu chung của app. */
+
+.page.news-page {
+  max-width: 1400px;
+}
+
+/* Bài trong một ngày: 2 cột trên màn hình rộng, 1 cột khi hẹp. */
+.news-day__items {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1200px) {
+  .news-day__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Viền giữa hai cột và giữa các hàng (thay viền dưới của từng thẻ). */
+  .news-day__items .news-card {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .news-day__items .news-card:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+
+  .news-day__items .news-card:last-child,
+  .news-day__items .news-card:nth-last-child(2):nth-child(odd) {
+    border-bottom: none;
+  }
+}
+
+.news-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.news-note .pi {
+  margin-top: 2px;
+}
+
+.news-list {
+  overflow: hidden;
+}
+
+/* ---------- Nhóm theo ngày ---------- */
+.news-day + .news-day {
+  border-top: 1px solid var(--border);
+}
+
+.news-day__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-hover);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.news-day__count {
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.news-card {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-card:last-child {
+  border-bottom: none;
+}
+
+/* Hai thẻ cùng hàng cao bằng nhau: dòng nguồn / "Đọc trên" luôn nằm sát đáy thẻ. */
+.news-day__items .news-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.news-day__items .news-card__meta {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.news-card__link {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.news-card__link:hover .news-card__title {
+  color: var(--brand);
+}
+
+.news-card__link:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.news-card__title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.news-card__body {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.news-card__body--text {
+  grid-template-columns: 1fr;
+}
+
+.news-card__image {
+  width: 180px;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--panel-hover);
+}
+
+.news-card__summary {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.news-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 10px;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.news-card__source {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.news-card__read {
+  margin-left: auto;
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.news-card__read:hover {
+  text-decoration: underline;
+}
+
+.news-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 20px;
+  color: var(--text-3);
+  text-align: center;
+}
+
+.news-empty > .pi {
+  font-size: 28px;
+}
+
+@media (max-width: 575px) {
+  .news-card {
+    padding: 14px 16px;
+  }
+
+  .news-card__body {
+    grid-template-columns: 112px 1fr;
+    gap: 10px;
+  }
+
+  .news-card__image {
+    width: 112px;
+  }
+
+  .news-card__title {
+    font-size: 16px;
+  }
+
+  .news-card__read {
+    margin-left: 0;
+  }
+}

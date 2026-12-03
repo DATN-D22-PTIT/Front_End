@@ -71,6 +71,7 @@
     "items": {
       "map": "Bản đồ",
       "forecast": "Dự báo",
+      "news": "Tin thời tiết",
       "simulation": "Mô phỏng",
       "data": "Dữ liệu & AI",
       "notifications": "Thông báo",
@@ -2601,5 +2602,20 @@
       "sendFailed": "Không gửi được tin nhắn",
       "actionFailed": "Không xử lý được thao tác mô phỏng"
     }
+  },
+  "news": {
+    "title": "Tin thời tiết",
+    "subtitle": "Bài dự báo và cảnh báo thời tiết mới nhất từ báo điện tử, lưu trong 7 ngày",
+    "refresh": "Tải lại",
+    "sourceNote": "Nguồn: {{sources}} (kênh RSS công khai). Hệ thống chỉ hiển thị tiêu đề, mô tả ngắn và ảnh do báo cung cấp; bấm vào bài để đọc trên trang báo.",
+    "updatedAt": "Cập nhật lúc {{time}}.",
+    "readOn": "Đọc trên {{source}}",
+    "empty": "Chưa có bài báo thời tiết nào",
+    "emptyHint": "Hệ thống đọc tin mỗi 15 phút, hãy quay lại sau.",
+    "loadError": "Không tải được tin thời tiết",
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "unknownDay": "Chưa rõ ngày đăng",
+    "dayCount": "{{count}} bài"
   }
 }

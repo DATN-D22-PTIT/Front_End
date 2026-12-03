@@ -74,6 +74,7 @@
     "items": {
       "map": "Map",
       "forecast": "Forecast",
+      "news": "Weather news",
       "simulation": "Simulation",
       "data": "Data & AI",
       "notifications": "Notifications",
@@ -2625,5 +2626,21 @@
       "sendFailed": "Could not send message",
       "actionFailed": "Could not process simulation action"
     }
+  },
+  "news": {
+    "title": "Weather news",
+    "subtitle": "Latest weather forecasts and warnings from online newspapers, kept for 7 days",
+    "refresh": "Refresh",
+    "sourceNote": "Sources: {{sources}} (public RSS feeds). Only the headline, short description and image provided by the newspaper are shown; open an article to read it on the newspaper's site.",
+    "updatedAt": "Updated at {{time}}.",
+    "readOn": "Read on {{source}}",
+    "empty": "No weather news yet",
+    "emptyHint": "News is checked every 15 minutes, please come back later.",
+    "loadError": "Could not load weather news",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "unknownDay": "Unknown date",
+    "dayCount_one": "{{count}} article",
+    "dayCount_other": "{{count}} articles"
   }
 }

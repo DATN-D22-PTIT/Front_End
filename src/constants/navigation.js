@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants/routes';
 export const NAV_ITEMS = [
   { key: 'map', labelKey: 'nav:items.map', icon: 'pi pi-map', to: ROUTES.MAP },
   { key: 'forecast', labelKey: 'nav:items.forecast', icon: 'pi pi-sun', to: ROUTES.FORECAST },
+  { key: 'news', labelKey: 'nav:items.news', icon: 'pi pi-book', to: ROUTES.NEWS },
   { key: 'simulation', labelKey: 'nav:items.simulation', icon: 'pi pi-sliders-h', to: ROUTES.SIMULATION, roles: ['RESEARCHER', 'ADMIN'] },
   { key: 'data', labelKey: 'nav:items.data', icon: 'pi pi-database', to: ROUTES.DATA, roles: ['RESEARCHER', 'ADMIN'] },
   { key: 'notifications', labelKey: 'nav:items.notifications', icon: 'pi pi-bell', to: ROUTES.NOTIFICATIONS, requireAuth: true },

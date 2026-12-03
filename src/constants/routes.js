@@ -1,6 +1,7 @@
 export const ROUTES = {
   MAP: '/',
   FORECAST: '/forecast',
+  NEWS: '/news',
   SIMULATION: '/simulation',
   DATA: '/data',
   NOTIFICATIONS: '/notifications',

@@ -14,6 +14,7 @@ import PageLoader from '@/components/ui/PageLoader';
 // Tách mỗi trang thành file JS riêng, chỉ tải khi mở trang đó.
 const MapPage = lazy(() => import('@/pages/map/MapPage'));
 const ForecastPage = lazy(() => import('@/pages/forecast/ForecastPage'));
+const NewsPage = lazy(() => import('@/pages/news/NewsPage'));
 const SimulationPage = lazy(() => import('@/pages/simulation/SimulationPage'));
 const DataPage = lazy(() => import('@/pages/data/DataPage'));
 const NotificationsPage = lazy(() => import('@/pages/notifications/NotificationsPage'));
@@ -28,6 +29,7 @@ export default function AppRouter() {
           {/* Khách xem được bản đồ và dự báo */}
           <Route path={ROUTES.MAP} element={<MapPage />} />
           <Route path={ROUTES.FORECAST} element={<ForecastPage />} />
+          <Route path={ROUTES.NEWS} element={<NewsPage />} />
 
           <Route element={<RequireAccess />}>
             <Route path={ROUTES.NOTIFICATIONS} element={<NotificationsPage />} />
