@@ -218,6 +218,11 @@ export default function ChatWidget() {
                             <div>
                               {t('action.horizon')}: {action.horizonHours}h
                             </div>
+                            {action.mode && (
+                              <div>
+                                {t('action.mode')}: {t(`action.modes.${action.mode}`, { defaultValue: action.mode })}
+                              </div>
+                            )}
                             {action.modifications && (
                               <div>
                                 {t('action.params')}:{' '}
