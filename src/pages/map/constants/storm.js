@@ -1,29 +1,20 @@
 /**
- * Bão / áp thấp nhiệt đới (service1 /map/storms, nguồn GDACS). Cấp theo gió duy trì lớn nhất, thang Việt Nam (mã cố định
- * của service1): LOW dưới cấp 6 (< 39 km/h), TROPICAL_DEPRESSION cấp 6-7, STORM cấp 8-9, SEVERE_STORM cấp 10-11,
- * VERY_SEVERE_STORM cấp 12-13, SUPER_TYPHOON từ cấp 14. Tên: map:storm.categories.<CAT>, khoảng cấp gió
+ * Bão / áp thấp nhiệt đới (service1 /map/storms, nguồn GDACS). Cấp theo cấp Beaufort (bảng Met Office) của gió duy trì
+ * (mã cố định của service1): LOW dưới cấp 6, TROPICAL_DEPRESSION cấp 6-7, STORM từ cấp 8 (QĐ 18/2021/QĐ-TTg). Không chia
+ * bão mạnh / siêu bão (chưa kiểm chứng bảng cấp của văn bản). Tên: map:storm.categories.<CAT>, khoảng cấp gió
  * map:storm.categoryLevels.<CAT>.
  */
-export const STORM_CATEGORIES = ['LOW', 'TROPICAL_DEPRESSION', 'STORM', 'SEVERE_STORM', 'VERY_SEVERE_STORM', 'SUPER_TYPHOON'];
+export const STORM_CATEGORIES = ['LOW', 'TROPICAL_DEPRESSION', 'STORM'];
 
 /** Cấp -> hậu tố lớp màu map-storm-c--<tone> (token --storm-<tone> trong styles/theme.css). Cấp lạ dùng 'low'. */
 export const STORM_CATEGORY_TONE = {
   LOW: 'low',
   TROPICAL_DEPRESSION: 'td',
   STORM: 'ts',
-  SEVERE_STORM: 'sts',
-  VERY_SEVERE_STORM: 'ty',
-  SUPER_TYPHOON: 'sty',
 };
 
 /** Mức cảnh báo GDACS -> tone của Pill (nhãn map:storm.alertLevels.<LEVEL>). */
 export const STORM_ALERT_TONE = { GREEN: 'success', ORANGE: 'warning', RED: 'danger' };
-
-/**
- * Cận dưới (km/h) của cấp gió Beaufort 1..17 (bảng cấp gió của Việt Nam): cấp = số mốc <= tốc độ gió.
- * Dùng để ghi "cấp 12" cạnh tốc độ gió trong popup / tooltip.
- */
-export const BEAUFORT_KMH = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118, 134, 150, 167, 184, 202];
 
 /**
  * Kích thước (px): ICON_PX biểu tượng vị trí hiện tại; POINT_RADIUS bán kính điểm đường đi, từ ZOOMED_FROM thì

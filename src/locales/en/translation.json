@@ -600,19 +600,12 @@
       },
       "types": {
         "HEAT": "Heat",
-        "HEAT_SEVERE": "Severe heat",
-        "HEAT_EXTREME": "Extreme heat",
-        "COLD": "Severe cold",
         "COLD_SEVERE": "Damaging cold",
         "HEAVY_RAIN": "Heavy rain",
         "HEAVY_RAIN_DANGER": "Very heavy rain",
-        "STRONG_WIND": "Strong wind",
-        "STRONG_WIND_DANGER": "Very strong wind",
-        "HUMID": "Damp, humid air",
+        "STRONG_WIND": "Wind of force 6+",
+        "STRONG_WIND_DANGER": "Wind of force 8+",
         "FOG": "Fog",
-        "THUNDERSTORM": "Thunderstorms",
-        "THUNDERSTORM_DANGER": "Severe thunderstorms",
-        "FROST": "Frost",
         "ROUGH_SEA": "Rough sea",
         "ROUGH_SEA_DANGER": "Very rough sea",
         "STORM": "Tropical storm",
@@ -625,10 +618,7 @@
         "meanTemp": "Daily mean {{value}}",
         "rain24h": "{{value}} in 24 h",
         "wind": "Wind up to {{value}}",
-        "humidity": "Humidity {{value}}",
         "visibility": "Visibility {{value}}",
-        "cape": "CAPE {{value}}",
-        "minTemp": "Min {{value}}",
         "wave": "Waves up to {{value}}",
         "distance": "{{value}} away",
         "discharge": "Discharge {{value}}"
@@ -658,13 +648,9 @@
           "evening": "Evening"
         },
         "window": "{{period}} {{start}}–{{end}}",
-        "verdicts": {
-          "DRY": "Dry",
-          "MAYBE": "Possible rain · {{probability}}%",
-          "RAIN": "{{probability}}% rain, ~{{amount}} mm"
-        },
         "noData": "No data",
-        "past": "Passed"
+        "past": "Passed",
+        "chance": "{{probability}}% chance of rain, ~{{amount}} mm"
       }
     },
     "favorites": {
@@ -766,26 +752,17 @@
       "categories": {
         "LOW": "Low-pressure area",
         "TROPICAL_DEPRESSION": "Tropical depression",
-        "STORM": "Tropical storm",
-        "SEVERE_STORM": "Severe tropical storm",
-        "VERY_SEVERE_STORM": "Typhoon",
-        "SUPER_TYPHOON": "Super typhoon"
+        "STORM": "Tropical storm"
       },
       "categoriesShort": {
         "LOW": "Low",
         "TROPICAL_DEPRESSION": "TD",
-        "STORM": "TS",
-        "SEVERE_STORM": "STS",
-        "VERY_SEVERE_STORM": "Typhoon",
-        "SUPER_TYPHOON": "Super typhoon"
+        "STORM": "TS"
       },
       "categoryLevels": {
         "LOW": "below force 6",
         "TROPICAL_DEPRESSION": "force 6–7",
-        "STORM": "force 8–9",
-        "SEVERE_STORM": "force 10–11",
-        "VERY_SEVERE_STORM": "force 12–13",
-        "SUPER_TYPHOON": "force 14+"
+        "STORM": "force 8+"
       }
     },
     "marine": {
@@ -944,9 +921,9 @@
       "levels": {
         "GOOD": "Good",
         "MODERATE": "Moderate",
-        "UNHEALTHY_SENSITIVE": "Unhealthy for sensitive groups",
+        "UNHEALTHY_SENSITIVE": "Unhealthy for Sensitive Groups",
         "UNHEALTHY": "Unhealthy",
-        "VERY_UNHEALTHY": "Very unhealthy",
+        "VERY_UNHEALTHY": "Very Unhealthy",
         "HAZARDOUS": "Hazardous"
       }
     },
@@ -959,25 +936,8 @@
       "co": "Carbon monoxide (CO)",
       "dust": "Mineral dust"
     },
-    "rainLevel": {
-      "none": "No rain",
-      "possible": "Rain possible",
-      "light": "Light rain",
-      "moderate": "Moderate rain",
-      "heavy": "Heavy rain",
-      "violent": "Very heavy rain"
-    },
     "visibilityLevel": {
-      "fog": "Fog",
-      "poor": "Poor",
-      "moderate": "Moderate",
-      "good": "Good"
-    },
-    "humidityLevel": {
-      "dry": "Dry",
-      "comfortable": "Comfortable",
-      "humid": "Humid",
-      "veryHumid": "Very humid"
+      "fog": "Fog"
     },
     "pressureTrend": {
       "falling": "Falling {{value}} hPa/3h",
@@ -1226,15 +1186,7 @@
       "unavailable": "Couldn't load air quality data for this area. The rest of the forecast is not affected.",
       "unavailableShort": "No data yet",
       "noData": "No current air quality data for this area yet.",
-      "noRegion": "Couldn't determine the province of this location to get air quality data.",
-      "advice": {
-        "GOOD": "Air quality is good - enjoy your outdoor activities.",
-        "MODERATE": "Acceptable air quality. Unusually sensitive people should limit prolonged heavy exertion outdoors.",
-        "UNHEALTHY_SENSITIVE": "Children, older adults and people with heart or lung disease should reduce prolonged or heavy outdoor exertion.",
-        "UNHEALTHY": "Everyone should limit time outdoors; sensitive groups should avoid outdoor exertion and wear a fine-particle mask outside.",
-        "VERY_UNHEALTHY": "Health alert: stay indoors as much as possible, keep windows closed and use an air purifier if available.",
-        "HAZARDOUS": "Health emergency: everyone should stay indoors and avoid all outdoor activity."
-      }
+      "noRegion": "Couldn't determine the province of this location to get air quality data."
     },
     "units": {
       "minutes": "{{value}} min",
@@ -1413,28 +1365,7 @@
       "soilTempSub": "Now",
       "vpd": "Current VPD",
       "vpdSub": "Highest in next 24 h: {{value}}",
-      "note": "Model data at a representative point, for reference only; ET0 by the FAO-56 Penman-Monteith method.",
-      "vpdLevel": {
-        "LOW": "Too humid",
-        "OPTIMAL": "Favourable",
-        "HIGH": "Dry, plants lose water fast"
-      },
-      "soilLevel": {
-        "DRY": "Dry",
-        "ADEQUATE": "Adequate",
-        "WET": "Very wet, waterlogging risk"
-      },
-      "advice": {
-        "rainCovers": "Today's forecast rain ({{rain}}) covers evapotranspiration ({{et0}}): irrigation can be reduced or paused.",
-        "irrigate": "The topsoil is dry and rain won't cover evapotranspiration (short by {{deficit}}): irrigate, preferably early morning or late afternoon.",
-        "highDemand": "Crop water demand is high (ET0 {{et0}}/day): watch soil moisture and irrigate when needed.",
-        "waterlogging": "The topsoil is close to saturation: limit irrigation and clear drainage ditches to avoid root waterlogging.",
-        "vpdHigh": "Dry air in the sunny hours (VPD up to {{value}}): plants lose water fast; avoid spraying and foliar feeding around midday.",
-        "vpdLow": "Humid air all day (VPD no higher than {{value}}): high fungal disease risk; keep fields ventilated and watch for pests.",
-        "soilCold": "Cold soil ({{value}}): seeds germinate and seedlings grow slowly; consider delaying sowing.",
-        "soilHot": "Hot topsoil ({{value}}): mulch with straw to keep moisture in and cool the roots.",
-        "favorable": "Soil and air conditions are favourable for crop growth."
-      }
+      "note": "Model data at a representative point, for reference only; ET0 by the FAO-56 Penman-Monteith method."
     },
     "storm": {
       "unavailable": "Couldn't load tropical storm information.",
@@ -1450,10 +1381,7 @@
       "category": {
         "LOW": "Low-pressure area",
         "TROPICAL_DEPRESSION": "Tropical depression",
-        "STORM": "Tropical storm",
-        "SEVERE_STORM": "Severe tropical storm",
-        "VERY_SEVERE_STORM": "Typhoon",
-        "SUPER_TYPHOON": "Super typhoon"
+        "STORM": "Tropical storm"
       }
     },
     "layout": {
@@ -1582,7 +1510,16 @@
       "autoModel": "Deployed simulation model (default)",
       "modelNotLoaded": "Not loaded",
       "modelsFailed": "Couldn't load the model list; the deployed model will be used.",
-      "save": "Save scenario"
+      "save": "Save scenario",
+      "mode": "Adjustment mode",
+      "modes": {
+        "SHOCK": "Apply once",
+        "SUSTAINED": "Sustain throughout"
+      },
+      "modeHints": {
+        "SHOCK": "The adjustment is applied to the initial state, then the model evolves freely (the effect fades).",
+        "SUSTAINED": "The adjustment is held in the scenario area for the whole period; the model computes how it spreads."
+      }
     },
     "params": {
       "base": "Original",

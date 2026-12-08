@@ -1,10 +1,11 @@
 import { toDate } from '@/utils/weatherCode';
-import { BEAUFORT_KMH, STORM_ALERT_RANK } from '../constants/storm';
+import { beaufortForce } from '@/utils/meteo';
+import { STORM_ALERT_RANK } from '../constants/storm';
 
-/** Cấp gió (thang Beaufort mở rộng của Việt Nam) từ tốc độ gió km/h; dưới cấp 6 hoặc thiếu số liệu -> null. */
+/** Cấp gió Beaufort (bảng Met Office, tối đa cấp 12) từ tốc độ gió km/h; dưới cấp 6 hoặc thiếu số liệu -> null. */
 export function beaufortLevel(kmh) {
-  if (kmh == null || !Number.isFinite(Number(kmh))) return null;
-  return BEAUFORT_KMH.reduce((level, [b, min]) => (Number(kmh) >= min ? b : level), null);
+  const force = beaufortForce(kmh);
+  return force != null && force >= 6 ? force : null;
 }
 
 /**

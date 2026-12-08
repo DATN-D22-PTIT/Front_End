@@ -593,19 +593,12 @@
       },
       "types": {
         "HEAT": "Nắng nóng",
-        "HEAT_SEVERE": "Nắng nóng gay gắt",
-        "HEAT_EXTREME": "Nắng nóng đặc biệt gay gắt",
-        "COLD": "Rét đậm",
         "COLD_SEVERE": "Rét hại",
-        "HEAVY_RAIN": "Mưa lớn",
-        "HEAVY_RAIN_DANGER": "Mưa rất lớn",
-        "STRONG_WIND": "Gió mạnh",
-        "STRONG_WIND_DANGER": "Gió rất mạnh",
-        "HUMID": "Nồm ẩm",
+        "HEAVY_RAIN": "Mưa to",
+        "HEAVY_RAIN_DANGER": "Mưa rất to",
+        "STRONG_WIND": "Gió từ cấp 6",
+        "STRONG_WIND_DANGER": "Gió từ cấp 8",
         "FOG": "Sương mù",
-        "THUNDERSTORM": "Dông sét",
-        "THUNDERSTORM_DANGER": "Dông sét mạnh",
-        "FROST": "Băng giá, sương muối",
         "ROUGH_SEA": "Biển động",
         "ROUGH_SEA_DANGER": "Biển động mạnh",
         "STORM": "Bão, áp thấp nhiệt đới",
@@ -618,10 +611,7 @@
         "meanTemp": "TB ngày {{value}}",
         "rain24h": "{{value}} / 24 giờ",
         "wind": "Gió đến {{value}}",
-        "humidity": "Độ ẩm {{value}}",
         "visibility": "Tầm nhìn {{value}}",
-        "cape": "CAPE {{value}}",
-        "minTemp": "Thấp nhất {{value}}",
         "wave": "Sóng cao {{value}}",
         "distance": "Cách {{value}}",
         "discharge": "Lưu lượng {{value}}"
@@ -651,13 +641,9 @@
           "evening": "Tối"
         },
         "window": "{{period}} {{start}}–{{end}}",
-        "verdicts": {
-          "DRY": "Khô ráo",
-          "MAYBE": "Có thể mưa · {{probability}}%",
-          "RAIN": "{{probability}}% mưa, ~{{amount}} mm"
-        },
         "noData": "Chưa có số liệu",
-        "past": "Đã qua"
+        "past": "Đã qua",
+        "chance": "{{probability}}% khả năng mưa, ~{{amount}} mm"
       }
     },
     "favorites": {
@@ -759,26 +745,17 @@
       "categories": {
         "LOW": "Vùng áp thấp",
         "TROPICAL_DEPRESSION": "Áp thấp nhiệt đới",
-        "STORM": "Bão",
-        "SEVERE_STORM": "Bão mạnh",
-        "VERY_SEVERE_STORM": "Bão rất mạnh",
-        "SUPER_TYPHOON": "Siêu bão"
+        "STORM": "Bão"
       },
       "categoriesShort": {
         "LOW": "Áp thấp",
         "TROPICAL_DEPRESSION": "ATNĐ",
-        "STORM": "Bão",
-        "SEVERE_STORM": "Bão mạnh",
-        "VERY_SEVERE_STORM": "Bão rất mạnh",
-        "SUPER_TYPHOON": "Siêu bão"
+        "STORM": "Bão"
       },
       "categoryLevels": {
         "LOW": "dưới cấp 6",
         "TROPICAL_DEPRESSION": "cấp 6–7",
-        "STORM": "cấp 8–9",
-        "SEVERE_STORM": "cấp 10–11",
-        "VERY_SEVERE_STORM": "cấp 12–13",
-        "SUPER_TYPHOON": "từ cấp 14"
+        "STORM": "từ cấp 8"
       }
     },
     "marine": {
@@ -937,9 +914,9 @@
       "levels": {
         "GOOD": "Tốt",
         "MODERATE": "Trung bình",
-        "UNHEALTHY_SENSITIVE": "Kém",
-        "UNHEALTHY": "Xấu",
-        "VERY_UNHEALTHY": "Rất xấu",
+        "UNHEALTHY_SENSITIVE": "Không tốt cho nhóm nhạy cảm",
+        "UNHEALTHY": "Không tốt cho sức khỏe",
+        "VERY_UNHEALTHY": "Rất không tốt cho sức khỏe",
         "HAZARDOUS": "Nguy hại"
       }
     },
@@ -952,25 +929,8 @@
       "co": "Cacbon monoxit (CO)",
       "dust": "Bụi khoáng"
     },
-    "rainLevel": {
-      "none": "Không mưa",
-      "possible": "Có thể có mưa",
-      "light": "Mưa nhỏ",
-      "moderate": "Mưa vừa",
-      "heavy": "Mưa to",
-      "violent": "Mưa rất to"
-    },
     "visibilityLevel": {
-      "fog": "Sương mù",
-      "poor": "Kém",
-      "moderate": "Trung bình",
-      "good": "Tốt"
-    },
-    "humidityLevel": {
-      "dry": "Khô",
-      "comfortable": "Dễ chịu",
-      "humid": "Ẩm",
-      "veryHumid": "Rất ẩm"
+      "fog": "Sương mù"
     },
     "pressureTrend": {
       "falling": "Đang giảm {{value}} hPa/3h",
@@ -1217,15 +1177,7 @@
       "unavailable": "Chưa tải được dữ liệu chất lượng không khí cho khu vực này. Các thông tin dự báo khác không bị ảnh hưởng.",
       "unavailableShort": "Chưa có dữ liệu",
       "noData": "Chưa có số liệu chất lượng không khí hiện tại cho khu vực này.",
-      "noRegion": "Chưa xác định được tỉnh/thành của vị trí này để lấy dữ liệu chất lượng không khí.",
-      "advice": {
-        "GOOD": "Không khí trong lành, thoải mái cho mọi hoạt động ngoài trời.",
-        "MODERATE": "Chất lượng chấp nhận được. Người rất nhạy cảm với ô nhiễm nên hạn chế vận động mạnh ngoài trời trong thời gian dài.",
-        "UNHEALTHY_SENSITIVE": "Trẻ em, người cao tuổi và người có bệnh hô hấp, tim mạch nên giảm thời gian và cường độ vận động ngoài trời.",
-        "UNHEALTHY": "Mọi người nên hạn chế ra ngoài; nhóm nhạy cảm tránh vận động ngoài trời và đeo khẩu trang lọc bụi mịn khi ra đường.",
-        "VERY_UNHEALTHY": "Ảnh hưởng sức khỏe nghiêm trọng: hạn chế tối đa ra ngoài, đóng cửa sổ, dùng máy lọc không khí nếu có.",
-        "HAZARDOUS": "Cảnh báo khẩn cấp về sức khỏe: mọi người nên ở trong nhà và tránh mọi hoạt động ngoài trời."
-      }
+      "noRegion": "Chưa xác định được tỉnh/thành của vị trí này để lấy dữ liệu chất lượng không khí."
     },
     "units": {
       "minutes": "{{value}} phút",
@@ -1403,28 +1355,7 @@
       "soilTempSub": "Hiện tại",
       "vpd": "VPD hiện tại",
       "vpdSub": "Cao nhất 24 giờ tới: {{value}}",
-      "note": "Số liệu mô hình tại điểm đại diện, chỉ để tham khảo; ET0 theo phương pháp FAO-56 Penman-Monteith.",
-      "vpdLevel": {
-        "LOW": "Quá ẩm",
-        "OPTIMAL": "Thuận lợi",
-        "HIGH": "Khô, cây dễ mất nước"
-      },
-      "soilLevel": {
-        "DRY": "Khô",
-        "ADEQUATE": "Đủ ẩm",
-        "WET": "Rất ẩm, dễ úng"
-      },
-      "advice": {
-        "rainCovers": "Mưa dự báo hôm nay ({{rain}}) đủ bù lượng nước bốc thoát hơi ({{et0}}): có thể giảm hoặc tạm ngừng tưới.",
-        "irrigate": "Đất mặt đang khô, lượng mưa không bù đủ bốc thoát hơi (thiếu {{deficit}}): nên tưới, ưu tiên sáng sớm hoặc chiều mát.",
-        "highDemand": "Nhu cầu nước của cây trồng cao (ET0 {{et0}}/ngày): theo dõi độ ẩm đất, tưới bổ sung khi cần.",
-        "waterlogging": "Đất mặt gần bão hòa nước: hạn chế tưới, khơi thông rãnh thoát nước để tránh úng rễ.",
-        "vpdHigh": "Không khí khô vào giờ nắng (VPD tới {{value}}): cây mất nước nhanh, tránh phun thuốc và bón phân qua lá buổi trưa.",
-        "vpdLow": "Không khí ẩm cả ngày (VPD không quá {{value}}): nguy cơ nấm bệnh cao, giữ vườn ruộng thông thoáng và theo dõi sâu bệnh.",
-        "soilCold": "Đất lạnh ({{value}}): hạt nảy mầm và cây con phát triển chậm, cân nhắc lùi thời vụ gieo trồng.",
-        "soilHot": "Đất mặt nóng ({{value}}): che phủ gốc bằng rơm rạ để giữ ẩm và giảm nhiệt cho rễ.",
-        "favorable": "Điều kiện đất và không khí thuận lợi cho cây trồng sinh trưởng."
-      }
+      "note": "Số liệu mô hình tại điểm đại diện, chỉ để tham khảo; ET0 theo phương pháp FAO-56 Penman-Monteith."
     },
     "storm": {
       "unavailable": "Chưa tải được thông tin bão, áp thấp nhiệt đới.",
@@ -1439,10 +1370,7 @@
       "category": {
         "LOW": "Vùng áp thấp",
         "TROPICAL_DEPRESSION": "Áp thấp nhiệt đới",
-        "STORM": "Bão",
-        "SEVERE_STORM": "Bão mạnh",
-        "VERY_SEVERE_STORM": "Bão rất mạnh",
-        "SUPER_TYPHOON": "Siêu bão"
+        "STORM": "Bão"
       }
     },
     "layout": {
@@ -1568,7 +1496,16 @@
       "autoModel": "Model mô phỏng đang triển khai (mặc định)",
       "modelNotLoaded": "Chưa nạp",
       "modelsFailed": "Không tải được danh sách model, sẽ dùng model đang triển khai.",
-      "save": "Lưu kịch bản"
+      "save": "Lưu kịch bản",
+      "mode": "Cách áp điều chỉnh",
+      "modes": {
+        "SHOCK": "Áp một lần",
+        "SUSTAINED": "Duy trì suốt thời gian"
+      },
+      "modeHints": {
+        "SHOCK": "Điều chỉnh áp vào trạng thái ban đầu, sau đó model tự tiến triển (ảnh hưởng nhạt dần).",
+        "SUSTAINED": "Điều chỉnh được giữ trong vùng kịch bản suốt khoảng mô phỏng; model tính ảnh hưởng lan ra xung quanh."
+      }
     },
     "params": {
       "base": "Gốc",

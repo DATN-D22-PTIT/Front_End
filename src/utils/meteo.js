@@ -1,5 +1,7 @@
 /** Công thức khí tượng dùng chung (không phụ thuộc giao diện). */
 
+import { BEAUFORT_LOWER_KNOTS, KM_PER_NAUTICAL_MILE } from '@/constants/beaufort';
+
 // Hệ số Magnus theo Sonntag (1990), sai số < 0,35 °C trong khoảng -45..60 °C.
 const MAGNUS_A = 17.62;
 const MAGNUS_B = 243.12;
@@ -36,3 +38,10 @@ export function cloudBaseHeight(tempC, dewPointC) {
  * (hướng gió thổi TỪ đó tới, vd. 0° = gió Bắc thổi về phía Nam). null nếu thiếu.
  */
 export const windArrowAngle = (deg) => (deg == null || Number.isNaN(Number(deg)) ? null : (Number(deg) + 180) % 360);
+
+/** Cấp gió Beaufort (0-12, bảng Met Office) của tốc độ gió km/h; thiếu số liệu -> null. */
+export function beaufortForce(kmh) {
+  if (kmh == null || !Number.isFinite(Number(kmh))) return null;
+  const knots = Math.round(Number(kmh) / KM_PER_NAUTICAL_MILE);
+  return BEAUFORT_LOWER_KNOTS.reduce((force, min, n) => (knots >= min ? n : force), 0);
+}

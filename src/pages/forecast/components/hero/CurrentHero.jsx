@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { formatDate, formatMeasure, formatNumber, formatTemp, formatTime, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
-import { humidityLevelOf, pressureTrendOf, rainLevelOf, uvLevelOf } from '../../utils/levels';
+import { pressureTrendOf, rainLevelOf, uvLevelOf } from '../../utils/levels';
 import UvFx from '../effects/UvFx';
 import WindFx from '../effects/WindFx';
 import HumidityFx from '../effects/HumidityFx';
@@ -22,7 +22,6 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
   const uv = uvLevelOf(c.uvIndex);
   const rain = rainLevelOf(c.precipitation, c.rainChance);
   const trend = pressureTrendOf(weather.hourly || []);
-  const humidity = humidityLevelOf(c.humidity);
   const pct = (v) => (v == null ? '-' : `${formatNumber(v, 0)}%`);
   const conditionLabel = c.condition && WEATHER_CONDITIONS[c.condition] ? t(WEATHER_CONDITIONS[c.condition].labelKey) : '-';
   const windDir = c.windDirection ? windDirectionText(c.windDirection) : null;
@@ -54,7 +53,6 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
       icon: 'pi pi-cloud',
       label: t('metrics.humidity'),
       value: pct(c.humidity),
-      sub: humidity ? t(humidity.labelKey) : null,
     },
     {
       key: 'pressure',

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ProgressSpinner } from 'primereact/progressspinner';
-import { COMMUTE_DAYS, COMMUTE_VERDICT_TONE } from '../../constants/advisory';
-import { commuteVerdictText, commuteWindowLabel, isCommutePast, sortAdvisories } from '../../utils/advisory';
+import { COMMUTE_DAYS } from '../../constants/advisory';
+import { commuteRainText, commuteWindowLabel, isCommutePast, sortAdvisories } from '../../utils/advisory';
 import AdvisoryItem from './AdvisoryItem';
 
 /**
@@ -64,9 +64,9 @@ export default function AdvisoryForecast({ state, prefs, horizonHours, showAlert
                         <li key={`${c.start}-${c.end}`} className={`adv-commute__row ${past ? 'is-past' : ''}`}>
                           <span className="adv-commute__window">{commuteWindowLabel(c)}</span>
                           <span
-                            className={`adv-commute__verdict ${past ? 'faint' : `tone-text-${COMMUTE_VERDICT_TONE[c.verdict] || 'info'}`}`}
+                            className={`adv-commute__verdict ${past ? 'faint' : 'tone-text-info'}`}
                           >
-                            {past ? t('advisory.commute.past') : commuteVerdictText(c)}
+                            {past ? t('advisory.commute.past') : commuteRainText(c)}
                           </span>
                         </li>
                       );

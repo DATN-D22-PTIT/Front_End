@@ -7,13 +7,9 @@ import { windDirectionText } from '@/utils/weatherCode';
 import { CONCENTRATION_UNIT } from '../../constants/airQuality';
 import { dayText, hpa, jkg, km, kpa, meters, minutesText, mm, pct, wm2 } from '../../utils/display';
 import {
-  humidityLevelOf,
-  rainLevelOf,
-  soilMoistureLevelOf,
   thunderLevelOf,
   uvLevelOf,
   visibilityLevelOf,
-  vpdLevelOf,
 } from '../../utils/levels';
 import { windFromText } from '../../utils/hourlyChart';
 import MetricGroups from '../common/MetricGroups';
@@ -33,9 +29,6 @@ export default function HourDetail({ hour, isNow, air, airStatus, prefs, showHin
   const uv = uvLevelOf(hour.uvIndex);
   const aqiLevel = air?.level ?? null;
   const thunder = thunderLevelOf(hour.thunderRisk);
-  const vpd = vpdLevelOf(hour.vpd);
-  const soil = soilMoistureLevelOf(hour.soilMoisture);
-  const rain = rainLevelOf(hour.precipitation, null);
 
   const airSub = () => {
     if (air) {
@@ -61,7 +54,7 @@ export default function HourDetail({ hour, isNow, air, airStatus, prefs, showHin
       items: [
         item('temperature', t('weather:metrics.temperature'), temp(hour.temp)),
         item('feelsLike', t('weather:metrics.feelsLike'), temp(hour.feelsLike)),
-        item('humidity', t('weather:metrics.humidity'), pct(hour.humidity), { sub: label(t, humidityLevelOf(hour.humidity)) }),
+        item('humidity', t('weather:metrics.humidity'), pct(hour.humidity)),
         item('dewPoint', t('weather:metrics.dewPoint'), temp(hour.dewPoint)),
         item('wetBulb', detail('wetBulb'), temp(hour.wetBulb), { title: t('detail.hints.wetBulb') }),
       ],
@@ -72,7 +65,7 @@ export default function HourDetail({ hour, isNow, air, airStatus, prefs, showHin
       title: t('detail.groups.rain'),
       items: [
         item('rainChance', t('weather:metrics.rainChance'), pct(hour.rainChance)),
-        item('precipitation', t('weather:metrics.precipitation'), mm(hour.precipitation), { sub: rain?.min > 0 ? label(t, rain) : null }),
+        item('precipitation', t('weather:metrics.precipitation'), mm(hour.precipitation)),
         item('rain', detail('rain'), mm(hour.rain), { title: t('detail.hints.rain') }),
         item('showers', detail('showers'), mm(hour.showers), { title: t('detail.hints.showers') }),
         // Tuyết chỉ hiện khi có (vùng núi cao phía Bắc), tránh dòng "0 cm" thừa ở các vùng khác.
@@ -150,9 +143,9 @@ export default function HourDetail({ hour, isNow, air, airStatus, prefs, showHin
       title: t('detail.groups.agri'),
       items: [
         item('et0', detail('et0'), mm(hour.et0, 2), { title: t('detail.hints.et0') }),
-        item('vpd', detail('vpd'), kpa(hour.vpd), { sub: label(t, vpd), color: vpd?.color, title: t('detail.hints.vpd') }),
+        item('vpd', detail('vpd'), kpa(hour.vpd), { title: t('detail.hints.vpd') }),
         item('soilTemp', detail('soilTemp'), temp(hour.soilTemp)),
-        item('soilMoisture', detail('soilMoisture'), pct(hour.soilMoisture), { sub: label(t, soil), color: soil?.color }),
+        item('soilMoisture', detail('soilMoisture'), pct(hour.soilMoisture)),
         item('soilMoistureDeep', detail('soilMoistureDeep'), pct(hour.soilMoistureDeep)),
       ],
     },

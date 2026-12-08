@@ -1,5 +1,6 @@
 /**
- * Thang mức của các chỉ số thời tiết (UV, chất lượng không khí, mưa, tầm nhìn, độ ẩm, khí áp) ở trang Dự báo.
+ * Thang mức của các chỉ số thời tiết ở trang Dự báo; chỉ những thang có nguồn (UV: WHO, US AQI: US EPA, sương mù / trạng
+ * thái biển: WMO) mới hiện nhãn (docs/tieu-chuan-khi-tuong.md của backend).
  * color: token CSS trong styles/theme.css (có giá trị sáng + tối), dùng cho SVG và biến --level-color.
  * Nhãn dịch lúc hiển thị qua labelKey.
  */
@@ -14,8 +15,9 @@ export const UV_LEVELS = [
 ];
 
 /**
- * Chất lượng không khí theo thang US AQI (cùng mốc với service1: Tốt 0-50, Trung bình 51-100, Kém 101-150,
- * Xấu 151-200, Rất xấu 201-300, Nguy hại > 300). Backend trả sẵn `level` thì ưu tiên mã đó.
+ * Chất lượng không khí theo thang US AQI, tên mức của US EPA / AirNow (cùng mốc với service1: Good 0-50, Moderate 51-100,
+ * Unhealthy for Sensitive Groups 101-150, Unhealthy 151-200, Very Unhealthy 201-300, Hazardous từ 301). Đây là US AQI do
+ * mô hình CAMS tính, không phải VN_AQI; không kèm khuyến cáo sức khỏe. Backend trả sẵn `level` thì ưu tiên mã đó.
  */
 export const AQI_LEVELS = [
   { key: 'GOOD', min: 0, max: 50, color: 'var(--aqi-good, #22a050)' },
@@ -27,46 +29,33 @@ export const AQI_LEVELS = [
 ].map((level) => ({
   ...level,
   labelKey: `weather:aqi.levels.${level.key}`,
-  adviceKey: `forecast:airQuality.advice.${level.key}`,
 }));
 
 /**
- * Cường độ mưa theo lượng mưa trong giờ (mm/h, phân cấp WMO): mưa nhỏ < 2,5; mưa vừa 2,5-7,6; mưa to 7,6-50;
- * mưa rất to > 50.
+ * Độ dày hiệu ứng mưa (hình động ở thẻ hiện tại) theo lượng mưa trong giờ (mm/h). Mốc chỉ để vẽ, KHÔNG hiển thị thành nhãn
+ * phân loại (chưa có tiêu chuẩn chính thức cho cường độ mưa theo giờ).
  */
 export const RAIN_LEVELS = [
-  { key: 'NONE', min: 0, labelKey: 'weather:rainLevel.none' },
-  { key: 'LIGHT', min: 0.1, labelKey: 'weather:rainLevel.light' },
-  { key: 'MODERATE', min: 2.5, labelKey: 'weather:rainLevel.moderate' },
-  { key: 'HEAVY', min: 7.6, labelKey: 'weather:rainLevel.heavy' },
-  { key: 'VIOLENT', min: 50, labelKey: 'weather:rainLevel.violent' },
+  { key: 'NONE', min: 0 },
+  { key: 'LIGHT', min: 0.1 },
+  { key: 'MODERATE', min: 2.5 },
+  { key: 'HEAVY', min: 7.6 },
+  { key: 'VIOLENT', min: 50 },
 ];
 
-/** Giờ hiện tại chưa có mưa nhưng khả năng mưa (%) từ mốc này trở lên -> "Có thể có mưa". */
-export const RAIN_POSSIBLE = { key: 'POSSIBLE', minChance: 30, labelKey: 'weather:rainLevel.possible' };
+/** Hiệu ứng mưa thưa khi giờ hiện tại chưa mưa nhưng khả năng mưa (%) từ mốc này (chỉ để vẽ, không hiển thị nhãn). */
+export const RAIN_POSSIBLE = { key: 'POSSIBLE', minChance: 30 };
 
-/** Tầm nhìn xa (km): < 1 sương mù; 1-4 kém (mù, khói mù); 4-10 trung bình; từ 10 trở lên tốt. */
-export const VISIBILITY_LEVELS = [
-  { key: 'FOG', min: 0, labelKey: 'weather:visibilityLevel.fog' },
-  { key: 'POOR', min: 1, labelKey: 'weather:visibilityLevel.poor' },
-  { key: 'MODERATE', min: 4, labelKey: 'weather:visibilityLevel.moderate' },
-  { key: 'GOOD', min: 10, labelKey: 'weather:visibilityLevel.good' },
-];
-
-/** Độ ẩm tương đối (%): < 30 khô; 30-60 dễ chịu; 60-80 ẩm; từ 80 trở lên rất ẩm. */
-export const HUMIDITY_LEVELS = [
-  { key: 'DRY', min: 0, labelKey: 'weather:humidityLevel.dry' },
-  { key: 'COMFORTABLE', min: 30, labelKey: 'weather:humidityLevel.comfortable' },
-  { key: 'HUMID', min: 60, labelKey: 'weather:humidityLevel.humid' },
-  { key: 'VERY_HUMID', min: 80, labelKey: 'weather:humidityLevel.veryHumid' },
-];
+/** Tầm nhìn xa dưới mốc này (km) là sương mù (WMO International Cloud Atlas); các khoảng khác không xếp mức. */
+export const FOG_VISIBILITY_KM = 1;
+export const FOG_LEVEL = { key: 'FOG', labelKey: 'weather:visibilityLevel.fog' };
 
 /**
- * Xu hướng khí áp như khí áp kế: chênh lệch áp suất từ giờ hiện tại tới `hours` giờ sau (hPa); dưới `steadyHpa`
- * coi là ổn định, từ `strongHpa` là biến đổi mạnh. service2 trả áp suất quy về mực biển (pressure_msl) nên so được
- * giữa các vùng; thẻ hiện tại vẫn hiển thị xu hướng vì xu hướng mới báo hiệu thời tiết chuyển xấu / tốt lên.
+ * Chênh lệch khí áp từ giờ hiện tại tới `hours` giờ sau (hPa): chỉ nêu tăng / giảm bao nhiêu. `steadyHpa` = nửa đơn vị
+ * hiển thị (0,1 hPa), tức chênh lệch hiển thị bằng 0 thì ghi "không đổi" (không phải ngưỡng khí tượng). `strongHpa` chỉ
+ * dùng cho tốc độ hiệu ứng hình động.
  */
-export const PRESSURE_TREND = { hours: 3, steadyHpa: 0.5, strongHpa: 3 };
+export const PRESSURE_TREND = { hours: 3, steadyHpa: 0.05, strongHpa: 3 };
 
 export const PRESSURE_TRENDS = {
   FALLING: { key: 'FALLING', labelKey: 'weather:pressureTrend.falling' },
@@ -90,8 +79,8 @@ export const THUNDER_RISK_LEVELS = [
 export const THUNDER_NOTABLE_FROM = 'MODERATE';
 
 /**
- * Trạng thái biển theo độ cao sóng có nghĩa (m, thang WMO / Douglas; backend trả sẵn `seaState`, thiếu thì FE tự xếp
- * theo `min`). Các mức từ HIGH trở lên dùng chung một màu.
+ * Trạng thái biển theo độ cao sóng có nghĩa (m, bảng WMO mã 3700; backend trả sẵn `seaState`, thiếu thì FE tự xếp theo
+ * `min`: sóng lớn hơn min, giá trị đúng cận thuộc mức thấp hơn). Các mức từ HIGH trở lên dùng chung một màu.
  */
 export const SEA_STATES = [
   { key: 'CALM', min: 0, color: 'var(--sea-calm, #0ea5e9)' },
@@ -105,25 +94,8 @@ export const SEA_STATES = [
   { key: 'PHENOMENAL', min: 14, color: 'var(--sea-high, #7e22ce)' },
 ].map((level) => ({ ...level, labelKey: `forecast:marine.seaState.${level.key}` }));
 
-/** Cảnh báo sóng của điểm biển (warning của backend): biển động (sóng từ 2,5 m), nguy hiểm (từ 4 m). */
+/** Cảnh báo sóng của điểm biển (warning của backend): sóng trên 2,5 m ("rough"), trên 4 m ("very rough"), bảng WMO mã 3700. */
 export const MARINE_WARNINGS = {
   WARNING: { key: 'WARNING', tone: 'warning', labelKey: 'forecast:marine.warning.WARNING' },
   DANGER: { key: 'DANGER', tone: 'danger', labelKey: 'forecast:marine.warning.DANGER' },
 };
-
-/**
- * Độ thiếu hụt áp suất hơi nước VPD (kPa): dưới 0,4 không khí quá ẩm (cây thoát hơi kém, dễ nấm bệnh); 0,4-1,6
- * thuận lợi cho đa số cây trồng; từ 1,6 cây bị stress mất nước.
- */
-export const VPD_LEVELS = [
-  { key: 'LOW', min: 0, color: 'var(--info, #2563eb)' },
-  { key: 'OPTIMAL', min: 0.4, color: 'var(--success, #16a34a)' },
-  { key: 'HIGH', min: 1.6, color: 'var(--warning, #d97706)' },
-].map((level) => ({ ...level, labelKey: `forecast:agri.vpdLevel.${level.key}` }));
-
-/** Độ ẩm đất lớp mặt 0-1 cm (% thể tích): dưới 15 khô, 15-40 đủ ẩm, từ 40 gần bão hòa (dễ úng). */
-export const SOIL_MOISTURE_LEVELS = [
-  { key: 'DRY', min: 0, color: 'var(--warning, #d97706)' },
-  { key: 'ADEQUATE', min: 15, color: 'var(--success, #16a34a)' },
-  { key: 'WET', min: 40, color: 'var(--info, #2563eb)' },
-].map((level) => ({ ...level, labelKey: `forecast:agri.soilLevel.${level.key}` }));

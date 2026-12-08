@@ -95,7 +95,7 @@ export const mapApi = {
   /**
    * Cảnh báo + khả năng mưa giờ đi làm của một tỉnh:
    * { regionCode, regionName, issuedAt, items, commute: [{ day, date, start, end, maxPrecipitationProbability,
-   * precipitationSum, verdict, message }] }.
+   * precipitationSum, message }] }.
    * commute: [{ start: 'HH:mm', end: 'HH:mm' }] hoặc chuỗi '07:00-09:00,17:00-19:00'; bỏ trống thì backend dùng khung mặc định.
    */
   getRegionAdvisory(code, commute, { signal } = {}) {

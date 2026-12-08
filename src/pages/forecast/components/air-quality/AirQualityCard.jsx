@@ -94,13 +94,6 @@ export default function AirQualityCard({ airQuality }) {
           </div>
 
           <div className="stack gap-16 min-w-0">
-            {level && (
-              <p className="aq-advice m-0">
-                <i className="pi pi-info-circle" />
-                <span>{t(level.adviceKey)}</span>
-              </p>
-            )}
-
             <div>
               <div className="faint text-12 mb-2">{t('airQuality.pollutantsTitle', { unit: CONCENTRATION_UNIT })}</div>
               <div className="aq-pollutants">

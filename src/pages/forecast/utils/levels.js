@@ -1,17 +1,15 @@
 import {
   AQI_LEVELS,
-  HUMIDITY_LEVELS,
+  FOG_LEVEL,
+  FOG_VISIBILITY_KM,
   PRESSURE_TREND,
   PRESSURE_TRENDS,
   RAIN_LEVELS,
   RAIN_POSSIBLE,
   SEA_STATES,
-  SOIL_MOISTURE_LEVELS,
   THUNDER_NOTABLE_FROM,
   THUNDER_RISK_LEVELS,
   UV_LEVELS,
-  VISIBILITY_LEVELS,
-  VPD_LEVELS,
 } from '../constants/levels';
 
 const isNum = (v) => v != null && v !== '' && Number.isFinite(Number(v));
@@ -55,8 +53,8 @@ export function levelRange(levels, index) {
 }
 
 /**
- * Cường độ mưa giờ hiện tại theo lượng mưa (mm/h); chưa mưa mà khả năng mưa (%) đủ cao thì là "có thể có mưa".
- * null nếu thiếu cả hai số liệu.
+ * Mức hiệu ứng mưa (chỉ để vẽ hình động, không hiển thị nhãn) theo lượng mưa (mm/h); chưa mưa mà khả năng mưa (%) đủ cao
+ * thì vẽ mưa thưa. null nếu thiếu cả hai số liệu.
  */
 export function rainLevelOf(precipitation, rainChance) {
   if (isNum(precipitation) && Number(precipitation) >= RAIN_LEVELS[1].min) return levelFor(RAIN_LEVELS, Number(precipitation));
@@ -64,11 +62,8 @@ export function rainLevelOf(precipitation, rainChance) {
   return isNum(precipitation) || isNum(rainChance) ? RAIN_LEVELS[0] : null;
 }
 
-/** Mức tầm nhìn xa (km); null nếu thiếu số liệu. */
-export const visibilityLevelOf = (km) => (isNum(km) ? levelFor(VISIBILITY_LEVELS, Number(km)) : null);
-
-/** Mức độ ẩm tương đối (%); null nếu thiếu số liệu. */
-export const humidityLevelOf = (pct) => (isNum(pct) ? levelFor(HUMIDITY_LEVELS, Number(pct)) : null);
+/** Sương mù khi tầm nhìn dưới 1 km (WMO); tầm nhìn khác hoặc thiếu số liệu -> null (không xếp mức). */
+export const visibilityLevelOf = (km) => (isNum(km) && Number(km) < FOG_VISIBILITY_KM ? FOG_LEVEL : null);
 
 /**
  * Xu hướng khí áp từ giờ hiện tại tới PRESSURE_TREND.hours giờ sau trong chuỗi theo giờ:
@@ -95,15 +90,14 @@ export function notableThunderOf(key) {
   return level && THUNDER_RISK_LEVELS.indexOf(level) >= from ? level : null;
 }
 
-/** Trạng thái biển: ưu tiên mã `code` backend trả, không có thì xếp theo độ cao sóng (m); null nếu thiếu cả hai. */
+/**
+ * Trạng thái biển: ưu tiên mã `code` backend trả, không có thì xếp theo độ cao sóng (m, bảng WMO mã 3700: giá trị đúng
+ * cận thuộc mức thấp hơn); null nếu thiếu cả hai.
+ */
 export function seaStateOf(code, waveHeight) {
   const byCode = code ? SEA_STATES.find((level) => level.key === code) : null;
   if (byCode) return byCode;
-  return isNum(waveHeight) ? levelFor(SEA_STATES, Number(waveHeight)) : null;
+  if (!isNum(waveHeight)) return null;
+  const h = Number(waveHeight);
+  return SEA_STATES.reduce((found, level, i) => (i === 0 || h > level.min ? level : found), SEA_STATES[0]);
 }
-
-/** Mức VPD (kPa); null nếu thiếu số liệu. */
-export const vpdLevelOf = (kpa) => (isNum(kpa) ? levelFor(VPD_LEVELS, Number(kpa)) : null);
-
-/** Mức độ ẩm đất lớp mặt (% thể tích); null nếu thiếu số liệu. */
-export const soilMoistureLevelOf = (pct) => (isNum(pct) ? levelFor(SOIL_MOISTURE_LEVELS, Number(pct)) : null);

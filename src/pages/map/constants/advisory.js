@@ -1,6 +1,6 @@
 /**
- * Cảnh báo / gợi ý 48 giờ tới (service1 /map/advisories). Ngưỡng theo Quyết định 18/2021/QĐ-TTg (nắng nóng, rét đậm /
- * rét hại, mưa lớn, gió mạnh) và nồm ẩm / sương mù do service1 áp dụng; trang chỉ hiển thị theo mã cố định type / level.
+ * Cảnh báo / gợi ý 48 giờ tới (service1 /map/advisories). Ngưỡng / tên gọi có nguồn ở backend (QĐ 18/2021/QĐ-TTg: nắng nóng,
+ * rét hại, mưa to; Beaufort: gió; WMO: sương mù, biển động); trang chỉ hiển thị theo mã cố định type / level.
  */
 
 /** Thứ hạng mức cảnh báo (sắp xếp giảm dần, chọn mức cao nhất của tỉnh). Màu: lớp CSS adv--<LEVEL> (token --advisory-*). */
@@ -14,21 +14,15 @@ export const BADGE_MIN_LEVEL = 'WARNING';
  * Tên hiển thị: map:advisory.types.<TYPE>_<LEVEL> nếu có (vd. HEAVY_RAIN_DANGER), không thì map:advisory.types.<TYPE>.
  * peakByUnit: loại có giá trị đỉnh khác nhau theo đơn vị backend trả (vd. bão: gió km/h hoặc khoảng cách km);
  * digits: số lẻ của giá trị đỉnh (mặc định theo đơn vị, xem utils/advisory.formatPeakValue).
- * Loại mới của service1: THUNDERSTORM dông sét (nguy cơ dông của dự báo giờ), FROST băng giá / sương muối, ROUGH_SEA biển
- * động (điểm biển ven bờ của tỉnh), STORM bão / ATNĐ (tỉnh ven biển gần đường đi), FLOOD lũ sông (trạm của tỉnh).
+ * ROUGH_SEA biển động (điểm biển ven bờ của tỉnh), STORM bão / ATNĐ (tỉnh ven biển gần đường đi), FLOOD lũ sông (trạm của
+ * tỉnh).
  */
 export const ADVISORY_TYPES = {
   HEAT: { icon: 'pi pi-sun', peak: 'maxTemp' },
-  HEAT_SEVERE: { icon: 'pi pi-sun', peak: 'maxTemp' },
-  HEAT_EXTREME: { icon: 'pi pi-sun', peak: 'maxTemp' },
-  COLD: { icon: 'pi pi-asterisk', peak: 'meanTemp' },
   COLD_SEVERE: { icon: 'pi pi-asterisk', peak: 'meanTemp' },
   HEAVY_RAIN: { icon: 'pi pi-cloud', peak: 'rain24h' },
   STRONG_WIND: { icon: 'pi pi-directions', peak: 'wind' },
-  HUMID: { icon: 'pi pi-percentage', peak: 'humidity' },
   FOG: { icon: 'pi pi-eye-slash', peak: 'visibility' },
-  THUNDERSTORM: { icon: 'pi pi-bolt', peak: 'cape' },
-  FROST: { icon: 'pi pi-sparkles', peak: 'minTemp' },
   ROUGH_SEA: { icon: 'pi pi-wave-pulse', peak: 'wave', digits: 1 },
   STORM: { icon: 'pi pi-sync', peak: 'wind', peakByUnit: { km: 'distance' } },
   FLOOD: { icon: 'pi pi-chart-line', peak: 'discharge' },
@@ -51,9 +45,6 @@ export const COMMUTE_PERIODS = [
   { key: 'afternoon', untilHour: 18 },
   { key: 'evening', untilHour: 24 },
 ];
-
-/** Màu chữ kết luận mưa giờ đi làm (lớp tone-text-<tone> của styles/components.css). */
-export const COMMUTE_VERDICT_TONE = { DRY: 'success', MAYBE: 'warning', RAIN: 'info' };
 
 /**
  * Huy hiệu cảnh báo tại tâm tỉnh (px): một huy hiệu mỗi tỉnh, chỉ icon của cảnh báo nặng nhất (không số đếm), rộng WIDTH,

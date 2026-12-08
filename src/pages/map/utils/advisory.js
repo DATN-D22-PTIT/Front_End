@@ -14,7 +14,7 @@ import {
 
 /**
  * Hiển thị cảnh báo 48 giờ tới: tên / giá trị đỉnh / khoảng thời gian theo ngôn ngữ và đơn vị người dùng chọn (UC6.4),
- * dựa trên mã cố định (type, level, verdict) của service1; `title` / `message` backend đã dịch chỉ dùng dự phòng.
+ * dựa trên mã cố định (type, level) của service1; `title` / `message` backend đã dịch chỉ dùng dự phòng.
  */
 
 export const levelRank = (level) => ADVISORY_LEVEL_RANK[level] || 0;
@@ -159,15 +159,14 @@ export const commuteWindowLabel = (c) =>
     end: c.end,
   });
 
-/** Kết luận theo verdict: "Khô ráo" / "Có thể mưa · 40%" / "70% mưa, ~3 mm"; thiếu số liệu thì dùng message backend. */
-export function commuteVerdictText(c) {
+/** "70% khả năng mưa, ~3 mm" (chỉ số liệu, không kết luận); thiếu số liệu thì dùng message backend. */
+export function commuteRainText(c) {
   const prob = c?.maxPrecipitationProbability;
   const sum = c?.precipitationSum;
   if (prob == null && sum == null) return c?.message || i18n.t('map:advisory.commute.noData');
-  return i18n.t(`map:advisory.commute.verdicts.${c.verdict}`, {
+  return i18n.t('map:advisory.commute.chance', {
     probability: formatNumber(prob ?? 0, 0),
     amount: formatNumber(sum ?? 0, 1),
-    defaultValue: c.message || '',
   });
 }
 

@@ -2,7 +2,8 @@ import L from 'leaflet';
 import i18n from '@/locales/i18n';
 import { formatNumber, formatWind } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
-import { BEAUFORT_KMH, STORM_CATEGORIES, STORM_CATEGORY_TONE, STORM_MARKER } from '../constants/storm';
+import { beaufortForce } from '@/utils/meteo';
+import { STORM_CATEGORIES, STORM_CATEGORY_TONE, STORM_MARKER } from '../constants/storm';
 
 /**
  * Bão / ATNĐ (GET /map/storms): chuẩn hóa dữ liệu, tên cấp / cấp gió theo ngôn ngữ và đơn vị người dùng chọn (UC6.4),
@@ -19,21 +20,18 @@ export const categoryTone = (category) => STORM_CATEGORY_TONE[category] || STORM
 /** Thứ hạng cấp (0 = dưới cấp 6), cấp lạ = 0. */
 export const categoryRank = (category) => Math.max(0, STORM_CATEGORIES.indexOf(category));
 
-/** 'Bão mạnh' / 'Severe tropical storm'; cấp lạ thì hiện mã. */
+/** 'Bão' / 'Tropical storm'; cấp lạ thì hiện mã. */
 export const categoryLabel = (category) =>
   category ? i18n.t(`map:storm.categories.${category}`, { defaultValue: category }) : '';
 
-/** 'cấp 10-11' / 'Beaufort 10–11'; cấp lạ -> ''. */
+/** 'cấp 6–7' / 'force 6–7'; cấp lạ -> ''. */
 export const categoryLevels = (category) =>
   category ? i18n.t(`map:storm.categoryLevels.${category}`, { defaultValue: '' }) : '';
 
-/** Cấp gió Beaufort (1..17) theo tốc độ km/h; null khi thiếu số liệu, 0 khi lặng gió. */
-export function beaufort(kmh) {
-  if (kmh == null || !Number.isFinite(Number(kmh))) return null;
-  return BEAUFORT_KMH.filter((b) => Number(kmh) >= b).length;
-}
+/** Cấp gió Beaufort (0..12, bảng Met Office) theo tốc độ km/h; null khi thiếu số liệu, 0 khi lặng gió. */
+export const beaufort = beaufortForce;
 
-/** '120 km/h (cấp 12)' theo đơn vị gió người dùng chọn; null -> '-'. */
+/** '120 km/h (cấp 12)' theo đơn vị gió người dùng chọn (cấp 12 = từ 64 hải lý/giờ); null -> '-'. */
 export function stormWindText(kmh, prefs) {
   if (kmh == null || !Number.isFinite(Number(kmh))) return '-';
   const speed = formatWind(Number(kmh), prefs?.windUnit);
