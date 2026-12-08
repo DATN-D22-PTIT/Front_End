@@ -78,9 +78,6 @@ const dayDiff = (date) => {
   return Math.round((date - a) / 86400000);
 };
 
-/** Mức nguy cơ dông (NONE | LOW | MODERATE | HIGH | VERY_HIGH) hoặc null nếu backend chưa trả. */
-const riskKey = (v) => (v ? String(v).toUpperCase() : null);
-
 /** Mọi chỉ số của một giờ (dùng cho dải thẻ giờ, biểu đồ, chi tiết giờ và thẻ hiện tại). */
 function toHourlyItem(h) {
   const isDay = itemIsDay(h);
@@ -131,7 +128,6 @@ function toHourlyItem(h) {
     cape: num(h.cape),
     liftedIndex: num(h.liftedIndex),
     cin: num(h.convectiveInhibition),
-    thunderRisk: riskKey(h.thunderRisk),
     // Bức xạ & UV: sunshine = số phút nắng trong giờ; bức xạ W/m²
     uvIndex: num(h.uvIndex),
     uvIndexClearSky: num(h.uvIndexClearSky),
@@ -208,7 +204,6 @@ function toDailyItem(d) {
     uvIndexClearSkyMax: num(d.uvIndexClearSkyMax),
     // Dông sét, nông nghiệp
     capeMax: num(d.capeMax),
-    thunderRisk: riskKey(d.thunderRisk),
     et0Sum: num(d.et0Sum),
     moon: toMoon(d.moon),
   };

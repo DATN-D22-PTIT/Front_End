@@ -131,26 +131,30 @@ export default function CompareTab({ compare, prefs }) {
   );
 }
 
+/**
+ * Nhận xét chỉ nêu chênh lệch số so với hôm qua (không tự đặt ngưỡng "rõ rệt" / "tương đương"). Nắng nóng theo QĐ 18/2021/QĐ-TTg
+ * Điều 5 khoản 21: nhiệt độ cao nhất trong ngày vượt quá 35 °C (docs/tieu-chuan-khi-tuong.md của backend).
+ */
 function buildNotes(byKey, t, tempUnit) {
   const notes = [];
   const max = byKey.TEMP_MAX;
   if (max && max.delta != null) {
     const shown = Math.abs(toTempUnit(max.delta, tempUnit));
-    if (Math.abs(max.delta) >= 1) {
+    if (Math.round(shown * 10) !== 0) {
       notes.push(t(max.delta > 0 ? 'compare.notes.warmer' : 'compare.notes.cooler', { value: formatNumber(shown, 1), unit: tempUnit }));
     } else {
       notes.push(t('compare.notes.sameMax'));
     }
   }
   const rain = byKey.PRECIP_TOTAL;
-  if (rain && rain.delta != null && Math.abs(rain.delta) >= 1) {
+  if (rain && rain.delta != null && Math.abs(rain.delta) >= 0.05) {
     notes.push(t(rain.delta > 0 ? 'compare.notes.moreRain' : 'compare.notes.lessRain', { value: formatNumber(Math.abs(rain.delta), 1) }));
   }
   const hum = byKey.HUMIDITY_AVG;
-  if (hum && hum.delta != null && Math.abs(hum.delta) >= 5) {
+  if (hum && hum.delta != null && Math.round(hum.delta) !== 0) {
     notes.push(t(hum.delta > 0 ? 'compare.notes.humider' : 'compare.notes.drier', { value: signed(hum.delta, 0, '%') }));
   }
-  if (max && max.today != null && max.today >= 35) notes.push(t('compare.notes.heat'));
+  if (max && max.today != null && max.today > 35) notes.push(t('compare.notes.heat'));
   if (!notes.length) notes.push(t('compare.notes.similar'));
   return notes;
 }

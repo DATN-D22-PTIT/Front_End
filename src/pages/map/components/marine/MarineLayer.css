@@ -1,5 +1,5 @@
 /* MarineLayer.css – điểm biển trên bản đồ (MarineLayer): hình tròn màu theo độ cao sóng (màu là giá trị động của thang),
- * mũi tên hướng sóng đi, viền màu mức khi có cảnh báo biển động. */
+ * mũi tên hướng sóng đi, viền màu mức khi có cảnh báo sóng lớn. */
 
 .map-sea-pt-icon {
   background: none;

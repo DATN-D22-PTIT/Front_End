@@ -7,8 +7,6 @@ import {
   RAIN_LEVELS,
   RAIN_POSSIBLE,
   SEA_STATES,
-  THUNDER_NOTABLE_FROM,
-  THUNDER_RISK_LEVELS,
   UV_LEVELS,
 } from '../constants/levels';
 
@@ -78,16 +76,6 @@ export function pressureTrendOf(hourly) {
   const delta = Number(to) - Number(from);
   if (Math.abs(delta) < PRESSURE_TREND.steadyHpa) return { ...PRESSURE_TRENDS.STEADY, delta };
   return { ...(delta > 0 ? PRESSURE_TRENDS.RISING : PRESSURE_TRENDS.FALLING), delta };
-}
-
-/** Mức nguy cơ dông theo mã backend (NONE..VERY_HIGH); null nếu thiếu / mã lạ. */
-export const thunderLevelOf = (key) => (key ? THUNDER_RISK_LEVELS.find((level) => level.key === key) ?? null : null);
-
-/** Mức nguy cơ dông đáng chú ý (từ THUNDER_NOTABLE_FROM trở lên) để gắn biểu tượng / huy hiệu; còn lại null. */
-export function notableThunderOf(key) {
-  const level = thunderLevelOf(key);
-  const from = THUNDER_RISK_LEVELS.findIndex((l) => l.key === THUNDER_NOTABLE_FROM);
-  return level && THUNDER_RISK_LEVELS.indexOf(level) >= from ? level : null;
 }
 
 /**

@@ -370,7 +370,7 @@
         "types": {
           "SEVERE_WEATHER": {
             "title": "Cảnh báo thời tiết nguy hiểm",
-            "desc": "Dông, mưa lớn, gió mạnh, bão, lũ, biển động, băng giá, sương mù."
+            "desc": "Mưa lớn, gió mạnh, sương mù, sóng lớn, bão, lũ."
           },
           "TEMPERATURE_ALERT": {
             "title": "Nắng nóng / rét",
@@ -452,7 +452,7 @@
       "pressure": "Khí áp",
       "visibility": "Tầm nhìn",
       "uv": "UV",
-      "thunder": "Dông sét"
+      "thunder": "CAPE"
     },
     "layerPicker": {
       "title": "Lớp dữ liệu",
@@ -599,8 +599,8 @@
         "STRONG_WIND": "Gió từ cấp 6",
         "STRONG_WIND_DANGER": "Gió từ cấp 8",
         "FOG": "Sương mù",
-        "ROUGH_SEA": "Biển động",
-        "ROUGH_SEA_DANGER": "Biển động mạnh",
+        "ROUGH_SEA": "Sóng lớn",
+        "ROUGH_SEA_DANGER": "Sóng lớn trên 4 m",
         "STORM": "Bão, áp thấp nhiệt đới",
         "STORM_DANGER": "Bão, ATNĐ ảnh hưởng trực tiếp",
         "FLOOD": "Lũ sông",
@@ -672,7 +672,7 @@
     },
     "layerHints": {
       "pressure": "Áp suất quy về mực nước biển (MSL)",
-      "thunder": "CAPE: năng lượng đối lưu, từ 1.000 J/kg dễ có dông"
+      "thunder": "CAPE: năng lượng đối lưu khả dụng (J/kg)"
     },
     "overlays": {
       "storms": {
@@ -710,7 +710,7 @@
       },
       "marine": {
         "title": "Độ cao sóng (m)",
-        "note": "Mũi tên: hướng sóng đi; viền: cảnh báo biển động"
+        "note": "Mũi tên: hướng sóng đi; viền: cảnh báo sóng lớn"
       },
       "floods": {
         "title": "Lũ sông (lưu lượng)",
@@ -760,19 +760,19 @@
     },
     "marine": {
       "seaStates": {
-        "CALM": "Biển lặng",
-        "SMOOTH": "Sóng rất nhỏ",
-        "SLIGHT": "Sóng nhỏ",
-        "MODERATE": "Sóng vừa",
-        "ROUGH": "Biển động",
-        "VERY_ROUGH": "Biển động mạnh",
-        "HIGH": "Biển động rất mạnh",
-        "VERY_HIGH": "Biển động dữ dội",
-        "PHENOMENAL": "Biển động đặc biệt dữ dội"
+        "CALM": "Mã WMO 0–1 (≤ 0,1 m)",
+        "SMOOTH": "Mã WMO 2 (0,1–0,5 m)",
+        "SLIGHT": "Mã WMO 3 (0,5–1,25 m)",
+        "MODERATE": "Mã WMO 4 (1,25–2,5 m)",
+        "ROUGH": "Mã WMO 5 (2,5–4 m)",
+        "VERY_ROUGH": "Mã WMO 6 (4–6 m)",
+        "HIGH": "Mã WMO 7 (6–9 m)",
+        "VERY_HIGH": "Mã WMO 8 (9–14 m)",
+        "PHENOMENAL": "Mã WMO 9 (> 14 m)"
       },
       "warnings": {
-        "WARNING": "Cảnh báo biển động",
-        "DANGER": "Biển động nguy hiểm"
+        "WARNING": "Sóng lớn (từ 2 m)",
+        "DANGER": "Sóng lớn trên 4 m"
       },
       "kinds": {
         "COAST": "Vùng biển ven bờ",
@@ -956,7 +956,7 @@
         "fog": "Sương mù",
         "lightRain": "Mưa nhẹ",
         "heavyRain": "Mưa lớn",
-        "thunderStorms": "Giông",
+        "thunderStorms": "Dông",
         "lightningStorms": "Giông sét mạnh"
       }
     },
@@ -1023,7 +1023,7 @@
         "aqi": "Không khí",
         "rain": "Lượng mưa",
         "dewPoint": "Điểm sương",
-        "thunder": "Dông sét",
+        "thunder": "Đối lưu",
         "solar": "Bức xạ",
         "agri": "Nông nghiệp"
       },
@@ -1049,8 +1049,8 @@
         "cloudMid": "Mây tầng giữa (%)",
         "cloudHigh": "Mây tầng cao (%)",
         "pressureMsl": "Áp suất mực biển (hPa)",
-        "cape": "Năng lượng đối lưu CAPE (J/kg), tô màu theo nguy cơ dông",
-        "liftedIndex": "Chỉ số nâng LI (càng âm khí quyển càng bất ổn định)",
+        "cape": "Năng lượng đối lưu CAPE (J/kg)",
+        "liftedIndex": "Chỉ số nâng LI (°C)",
         "radiationTitle": "Bức xạ mặt trời (W/m²)",
         "shortwave": "Tổng xạ",
         "direct": "Trực xạ",
@@ -1150,16 +1150,15 @@
       "chartTitle": "Nhiệt độ 24 giờ",
       "notesTitle": "Nhận xét",
       "notes": {
-        "warmer": "Hôm nay nóng hơn hôm qua {{value}}°{{unit}} (nhiệt độ cao nhất).",
-        "cooler": "Hôm nay mát hơn hôm qua {{value}}°{{unit}} (nhiệt độ cao nhất).",
-        "sameMax": "Nhiệt độ cao nhất tương đương hôm qua.",
-        "moreRain": "Lượng mưa nhiều hơn {{value}} mm.",
-        "lessRain": "Lượng mưa ít hơn {{value}} mm.",
-        "humider": "Không khí ẩm hơn rõ rệt ({{value}}).",
-        "drier": "Không khí khô hơn rõ rệt ({{value}}).",
-        "heat": "Có nắng nóng, hạn chế ra ngoài trời từ 11h đến 15h.",
-        "rainLikely": "Khả năng mưa cao, nên mang theo áo mưa.",
-        "similar": "Thời tiết hôm nay nhìn chung tương đương hôm qua."
+        "warmer": "Nhiệt độ cao nhất cao hơn hôm qua {{value}}°{{unit}}.",
+        "cooler": "Nhiệt độ cao nhất thấp hơn hôm qua {{value}}°{{unit}}.",
+        "sameMax": "Nhiệt độ cao nhất bằng hôm qua.",
+        "moreRain": "Lượng mưa nhiều hơn hôm qua {{value}} mm.",
+        "lessRain": "Lượng mưa ít hơn hôm qua {{value}} mm.",
+        "humider": "Độ ẩm trung bình cao hơn hôm qua ({{value}}).",
+        "drier": "Độ ẩm trung bình thấp hơn hôm qua ({{value}}).",
+        "heat": "Nhiệt độ cao nhất trên 35°C: nắng nóng theo Quyết định 18/2021/QĐ-TTg.",
+        "similar": "Nhiệt độ cao nhất, lượng mưa và độ ẩm không đổi so với hôm qua."
       }
     },
     "airQuality": {
@@ -1186,18 +1185,6 @@
       "hoursMinutes": "{{h}} giờ {{m}} phút",
       "minutesSeconds": "{{m}} phút {{s}} giây"
     },
-    "thunder": {
-      "risk": "Nguy cơ dông",
-      "riskValue": "Nguy cơ dông: {{level}}",
-      "badge": "Dông: {{level}}",
-      "levels": {
-        "NONE": "Không",
-        "LOW": "Thấp",
-        "MODERATE": "Trung bình",
-        "HIGH": "Cao",
-        "VERY_HIGH": "Rất cao"
-      }
-    },
     "detail": {
       "groups": {
         "thermal": "Nhiệt & ẩm",
@@ -1205,7 +1192,7 @@
         "wind": "Gió",
         "cloud": "Mây & tầm nhìn",
         "atmosphere": "Áp suất & khí quyển",
-        "thunder": "Dông sét",
+        "thunder": "Đối lưu",
         "solar": "Bức xạ & UV",
         "agri": "Nông nghiệp",
         "air": "Không khí",
@@ -1251,9 +1238,9 @@
         "pressureMsl": "Áp suất quy về mực nước biển, so sánh được giữa vùng núi và đồng bằng.",
         "precipitableWater": "Tổng lượng hơi nước trong cột khí quyển nếu ngưng tụ hết thành nước.",
         "boundaryLayer": "Lớp không khí sát mặt đất được xáo trộn; lớp biên thấp làm khói bụi dễ tích tụ.",
-        "cape": "Năng lượng đối lưu khả dụng: càng lớn, dông càng dễ phát triển mạnh.",
-        "liftedIndex": "Âm: khí quyển bất ổn định, dễ có dông; dưới −6: rất bất ổn định.",
-        "cin": "Năng lượng cản trở đối lưu; càng lớn dông càng khó hình thành.",
+        "cape": "Năng lượng đối lưu khả dụng: năng lượng nổi của phần tử khí được nâng lên (J/kg).",
+        "liftedIndex": "Nhiệt độ môi trường trừ nhiệt độ phần tử khí được nâng lên mực 500 hPa (°C).",
+        "cin": "Năng lượng ức chế đối lưu: năng lượng cần để nâng phần tử khí qua lớp ổn định (J/kg).",
         "et0": "Lượng nước bốc hơi từ đất và thoát hơi từ thảm cỏ tham chiếu (FAO-56), tức lượng nước cây trồng cần được bù.",
         "vpd": "Chênh lệch giữa áp suất hơi nước bão hòa và thực tế, cho biết không khí \"hút ẩm\" từ lá cây mạnh hay yếu."
       }
@@ -1322,23 +1309,23 @@
         "seaLevel": "Mực nước biển (m)"
       },
       "seaState": {
-        "CALM": "Biển lặng",
-        "SMOOTH": "Sóng lăn tăn",
-        "SLIGHT": "Sóng nhẹ",
-        "MODERATE": "Sóng vừa",
-        "ROUGH": "Biển động",
-        "VERY_ROUGH": "Biển động mạnh",
-        "HIGH": "Biển động rất mạnh",
-        "VERY_HIGH": "Biển động dữ dội",
-        "PHENOMENAL": "Sóng cực kỳ nguy hiểm"
+        "CALM": "Mã WMO 0–1 (≤ 0,1 m)",
+        "SMOOTH": "Mã WMO 2 (0,1–0,5 m)",
+        "SLIGHT": "Mã WMO 3 (0,5–1,25 m)",
+        "MODERATE": "Mã WMO 4 (1,25–2,5 m)",
+        "ROUGH": "Mã WMO 5 (2,5–4 m)",
+        "VERY_ROUGH": "Mã WMO 6 (4–6 m)",
+        "HIGH": "Mã WMO 7 (6–9 m)",
+        "VERY_HIGH": "Mã WMO 8 (9–14 m)",
+        "PHENOMENAL": "Mã WMO 9 (> 14 m)"
       },
       "warning": {
-        "WARNING": "Biển động",
-        "DANGER": "Nguy hiểm"
+        "WARNING": "Sóng lớn (từ 2 m)",
+        "DANGER": "Sóng lớn trên 4 m"
       },
       "alert": {
-        "WARNING": "Biển động trong 48 giờ tới: sóng cao nhất khoảng {{height}} (lúc {{time}}). Tàu thuyền, lồng bè cần chú ý.",
-        "DANGER": "Sóng nguy hiểm trong 48 giờ tới: cao nhất khoảng {{height}} (lúc {{time}}). Tàu thuyền không nên ra khơi, cần neo đậu tránh trú an toàn."
+        "WARNING": "Sóng lớn (từ 2 m) trong 48 giờ tới: sóng cao nhất khoảng {{height}} (lúc {{time}}).",
+        "DANGER": "Sóng lớn trên 4 m trong 48 giờ tới: sóng cao nhất khoảng {{height}} (lúc {{time}})."
       }
     },
     "agri": {
@@ -2531,7 +2518,12 @@
       "params": "Tham số",
       "confirm": "Xác nhận chạy",
       "cancel": "Hủy",
-      "openSimulation": "Mở trang Mô phỏng"
+      "openSimulation": "Mở trang Mô phỏng",
+      "mode": "Cách áp",
+      "modes": {
+        "SHOCK": "Áp một lần",
+        "SUSTAINED": "Duy trì suốt thời gian"
+      }
     },
     "actionStatus": {
       "PENDING": "Chờ xác nhận",

@@ -377,7 +377,7 @@
         "types": {
           "SEVERE_WEATHER": {
             "title": "Severe weather alerts",
-            "desc": "Thunderstorms, heavy rain, strong wind, storms, floods, rough seas, frost, fog."
+            "desc": "Heavy rain, strong wind, fog, high waves, storms, floods."
           },
           "TEMPERATURE_ALERT": {
             "title": "Heat / cold",
@@ -459,7 +459,7 @@
       "pressure": "Pressure",
       "visibility": "Visibility",
       "uv": "UV",
-      "thunder": "Thunder"
+      "thunder": "CAPE"
     },
     "layerPicker": {
       "title": "Data layers",
@@ -606,8 +606,8 @@
         "STRONG_WIND": "Wind of force 6+",
         "STRONG_WIND_DANGER": "Wind of force 8+",
         "FOG": "Fog",
-        "ROUGH_SEA": "Rough sea",
-        "ROUGH_SEA_DANGER": "Very rough sea",
+        "ROUGH_SEA": "High waves",
+        "ROUGH_SEA_DANGER": "High waves above 4 m",
         "STORM": "Tropical storm",
         "STORM_DANGER": "Tropical storm – direct impact",
         "FLOOD": "River flood",
@@ -679,7 +679,7 @@
     },
     "layerHints": {
       "pressure": "Pressure reduced to mean sea level (MSL)",
-      "thunder": "CAPE: convective energy; thunderstorms likely from 1,000 J/kg"
+      "thunder": "CAPE: convective available potential energy (J/kg)"
     },
     "overlays": {
       "storms": {
@@ -717,7 +717,7 @@
       },
       "marine": {
         "title": "Wave height (m)",
-        "note": "Arrow: wave travel direction; ring: rough-sea warning"
+        "note": "Arrow: wave travel direction; ring: high-wave warning"
       },
       "floods": {
         "title": "River discharge",
@@ -767,19 +767,19 @@
     },
     "marine": {
       "seaStates": {
-        "CALM": "Calm",
-        "SMOOTH": "Smooth",
-        "SLIGHT": "Slight",
-        "MODERATE": "Moderate",
-        "ROUGH": "Rough",
-        "VERY_ROUGH": "Very rough",
-        "HIGH": "High",
-        "VERY_HIGH": "Very high",
-        "PHENOMENAL": "Phenomenal"
+        "CALM": "Calm (WMO 0–1, ≤ 0.1 m)",
+        "SMOOTH": "Smooth (WMO 2, 0.1–0.5 m)",
+        "SLIGHT": "Slight (WMO 3, 0.5–1.25 m)",
+        "MODERATE": "Moderate (WMO 4, 1.25–2.5 m)",
+        "ROUGH": "Rough (WMO 5, 2.5–4 m)",
+        "VERY_ROUGH": "Very rough (WMO 6, 4–6 m)",
+        "HIGH": "High (WMO 7, 6–9 m)",
+        "VERY_HIGH": "Very high (WMO 8, 9–14 m)",
+        "PHENOMENAL": "Phenomenal (WMO 9, > 14 m)"
       },
       "warnings": {
-        "WARNING": "Rough sea warning",
-        "DANGER": "Dangerous sea"
+        "WARNING": "High waves (2 m or more)",
+        "DANGER": "High waves above 4 m"
       },
       "kinds": {
         "COAST": "Coastal waters",
@@ -1030,7 +1030,7 @@
         "aqi": "Air quality",
         "rain": "Rainfall",
         "dewPoint": "Dew point",
-        "thunder": "Thunderstorms",
+        "thunder": "Convection",
         "solar": "Solar radiation",
         "agri": "Agriculture"
       },
@@ -1056,8 +1056,8 @@
         "cloudMid": "Mid-level cloud (%)",
         "cloudHigh": "High cloud (%)",
         "pressureMsl": "Sea-level pressure (hPa)",
-        "cape": "Convective energy CAPE (J/kg), colored by thunderstorm risk",
-        "liftedIndex": "Lifted index LI (the more negative, the more unstable)",
+        "cape": "Convective energy CAPE (J/kg)",
+        "liftedIndex": "Lifted index LI (°C)",
         "radiationTitle": "Solar radiation (W/m²)",
         "shortwave": "Global radiation",
         "direct": "Direct radiation",
@@ -1159,16 +1159,15 @@
       "chartTitle": "24-hour temperature",
       "notesTitle": "Insights",
       "notes": {
-        "warmer": "Today is {{value}}°{{unit}} warmer than yesterday (daily high).",
-        "cooler": "Today is {{value}}°{{unit}} cooler than yesterday (daily high).",
-        "sameMax": "The daily high is about the same as yesterday.",
-        "moreRain": "{{value}} mm more rain.",
-        "lessRain": "{{value}} mm less rain.",
-        "humider": "Noticeably more humid ({{value}}).",
-        "drier": "Noticeably drier ({{value}}).",
-        "heat": "Hot weather - limit time outdoors between 11 AM and 3 PM.",
-        "rainLikely": "High chance of rain - bring a raincoat.",
-        "similar": "Today's weather is roughly the same as yesterday."
+        "warmer": "Maximum temperature {{value}}°{{unit}} higher than yesterday.",
+        "cooler": "Maximum temperature {{value}}°{{unit}} lower than yesterday.",
+        "sameMax": "Maximum temperature same as yesterday.",
+        "moreRain": "{{value}} mm more rain than yesterday.",
+        "lessRain": "{{value}} mm less rain than yesterday.",
+        "humider": "Average humidity higher than yesterday ({{value}}).",
+        "drier": "Average humidity lower than yesterday ({{value}}).",
+        "heat": "Maximum temperature above 35°C: heat wave per Decision 18/2021/QD-TTg.",
+        "similar": "Maximum temperature, rainfall and humidity unchanged from yesterday."
       }
     },
     "airQuality": {
@@ -1195,18 +1194,6 @@
       "hoursMinutes": "{{h}} h {{m}} min",
       "minutesSeconds": "{{m}} min {{s}} s"
     },
-    "thunder": {
-      "risk": "Thunderstorm risk",
-      "riskValue": "Thunderstorm risk: {{level}}",
-      "badge": "Storms: {{level}}",
-      "levels": {
-        "NONE": "None",
-        "LOW": "Low",
-        "MODERATE": "Moderate",
-        "HIGH": "High",
-        "VERY_HIGH": "Very high"
-      }
-    },
     "detail": {
       "groups": {
         "thermal": "Temperature & humidity",
@@ -1214,7 +1201,7 @@
         "wind": "Wind",
         "cloud": "Clouds & visibility",
         "atmosphere": "Pressure & atmosphere",
-        "thunder": "Thunderstorms",
+        "thunder": "Convection",
         "solar": "Radiation & UV",
         "agri": "Agriculture",
         "air": "Air quality",
@@ -1260,9 +1247,9 @@
         "pressureMsl": "Pressure reduced to sea level, comparable between mountains and lowlands.",
         "precipitableWater": "Total water vapour in the air column if it all condensed into water.",
         "boundaryLayer": "The well-mixed air layer near the ground; a shallow boundary layer lets smoke and dust build up.",
-        "cape": "Convective available potential energy: the higher it is, the stronger storms can grow.",
-        "liftedIndex": "Negative: unstable air, storms likely; below −6: very unstable.",
-        "cin": "Energy that suppresses convection; the higher it is, the harder storms form.",
+        "cape": "Convective available potential energy: buoyant energy of a lifted air parcel (J/kg).",
+        "liftedIndex": "Environmental temperature minus that of an air parcel lifted to 500 hPa (°C).",
+        "cin": "Convective inhibition: energy needed to lift an air parcel through the stable layer (J/kg).",
         "et0": "Water evaporated from soil and transpired by a reference grass (FAO-56), i.e. the water crops need to have replaced.",
         "vpd": "Difference between saturated and actual vapour pressure: how strongly the air \"pulls\" moisture from leaves."
       }
@@ -1332,23 +1319,23 @@
         "seaLevel": "Sea level (m)"
       },
       "seaState": {
-        "CALM": "Calm",
-        "SMOOTH": "Smooth",
-        "SLIGHT": "Slight",
-        "MODERATE": "Moderate",
-        "ROUGH": "Rough",
-        "VERY_ROUGH": "Very rough",
-        "HIGH": "High",
-        "VERY_HIGH": "Very high",
-        "PHENOMENAL": "Phenomenal"
+        "CALM": "Calm (WMO 0–1, ≤ 0.1 m)",
+        "SMOOTH": "Smooth (WMO 2, 0.1–0.5 m)",
+        "SLIGHT": "Slight (WMO 3, 0.5–1.25 m)",
+        "MODERATE": "Moderate (WMO 4, 1.25–2.5 m)",
+        "ROUGH": "Rough (WMO 5, 2.5–4 m)",
+        "VERY_ROUGH": "Very rough (WMO 6, 4–6 m)",
+        "HIGH": "High (WMO 7, 6–9 m)",
+        "VERY_HIGH": "Very high (WMO 8, 9–14 m)",
+        "PHENOMENAL": "Phenomenal (WMO 9, > 14 m)"
       },
       "warning": {
-        "WARNING": "Rough sea",
-        "DANGER": "Dangerous"
+        "WARNING": "High waves (2 m or more)",
+        "DANGER": "High waves above 4 m"
       },
       "alert": {
-        "WARNING": "Rough sea in the next 48 hours: highest waves around {{height}} (at {{time}}). Boats and fish cages should take care.",
-        "DANGER": "Dangerous waves in the next 48 hours: up to about {{height}} (at {{time}}). Boats should not go out to sea and should shelter safely."
+        "WARNING": "High waves (2 m or more) in the next 48 hours: highest around {{height}} (at {{time}}).",
+        "DANGER": "High waves above 4 m in the next 48 hours: highest around {{height}} (at {{time}})."
       }
     },
     "agri": {
@@ -2555,7 +2542,12 @@
       "params": "Parameters",
       "confirm": "Confirm & Run",
       "cancel": "Cancel",
-      "openSimulation": "Open Simulation page"
+      "openSimulation": "Open Simulation page",
+      "mode": "Mode",
+      "modes": {
+        "SHOCK": "Apply once",
+        "SUSTAINED": "Sustain throughout"
+      }
     },
     "actionStatus": {
       "PENDING": "Pending",

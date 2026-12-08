@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { formatMeasure, formatNumber, formatTemp, formatTime, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { durationText, hpa, jkg, km, mm, pct } from '../../utils/display';
-import { thunderLevelOf, uvLevelOf } from '../../utils/levels';
+import { uvLevelOf } from '../../utils/levels';
 import MetricGroups from '../common/MetricGroups';
 import './DailyDetail.css';
 
@@ -16,7 +16,6 @@ export default function DailyDetail({ day, prefs }) {
   const wind = (v) => formatWind(v, prefs.windUnit);
   const range = (a, b, fn) => (a == null && b == null ? '-' : `${fn(a)} – ${fn(b)}`);
   const uv = uvLevelOf(day.uvIndexMax);
-  const thunder = thunderLevelOf(day.thunderRisk);
   const item = (key, label, value, extra = {}) => ({ key, label, value, ...extra });
   const d = (key) => t(`daily.items.${key}`);
 
@@ -90,7 +89,6 @@ export default function DailyDetail({ day, prefs }) {
       icon: 'pi pi-bolt',
       title: t('detail.groups.thunder'),
       items: [
-        item('thunderRisk', t('thunder.risk'), thunder ? t(thunder.labelKey) : '-', { color: thunder?.color }),
         item('capeMax', d('capeMax'), jkg(day.capeMax)),
       ],
     },

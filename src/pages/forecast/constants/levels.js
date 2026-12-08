@@ -64,19 +64,10 @@ export const PRESSURE_TRENDS = {
 };
 
 /**
- * Nguy cơ dông sét (thunderRisk của service2, tính từ CAPE, chỉ số nâng LI, khả năng mưa và mã thời tiết).
- * Mức do backend xếp nên chú giải không ghi khoảng số; minCape chỉ để tham khảo ngưỡng CAPE gốc (J/kg).
+ * Màu cột CAPE (J/kg) trên biểu đồ theo giờ. Không phân mức "nguy cơ dông": chưa có tiêu chuẩn chính thức cho ngưỡng dông
+ * theo CAPE (docs/tieu-chuan-khi-tuong.md của backend).
  */
-export const THUNDER_RISK_LEVELS = [
-  { key: 'NONE', minCape: 0, color: 'var(--thunder-none, #94a3b8)' },
-  { key: 'LOW', minCape: 300, color: 'var(--thunder-low, #22a050)' },
-  { key: 'MODERATE', minCape: 1000, color: 'var(--thunder-moderate, #e3b505)' },
-  { key: 'HIGH', minCape: 2500, color: 'var(--thunder-high, #ea6a10)' },
-  { key: 'VERY_HIGH', minCape: 3500, color: 'var(--thunder-very-high, #a51d1d)' },
-].map((level) => ({ ...level, labelKey: `forecast:thunder.levels.${level.key}` }));
-
-/** Từ mức này trở lên thì gắn biểu tượng sét lên thẻ giờ / huy hiệu dông ở bảng 7 ngày. */
-export const THUNDER_NOTABLE_FROM = 'MODERATE';
+export const CAPE_COLOR = 'var(--cape-color, #e3b505)';
 
 /**
  * Trạng thái biển theo độ cao sóng có nghĩa (m, bảng WMO mã 3700; backend trả sẵn `seaState`, thiếu thì FE tự xếp theo
@@ -94,7 +85,7 @@ export const SEA_STATES = [
   { key: 'PHENOMENAL', min: 14, color: 'var(--sea-high, #7e22ce)' },
 ].map((level) => ({ ...level, labelKey: `forecast:marine.seaState.${level.key}` }));
 
-/** Cảnh báo sóng của điểm biển (warning của backend): sóng trên 2,5 m ("rough"), trên 4 m ("very rough"), bảng WMO mã 3700. */
+/** Cảnh báo sóng của điểm biển (warning của backend): từ 2 m ("sóng lớn", QĐ 18/2021/QĐ-TTg), trên 4 m (WMO mã 3700: mã 6 trở lên). */
 export const MARINE_WARNINGS = {
   WARNING: { key: 'WARNING', tone: 'warning', labelKey: 'forecast:marine.warning.WARNING' },
   DANGER: { key: 'DANGER', tone: 'danger', labelKey: 'forecast:marine.warning.DANGER' },

@@ -9,8 +9,7 @@ export function sceneForWeather(weather, time) {
   let kind = 'sky';
 
   if (weather.condition === 'storm') {
-    kind = weather.thunderRisk === 'HIGH' || weather.thunderRisk === 'VERY_HIGH'
-      ? 'lightningStorms' : 'thunderStorms';
+    kind = 'thunderStorms';
   } else if (weather.condition === 'rain') {
     kind = (weather.precipitation ?? 0) >= 2.5 ? 'heavyRain' : 'lightRain';
   } else if (weather.weatherCode === 'FOG') {

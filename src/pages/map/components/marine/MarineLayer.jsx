@@ -8,7 +8,7 @@ import './MarineLayer.css';
 
 /**
  * Lớp sóng biển (Open-Meteo Marine): điểm ngoài khơi của các tỉnh ven biển và điểm biển xa (gồm Hoàng Sa, Trường Sa),
- * tô màu theo độ cao sóng, mũi tên chỉ hướng sóng đi, viền màu khi có cảnh báo biển động. Rê chuột / chạm: tên + sóng;
+ * tô màu theo độ cao sóng, mũi tên chỉ hướng sóng đi, viền màu khi có cảnh báo sóng lớn. Rê chuột / chạm: tên + sóng;
  * bấm (hoặc Tab + Enter): popup chuỗi 72 giờ.
  *
  * @param points    useMarinePoints().points

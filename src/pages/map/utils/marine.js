@@ -17,7 +17,7 @@ export const towards = (deg) => (isNum(deg) ? (Number(deg) + 180) % 360 : null);
 /** Hậu tố lớp màu map-sea-tone--<tone> của trạng thái biển, null nếu không rõ. */
 export const seaStateTone = (state) => SEA_STATE_TONE[state] || null;
 
-/** 'Biển động' / 'Rough'; mã lạ thì hiện mã; null khi không có. */
+/** 'Mã WMO 5 (2,5–4 m)' / 'Rough (WMO 5, 2.5–4 m)'; mã lạ thì hiện mã; null khi không có. */
 export const seaStateLabel = (state) => (state ? i18n.t(`map:marine.seaStates.${state}`, { defaultValue: state }) : null);
 
 /** Độ cao sóng 1 số lẻ: '1,8 m'; null -> '-'. */

@@ -1,10 +1,10 @@
 import { formatMeasure, formatNumber, tempUnitLabel, toTempUnit, toWindUnit, windDigits, windUnitLabel } from '@/utils/format';
 import { windArrowAngle } from '@/utils/meteo';
 import { windDirectionText } from '@/utils/weatherCode';
-import { AQI_LEVELS, THUNDER_RISK_LEVELS, UV_LEVELS } from '../constants/levels';
+import { AQI_LEVELS, CAPE_COLOR, UV_LEVELS } from '../constants/levels';
 import { HOURLY_CHART_HEIGHT } from '../constants/hourlyMetrics';
 import { airAt } from './airQuality';
-import { thunderLevelOf, uvLevelOf } from './levels';
+import { uvLevelOf } from './levels';
 
 /**
  * Màu đường / cột (token trong styles/theme.css, có giá trị sáng + tối). Biểu đồ nhiều đường dùng bảng phân loại
@@ -161,7 +161,6 @@ function cloudCharts(hours, t) {
 function thunderCharts(hours, t) {
   const cape = pick(hours, 'cape', Math.round);
   if (!hasData(cape)) return null;
-  const levels = hours.map((h) => thunderLevelOf(h.thunderRisk));
   const li = pick(hours, 'liftedIndex', round1);
   const charts = [
     chart(
@@ -170,18 +169,14 @@ function thunderCharts(hours, t) {
         bars: {
           axis: true,
           label: t('forecast:hourly.series.capeShort'),
-          color: THUNDER_RISK_LEVELS[2].color,
+          color: CAPE_COLOR,
           values: cape,
-          colors: levels.map((l) => l?.color ?? THUNDER_RISK_LEVELS[0].color),
-          format: (v, i) => {
-            const value = formatMeasure(v, 0, ' J/kg');
-            return levels[i] ? `${value} · ${t(levels[i].labelKey)}` : value;
-          },
+          format: (v) => formatMeasure(v, 0, ' J/kg'),
         },
         yDomain: [0, null],
         legend: false,
       },
-      { title: t('forecast:hourly.series.cape'), levels: THUNDER_RISK_LEVELS, levelsTitle: t('forecast:thunder.risk'), showRange: false },
+      { title: t('forecast:hourly.series.cape') },
     ),
   ];
   if (hasData(li)) {

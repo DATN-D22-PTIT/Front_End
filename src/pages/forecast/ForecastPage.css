@@ -215,15 +215,6 @@ button.hero__stat--active:hover {
   font-size: 10px;
 }
 
-/* Biểu tượng sét ở góc thẻ giờ có nguy cơ dông từ mức Trung bình (--level-color đặt qua style theo mức) */
-.hour-cell__thunder {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  font-size: 11px;
-  color: var(--level-color, var(--warning));
-}
-
 /* Dòng thứ hai của thẻ giờ: mũi tên hướng gió + tốc độ */
 .hour-cell__wind {
   display: inline-flex;

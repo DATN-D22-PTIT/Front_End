@@ -49,22 +49,3 @@
   font-size: 11px;
   color: var(--text-3);
 }
-
-/* Huy hiệu nguy cơ dông (--level-color đặt qua style vì tính từ dữ liệu) */
-.thunder-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--level-color) 16%, transparent);
-  color: var(--text);
-  font-size: 11.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.thunder-badge .pi {
-  font-size: 11px;
-  color: var(--level-color);
-}

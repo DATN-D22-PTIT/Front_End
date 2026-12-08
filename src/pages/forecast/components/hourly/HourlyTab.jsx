@@ -7,7 +7,6 @@ import { formatTemp, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { airAt } from '../../utils/airQuality';
 import { buildHourlyCharts } from '../../utils/hourlyChart';
-import { notableThunderOf } from '../../utils/levels';
 import HourlyMetricSwitch from './HourlyMetricSwitch';
 import { HOURLY_CHART_ANCHOR } from '../../constants/hourlyMetrics';
 import HourDetail from './HourDetail';
@@ -113,7 +112,6 @@ export default function HourlyTab({ weather, prefs, airQuality, metric, onMetric
         <div className="panel__body">
           <div className="hour-strip" ref={stripRef}>
             {hours.map((h, i) => {
-              const thunder = notableThunderOf(h.thunderRisk);
               return (
               <button
                 type="button"
@@ -123,13 +121,6 @@ export default function HourlyTab({ weather, prefs, airQuality, metric, onMetric
                 aria-pressed={i === selected}
                 onClick={() => setSelected(i)}
               >
-                {thunder && (
-                  <i
-                    className="pi pi-bolt hour-cell__thunder"
-                    style={{ '--level-color': thunder.color }}
-                    title={t('thunder.riskValue', { level: t(thunder.labelKey) })}
-                  />
-                )}
                 <span className="hour-cell__time">{i === 0 ? now : h.label}</span>
                 <WeatherIcon condition={h.condition} size={30} />
                 <b className="tabular">{formatTemp(h.temp, prefs.tempUnit, false)}</b>

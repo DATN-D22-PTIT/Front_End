@@ -9,7 +9,7 @@ import { FORECAST_CONFIDENCE, WEATHER_CONDITIONS } from '@/constants/weatherCond
 import { currentIntl, formatNumber, formatTemp, formatTime, formatWeekday, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { mm, pct, shortDate } from '../../utils/display';
-import { notableThunderOf, uvLevelOf } from '../../utils/levels';
+import { uvLevelOf } from '../../utils/levels';
 import DailyDetail from './DailyDetail';
 import MoonPhaseIcon from '../sun-moon/MoonPhaseIcon';
 import WindArrow from '../common/WindArrow';
@@ -97,23 +97,14 @@ export default function DailyTab({ weather, prefs }) {
         />
         <Column
           header={t('daily.columns.weather')}
-          body={(d) => {
-            const thunder = notableThunderOf(d.thunderRisk);
-            return (
-              <span className="row gap-10">
-                <WeatherIcon condition={d.condition} size={30} />
-                <span className="stack align-items-start gap-6px">
-                  <span>{t(WEATHER_CONDITIONS[d.condition].labelKey)}</span>
-                  {thunder && (
-                    <span className="thunder-badge" style={{ '--level-color': thunder.color }} title={t('thunder.riskValue', { level: t(thunder.labelKey) })}>
-                      <i className="pi pi-bolt" />
-                      {t('thunder.badge', { level: t(thunder.labelKey) })}
-                    </span>
-                  )}
-                </span>
+          body={(d) => (
+            <span className="row gap-10">
+              <WeatherIcon condition={d.condition} size={30} />
+              <span className="stack align-items-start gap-6px">
+                <span>{t(WEATHER_CONDITIONS[d.condition].labelKey)}</span>
               </span>
-            );
-          }}
+            </span>
+          )}
         />
         <Column
           header={t('weather:metrics.temperature')}

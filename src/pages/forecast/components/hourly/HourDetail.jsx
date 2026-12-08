@@ -7,7 +7,6 @@ import { windDirectionText } from '@/utils/weatherCode';
 import { CONCENTRATION_UNIT } from '../../constants/airQuality';
 import { dayText, hpa, jkg, km, kpa, meters, minutesText, mm, pct, wm2 } from '../../utils/display';
 import {
-  thunderLevelOf,
   uvLevelOf,
   visibilityLevelOf,
 } from '../../utils/levels';
@@ -28,7 +27,6 @@ export default function HourDetail({ hour, isNow, air, airStatus, prefs, showHin
   const wind = (v) => formatWind(v, prefs.windUnit);
   const uv = uvLevelOf(hour.uvIndex);
   const aqiLevel = air?.level ?? null;
-  const thunder = thunderLevelOf(hour.thunderRisk);
 
   const airSub = () => {
     if (air) {
@@ -116,7 +114,6 @@ export default function HourDetail({ hour, isNow, air, airStatus, prefs, showHin
       icon: 'pi pi-bolt',
       title: t('detail.groups.thunder'),
       items: [
-        item('thunderRisk', t('thunder.risk'), thunder ? t(thunder.labelKey) : '-', { color: thunder?.color }),
         item('cape', detail('cape'), jkg(hour.cape), { title: t('detail.hints.cape') }),
         item('liftedIndex', detail('liftedIndex'), hour.liftedIndex == null ? '-' : formatNumber(hour.liftedIndex, 1), {
           title: t('detail.hints.liftedIndex'),

@@ -1,6 +1,6 @@
 /**
  * Cảnh báo / gợi ý 48 giờ tới (service1 /map/advisories). Ngưỡng / tên gọi có nguồn ở backend (QĐ 18/2021/QĐ-TTg: nắng nóng,
- * rét hại, mưa to; Beaufort: gió; WMO: sương mù, biển động); trang chỉ hiển thị theo mã cố định type / level.
+ * rét hại, mưa to; Beaufort: gió; QĐ 18/2021: sóng lớn; WMO: sương mù, sóng trên 4 m); trang chỉ hiển thị theo mã cố định type / level.
  */
 
 /** Thứ hạng mức cảnh báo (sắp xếp giảm dần, chọn mức cao nhất của tỉnh). Màu: lớp CSS adv--<LEVEL> (token --advisory-*). */
@@ -14,7 +14,7 @@ export const BADGE_MIN_LEVEL = 'WARNING';
  * Tên hiển thị: map:advisory.types.<TYPE>_<LEVEL> nếu có (vd. HEAVY_RAIN_DANGER), không thì map:advisory.types.<TYPE>.
  * peakByUnit: loại có giá trị đỉnh khác nhau theo đơn vị backend trả (vd. bão: gió km/h hoặc khoảng cách km);
  * digits: số lẻ của giá trị đỉnh (mặc định theo đơn vị, xem utils/advisory.formatPeakValue).
- * ROUGH_SEA biển động (điểm biển ven bờ của tỉnh), STORM bão / ATNĐ (tỉnh ven biển gần đường đi), FLOOD lũ sông (trạm của
+ * ROUGH_SEA sóng lớn (điểm biển ven bờ của tỉnh), STORM bão / ATNĐ (tỉnh ven biển gần đường đi), FLOOD lũ sông (trạm của
  * tỉnh).
  */
 export const ADVISORY_TYPES = {

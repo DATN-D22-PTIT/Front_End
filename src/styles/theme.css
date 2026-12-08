@@ -103,12 +103,8 @@
   --viz-3: #1baf7a;
   --chart-solar: #d97706;
   --chart-et0: #0f9688;
-  /* Nguy cơ dông (thunderRisk): Không, Thấp, Trung bình, Cao, Rất cao */
-  --thunder-none: #94a3b8;
-  --thunder-low: #22a050;
-  --thunder-moderate: #e3b505;
-  --thunder-high: #ea6a10;
-  --thunder-very-high: #a51d1d;
+  /* Cột CAPE trên biểu đồ theo giờ */
+  --cape-color: #e3b505;
   /* Trạng thái biển theo độ cao sóng (thang WMO / Douglas) */
   --sea-calm: #0ea5e9;
   --sea-slight: #22a050;
@@ -194,11 +190,7 @@
   --viz-3: #199e70;
   --chart-solar: #c98500;
   --chart-et0: #2dd4bf;
-  --thunder-none: #64748b;
-  --thunder-low: #34c26a;
-  --thunder-moderate: #f5cf3a;
-  --thunder-high: #f58a30;
-  --thunder-very-high: #e5484d;
+  --cape-color: #f5cf3a;
   --sea-calm: #38bdf8;
   --sea-slight: #34c26a;
   --sea-moderate: #f5cf3a;
