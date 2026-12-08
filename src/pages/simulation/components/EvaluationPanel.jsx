@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
+import { ColumnGroup } from 'primereact/columngroup';
+import { Row } from 'primereact/row';
 import { Button } from 'primereact/button';
 import { useToast } from '@/hooks/useToast';
 import { usePreferences } from '@/hooks/usePreferences';
@@ -17,8 +19,9 @@ const bySelected = (metrics, metric) => (metrics || []).find((m) => metricMeta(m
 
 /**
  * So sánh kết quả mô phỏng với thực tế (UC3.5): POST /sessions/{id}/evaluation đối chiếu các giờ đã có số liệu thực đo,
- * GET trả kết quả đã lưu. Hiện độ phủ (số giờ / tỉnh đã đối chiếu), MAE / RMSE / sai lệch trung bình theo từng chỉ số và
- * theo tỉnh cho chỉ số đang chọn (đơn vị theo tùy chọn người dùng).
+ * GET trả kết quả đã lưu. Hiện độ phủ (số giờ / tỉnh đã đối chiếu), MAE / RMSE / sai lệch trung bình của mô phỏng và của
+ * dự báo gốc (baseline*) theo từng chỉ số và theo tỉnh cho chỉ số đang chọn (đơn vị theo tùy chọn người dùng), kèm nguồn
+ * số liệu thực tế.
  *
  * @param canEvaluate  kỳ mô phỏng đã có giờ trong quá khứ (giờ tương lai chưa có số liệu thực đo)
  * @param onEvaluated  sau khi đánh giá xong (cập nhật hasEvaluation của phiên)
@@ -62,15 +65,39 @@ export default function EvaluationPanel({ sessionId, metric, canEvaluate, onEval
   );
 
   const err = (m, key) => <span className="tabular">{formatMetricError(m.meta || meta, m[key], prefs)}</span>;
-  const bias = (m) => {
+  const bias = (m, key = 'bias') => {
     const mt = m.meta || meta;
-    const v = toDisplayDelta(mt, m.bias, prefs);
+    const v = toDisplayDelta(mt, m[key], prefs);
     return (
       <span className={`tabular ${v > 0 ? 'tone-text-danger' : v < 0 ? 'tone-text-info' : ''}`}>
         {signed(v, Math.max(1, displayDigits(mt, prefs)), unitSuffix(displayUnit(mt, prefs)))}
       </span>
     );
   };
+  // Số mẫu: một số khi mô phỏng và dự báo gốc cùng tập giờ, "mô phỏng / dự báo gốc" khi khác.
+  const samples = (m) => (
+    <span className="tabular faint">
+      {m.baselineN == null || m.baselineN === m.n ? formatNumber(m.n) : `${formatNumber(m.n)} / ${formatNumber(m.baselineN)}`}
+    </span>
+  );
+  const groupHeader = (firstHeader) => (
+    <ColumnGroup>
+      <Row>
+        <Column header={firstHeader} rowSpan={2} />
+        <Column header={t('evaluation.groups.simulation')} colSpan={3} />
+        <Column header={t('evaluation.groups.baseline')} colSpan={3} />
+        <Column header={t('evaluation.columns.n')} rowSpan={2} />
+      </Row>
+      <Row>
+        <Column header={t('evaluation.columns.mae')} />
+        <Column header={t('evaluation.columns.rmse')} />
+        <Column header={t('evaluation.columns.bias')} />
+        <Column header={t('evaluation.columns.mae')} />
+        <Column header={t('evaluation.columns.rmse')} />
+        <Column header={t('evaluation.columns.bias')} />
+      </Row>
+    </ColumnGroup>
+  );
   const coverage = data?.coverage;
   const regionCount = Array.isArray(coverage?.regions) ? coverage.regions.length : coverage?.regions;
 
@@ -125,27 +152,53 @@ export default function EvaluationPanel({ sessionId, metric, canEvaluate, onEval
                 )}
               </div>
             )}
-            <DataTable cellMemo={false} value={metricRows} dataKey="metricType" className="data-table" emptyMessage={t('evaluation.noMetrics')}>
-              <Column header={t('evaluation.columns.metric')} body={(m) => <b>{metricLabel(m.meta, m.metricType)}</b>} />
-              <Column header={t('evaluation.columns.mae')} body={(m) => err(m, 'mae')} />
-              <Column header={t('evaluation.columns.rmse')} body={(m) => err(m, 'rmse')} />
-              <Column header={t('evaluation.columns.bias')} body={bias} />
-              <Column header={t('evaluation.columns.n')} body={(m) => <span className="tabular faint">{formatNumber(m.n)}</span>} />
+            <DataTable
+              cellMemo={false}
+              value={metricRows}
+              dataKey="metricType"
+              className="data-table"
+              emptyMessage={t('evaluation.noMetrics')}
+              headerColumnGroup={groupHeader(t('evaluation.columns.metric'))}
+            >
+              <Column body={(m) => <b>{metricLabel(m.meta, m.metricType)}</b>} />
+              <Column body={(m) => err(m, 'mae')} />
+              <Column body={(m) => err(m, 'rmse')} />
+              <Column body={(m) => bias(m)} />
+              <Column body={(m) => err(m, 'baselineMae')} />
+              <Column body={(m) => err(m, 'baselineRmse')} />
+              <Column body={(m) => bias(m, 'baselineBias')} />
+              <Column body={samples} />
             </DataTable>
             {regionRows.length > 0 && (
               <div className="stack gap-6px">
                 <span className="field-label">{t('evaluation.byRegion', { metric: metricLabel(meta) })}</span>
-                <DataTable cellMemo={false} value={regionRows} dataKey="regionCode" className="data-table" scrollable scrollHeight={EVALUATION_TABLE_HEIGHT}>
-                  <Column header={t('result.province')} body={(r) => <b>{r.regionName || r.regionCode}</b>} />
-                  <Column header={t('evaluation.columns.mae')} body={(r) => err(r.m, 'mae')} />
-                  <Column header={t('evaluation.columns.rmse')} body={(r) => err(r.m, 'rmse')} />
-                  <Column header={t('evaluation.columns.bias')} body={(r) => bias(r.m)} />
-                  <Column header={t('evaluation.columns.n')} body={(r) => <span className="tabular faint">{formatNumber(r.m.n)}</span>} />
+                <DataTable
+                  cellMemo={false}
+                  value={regionRows}
+                  dataKey="regionCode"
+                  className="data-table"
+                  scrollable
+                  scrollHeight={EVALUATION_TABLE_HEIGHT}
+                  headerColumnGroup={groupHeader(t('result.province'))}
+                >
+                  <Column body={(r) => <b>{r.regionName || r.regionCode}</b>} />
+                  <Column body={(r) => err(r.m, 'mae')} />
+                  <Column body={(r) => err(r.m, 'rmse')} />
+                  <Column body={(r) => bias(r.m)} />
+                  <Column body={(r) => err(r.m, 'baselineMae')} />
+                  <Column body={(r) => err(r.m, 'baselineRmse')} />
+                  <Column body={(r) => bias(r.m, 'baselineBias')} />
+                  <Column body={(r) => samples(r.m)} />
                 </DataTable>
               </div>
             )}
+            <small className="faint">{t('evaluation.nHint')}</small>
           </>
         )}
+        <small className="faint">
+          <i className="pi pi-info-circle mr-1" />
+          {t('evaluation.source')}
+        </small>
       </div>
     </div>
   );

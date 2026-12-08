@@ -1574,7 +1574,7 @@
       "base": "Gốc",
       "none": "Không điều chỉnh",
       "kindDelta": "cộng thêm",
-      "kindPercent": "% so với nền",
+      "kindPercent": "% so với dự báo gốc",
       "reset": "Đưa {{name}} về mặc định"
     },
     "tools": {
@@ -1594,10 +1594,10 @@
       "mode": "Chế độ hiển thị",
       "modes": {
         "predicted": "Giá trị mô phỏng",
-        "delta": "Chênh lệch so với nền"
+        "delta": "Chênh lệch so với dự báo gốc"
       },
       "deltaLayer": "Chênh lệch {{metric}}",
-      "baseline": "Nền",
+      "baseline": "Dự báo gốc",
       "predicted": "Mô phỏng",
       "delta": "Chênh lệch",
       "noRows": "Chưa có kết quả cho giờ này",
@@ -1606,7 +1606,7 @@
     },
     "page": {
       "title": "Mô phỏng giả định What-if",
-      "subtitle": "Thiết lập kịch bản thay đổi điều kiện khí tượng, chạy bằng model AI và so sánh với số liệu nền, số liệu thực đo.",
+      "subtitle": "Thiết lập kịch bản thay đổi điều kiện khí tượng, chạy bằng model AI và so sánh với dự báo gốc, số liệu thực tế.",
       "loading": "Đang tải dữ liệu mô phỏng...",
       "boundariesFailed": "Không tải được ranh giới tỉnh/thành",
       "catalogFailed": "Không tải được cấu hình mô phỏng (tham số, giới hạn)"
@@ -1667,11 +1667,11 @@
       "RETIRED": "Ngừng sử dụng"
     },
     "baseline": {
-      "title": "Dữ liệu nền (baseline)",
-      "subtitle": "Số liệu theo giờ của vùng và thời gian đã chọn mà model AI dùng làm điểm xuất phát.",
-      "chooseArea": "Chọn vùng áp dụng và thời gian để xem dữ liệu nền.",
-      "empty": "Chưa có dữ liệu nền cho vùng và thời gian này.",
-      "failed": "Không tải được dữ liệu nền",
+      "title": "Dự báo gốc (điểm xuất phát)",
+      "subtitle": "Số liệu theo giờ của vùng và thời gian đã chọn mà model AI dùng làm điểm xuất phát: dự báo Open-Meteo; giờ không có dự báo dùng số liệu thực tế.",
+      "chooseArea": "Chọn vùng áp dụng và thời gian để xem dự báo gốc.",
+      "empty": "Chưa có dự báo gốc cho vùng và thời gian này.",
+      "failed": "Không tải được dự báo gốc",
       "mean": "Trung bình {{count}} tỉnh/thành",
       "sources": "Nguồn:",
       "source": {
@@ -1681,7 +1681,7 @@
         "MISSING": "Thiếu số liệu"
       },
       "unit": "{{metric}} ({{unit}})",
-      "chartLabel": "Biểu đồ dữ liệu nền: {{metric}}"
+      "chartLabel": "Biểu đồ dự báo gốc: {{metric}}"
     },
     "saved": {
       "showAll": "Của mọi người dùng"
@@ -1748,8 +1748,8 @@
       "loading": "Đang tải kết quả giờ mô phỏng"
     },
     "chart": {
-      "title": "Nền và mô phỏng · {{name}}",
-      "titleEmpty": "Nền và mô phỏng theo giờ",
+      "title": "Dự báo gốc và mô phỏng · {{name}}",
+      "titleEmpty": "Dự báo gốc và mô phỏng theo giờ",
       "subtitle": "{{metric}} ({{unit}}); bấm biểu đồ để tua tới giờ đó",
       "choose": "Chọn một tỉnh trên bản đồ hoặc trong bảng",
       "failed": "Không tải được chuỗi kết quả của tỉnh",
@@ -1759,7 +1759,7 @@
     },
     "evaluation": {
       "title": "So sánh với thực tế",
-      "subtitle": "Đối chiếu giá trị mô phỏng với số liệu thực đo theo giờ của các giờ đã qua.",
+      "subtitle": "Đối chiếu mô phỏng và dự báo gốc với số liệu thực tế theo giờ của các giờ đã qua.",
       "run": "So sánh với thực tế",
       "rerun": "Đối chiếu lại",
       "futureOnly": "Kỳ mô phỏng chưa có giờ nào trong quá khứ để đối chiếu",
@@ -1778,7 +1778,13 @@
         "rmse": "RMSE",
         "bias": "Sai lệch TB",
         "n": "Số mẫu"
-      }
+      },
+      "source": "Số liệu thực tế: Open-Meteo Archive (số liệu lịch sử từ mô hình / tái phân tích ERA5), không phải số đo trạm. Với các giờ gần đây, số liệu này có thể chưa được cập nhật và gần trùng với dự báo.",
+      "groups": {
+        "simulation": "Mô phỏng",
+        "baseline": "Dự báo gốc"
+      },
+      "nHint": "Số mẫu: mô phỏng / dự báo gốc. Dự báo gốc chỉ tính các giờ có dự báo, bỏ các giờ lấy số liệu thực tế làm điểm xuất phát."
     },
     "note": {
       "title": "Ghi chú phiên",

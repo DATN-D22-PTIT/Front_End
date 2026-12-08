@@ -1585,10 +1585,10 @@
       "save": "Save scenario"
     },
     "params": {
-      "base": "Baseline",
+      "base": "Original",
       "none": "No adjustments",
       "kindDelta": "added",
-      "kindPercent": "% of baseline",
+      "kindPercent": "% of the original forecast",
       "reset": "Reset {{name}} to default"
     },
     "tools": {
@@ -1608,10 +1608,10 @@
       "mode": "Display mode",
       "modes": {
         "predicted": "Simulated value",
-        "delta": "Change vs. baseline"
+        "delta": "Change vs. original forecast"
       },
       "deltaLayer": "Change in {{metric}}",
-      "baseline": "Baseline",
+      "baseline": "Original forecast",
       "predicted": "Simulated",
       "delta": "Change",
       "noRows": "No results for this hour yet",
@@ -1620,7 +1620,7 @@
     },
     "page": {
       "title": "What-if simulation",
-      "subtitle": "Set up scenarios that change weather conditions, run them with an AI model and compare against baseline and observed data.",
+      "subtitle": "Set up scenarios that change weather conditions, run them with an AI model and compare against the original forecast and actual data.",
       "loading": "Loading simulation data...",
       "boundariesFailed": "Couldn't load province/city boundaries",
       "catalogFailed": "Couldn't load the simulation settings (parameters, limits)"
@@ -1683,11 +1683,11 @@
       "RETIRED": "Retired"
     },
     "baseline": {
-      "title": "Baseline data",
-      "subtitle": "Hourly data for the selected area and period that the AI model starts from.",
-      "chooseArea": "Choose an area and a period to see the baseline data.",
-      "empty": "No baseline data for this area and period yet.",
-      "failed": "Couldn't load the baseline data",
+      "title": "Original forecast (starting point)",
+      "subtitle": "Hourly data of the selected area and period that the AI model starts from: the Open-Meteo forecast; hours without a forecast use actual data.",
+      "chooseArea": "Choose an area and a period to see the original forecast.",
+      "empty": "No original forecast for this area and period yet.",
+      "failed": "Couldn't load the original forecast",
       "mean_one": "Average of {{count}} province/city",
       "mean_other": "Average of {{count}} provinces/cities",
       "sources": "Sources:",
@@ -1698,7 +1698,7 @@
         "MISSING": "Missing"
       },
       "unit": "{{metric}} ({{unit}})",
-      "chartLabel": "Baseline data chart: {{metric}}"
+      "chartLabel": "Original forecast chart: {{metric}}"
     },
     "saved": {
       "showAll": "All users"
@@ -1766,8 +1766,8 @@
       "loading": "Loading results for the simulation hour"
     },
     "chart": {
-      "title": "Baseline and simulation · {{name}}",
-      "titleEmpty": "Hourly baseline and simulation",
+      "title": "Original forecast and simulation · {{name}}",
+      "titleEmpty": "Hourly original forecast and simulation",
       "subtitle": "{{metric}} ({{unit}}); click the chart to jump to that hour",
       "choose": "Choose a province on the map or in the table",
       "failed": "Couldn't load the province's results",
@@ -1777,7 +1777,7 @@
     },
     "evaluation": {
       "title": "Compare with actuals",
-      "subtitle": "Compares simulated values with hourly observations for hours that have passed.",
+      "subtitle": "Compares the simulation and the original forecast with hourly actual data for hours that have passed.",
       "run": "Compare with actuals",
       "rerun": "Compare again",
       "futureOnly": "The simulation period has no past hours to compare yet",
@@ -1796,7 +1796,13 @@
         "rmse": "RMSE",
         "bias": "Mean bias",
         "n": "Samples"
-      }
+      },
+      "source": "Actual data: Open-Meteo Archive (historical model / ERA5 reanalysis data), not station measurements. For recent hours it may not be updated yet and can be almost identical to the forecast.",
+      "groups": {
+        "simulation": "Simulation",
+        "baseline": "Original forecast"
+      },
+      "nHint": "Samples: simulation / original forecast. The original forecast only counts hours that had a forecast, skipping hours that started from actual data."
     },
     "note": {
       "title": "Session note",
