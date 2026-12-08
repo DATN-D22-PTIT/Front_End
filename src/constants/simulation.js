@@ -24,6 +24,16 @@ export const AREA_TYPE_OPTIONS = [
   { value: AREA_TYPES.CUSTOM, icon: 'pi pi-pencil' },
 ];
 
+/**
+ * Cách áp điều chỉnh của kịch bản (mode): SHOCK = áp một lần vào trạng thái ban đầu rồi để model tự tiến triển; SUSTAINED =
+ * duy trì điều chỉnh trong vùng kịch bản suốt thời gian mô phỏng.
+ */
+export const SIM_MODES = { SHOCK: 'SHOCK', SUSTAINED: 'SUSTAINED' };
+export const SIM_MODE_OPTIONS = [
+  { value: SIM_MODES.SHOCK, icon: 'pi pi-bolt' },
+  { value: SIM_MODES.SUSTAINED, icon: 'pi pi-clock' },
+];
+
 /** Loại điều chỉnh của tham số (/simulation/params kind): cộng thêm theo đơn vị đo, hoặc theo phần trăm giá trị gốc. */
 export const PARAM_KINDS = { DELTA: 'DELTA', PERCENT: 'PERCENT' };
 

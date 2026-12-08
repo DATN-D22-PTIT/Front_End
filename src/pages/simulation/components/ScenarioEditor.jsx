@@ -6,12 +6,13 @@ import { InputNumber } from 'primereact/inputnumber';
 import { Dropdown } from 'primereact/dropdown';
 import { Calendar } from 'primereact/calendar';
 import { Button } from 'primereact/button';
+import { SelectButton } from 'primereact/selectbutton';
 import FormField from '@/components/ui/FormField';
 import PageLoader from '@/components/ui/PageLoader';
 import Pill from '@/components/ui/Pill';
 import { useToast } from '@/hooks/useToast';
 import { simulationApi } from '@/services/simulationApi';
-import { ACTIVE_SESSION_STATUSES, AUTO_MODEL, DAY_MS, HOUR_MS, MODEL_STATUS_TONES, SESSION_DONE, SIM_FORM } from '@/constants/simulation';
+import { ACTIVE_SESSION_STATUSES, AUTO_MODEL, DAY_MS, HOUR_MS, MODEL_STATUS_TONES, SESSION_DONE, SIM_FORM, SIM_MODE_OPTIONS } from '@/constants/simulation';
 import { getErrorMessage } from '@/utils/apiError';
 import { formatDateTime } from '@/utils/format';
 import { useAdminQuery } from '@/pages/admin/hooks/useAdminQuery';
@@ -336,6 +337,21 @@ export default function ScenarioEditor({ meta, geojson, provinces, editId, initi
             <div>
               <div className="section-title row gap-6px">
                 <i className="pi pi-sliders-h" /> {t('form.adjust')}
+              </div>
+              <div className="field">
+                <span className="field-label">{t('form.mode')}</span>
+                <SelectButton
+                  value={form.mode}
+                  options={SIM_MODE_OPTIONS.map((o) => ({ ...o, label: t(`form.modes.${o.value}`) }))}
+                  onChange={(e) => e.value && patch({ mode: e.value })}
+                  itemTemplate={(o) => (
+                    <span className="row gap-6px">
+                      <i className={o.icon} />
+                      <span>{o.label}</span>
+                    </span>
+                  )}
+                />
+                <small className="faint">{t(`form.modeHints.${form.mode}`)}</small>
               </div>
               <div className="stack gap-10">
                 {params.map((p) => (

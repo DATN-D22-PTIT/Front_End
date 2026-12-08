@@ -43,13 +43,15 @@ export default function SessionResults({ session, geojson, onEvaluated }) {
   const results = useResultsAt(session.id, time);
   useEffect(() => setReadyFlag(results.ready), [results.ready]);
 
-  // Chọn sẵn tỉnh đầu tiên (theo tên) để biểu đồ có nội dung.
+  // Chọn sẵn tỉnh đầu tiên (theo tên) của kịch bản để biểu đồ có nội dung (kết quả có cho mọi tỉnh).
   useEffect(() => {
     if (!regionCode && results.rows.length) {
-      const first = [...results.rows].sort((a, b) => String(a.regionName).localeCompare(String(b.regionName), 'vi'))[0];
+      const inScenario = results.rows.filter((r) => session.regionCodes?.includes(r.regionCode));
+      const pool = inScenario.length ? inScenario : results.rows;
+      const first = [...pool].sort((a, b) => String(a.regionName).localeCompare(String(b.regionName), 'vi'))[0];
       setRegionCode(first.regionCode);
     }
-  }, [regionCode, results.rows]);
+  }, [regionCode, results.rows, session.regionCodes]);
 
   const selected = results.rows.find((r) => r.regionCode === regionCode);
   const canEvaluate = steps.length > 0 && steps[0].at.getTime() <= Date.now();

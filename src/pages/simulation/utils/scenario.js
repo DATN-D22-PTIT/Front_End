@@ -1,4 +1,4 @@
-import { AREA_TYPES, DAY_MS, HOUR_MS, SIM_DEFAULTS, SIM_FORM } from '@/constants/simulation';
+import { AREA_TYPES, DAY_MS, HOUR_MS, SIM_DEFAULTS, SIM_FORM, SIM_MODES } from '@/constants/simulation';
 import { toDate } from '@/utils/weatherCode';
 import { regionsInPolygon } from './areaIntersect';
 
@@ -33,6 +33,7 @@ export function emptyForm({ params, limits, regionCode }) {
     customAreas: [],
     start: nextHour(),
     hours: Math.min(SIM_DEFAULTS.DEFAULT_HOURS, maxHours),
+    mode: SIM_MODES.SHOCK,
     values: defaultValues(params),
   };
 }
@@ -98,6 +99,7 @@ export function scenarioToForm(s, params) {
     })),
     start: period.start || nextHour(),
     hours: period.hours || SIM_DEFAULTS.DEFAULT_HOURS,
+    mode: s.mode || SIM_MODES.SHOCK,
     values: { ...defaultValues(params), ...adjusted },
   };
 }
@@ -121,6 +123,7 @@ export function formToPayload(form, params) {
     area,
     period: { start: form.start ? form.start.toISOString() : null, hours: form.hours },
     adjustedParams: Object.fromEntries(keys.map((k) => [k, Number(form.values[k] ?? 0)])),
+    mode: form.mode || SIM_MODES.SHOCK,
   };
 }
 
