@@ -1279,7 +1279,10 @@
         "WANING_GIBBOUS": "Trăng khuyết cuối tháng",
         "LAST_QUARTER": "Bán nguyệt cuối tháng",
         "WANING_CRESCENT": "Lưỡi liềm cuối tháng"
-      }
+      },
+      "moonrise": "Trăng mọc",
+      "moonset": "Trăng lặn",
+      "noEvent": "Không có trong ngày"
     },
     "marine": {
       "title": "Biển & sóng",
@@ -1385,16 +1388,23 @@
         "flat": "Không đổi"
       },
       "hourDetailHint": "Bấm để xem chi tiết giờ này",
-      "dayDetailHint": "Bấm để xem chi tiết ngày này"
+      "dayDetailHint": "Bấm để xem chi tiết ngày này",
+      "hourHint": "Bấm vào một giờ để xem đủ chỉ số (áp suất, gió giật, tầm nhìn, UV...)",
+      "dayHint": "Bấm vào một ngày để xem đủ chỉ số (áp suất, mặt trời, mặt trăng...)"
     },
     "chart": {
       "kicker": "PHÂN TÍCH CHUYÊN SÂU THEO DÕI KHÍ TƯỢNG",
       "title": "Biểu đồ diễn biến:",
       "subtitle": {
         "rain": "Biểu đồ cột lượng mưa & xác suất",
-        "wind": "Biểu đồ vận tốc & vector hướng gió",
-        "temp": "Biểu đồ nhiệt độ chu kỳ ngày đêm",
-        "humidity": "Biểu đồ miền sóng biến thiên độ ẩm"
+        "wind": "Tốc độ gió, gió giật và hướng gió",
+        "temp": "Nhiệt độ và nhiệt độ cảm nhận",
+        "humidity": "Biểu đồ miền sóng biến thiên độ ẩm",
+        "pressure": "Áp suất mực biển",
+        "dewPoint": "Nhiệt độ điểm sương",
+        "visibility": "Tầm nhìn xa",
+        "uv": "Chỉ số tia cực tím",
+        "cloud": "Lượng mây che phủ"
       },
       "rangeButton": {
         "hourly": "24 Giờ",
@@ -1416,8 +1426,10 @@
         "within": {
           "hourly": "Trong 24 giờ",
           "daily": "Trong 7 ngày"
-        }
-      }
+        },
+        "gustMax": "Gió giật mạnh nhất"
+      },
+      "directionLegend": "Hướng gió thổi tới"
     },
     "history": {
       "kicker": "KHU VỰC ĐÃ TÌM KIẾM (LỊCH SỬ)",

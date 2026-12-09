@@ -1289,7 +1289,10 @@
         "WANING_GIBBOUS": "Waning gibbous",
         "LAST_QUARTER": "Last quarter",
         "WANING_CRESCENT": "Waning crescent"
-      }
+      },
+      "moonrise": "Moonrise",
+      "moonset": "Moonset",
+      "noEvent": "None today"
     },
     "marine": {
       "title": "Sea & waves",
@@ -1396,16 +1399,23 @@
         "flat": "No change"
       },
       "hourDetailHint": "Click to see details for this hour",
-      "dayDetailHint": "Click to see details for this day"
+      "dayDetailHint": "Click to see details for this day",
+      "hourHint": "Click an hour to see every metric (pressure, gusts, visibility, UV...)",
+      "dayHint": "Click a day to see every metric (pressure, sun, moon...)"
     },
     "chart": {
       "kicker": "IN-DEPTH WEATHER ANALYSIS",
       "title": "Trend chart:",
       "subtitle": {
         "rain": "Rainfall and probability bar chart",
-        "wind": "Wind speed and direction chart",
-        "temp": "Day–night temperature cycle",
-        "humidity": "Humidity variation area chart"
+        "wind": "Wind speed, gusts and direction",
+        "temp": "Temperature and feels-like",
+        "humidity": "Humidity variation area chart",
+        "pressure": "Sea-level pressure",
+        "dewPoint": "Dew point temperature",
+        "visibility": "Visibility",
+        "uv": "UV index",
+        "cloud": "Cloud cover"
       },
       "rangeButton": {
         "hourly": "24 Hours",
@@ -1427,8 +1437,10 @@
         "within": {
           "hourly": "Within 24 hours",
           "daily": "Within 7 days"
-        }
-      }
+        },
+        "gustMax": "Strongest gust"
+      },
+      "directionLegend": "Direction the wind blows to"
     },
     "history": {
       "kicker": "SEARCHED AREAS (HISTORY)",

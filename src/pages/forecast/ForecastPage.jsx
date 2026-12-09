@@ -23,15 +23,21 @@ import CurrentHero from './components/hero/CurrentHero';
 import HourDetail from './components/hourly/HourDetail';
 import DailyDetail from './components/daily/DailyDetail';
 import AirQualityCard from './components/air-quality/AirQualityCard';
+import SunMoonCard from './components/sun-moon/SunMoonCard';
+import MarineCard from './components/marine/MarineCard';
+import AgricultureCard from './components/agriculture/AgricultureCard';
+import { useMarine } from './hooks/useMarine';
 import { useForecast } from './hooks/useForecast';
 import { useAirQuality } from './hooks/useAirQuality';
 import { useSearchHistory } from './hooks/useSearchHistory';
 import { airAt, provinceCodeOf } from './utils/airQuality';
+import { windFromText } from './utils/hourlyChart';
+import { windArrowAngle } from '@/utils/meteo';
 import { sceneForWeather } from './utils/weatherScene';
 import WeatherSky from './components/WeatherSky';
 import {
   CHART_DAILY_POINTS, CHART_HOURLY_POINTS, CHART_LABEL_EVERY_LIMIT, CHART_METRICS, COMPARE_DIGITS,
-  COMPARE_METRICS, FORECAST_TABS, HOURLY_CARD_COUNT, RAIN_CHANCE_BOLD, WEEKLY_DAY_COUNT,
+  COMPARE_METRICS, CHART_ALT_COLOR, CHART_ARROW_Y, FORECAST_TABS, HOURLY_CARD_COUNT, RAIN_CHANCE_BOLD, WEEKLY_DAY_COUNT,
 } from './constants/layout';
 import './ForecastPage.css';
 
@@ -116,6 +122,7 @@ export default function ForecastPage() {
 
   const forecast = useForecast(location?.id, reloadKey);
   const airQuality = useAirQuality(provinceCodeOf(location), reloadKey);
+  const marine = useMarine(provinceCodeOf(location), reloadKey);
   const history = useSearchHistory(isAuthenticated, historyKey);
 
   const changeLocation = (loc, from = 'manual', query) => {
@@ -330,6 +337,23 @@ export default function ForecastPage() {
         t={t}
       />
 
+      {displayWeather.daily.length > 0 && (
+        <div className="forecast-sun-moon">
+          <SunMoonCard weather={displayWeather} location={location} />
+        </div>
+      )}
+
+      {/* Tỉnh ven biển: sóng, mực nước (Open-Meteo Marine); tỉnh không giáp biển thẻ tự ẩn. */}
+      <div className="forecast-extra-card">
+        <MarineCard marine={marine} prefs={prefs} />
+      </div>
+
+      {displayWeather.hourly.length > 0 && (
+        <div className="forecast-extra-card">
+          <AgricultureCard weather={displayWeather} prefs={prefs} />
+        </div>
+      )}
+
       <ForecastHistoryPanel
         history={history}
         authenticated={isAuthenticated}
@@ -358,7 +382,10 @@ function ForecastTabs({ value, onChange, t }) {
 function LayoutHourly({ rows, selectedIndex, onSelect, detail, t }) {
   return (
     <section className="forecast-panel forecast-hourly-panel">
-      <h3>{t('layout.hourlyTitle')}</h3>
+      <div className="forecast-panel__head">
+        <h3>{t('layout.hourlyTitle')}</h3>
+        <span className="forecast-panel__hint"><i className="pi pi-hand-pointer" /> {t('layout.hourHint')}</span>
+      </div>
       <div className="forecast-hourly-wrap">
         <span className="forecast-edge forecast-edge--left" />
         <div className="forecast-hourly-strip">
@@ -393,7 +420,10 @@ function LayoutHourly({ rows, selectedIndex, onSelect, detail, t }) {
 function LayoutWeekly({ rows, expandedKey, onToggle, prefs, t }) {
   return (
     <section className="forecast-panel">
-      <h3>{t('layout.weeklyTitle')}</h3>
+      <div className="forecast-panel__head">
+        <h3>{t('layout.weeklyTitle')}</h3>
+        <span className="forecast-panel__hint"><i className="pi pi-hand-pointer" /> {t('layout.dayHint')}</span>
+      </div>
       <div className="forecast-table-wrap">
         <table className="forecast-table">
           <thead>
@@ -492,24 +522,63 @@ function ForecastMetricPanel({ metric, range, onMetricChange, onRangeChange, dat
   const unit = metricUnit(metric, prefs);
   const series = data[metric] || { points: [] };
   const points = series.points;
+  const [active, setActive] = useState(null);
+  const svgRef = useRef(null);
   const values = points.filter((p) => p.value != null).map((p) => p.value);
   const hasData = values.length > 0;
-  // Thang vẽ: như thiết kế, đáy không cao hơn 0; thẻ "thấp nhất" dùng giá trị thật.
-  const max = Math.max(...values, 1);
-  const min = Math.min(...values, 0);
+  // Đường thứ hai (nét đứt): gió giật của "Gió", nhiệt độ cảm nhận của "Nhiệt độ".
+  const altValues = meta.altKey ? points.filter((p) => p.alt != null).map((p) => p.alt) : [];
+  const hasAlt = altValues.length > 0;
+  const altLabel = meta.altKey ? t(meta.altKey) : '';
+  const hasArrows = metric === 'wind' && points.some((p) => p.arrow != null);
+  const scaleValues = [...values, ...altValues];
+  // Thang vẽ: chỉ số zeroBase giữ đáy không cao hơn 0 như thiết kế; áp suất / điểm sương co theo số liệu.
+  // Thẻ "thấp nhất" luôn dùng giá trị thật.
+  let max = Math.max(...scaleValues, 1);
+  let min = Math.min(...scaleValues, 0);
+  if (!meta.zeroBase && hasData) {
+    const lo = Math.min(...scaleValues);
+    const hi = Math.max(...scaleValues);
+    const pad = Math.max((hi - lo) * 0.15, 1);
+    min = lo - pad;
+    max = hi + pad;
+  }
   const span = max - min || 1;
+  const yOf = (v) => 198 - ((v - min) / span) * 145;
   const statMax = hasData ? Math.max(...values) : null;
   const statMin = hasData ? Math.min(...values) : null;
-  const chartPoints = points
-    .map((p, i) => ({ ...p, x: 50 + (i / Math.max(points.length - 1, 1)) * 860 }))
-    .filter((p) => p.value != null)
-    .map((p) => ({ ...p, y: 198 - ((p.value - min) / span) * 145 }));
-  const path = chartPoints.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+  const xOf = (i) => 50 + (i / Math.max(points.length - 1, 1)) * 860;
+  const xPoints = points.map((p, i) => ({ ...p, x: xOf(i) }));
+  const chartPoints = xPoints.filter((p) => p.value != null).map((p) => ({ ...p, y: yOf(p.value) }));
+  const toPath = (pts) => pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+  const path = toPath(chartPoints);
+  const altPath = hasAlt ? toPath(xPoints.filter((p) => p.alt != null).map((p) => ({ ...p, y: yOf(p.alt) }))) : '';
   const area = chartPoints.length ? `${path} L ${chartPoints.at(-1).x.toFixed(1)} 208 L ${chartPoints[0].x.toFixed(1)} 208 Z` : '';
   const total = values.reduce((sum, v) => sum + v, 0);
   const avg = hasData ? total / values.length : null;
   const sparse = points.length > CHART_LABEL_EVERY_LIMIT;
   const rangeText = t(`chart.range.${range}`);
+  const withUnit = (v) => formatMeasure(v, 1, unit ? ` ${unit}` : '');
+  const thirdStat = metric === 'wind' && hasAlt
+    ? { label: t('chart.stats.gustMax'), icon: 'pi pi-angle-double-up', value: withUnit(Math.max(...altValues)) }
+    : {
+      label: metric === 'rain' ? t('chart.stats.total') : t('chart.stats.avg'),
+      icon: 'pi pi-chart-bar',
+      value: withUnit(metric === 'rain' ? (hasData ? total : null) : avg),
+    };
+
+  // Con trỏ: rê chuột / chạm-kéo trên biểu đồ chọn điểm gần nhất; rời biểu đồ thì quay về điểm đầu (bây giờ / hôm nay).
+  const activeIndex = active != null && active < points.length ? active : 0;
+  const cursor = xPoints[activeIndex] || null;
+  const pickAt = (e) => {
+    const rect = svgRef.current?.getBoundingClientRect();
+    if (!rect || points.length < 1) return;
+    const x = ((e.clientX - rect.left) / rect.width) * 960;
+    const i = Math.round(((x - 50) / 860) * (points.length - 1));
+    setActive(Math.max(0, Math.min(points.length - 1, i)));
+  };
+  const unitSuffix = unit === '°C' || unit === '°F' ? '°' : unit ? ` ${unit}` : '';
+  const readout = (v) => (v == null ? '-' : `${formatNumber(v, metric === 'uv' || metric === 'pressure' || metric === 'humidity' || metric === 'cloud' ? 0 : 1)}${unitSuffix}`);
 
   return (
     <section className="forecast-metric-panel">
@@ -522,56 +591,100 @@ function ForecastMetricPanel({ metric, range, onMetricChange, onRangeChange, dat
             <small>({t(`chart.subtitle.${metric}`)})</small>
           </div>
         </div>
-        <div className="forecast-metric-controls">
-          <div className="forecast-segment">
-            {CHART_METRICS.map((opt) => (
-              <button key={opt.id} type="button" className={metric === opt.id ? 'is-active' : ''} onClick={() => onMetricChange(opt.id)} style={{ '--metric-color': opt.color }}>
-                <i className={opt.icon} />
-                {t(opt.labelKey)}
-              </button>
-            ))}
-          </div>
-          <div className="forecast-segment forecast-segment--compact">
-            <button type="button" className={range === 'hourly' ? 'is-active' : ''} onClick={() => onRangeChange('hourly')}>{t('chart.rangeButton.hourly')}</button>
-            <button type="button" className={range === 'daily' ? 'is-active' : ''} onClick={() => onRangeChange('daily')}>{t('chart.rangeButton.daily')}</button>
-          </div>
+        <div className="forecast-segment forecast-segment--compact">
+          <button type="button" className={range === 'hourly' ? 'is-active' : ''} onClick={() => onRangeChange('hourly')}>{t('chart.rangeButton.hourly')}</button>
+          <button type="button" className={range === 'daily' ? 'is-active' : ''} onClick={() => onRangeChange('daily')}>{t('chart.rangeButton.daily')}</button>
         </div>
       </div>
+      <div className="forecast-metric-chips" role="tablist" aria-label={t('chart.title')}>
+        {CHART_METRICS.map((opt) => (
+          <button
+            key={opt.id}
+            type="button"
+            role="tab"
+            aria-selected={metric === opt.id}
+            className={metric === opt.id ? 'is-active' : ''}
+            onClick={() => onMetricChange(opt.id)}
+            style={{ '--metric-color': opt.color }}
+          >
+            <i className={opt.icon} />
+            {t(opt.labelKey)}
+          </button>
+        ))}
+      </div>
+      {cursor && hasData && (
+        <div className="forecast-readout" aria-live="polite">
+          <span className="forecast-readout__time">{cursor.label}</span>
+          <b className="forecast-readout__value" style={{ color: meta.color }}>{readout(cursor.value)}</b>
+          {hasAlt && cursor.alt != null && (
+            <span className="forecast-readout__alt">{altLabel}: <b>{readout(cursor.alt)}</b></span>
+          )}
+          {hasArrows && cursor.windFrom && cursor.windFrom !== '-' && <span className="forecast-readout__alt">{cursor.windFrom}</span>}
+        </div>
+      )}
       <div className="forecast-chart-caption">
         <span><i className="pi pi-info-circle" /> {t('chart.caption', { metric: label, range: rangeText })}</span>
-        <span className="forecast-chart-legend"><i style={{ background: meta.color }} /> {label} ({unit})</span>
+        <span className="forecast-chart-legends">
+          <span className="forecast-chart-legend"><i style={{ background: meta.color }} /> {unit ? `${label} (${unit})` : label}</span>
+          {hasAlt && (
+            <span className="forecast-chart-legend forecast-chart-legend--dashed">
+              <i style={{ borderColor: CHART_ALT_COLOR }} /> {altLabel} ({unit})
+            </span>
+          )}
+          {hasArrows && (
+            <span className="forecast-chart-legend"><b className="pi pi-arrow-up" /> {t('chart.directionLegend')}</span>
+          )}
+        </span>
       </div>
       <div className="forecast-svg-chart">
-        <svg viewBox="0 0 960 240" role="img" aria-label={t('chart.aria', { metric: label })}>
+        <svg
+          ref={svgRef}
+          viewBox="0 0 960 240"
+          role="img"
+          aria-label={t('chart.aria', { metric: label })}
+          className="is-interactive"
+          onPointerMove={pickAt}
+          onPointerDown={pickAt}
+          onPointerLeave={() => setActive(null)}
+        >
           {[0, 1, 2, 3, 4].map((tick) => (
             <line key={tick} x1="50" x2="930" y1={52 + tick * 39} y2={52 + tick * 39} />
           ))}
+          {hasArrows && xPoints.map((p) => p.arrow != null && (
+            <g
+              key={`arrow-${p.key}`}
+              className={`forecast-wind-arrow ${p.index === activeIndex ? 'is-active' : ''}`}
+              transform={`translate(${p.x.toFixed(1)} ${CHART_ARROW_Y}) rotate(${p.arrow})`}
+            >
+              <path d="M0 -9 L6 5 L0 1.5 L-6 5 Z" />
+            </g>
+          ))}
           {metric !== 'rain' && <path d={area} fill={meta.color} opacity="0.12" />}
+          {hasAlt && <path d={altPath} fill="none" stroke={CHART_ALT_COLOR} strokeWidth="2.4" strokeDasharray="6 5" strokeLinecap="round" />}
           {metric === 'rain'
             ? chartPoints.map((p) => <rect key={p.key} x={p.x - 10} y={p.y} width="20" height={208 - p.y} rx="5" fill={meta.color} opacity={p.value ? 0.9 : 0.25} />)
             : <path d={path} fill="none" stroke={meta.color} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />}
+          {cursor && <line className="forecast-cursor" x1={cursor.x} x2={cursor.x} y1="40" y2="208" />}
           {chartPoints.map((p) => (
             <g key={p.key}>
-              <circle cx={p.x} cy={p.y} r="4.5" fill="#fff" stroke={meta.color} strokeWidth="2.5" />
+              <circle cx={p.x} cy={p.y} r={p.index === activeIndex ? 7 : 4.5} fill="#fff" stroke={meta.color} strokeWidth="2.5" />
               {(!sparse || p.index % 2 === 0) && (
                 <>
-                  <text x={p.x} y={p.y - 10} textAnchor="middle">{Math.round(p.value)}{metric === 'temp' ? '°' : ''}</text>
+                  <text x={p.x} y={p.y - 10} textAnchor="middle">{Math.round(p.value)}{metric === 'temp' || metric === 'dewPoint' ? '°' : ''}</text>
                   <text x={p.x} y="226" textAnchor="middle" className="forecast-x-label">{p.label}</text>
                 </>
               )}
             </g>
           ))}
+          {hasAlt && cursor?.alt != null && (
+            <circle cx={cursor.x} cy={yOf(cursor.alt)} r="5" fill="#fff" stroke={CHART_ALT_COLOR} strokeWidth="2.5" />
+          )}
         </svg>
       </div>
       <div className="forecast-stat-grid">
-        <StatCard label={t('chart.stats.max')} icon="pi pi-arrow-up-right" value={formatMeasure(statMax, 1, ` ${unit}`)} sub={t('chart.stats.maxSub')} />
-        <StatCard label={t('chart.stats.min')} icon="pi pi-arrow-down-right" value={formatMeasure(statMin, 1, ` ${unit}`)} sub={t('chart.stats.minSub')} />
-        <StatCard
-          label={metric === 'rain' ? t('chart.stats.total') : t('chart.stats.avg')}
-          icon="pi pi-chart-bar"
-          value={formatMeasure(metric === 'rain' ? (hasData ? total : null) : avg, 1, ` ${unit}`)}
-          sub={t(`chart.stats.within.${range}`)}
-        />
+        <StatCard label={t('chart.stats.max')} icon="pi pi-arrow-up-right" value={withUnit(statMax)} sub={t('chart.stats.maxSub')} />
+        <StatCard label={t('chart.stats.min')} icon="pi pi-arrow-down-right" value={withUnit(statMin)} sub={t('chart.stats.minSub')} />
+        <StatCard label={thirdStat.label} icon={thirdStat.icon} value={thirdStat.value} sub={t(`chart.stats.within.${range}`)} />
       </div>
     </section>
   );
@@ -750,7 +863,11 @@ function buildCompareRows(compare, prefs, t) {
 function metricUnit(metric, prefs) {
   if (metric === 'temp') return tempUnitLabel(prefs.tempUnit);
   if (metric === 'wind') return windUnitLabel(prefs.windUnit);
+  if (metric === 'dewPoint') return tempUnitLabel(prefs.tempUnit);
   if (metric === 'rain') return 'mm';
+  if (metric === 'pressure') return 'hPa';
+  if (metric === 'visibility') return 'km';
+  if (metric === 'uv') return '';
   return '%';
 }
 
@@ -758,17 +875,35 @@ function buildMetricChartData(weather, prefs, range, t) {
   const daily = range === 'daily';
   const rows = daily ? (weather.daily || []).slice(0, CHART_DAILY_POINTS) : (weather.hourly || []).slice(0, CHART_HOURLY_POINTS);
   const label = (r, i) => (daily ? dayLabel(r, i, t) : i === 0 ? t('layout.now') : r.label);
-  const series = (pick, convert = (v) => v) => {
+  const series = (pick, convert = (v) => v, extra = () => ({})) => {
     const raw = rows.map(pick);
     return {
-      points: rows.map((r, i) => ({ key: `${range}-${i}`, index: i, label: label(r, i), value: raw[i] == null ? null : convert(raw[i]) })),
+      points: rows.map((r, i) => ({
+        key: `${range}-${i}`, index: i, label: label(r, i), value: raw[i] == null ? null : convert(raw[i]), ...extra(r),
+      })),
     };
   };
+  const wind = (v) => (v == null ? null : toWindUnit(v, prefs.windUnit));
+  const temp = (v) => toTempUnit(v, prefs.tempUnit);
   return {
     humidity: series((r) => r.humidity ?? null),
-    wind: series((r) => r.windSpeed ?? null, (v) => toWindUnit(v, prefs.windUnit)),
+    // Gió: tốc độ (theo giờ / trung bình ngày) + gió giật (theo giờ / lớn nhất ngày) + hướng gió (theo giờ / chủ đạo ngày).
+    wind: series((r) => r.windSpeed ?? null, wind, (r) => ({
+      alt: wind(daily ? r.windGustsMax : r.windGusts),
+      arrow: windArrowAngle(r.windDegrees),
+      windFrom: windFromText(t, r),
+    })),
     rain: series((r) => (daily ? r.precipitationSum : r.precipitation) ?? null),
-    temp: series((r) => (daily ? r.max : r.temp) ?? null, (v) => toTempUnit(v, prefs.tempUnit)),
+    // Nhiệt độ + nhiệt độ cảm nhận (theo giờ / cao nhất ngày).
+    temp: series((r) => (daily ? r.max : r.temp) ?? null, temp, (r) => {
+      const feels = daily ? r.feelsMax : r.feelsLike;
+      return { alt: feels == null ? null : temp(feels) };
+    }),
+    pressure: series((r) => (daily ? r.pressureMean : r.pressure) ?? null),
+    dewPoint: series((r) => (daily ? r.dewPointMean : r.dewPoint) ?? null, temp),
+    visibility: series((r) => (daily ? r.visibilityMin : r.visibility) ?? null),
+    uv: series((r) => (daily ? r.uvIndexMax : r.uvIndex) ?? null),
+    cloud: series((r) => (daily ? r.cloudCoverMean : r.cloudCover) ?? null),
   };
 }
 

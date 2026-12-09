@@ -62,9 +62,7 @@ export default function SunMoonCard({ weather, location }) {
   const deltaSec =
     calc.today?.daylightSec != null && calc.yesterday?.daylightSec != null ? calc.today.daylightSec - calc.yesterday.daylightSec : null;
   const fraction = sunArcFraction(now, sunrise, sunset);
-  const at = (d) => (d ? sunArcFraction(d, sunrise, sunset) : null);
-  const golden = calc.today;
-  const range = (a, b) => (a && b ? `${formatTime(a)}–${formatTime(b)}` : '-');
+  // Không hiển thị "giờ vàng": chưa có định nghĩa từ văn bản chính thức (docs/tieu-chuan-khi-tuong.md).
 
   let daylightSub = null;
   if (deltaSec != null) {
@@ -109,18 +107,15 @@ export default function SunMoonCard({ weather, location }) {
 
   const sunFacts = [
     { key: 'daylight', icon: 'pi pi-clock', label: t('sunMoon.daylight'), value: durationText(daylight), sub: daylightSub },
-    {
-      key: 'golden',
-      icon: 'pi pi-camera',
-      label: t('sunMoon.goldenHour'),
-      value: range(golden?.goldenMorning.start, golden?.goldenMorning.end),
-      sub: golden?.goldenEvening.start ? range(golden.goldenEvening.start, golden.goldenEvening.end) : null,
-      title: t('sunMoon.goldenHourHint'),
-    },
     { key: 'sunshine', icon: 'pi pi-sun', label: t('sunMoon.sunshine'), value: durationText(today?.sunshine) },
   ];
 
+  const moonTime = (v) => (v ? formatTime(v) : t('sunMoon.noEvent'));
   const moonFacts = [
+    ...(apiMoon ? [
+      { key: 'moonrise', icon: 'pi pi-arrow-up', label: t('sunMoon.moonrise'), value: moonTime(apiMoon.moonrise) },
+      { key: 'moonset', icon: 'pi pi-arrow-down', label: t('sunMoon.moonset'), value: moonTime(apiMoon.moonset) },
+    ] : []),
     { key: 'illumination', label: t('sunMoon.illumination'), value: `${formatNumber(illumination, 0)}%` },
     { key: 'full', label: t('sunMoon.nextFull'), value: full.value, sub: full.sub },
     { key: 'new', label: t('sunMoon.nextNew'), value: fresh.value, sub: fresh.sub },
@@ -141,8 +136,6 @@ export default function SunMoonCard({ weather, location }) {
             <>
               <SunArc
                 fraction={fraction}
-                goldenMorningTo={at(golden?.goldenMorning.end)}
-                goldenEveningFrom={at(golden?.goldenEvening.start)}
                 label={t('sunMoon.arcLabel', { sunrise: formatTime(sunrise), sunset: formatTime(sunset) })}
               />
               <div className="sun-moon__times">

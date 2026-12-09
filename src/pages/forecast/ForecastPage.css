@@ -568,7 +568,10 @@ button.hero__stat--active:hover {
   position: relative;
   isolation: isolate;
   background: transparent;
-  --forecast-glass: color-mix(in srgb, var(--panel) 64%, transparent);
+  --forecast-glass: color-mix(in srgb, var(--panel) 84%, transparent);
+  /* Chữ phụ đậm hơn mặc định: trang đặt trên nền thời tiết động, chữ xám nhạt khó đọc. */
+  --text-2: #263445;
+  --text-3: #475668;
   --forecast-glass-soft: color-mix(in srgb, var(--panel) 24%, transparent);
   --forecast-glass-hover: color-mix(in srgb, var(--panel-hover) 48%, transparent);
 }
@@ -1095,31 +1098,188 @@ button.hero__stat--active:hover {
   margin-top: 24px;
 }
 
+/* Thanh thẻ nằm trên nền thời tiết động: nền kính + chữ đậm để luôn đọc được (trước đây chữ xám trên nền xám). */
 .forecast-tabs {
-  display: flex;
-  gap: 24px;
-  border-bottom: 1px solid var(--border);
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--forecast-glass);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
 }
 
 .forecast-tabs button {
-  padding: 4px 0 10px;
+  padding: 8px 18px;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-radius: 9px;
   background: transparent;
-  color: var(--text-2);
+  color: var(--text);
   font-family: inherit;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+  transition: color 0.15s var(--ease), background 0.15s var(--ease);
 }
 
-.forecast-tabs button:hover,
-.forecast-tabs button.is-active {
+.forecast-tabs button:hover {
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
   color: var(--brand);
 }
 
 .forecast-tabs button.is-active {
-  border-bottom-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.forecast-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.forecast-panel__hint {
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.forecast-panel__hint i {
+  margin-right: 4px;
+  color: var(--brand);
+}
+
+.forecast-chart-legends {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+.forecast-chart-legend--dashed i {
+  height: 0;
+  border-top: 2px dashed;
+  border-radius: 0;
+}
+
+.forecast-chart-legend b {
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.forecast-svg-chart .forecast-wind-arrow path {
+  fill: var(--text-2);
+}
+
+.forecast-svg-chart .forecast-wind-arrow.is-active path {
+  fill: var(--brand);
+}
+
+/* Hàng chọn chỉ số: một dòng, cuộn ngang khi hẹp (không đóng khung). */
+.forecast-metric-chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.forecast-metric-chips button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.forecast-metric-chips button i {
+  color: var(--metric-color, var(--brand));
+}
+
+.forecast-metric-chips button:hover {
+  border-color: var(--metric-color, var(--brand));
+}
+
+.forecast-metric-chips button.is-active {
+  border-color: var(--metric-color, var(--brand));
+  background: var(--metric-color, var(--brand));
+  color: #fff;
+}
+
+.forecast-metric-chips button.is-active i {
+  color: #fff;
+}
+
+/* Số liệu của điểm đang trỏ trên biểu đồ. */
+.forecast-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 14px;
+}
+
+.forecast-readout__time {
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.forecast-readout__value {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-readout__alt {
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.forecast-readout__alt b {
+  color: var(--text);
+}
+
+.forecast-svg-chart svg.is-interactive {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.forecast-svg-chart .forecast-cursor {
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+  opacity: 0.6;
+}
+
+.forecast-sun-moon {
+  margin-top: 24px;
+}
+
+.forecast-extra-card:not(:empty) {
+  margin-top: 24px;
+}
+
+.forecast-extra-card .panel,
+.forecast-sun-moon .panel {
+  background: var(--forecast-glass);
 }
 
 .forecast-panel {
@@ -1444,6 +1604,7 @@ button.hero__stat--active:hover {
 
 .forecast-segment {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
   padding: 4px;
@@ -1455,6 +1616,7 @@ button.hero__stat--active:hover {
 
 .forecast-segment button {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 6px;
   padding: 7px 11px;
@@ -1537,7 +1699,7 @@ button.hero__stat--active:hover {
 }
 
 .forecast-svg-chart .forecast-x-label {
-  fill: #64748b;
+  fill: var(--text-2);
   font-family: var(--font);
   font-weight: 600;
 }
@@ -2188,4 +2350,9 @@ button.hero__stat--active:hover {
 /* Chừa chỗ cho nút đóng ở góc phải tiêu đề thẻ chất lượng không khí. */
 .forecast-air-dialog .panel__header {
   padding-right: 56px;
+}
+
+[data-theme='dark'] .forecast-page {
+  --text-2: #d0dae6;
+  --text-3: #a5b3c4;
 }

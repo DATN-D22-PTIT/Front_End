@@ -151,10 +151,19 @@ function toCurrent(items) {
   return { observedAt: time, current };
 }
 
-/** Mặt trăng lúc 12:00 địa phương: phase 0..1 (0 trăng mới, 0,5 trăng tròn), illumination %, key pha. */
+/**
+ * Mặt trăng lúc 12:00 địa phương: phase 0..1 (0 trăng mới, 0,5 trăng tròn), illumination %, key pha; moonrise / moonset:
+ * giờ trăng mọc / lặn trong ngày (Date, null nếu hôm đó không mọc / không lặn).
+ */
 const toMoon = (m) => {
   if (!m || num(m.phase) == null) return null;
-  return { phase: num(m.phase), illumination: toPct(m.illumination), key: m.key ?? null };
+  return {
+    phase: num(m.phase),
+    illumination: toPct(m.illumination),
+    key: m.key ?? null,
+    moonrise: toInstant(m.moonrise),
+    moonset: toInstant(m.moonset),
+  };
 };
 
 function toDailyItem(d) {

@@ -14,13 +14,28 @@ export const CHART_HOURLY_POINTS = 24;
 export const CHART_DAILY_POINTS = 7;
 export const CHART_LABEL_EVERY_LIMIT = 12;
 
-/** Chỉ số của biểu đồ diễn biến (màu giữ theo thiết kế). */
+/**
+ * Chỉ số của biểu đồ diễn biến (4 chỉ số đầu giữ màu theo thiết kế). zeroBase: trục bắt đầu từ 0; không có thì trục
+ * co theo số liệu (nhiệt độ, áp suất ~1.010 hPa, điểm sương).
+ */
 export const CHART_METRICS = [
-  { id: 'humidity', labelKey: 'weather:metrics.humidity', icon: 'pi pi-cloud', color: '#0284c7' },
-  { id: 'wind', labelKey: 'weather:metrics.wind', icon: 'pi pi-compass', color: '#0d9488' },
-  { id: 'rain', labelKey: 'weather:metrics.rain', icon: 'pi pi-cloud', color: '#2563eb' },
-  { id: 'temp', labelKey: 'weather:metrics.temperature', icon: 'pi pi-sun', color: '#d97706' },
+  { id: 'humidity', labelKey: 'weather:metrics.humidity', icon: 'pi pi-cloud', color: '#0284c7', zeroBase: true },
+  { id: 'wind', labelKey: 'weather:metrics.wind', icon: 'pi pi-compass', color: '#0d9488', zeroBase: true, altKey: 'weather:metrics.windGusts' },
+  { id: 'rain', labelKey: 'weather:metrics.rain', icon: 'pi pi-cloud', color: '#2563eb', zeroBase: true },
+  { id: 'temp', labelKey: 'weather:metrics.temperature', icon: 'pi pi-sun', color: '#d97706', altKey: 'weather:metrics.feelsLike' },
+  { id: 'pressure', labelKey: 'weather:metrics.pressure', icon: 'pi pi-gauge', color: '#7c3aed' },
+  { id: 'dewPoint', labelKey: 'weather:metrics.dewPoint', icon: 'pi pi-sliders-h', color: '#0891b2' },
+  { id: 'visibility', labelKey: 'weather:metrics.visibility', icon: 'pi pi-eye', color: '#b45309', zeroBase: true },
+  { id: 'uv', labelKey: 'weather:metrics.uv', icon: 'pi pi-shield', color: '#c026d3', zeroBase: true },
+  { id: 'cloud', labelKey: 'weather:metrics.cloud', icon: 'pi pi-cloud', color: '#64748b', zeroBase: true },
 ];
+
+/**
+ * altKey: chỉ số có đường thứ hai nét đứt (gió giật, nhiệt độ cảm nhận) - màu CHART_ALT_COLOR.
+ * CHART_ARROW_Y: vị trí hàng mũi tên hướng gió (tọa độ y trong viewBox).
+ */
+export const CHART_ALT_COLOR = '#e11d48';
+export const CHART_ARROW_Y = 24;
 
 /** Khả năng mưa (%) từ mức này trở lên thì in đậm trên thẻ giờ. */
 export const RAIN_CHANCE_BOLD = 60;
