@@ -2,22 +2,39 @@ import { useCallback, useEffect, useRef } from 'react';
 import { GeoJSON } from 'react-leaflet';
 import L from 'leaflet';
 import i18n from '@/locales/i18n';
-import { colorFor, layerLabel, layerUnit, toLayerUnit } from '@/constants/mapLayers';
-import { currentIntl } from '@/utils/format';
+import { EXTRA_FIELDS, LAYER_EXTRAS, LAYER_QUANTITY, colorFor, layerLabel, layerUnit, toLayerUnit } from '@/constants/mapLayers';
+import { currentIntl, tempUnitLabel, toTempUnit, toWindUnit, windUnitLabel } from '@/utils/format';
+import { windDirectionLabel } from '@/utils/weatherCode';
 import { cssVar } from '@/utils/dom';
 
 const fmt = (v) => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString(currentIntl());
 
+/** Một chỉ số đi kèm theo đơn vị người dùng chọn: nhiệt độ (°C / °F), gió (km/h / m/s), phần trăm. */
+function extraText(field, value, prefs) {
+  const kind = EXTRA_FIELDS[field]?.kind;
+  if (kind === 'temp') return `${fmt(toTempUnit(value, prefs?.tempUnit))} ${tempUnitLabel(prefs?.tempUnit)}`;
+  if (kind === 'wind') return `${fmt(toWindUnit(value, prefs?.windUnit))} ${windUnitLabel(prefs?.windUnit)}`;
+  return `${Math.round(value)}%`;
+}
+
 /**
- * Nội dung tooltip: tên + giá trị lớp theo đơn vị người dùng chọn (UC6.4) (+ khả năng mưa nếu có); timeLabel: giờ dự báo
- * đang xem của thanh thời gian (null = hiện tại, không ghi).
+ * Nội dung tooltip: tên + giá trị lớp theo đơn vị người dùng chọn (UC6.4) + hướng gió (lớp gió / gió giật) + khả năng mưa
+ * (lớp mưa) + chỉ số đi kèm của lớp (LAYER_EXTRAS: cảm giác như, gió giật...); timeLabel: giờ dự báo đang xem của thanh
+ * thời gian (null = hiện tại, không ghi).
  */
 function tooltipHtml(title, layer, v, prefs, timeLabel) {
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let html = `<b>${esc(title)}</b>`;
   const unit = layerUnit(layer, prefs);
   if (v?.value != null) html += `<br/>${esc(layerLabel(layer))}: ${fmt(toLayerUnit(layer, v.value, prefs))}${unit ? ` ${esc(unit)}` : ''}`;
+  if (layer.quantity === LAYER_QUANTITY.WIND && v?.windDirection != null) {
+    html += `<br/>${esc(i18n.t('weather:metrics.windDirection'))}: ${esc(windDirectionLabel(v.windDirection))} (${Math.round(v.windDirection)}°)`;
+  }
   if (layer.key === 'rain' && v?.probability != null) html += `<br/>${esc(i18n.t('weather:metrics.rainChance'))}: ${Math.round(v.probability)}%`;
+  (LAYER_EXTRAS[layer.key] || []).forEach((field) => {
+    const x = v?.extra?.[field];
+    if (x != null) html += `<br/>${esc(i18n.t(EXTRA_FIELDS[field].labelKey))}: ${esc(extraText(field, x, prefs))}`;
+  });
   if (timeLabel) html += `<br/><span class="province-tooltip__time">${esc(i18n.t('map:timeline.tooltipAt', { time: timeLabel }))}</span>`;
   return html;
 }

@@ -255,6 +255,32 @@ export const layerShortLabel = (layer) => (layer?.labelKey ? i18n.t(layer.labelK
  * Đơn vị hiển thị của lớp theo tùy chọn người dùng (UC6.4): lớp nhiệt độ (nhiệt độ, cảm giác, điểm sương) / gió (gió,
  * gió giật) đổi sang °F / m/s khi người dùng chọn, còn lại giữ unit của lớp (giá trị lớp từ backend theo °C / km/h).
  */
+/**
+ * Chỉ số đi kèm giá trị lớp ở chú thích khi rê chuột (khớp WeatherLayers.EXTRAS của service1, trường `extra` của
+ * GET /map/weather): field -> nhãn (weather:metrics.*) và loại đơn vị ('temp' | 'wind' | '%').
+ */
+export const LAYER_EXTRAS = {
+  temp: ['feelsLike', 'humidity'],
+  feelsLike: ['temp', 'humidity'],
+  wind: ['windGusts'],
+  gusts: ['windSpeed'],
+  humidity: ['temp', 'dewPoint'],
+  dewPoint: ['temp', 'humidity'],
+  cloud: ['precipitationProbability'],
+  uv: ['cloudCover'],
+};
+
+export const EXTRA_FIELDS = {
+  temp: { labelKey: 'weather:metrics.temperature', kind: 'temp' },
+  feelsLike: { labelKey: 'weather:metrics.feelsLike', kind: 'temp' },
+  dewPoint: { labelKey: 'weather:metrics.dewPoint', kind: 'temp' },
+  humidity: { labelKey: 'weather:metrics.humidity', kind: '%' },
+  windGusts: { labelKey: 'weather:metrics.windGusts', kind: 'wind' },
+  windSpeed: { labelKey: 'weather:metrics.windSpeed', kind: 'wind' },
+  precipitationProbability: { labelKey: 'weather:metrics.rainChance', kind: '%' },
+  cloudCover: { labelKey: 'weather:metrics.cloudCover', kind: '%' },
+};
+
 export function layerUnit(layer, prefs) {
   if (layer?.quantity === LAYER_QUANTITY.TEMP && prefs?.tempUnit === 'F') return tempUnitLabel('F');
   if (layer?.quantity === LAYER_QUANTITY.WIND && prefs?.windUnit === 'ms') return windUnitLabel('ms');

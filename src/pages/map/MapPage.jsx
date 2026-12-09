@@ -11,7 +11,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 import { useToast } from '@/hooks/useToast';
 import { useFavorites } from '@/hooks/useFavorites';
-import { DEFAULT_LAYER, LAYER_QUANTITY, getLayer } from '@/constants/mapLayers';
+import { DEFAULT_LAYER, LAYER_EXTRAS, LAYER_QUANTITY, getLayer } from '@/constants/mapLayers';
 import { NAV_ITEMS, canAccess } from '@/constants/navigation';
 import { STORAGE_KEYS } from '@/constants/storageKeys';
 import { TOAST_LIFE } from '@/constants/toast';
@@ -172,7 +172,9 @@ export default function MapPage() {
       if (timeline.time) return undefined;
       const m = allWeather.byCode[code];
       if (m?.[layer.field] == null) return undefined;
-      return { value: m[layer.field], windDirection: m.windDirection, probability: m.precipitationProbability };
+      // Chỉ số đi kèm lấy từ cùng bản ghi /weather/all (cùng thời điểm).
+      const extra = Object.fromEntries((LAYER_EXTRAS[layer.key] || []).filter((f) => m[f] != null).map((f) => [f, m[f]]));
+      return { value: m[layer.field], windDirection: m.windDirection, probability: m.precipitationProbability, extra };
     },
     [provinceLayer.byCode, allWeather.byCode, layer, timeline.time],
   );
