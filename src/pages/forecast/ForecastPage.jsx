@@ -6,11 +6,8 @@ import { Dialog } from 'primereact/dialog';
 import { Menu } from 'primereact/menu';
 import { usePreferences } from '@/hooks/usePreferences';
 import { useAuth } from '@/hooks/useAuth';
-import { useTheme } from '@/hooks/useTheme';
 import { useToast } from '@/hooks/useToast';
 import { QUERY_PARAMS } from '@/constants/routes';
-import { THEME_MODES } from '@/constants/theme';
-import { WEATHER_BACKGROUND_OPTIONS } from '@/constants/weatherScenes';
 import { forecastApi } from '@/services/forecastApi';
 import { getErrorMessage } from '@/utils/apiError';
 import { WEATHER_CONDITIONS, FORECAST_CONFIDENCE } from '@/constants/weatherConditions';
@@ -62,7 +59,6 @@ export default function ForecastPage() {
   const [airOpen, setAirOpen] = useState(false);
   const [chartMetric, setChartMetric] = useState('humidity');
   const [chartRange, setChartRange] = useState('hourly');
-  const [backgroundPreview, setBackgroundPreview] = useState('auto');
 
   const regionParam = params.get(QUERY_PARAMS.REGION);
   const [location, setLocation] = useState(() =>
@@ -190,9 +186,7 @@ export default function ForecastPage() {
   const selectedHourIndex = selectedHour?.hourly === displayWeather.hourly ? selectedHour.index : 0;
   const selectedForecast = selectedHourIndex > 0 ? displayWeather.hourly[selectedHourIndex] || null : null;
   const heroWeather = selectedForecast ? { ...displayWeather, current: selectedForecast } : displayWeather;
-  const previewBackground = WEATHER_BACKGROUND_OPTIONS.find((option) => option.value === backgroundPreview);
-  const weatherScene = previewBackground?.scene ?? sceneForWeather(heroWeather.current, selectedForecast?.time || displayWeather.observedAt);
-  const backgroundCondition = previewBackground?.condition ?? heroWeather.current?.condition;
+  const weatherScene = sceneForWeather(heroWeather.current, selectedForecast?.time || displayWeather.observedAt);
   const detailHour = hourDetailOpen ? displayWeather.hourly[selectedHourIndex] || null : null;
 
   // Bấm thẻ giờ: hero chuyển sang giờ đó và mở bảng chi tiết; bấm lại đúng thẻ đang mở thì đóng.
@@ -207,7 +201,7 @@ export default function ForecastPage() {
     <div className="page forecast-page">
       {weatherScene && (
         <div className="forecast-page__weather-background" aria-hidden="true">
-          <WeatherSky condition={backgroundCondition} scene={weatherScene} />
+          <WeatherSky condition={heroWeather.current?.condition} scene={weatherScene} />
         </div>
       )}
       <LocationBar
@@ -221,26 +215,6 @@ export default function ForecastPage() {
         onSetDefault={setDefault}
         authenticated={isAuthenticated}
       />
-
-      <div className="forecast-background-preview">
-        <label htmlFor="forecast-background-select">
-          <i className="pi pi-cloud" aria-hidden="true" />
-          {t('backgroundPreview.label')}
-        </label>
-        <select
-          id="forecast-background-select"
-          value={backgroundPreview}
-          onChange={(event) => setBackgroundPreview(event.target.value)}
-          aria-describedby="forecast-background-hint"
-        >
-          {WEATHER_BACKGROUND_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>{t(`backgroundPreview.options.${option.value}`)}</option>
-          ))}
-        </select>
-        <span id="forecast-background-hint" className="forecast-background-preview__hint" aria-live="polite">
-          {t(backgroundPreview === 'auto' ? 'backgroundPreview.autoHint' : 'backgroundPreview.previewHint')}
-        </span>
-      </div>
 
       {forecast.status === 'error' && (
         <div className="forecast-inline-alert">
@@ -701,10 +675,8 @@ function StatCard({ label, icon, value, sub }) {
 }
 
 function ForecastHistoryPanel({ history, authenticated, selectedId, prefs, onSelect, onClear, t }) {
-  const { mode } = useTheme();
   const menuRef = useRef(null);
   const items = history.items || [];
-  const themeMode = THEME_MODES.find((m) => m.value === mode) || THEME_MODES[0];
   const menuItems = [{ label: t('history.clear'), icon: 'pi pi-trash', disabled: !items.length, command: onClear }];
 
   return (
@@ -719,10 +691,6 @@ function ForecastHistoryPanel({ history, authenticated, selectedId, prefs, onSel
           </div>
         </div>
         <div className="forecast-history-actions">
-          <div className="forecast-history-theme-tag" title={t('history.themeHint')}>
-            <i className={themeMode.icon} />
-            <span>{t('history.theme', { mode: t(themeMode.shortLabelKey || themeMode.labelKey) })}</span>
-          </div>
           <Menu model={menuItems} popup ref={menuRef} />
           <button
             type="button"

@@ -947,26 +947,6 @@
   },
   "forecast": {
     "loading": "Loading forecast...",
-    "backgroundPreview": {
-      "label": "Preview weather background",
-      "autoHint": "The background follows the weather for the selected hour.",
-      "previewHint": "Previewing a background. Forecast values still reflect the selected location.",
-      "options": {
-        "auto": "Follow actual weather",
-        "sunny": "Clear sky",
-        "partly": "Partly cloudy",
-        "cloudy": "Cloudy",
-        "clearNight": "Clear night",
-        "cloudyNight": "Cloudy night",
-        "sunrise": "Sunrise",
-        "sunset": "Sunset",
-        "fog": "Fog",
-        "lightRain": "Light rain",
-        "heavyRain": "Heavy rain",
-        "thunderStorms": "Thunderstorm",
-        "lightningStorms": "Severe thunderstorm"
-      }
-    },
     "tabs": {
       "hourly": "Hourly",
       "daily": "7 days",
@@ -1004,7 +984,6 @@
       "atTime": "{{time}} on {{date}}",
       "selectedMeta": "Forecast for {{time}} · Feels like {{feelsLike}}",
       "hintActive": "Click the metric again to turn the effect off",
-      "hintIdle": "Click one of the 4 metrics on the right to see a full-card animation",
       "active": {
         "wind": "Wind {{value}}",
         "windWithDirection": "Wind {{value}} ({{direction}})",
@@ -1448,8 +1427,6 @@
       "count_one": "{{count}} place",
       "count_other": "{{count}} places",
       "sorted": "Newest first",
-      "themeHint": "Follows the display mode automatically",
-      "theme": "Follow web ({{mode}})",
       "options": "History options",
       "clear": "Clear history",
       "cleared": "Search history cleared",

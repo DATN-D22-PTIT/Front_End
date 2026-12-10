@@ -122,10 +122,12 @@ export default function CurrentHero({ weather, prefs, air, onAirClick, activeMet
               <i className="pi pi-angle-down text-11" />
             </button>
           )}
-          <div className="hero__hint">
-            <i className="pi pi-hand-pointer" />
-            <span>{activeMetric ? t('forecast:hero.hintActive') : t('forecast:hero.hintIdle')}</span>
-          </div>
+          {activeMetric && (
+            <div className="hero__hint">
+              <i className="pi pi-hand-pointer" />
+              <span>{t('forecast:hero.hintActive')}</span>
+            </div>
+          )}
         </div>
       </div>
 

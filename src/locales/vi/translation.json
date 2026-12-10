@@ -940,26 +940,6 @@
   },
   "forecast": {
     "loading": "Đang tải dự báo...",
-    "backgroundPreview": {
-      "label": "Xem thử nền thời tiết",
-      "autoHint": "Nền tự đổi theo thời tiết của giờ đang xem.",
-      "previewHint": "Đang xem thử nền. Số liệu dự báo vẫn theo vị trí đã chọn.",
-      "options": {
-        "auto": "Theo thời tiết thực tế",
-        "sunny": "Trời quang",
-        "partly": "Ít mây",
-        "cloudy": "Nhiều mây",
-        "clearNight": "Đêm quang đãng",
-        "cloudyNight": "Đêm nhiều mây",
-        "sunrise": "Bình minh",
-        "sunset": "Hoàng hôn",
-        "fog": "Sương mù",
-        "lightRain": "Mưa nhẹ",
-        "heavyRain": "Mưa lớn",
-        "thunderStorms": "Dông",
-        "lightningStorms": "Giông sét mạnh"
-      }
-    },
     "tabs": {
       "hourly": "Theo giờ",
       "daily": "7 ngày",
@@ -997,7 +977,6 @@
       "atTime": "{{time}} ngày {{date}}",
       "selectedMeta": "Dự báo lúc {{time}} · Cảm giác như {{feelsLike}}",
       "hintActive": "Nhấp lại chỉ số để tắt hiệu ứng",
-      "hintIdle": "Bấm vào 4 chỉ số bên phải để xem hiệu ứng động toàn card",
       "active": {
         "wind": "Gió {{value}}",
         "windWithDirection": "Gió {{value}} ({{direction}})",
@@ -1436,8 +1415,6 @@
       "title": "Thời tiết",
       "count": "{{count}} địa điểm",
       "sorted": "Sắp xếp theo thời gian mới nhất",
-      "themeHint": "Tự động đồng bộ theo chế độ hiển thị",
-      "theme": "Theo Web ({{mode}})",
       "options": "Tùy chọn lịch sử",
       "clear": "Xóa lịch sử",
       "cleared": "Đã xóa lịch sử tìm kiếm",
