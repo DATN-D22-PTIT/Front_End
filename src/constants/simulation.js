@@ -55,7 +55,7 @@ export const DELTA_PALETTES = {
  * Chỉ số dùng ở M3 (cùng tên WeatherMetrics của service2). Đơn vị backend: temp °C, humidity %, precipitation mm/h,
  * windSpeed m/s, pressure hPa (MSL), cloudCover %.
  * param: khóa tham số điều chỉnh tương ứng (/simulation/params, adjustedParams); layerKey: lớp màu của trang Bản đồ
- * (constants/mapLayers) dùng cho chế độ "giá trị mô phỏng"; deltaSpan: nửa biên độ thang màu chế độ chênh lệch (đơn vị
+ * (constants/mapLayers) dùng cho chế độ "giá trị mô phỏng"; deltaSpanMin: nửa biên độ nhỏ nhất của thang màu chênh lệch (đơn vị
  * backend); deltaPalette: khóa DELTA_PALETTES; color: màu đường của chỉ số trên biểu đồ.
  */
 export const SIM_METRICS = [
@@ -68,7 +68,7 @@ export const SIM_METRICS = [
     quantity: METRIC_QUANTITY.TEMP,
     digits: 1,
     layerKey: 'temp',
-    deltaSpan: 5,
+    deltaSpanMin: 0.5,
     deltaPalette: 'WARM',
   },
   {
@@ -79,7 +79,7 @@ export const SIM_METRICS = [
     unit: '%',
     digits: 0,
     layerKey: 'humidity',
-    deltaSpan: 20,
+    deltaSpanMin: 2,
     deltaPalette: 'WET',
   },
   {
@@ -90,7 +90,7 @@ export const SIM_METRICS = [
     unit: 'mm',
     digits: 1,
     layerKey: 'rain',
-    deltaSpan: 5,
+    deltaSpanMin: 0.5,
     deltaPalette: 'WET',
   },
   {
@@ -102,7 +102,7 @@ export const SIM_METRICS = [
     quantity: METRIC_QUANTITY.WIND,
     digits: 1,
     layerKey: 'wind',
-    deltaSpan: 5,
+    deltaSpanMin: 0.5,
     deltaPalette: 'WARM',
   },
   {
@@ -113,7 +113,7 @@ export const SIM_METRICS = [
     unit: 'hPa',
     digits: 1,
     layerKey: 'pressure',
-    deltaSpan: 10,
+    deltaSpanMin: 1,
     deltaPalette: 'WARM',
   },
   {
@@ -124,7 +124,7 @@ export const SIM_METRICS = [
     unit: '%',
     digits: 0,
     layerKey: 'cloud',
-    deltaSpan: 40,
+    deltaSpanMin: 4,
     deltaPalette: 'WET',
   },
 ];

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Marker, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -55,9 +55,18 @@ export default function ResultMap({ geojson, rows, metric, mode, selectedCode, o
   const meta = metricMeta(metric);
   const isDelta = mode === RESULT_MODES.DELTA;
 
+  // Biên độ thang màu chênh lệch = chênh lệch lớn nhất đã xem của chỉ số (chỉ nới ra, không co lại khi phát theo giờ).
+  const seenMax = useRef(new Map());
+  const maxDelta = useMemo(() => {
+    const now = rows.map((r) => Math.abs((r.predicted?.[metric] ?? 0) - (r.baseline?.[metric] ?? r.predicted?.[metric] ?? 0)));
+    const max = Math.max(seenMax.current.get(metric) ?? 0, ...now);
+    seenMax.current.set(metric, max);
+    return max;
+  }, [rows, metric]);
+
   const layer = useMemo(
-    () => (isDelta ? deltaLayer(meta, prefs, t('result.deltaLayer', { metric: metricLabel(meta) })) : predictedLayer(meta)),
-    [isDelta, meta, prefs, t],
+    () => (isDelta ? deltaLayer(meta, prefs, maxDelta, t('result.deltaLayer', { metric: metricLabel(meta) })) : predictedLayer(meta)),
+    [isDelta, meta, prefs, maxDelta, t],
   );
 
   const byCode = useMemo(() => new Map(rows.map((r) => [r.regionCode, r])), [rows]);

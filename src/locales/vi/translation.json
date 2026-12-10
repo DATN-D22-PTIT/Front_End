@@ -1480,7 +1480,7 @@
       },
       "modeHints": {
         "SHOCK": "Điều chỉnh áp vào trạng thái ban đầu, sau đó model tự tiến triển (ảnh hưởng nhạt dần).",
-        "SUSTAINED": "Điều chỉnh được giữ trong vùng kịch bản suốt khoảng mô phỏng; model tính ảnh hưởng lan ra xung quanh."
+        "SUSTAINED": "Thông số đã chỉnh được giữ trong vùng kịch bản suốt khoảng mô phỏng; model tính các thông số khác và ảnh hưởng lan ra xung quanh."
       }
     },
     "params": {
@@ -1513,6 +1513,10 @@
       "baseline": "Dự báo gốc",
       "predicted": "Mô phỏng",
       "delta": "Chênh lệch",
+      "unchanged": "Không đổi",
+      "inScenario": "Vùng kịch bản",
+      "impact": "Giờ này có {{changed}}/{{total}} tỉnh/thành thay đổi, các tỉnh còn lại giữ nguyên như dự báo gốc.",
+      "noImpact": "Giờ này chỉ số đang xem không thay đổi ở tỉnh/thành nào.",
       "noRows": "Chưa có kết quả cho giờ này",
       "noTimeline": "Phiên chưa có kết quả",
       "loadFailed": "Không tải được kết quả mô phỏng"

@@ -54,6 +54,12 @@ export const formatMetric = (meta, value, prefs, digits = displayDigits(meta, pr
 export const formatMetricDelta = (meta, delta, prefs) =>
   signed(toDisplayDelta(meta, delta, prefs), Math.max(1, displayDigits(meta, prefs)), unitSuffix(displayUnit(meta, prefs)));
 
+/** true nếu chênh lệch còn khác 0 sau khi làm tròn như lúc hiển thị (formatMetricDelta). */
+export function isVisibleDelta(meta, delta, prefs) {
+  const v = toDisplayDelta(meta, delta, prefs);
+  return v != null && Number(v.toFixed(Math.max(1, displayDigits(meta, prefs)))) !== 0;
+}
+
 /** Sai số (không dấu). */
 export const formatMetricError = (meta, value, prefs) =>
   formatMeasure(toDisplayDelta(meta, value, prefs), Math.max(1, displayDigits(meta, prefs)), unitSuffix(displayUnit(meta, prefs)));
@@ -70,10 +76,10 @@ const niceSpan = (v) => Number(Number(v).toPrecision(2));
 
 /**
  * Lớp màu chế độ "chênh lệch so với nền": thang phân kỳ đối xứng quanh 0 theo đơn vị hiển thị (giá trị truyền vào đã đổi
- * bằng toDisplayDelta), không có quantity nên chú giải / tooltip không đổi đơn vị lần nữa.
+ * bằng toDisplayDelta), biên độ theo chênh lệch lớn nhất (maxDelta, đơn vị backend; tối thiểu deltaSpanMin); không có quantity nên chú giải / tooltip không đổi đơn vị lần nữa.
  */
-export function deltaLayer(meta, prefs, label) {
-  const span = niceSpan(toDisplayDelta(meta, meta.deltaSpan, prefs));
+export function deltaLayer(meta, prefs, maxDelta, label) {
+  const span = niceSpan(toDisplayDelta(meta, Math.max(maxDelta || 0, meta.deltaSpanMin), prefs));
   const colors = DELTA_PALETTES[meta.deltaPalette] || DELTA_PALETTES.WARM;
   const marks = [-span, -span / 2, 0, span / 2, span];
   return {

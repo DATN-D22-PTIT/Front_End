@@ -3,18 +3,25 @@ import { useTranslation } from 'react-i18next';
 import { SelectButton } from 'primereact/selectbutton';
 import { Button } from 'primereact/button';
 import { simulationApi } from '@/services/simulationApi';
-import { DEFAULT_SIM_METRIC, RESULT_MODES } from '@/constants/simulation';
+import { DEFAULT_SIM_METRIC, RESULT_MODES, SIM_METRICS } from '@/constants/simulation';
 import { getErrorMessage } from '@/utils/apiError';
 import { toDate } from '@/utils/weatherCode';
+import { usePreferences } from '@/hooks/usePreferences';
 import { useAdminQuery } from '@/pages/admin/hooks/useAdminQuery';
 import { usePlayback } from '../hooks/usePlayback';
 import { useResultsAt } from '../hooks/useResultsAt';
+import { isVisibleDelta, metricMeta } from '../utils/metrics';
 import EvaluationPanel from './EvaluationPanel';
 import MetricSwitch from './MetricSwitch';
 import RegionChart from './RegionChart';
 import RegionTable from './RegionTable';
 import ResultMap from './ResultMap';
 import SimTimeline from './SimTimeline';
+
+/** Chỉ số mở sẵn: chỉ số đầu tiên kịch bản có điều chỉnh. */
+function adjustedMetric(session) {
+  return SIM_METRICS.find((m) => session.adjustedParams?.[m.param])?.key ?? DEFAULT_SIM_METRIC;
+}
 
 /**
  * Kết quả của một phiên đã hoàn tất (UC3.3, UC3.5): chọn chỉ số và chế độ (giá trị mô phỏng / chênh lệch so với nền), bản đồ
@@ -23,8 +30,9 @@ import SimTimeline from './SimTimeline';
  */
 export default function SessionResults({ session, geojson, onEvaluated }) {
   const { t } = useTranslation('simulation');
-  const [metric, setMetric] = useState(DEFAULT_SIM_METRIC);
-  const [mode, setMode] = useState(RESULT_MODES.PREDICTED);
+  const { prefs } = usePreferences();
+  const [metric, setMetric] = useState(() => adjustedMetric(session));
+  const [mode, setMode] = useState(RESULT_MODES.DELTA);
   const [regionCode, setRegionCode] = useState(null);
 
   const timeline = useAdminQuery(simulationApi.timeline, session.id);
@@ -52,6 +60,16 @@ export default function SessionResults({ session, geojson, onEvaluated }) {
       setRegionCode(first.regionCode);
     }
   }, [regionCode, results.rows, session.regionCodes]);
+
+  // Số tỉnh có chênh lệch ở giờ đang xem (theo độ chính xác hiển thị).
+  const changedCount = useMemo(() => {
+    const meta = metricMeta(metric);
+    return results.rows.filter((r) => {
+      const p = r.predicted?.[metric];
+      const b = r.baseline?.[metric];
+      return p != null && b != null && isVisibleDelta(meta, p - b, prefs);
+    }).length;
+  }, [results.rows, metric, prefs]);
 
   const selected = results.rows.find((r) => r.regionCode === regionCode);
   const canEvaluate = steps.length > 0 && steps[0].at.getTime() <= Date.now();
@@ -87,7 +105,12 @@ export default function SessionResults({ session, geojson, onEvaluated }) {
             {results.error && <div className="sim-result-error tone-text-danger">{getErrorMessage(results.error, t('result.loadFailed'))}</div>}
           </div>
           <div className="sim-result-grid__table">
-            <RegionTable rows={results.rows} metric={metric} selectedCode={regionCode} onSelect={setRegionCode} loading={results.loading} />
+            {results.rows.length > 0 && (
+              <div className="sim-impact-note">
+                {changedCount ? t('result.impact', { changed: changedCount, total: results.rows.length }) : t('result.noImpact')}
+              </div>
+            )}
+            <RegionTable rows={results.rows} metric={metric} scenarioCodes={session.regionCodes} selectedCode={regionCode} onSelect={setRegionCode} loading={results.loading} />
           </div>
         </div>
         {steps.length > 0 ? (

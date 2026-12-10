@@ -460,6 +460,19 @@
   min-height: 0;
 }
 
+.sim-impact-note {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.sim-scenario-tag {
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 600;
+}
+
 .sim-region-table .p-datatable-tbody > tr.p-highlight {
   background: var(--brand-soft);
   color: var(--text);

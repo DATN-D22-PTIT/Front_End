@@ -1494,7 +1494,7 @@
       },
       "modeHints": {
         "SHOCK": "The adjustment is applied to the initial state, then the model evolves freely (the effect fades).",
-        "SUSTAINED": "The adjustment is held in the scenario area for the whole period; the model computes how it spreads."
+        "SUSTAINED": "The adjusted metric is held in the scenario area for the whole period; the model computes the other metrics and how the effect spreads."
       }
     },
     "params": {
@@ -1527,6 +1527,10 @@
       "baseline": "Original forecast",
       "predicted": "Simulated",
       "delta": "Change",
+      "unchanged": "No change",
+      "inScenario": "Scenario area",
+      "impact": "{{changed}} of {{total}} provinces change at this hour; the others stay as in the original forecast.",
+      "noImpact": "This metric does not change in any province at this hour.",
       "noRows": "No results for this hour yet",
       "noTimeline": "The session has no results yet",
       "loadFailed": "Couldn't load the simulation results"
