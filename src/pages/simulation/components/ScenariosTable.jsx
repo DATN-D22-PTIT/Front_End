@@ -11,6 +11,7 @@ import { getErrorMessage } from '@/utils/apiError';
 import { formatDateTime } from '@/utils/format';
 import { toDate } from '@/utils/weatherCode';
 import { useAdminQuery } from '@/pages/admin/hooks/useAdminQuery';
+import { strengthLabel } from '../utils/event';
 import { scenarioArea, scenarioPeriod } from '../utils/scenario';
 import { availabilityMessage, startRun } from '../utils/run';
 import ParamChips from './ParamChips';
@@ -42,6 +43,7 @@ export default function ScenariosTable({ all, params, provinces, zones, onEdit, 
   const provinceName = (code) => provinces.find((p) => p.code === code)?.name || code;
 
   const areaCell = (s) => {
+    if (s.event) return <b>{t('event.wholeCountry')}</b>;
     const area = scenarioArea(s);
     let label = '-';
     if (area.type === AREA_TYPES.PROVINCE) label = provinceName(area.regionCode);
@@ -153,7 +155,16 @@ export default function ScenariosTable({ all, params, provinces, zones, onEdit, 
           />
           <Column header={t('scenarios.columns.area')} body={areaCell} />
           <Column header={t('scenarios.columns.period')} body={periodCell} />
-          <Column header={t('scenarios.columns.params')} body={(s) => <ParamChips values={s.adjustedParams} params={params} />} />
+          <Column
+            header={t('scenarios.columns.params')}
+            body={(s) =>
+              s.event ? (
+                <span className="sim-chip">{strengthLabel(s.event.strength, t)}</span>
+              ) : (
+                <ParamChips values={s.adjustedParams} params={params} />
+              )
+            }
+          />
           <Column
             header={t('scenarios.columns.updatedAt')}
             body={(s) => <span className="tabular nowrap">{formatDateTime(toDate(s.updatedAt || s.createdAt))}</span>}
@@ -172,7 +183,8 @@ export default function ScenariosTable({ all, params, provinces, zones, onEdit, 
                   disabled={Boolean(busy)}
                   onClick={() => rerun(s)}
                 />
-                <Button icon="pi pi-pencil" text rounded size="small" onClick={() => onEdit(s.id)} aria-label={t('common:actions.edit')} tooltip={t('common:actions.edit')} tooltipOptions={{ position: 'top' }} />
+                {/* Kịch bản theo đợt thời tiết có thật không sửa được (backend 400): chạy lại với độ mạnh khác. */}
+                {!s.event && <Button icon="pi pi-pencil" text rounded size="small" onClick={() => onEdit(s.id)} aria-label={t('common:actions.edit')} tooltip={t('common:actions.edit')} tooltipOptions={{ position: 'top' }} />}
                 <Button
                   icon="pi pi-history"
                   text

@@ -24,6 +24,15 @@ export const simulationApi = {
   zones: (_params, { signal } = {}) => axiosClient.get(`${SIM}/zones`, { signal }).then(unwrap),
 
   /**
+   * Đợt thời tiết có thật mô phỏng được: { strength: { min, max }, items: [{ id, type: 'COLD_SURGE', start, end, hours }] }.
+   * Máy chủ AI không sẵn sàng → 503 simulation.engine.unavailable.
+   */
+  events: (_params, { signal } = {}) => axiosClient.get(`${SIM}/events`, { signal }).then(unwrap),
+
+  /** Chạy một đợt: { strength (1 = như thật), name?, modelVersionId?, note? } → phiên QUEUED (202). */
+  runEvent: (id, payload) => axiosClient.post(`${SIM}/events/${enc(id)}/runs`, payload).then(unwrap),
+
+  /**
    * Số liệu nền theo giờ: { regionCodes: [...], start: ISO, hours } →
    * [{ regionCode, regionName, hours: [{ time, source, temp, humidity, precipitation, windSpeed, pressure, cloudCover }] }]
    */
@@ -82,6 +91,12 @@ export const simulationApi = {
   /** Chuỗi theo giờ của một tỉnh: { regionCode, regionName, hours: [{ time, baseline, predicted }] } */
   regionResults: ({ id, regionCode }, { signal } = {}) =>
     axiosClient.get(`${sessionPath(id)}/results/${enc(regionCode)}`, { signal }).then(unwrap),
+
+  /**
+   * Rét hại theo ngày → { thresholdCelsius, days: [{ date, baselineCount, predictedCount, regions: [{ regionCode, regionName,
+   * baselineMean, predictedMean, baselineSevere, predictedSevere }] }] }.
+   */
+  severeCold: (id, { signal } = {}) => axiosClient.get(`${sessionPath(id)}/severe-cold`, { signal }).then(unwrap),
 
   /**
    * So sánh với số liệu thực đo (UC3.5) → { coverage: { hoursEvaluated, hoursTotal, regions },

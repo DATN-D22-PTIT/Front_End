@@ -24,9 +24,10 @@ const bySelected = (metrics, metric) => (metrics || []).find((m) => metricMeta(m
  * số liệu thực tế.
  *
  * @param canEvaluate  kỳ mô phỏng đã có giờ trong quá khứ (giờ tương lai chưa có số liệu thực đo)
+ * @param context      ngữ cảnh i18n của phiên (resultContext); đợt thời tiết có thật: chấm bản AI tự tái hiện, không có dự báo gốc
  * @param onEvaluated  sau khi đánh giá xong (cập nhật hasEvaluation của phiên)
  */
-export default function EvaluationPanel({ sessionId, metric, canEvaluate, onEvaluated }) {
+export default function EvaluationPanel({ sessionId, metric, canEvaluate, context, onEvaluated }) {
   const { t } = useTranslation('simulation');
   const toast = useToast();
   const { prefs } = usePreferences();
@@ -39,6 +40,7 @@ export default function EvaluationPanel({ sessionId, metric, canEvaluate, onEval
   const data = result || stored.data;
   const loadError = stored.error && !isNotFound(stored.error) ? stored.error : null;
   const meta = metricMeta(metric);
+  const hasBaseline = !context;
 
   const evaluate = async () => {
     setRunning(true);
@@ -77,24 +79,24 @@ export default function EvaluationPanel({ sessionId, metric, canEvaluate, onEval
   // Số mẫu: một số khi mô phỏng và dự báo gốc cùng tập giờ, "mô phỏng / dự báo gốc" khi khác.
   const samples = (m) => (
     <span className="tabular faint">
-      {m.baselineN == null || m.baselineN === m.n ? formatNumber(m.n) : `${formatNumber(m.n)} / ${formatNumber(m.baselineN)}`}
+      {!hasBaseline || m.baselineN == null || m.baselineN === m.n ? formatNumber(m.n) : `${formatNumber(m.n)} / ${formatNumber(m.baselineN)}`}
     </span>
   );
   const groupHeader = (firstHeader) => (
     <ColumnGroup>
       <Row>
         <Column header={firstHeader} rowSpan={2} />
-        <Column header={t('evaluation.groups.simulation')} colSpan={3} />
-        <Column header={t('evaluation.groups.baseline')} colSpan={3} />
+        <Column header={t('evaluation.groups.simulation', { context })} colSpan={3} />
+        {hasBaseline && <Column header={t('evaluation.groups.baseline')} colSpan={3} />}
         <Column header={t('evaluation.columns.n')} rowSpan={2} />
       </Row>
       <Row>
         <Column header={t('evaluation.columns.mae')} />
         <Column header={t('evaluation.columns.rmse')} />
         <Column header={t('evaluation.columns.bias')} />
-        <Column header={t('evaluation.columns.mae')} />
-        <Column header={t('evaluation.columns.rmse')} />
-        <Column header={t('evaluation.columns.bias')} />
+        {hasBaseline && <Column header={t('evaluation.columns.mae')} />}
+        {hasBaseline && <Column header={t('evaluation.columns.rmse')} />}
+        {hasBaseline && <Column header={t('evaluation.columns.bias')} />}
       </Row>
     </ColumnGroup>
   );
@@ -106,7 +108,7 @@ export default function EvaluationPanel({ sessionId, metric, canEvaluate, onEval
       <div className="panel__header sim-panel-header">
         <div className="stack gap-6px">
           <h3 className="panel__title">{t('evaluation.title')}</h3>
-          <span className="faint text-12-5">{t('evaluation.subtitle')}</span>
+          <span className="faint text-12-5">{t('evaluation.subtitle', { context })}</span>
         </div>
         <Button
           label={data ? t('evaluation.rerun') : t('evaluation.run')}
@@ -164,9 +166,9 @@ export default function EvaluationPanel({ sessionId, metric, canEvaluate, onEval
               <Column body={(m) => err(m, 'mae')} />
               <Column body={(m) => err(m, 'rmse')} />
               <Column body={(m) => bias(m)} />
-              <Column body={(m) => err(m, 'baselineMae')} />
-              <Column body={(m) => err(m, 'baselineRmse')} />
-              <Column body={(m) => bias(m, 'baselineBias')} />
+              {hasBaseline && <Column body={(m) => err(m, 'baselineMae')} />}
+              {hasBaseline && <Column body={(m) => err(m, 'baselineRmse')} />}
+              {hasBaseline && <Column body={(m) => bias(m, 'baselineBias')} />}
               <Column body={samples} />
             </DataTable>
             {regionRows.length > 0 && (
@@ -185,19 +187,19 @@ export default function EvaluationPanel({ sessionId, metric, canEvaluate, onEval
                   <Column body={(r) => err(r.m, 'mae')} />
                   <Column body={(r) => err(r.m, 'rmse')} />
                   <Column body={(r) => bias(r.m)} />
-                  <Column body={(r) => err(r.m, 'baselineMae')} />
-                  <Column body={(r) => err(r.m, 'baselineRmse')} />
-                  <Column body={(r) => bias(r.m, 'baselineBias')} />
+                  {hasBaseline && <Column body={(r) => err(r.m, 'baselineMae')} />}
+                  {hasBaseline && <Column body={(r) => err(r.m, 'baselineRmse')} />}
+                  {hasBaseline && <Column body={(r) => bias(r.m, 'baselineBias')} />}
                   <Column body={(r) => samples(r.m)} />
                 </DataTable>
               </div>
             )}
-            <small className="faint">{t('evaluation.nHint')}</small>
+            {hasBaseline && <small className="faint">{t('evaluation.nHint')}</small>}
           </>
         )}
         <small className="faint">
           <i className="pi pi-info-circle mr-1" />
-          {t('evaluation.source')}
+          {t('evaluation.source', { context })}
         </small>
       </div>
     </div>

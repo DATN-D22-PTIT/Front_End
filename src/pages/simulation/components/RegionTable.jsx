@@ -27,8 +27,10 @@ function WindCell({ text, deg, bold }) {
 /**
  * Bảng theo tỉnh của giờ đang xem (UC3.3): giá trị nền, mô phỏng và chênh lệch của chỉ số đang chọn (đơn vị theo tùy chọn
  * người dùng). Tỉnh của kịch bản lên đầu, rồi tới tỉnh chênh lệch nhiều; tỉnh không đổi ghi "Không đổi". Bấm một dòng để chọn tỉnh (biểu đồ, tô viền trên bản đồ). Khi chọn gió hiển thị kèm mũi tên và hướng gió.
+ *
+ * @param context  ngữ cảnh i18n của phiên (resultContext)
  */
-export default function RegionTable({ rows, metric, scenarioCodes, selectedCode, onSelect, loading }) {
+export default function RegionTable({ rows, metric, scenarioCodes, selectedCode, onSelect, loading, context }) {
   const { t } = useTranslation('simulation');
   const { prefs } = usePreferences();
   const isWind = metric === 'windSpeed';
@@ -81,8 +83,8 @@ export default function RegionTable({ rows, metric, scenarioCodes, selectedCode,
           </>
         )}
       />
-      <Column header={t('result.baseline')} body={(r) => <WindCell text={r.baseline} deg={r.bDir} />} />
-      <Column header={t('result.predicted')} body={(r) => <WindCell text={r.predicted} deg={r.pDir} bold />} />
+      <Column header={t('result.baseline', { context })} body={(r) => <WindCell text={r.baseline} deg={r.bDir} />} />
+      <Column header={t('result.predicted', { context })} body={(r) => <WindCell text={r.predicted} deg={r.pDir} bold />} />
       <Column header={t('result.delta')} body={(r) => (r.delta == null ? <span className="faint">-</span> : <span className={`tabular ${r.tone}`}>{r.delta}</span>)} />
     </DataTable>
   );

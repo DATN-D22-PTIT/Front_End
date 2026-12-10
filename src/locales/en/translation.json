@@ -1521,7 +1521,11 @@
       "mode": "Display mode",
       "modes": {
         "predicted": "Simulated value",
-        "delta": "Change vs. original forecast"
+        "delta": "Change vs. original forecast",
+        "predicted_event": "Scenario value",
+        "predicted_replay": "AI replay value",
+        "delta_event": "Change vs. actual",
+        "delta_replay": "Error vs. actual"
       },
       "deltaLayer": "Change in {{metric}}",
       "baseline": "Original forecast",
@@ -1533,19 +1537,28 @@
       "noImpact": "This metric does not change in any province at this hour.",
       "noRows": "No results for this hour yet",
       "noTimeline": "The session has no results yet",
-      "loadFailed": "Couldn't load the simulation results"
+      "loadFailed": "Couldn't load the simulation results",
+      "baseline_event": "Actual",
+      "baseline_replay": "Actual",
+      "predicted_event": "Scenario",
+      "predicted_replay": "AI replay",
+      "impact_event": "{{changed}} of {{total}} provinces differ from what actually happened at this hour.",
+      "impact_replay": "The AI replay differs from the actual data in {{changed}} of {{total}} provinces at this hour.",
+      "noImpact_event": "This metric matches the actual data in every province at this hour.",
+      "noImpact_replay": "The AI replay matches the actual data in every province at this hour."
     },
     "page": {
       "title": "What-if simulation",
-      "subtitle": "Set up scenarios that change weather conditions, run them with an AI model and compare against the original forecast and actual data.",
+      "subtitle": "Change the strength of a real cold surge, or set your own parameters, and see how the AI model says the weather changes in each province.",
       "loading": "Loading simulation data...",
       "boundariesFailed": "Couldn't load province/city boundaries",
       "catalogFailed": "Couldn't load the simulation settings (parameters, limits)"
     },
     "tabs": {
-      "new": "New scenario",
+      "new": "Set your own",
       "edit": "Edit scenario",
-      "saved": "Saved sessions"
+      "saved": "Saved sessions",
+      "events": "Real weather events"
     },
     "pageReport": "Showing {first}–{last} of {totalRecords}",
     "area": {
@@ -1690,7 +1703,11 @@
       "failed": "Couldn't load the province's results",
       "windDir": "Wind direction",
       "peakDelta": "Peak difference",
-      "atTime": "at {{time}}"
+      "atTime": "at {{time}}",
+      "title_event": "Actual and scenario · {{name}}",
+      "title_replay": "Actual and AI replay · {{name}}",
+      "titleEmpty_event": "Hourly actual data and scenario",
+      "titleEmpty_replay": "Hourly actual data and AI replay"
     },
     "evaluation": {
       "title": "Compare with actuals",
@@ -1717,9 +1734,15 @@
       "source": "Actual data: Open-Meteo Archive (historical model / ERA5 reanalysis data), not station measurements. For recent hours it may not be updated yet and can be almost identical to the forecast.",
       "groups": {
         "simulation": "Simulation",
-        "baseline": "Original forecast"
+        "baseline": "Original forecast",
+        "simulation_event": "AI replay",
+        "simulation_replay": "AI replay"
       },
-      "nHint": "Samples: simulation / original forecast. The original forecast only counts hours that had a forecast, skipping hours that started from actual data."
+      "nHint": "Samples: simulation / original forecast. The original forecast only counts hours that had a forecast, skipping hours that started from actual data.",
+      "subtitle_event": "Replays this event as it was with the AI model and compares it with the actual data, to show how far the result can be trusted.",
+      "subtitle_replay": "Compares the AI replay with the actual data, to show how far the result can be trusted.",
+      "source_event": "Actual data: Open-Meteo Archive (historical model / ERA5 reanalysis data), not station measurements. The ERA5 map the AI starts from already differs from these figures in some provinces (most in Khánh Hòa and Tuyên Quang), so not every error comes from the AI.",
+      "source_replay": "Actual data: Open-Meteo Archive (historical model / ERA5 reanalysis data), not station measurements. The ERA5 map the AI starts from already differs from these figures in some provinces (most in Khánh Hòa and Tuyên Quang), so not every error comes from the AI."
     },
     "note": {
       "title": "Session note",
@@ -1733,6 +1756,37 @@
       "done": "Simulation results Excel file downloaded",
       "failed": "Couldn't export the Excel file",
       "timeout": "The file is taking longer than expected; download it later in Data & AI → Export data"
+    },
+    "event": {
+      "title": "What if this cold surge had been stronger or weaker?",
+      "subtitle": "Pick a surge that happened, change the strength of the cold air mass to the north and run it. The result is compared with what actually happened.",
+      "choose": "Cold surge",
+      "strengthLabel": "Cold air mass strength",
+      "wholeCountry": "Whole country",
+      "types": {
+        "COLD_SURGE": "Cold surge"
+      },
+      "strength": {
+        "none": "No cold air mass",
+        "weaker": "{{percent}}% weaker",
+        "asReal": "As it was",
+        "stronger": "{{percent}}% stronger"
+      },
+      "hints": {
+        "asReal": "The AI model replays this surge from the weather map at its start; comparing it with the actual data shows how accurate it is.",
+        "changed": "The departure from the long-term mean of the air mass north of 26°N is multiplied by the chosen level (fading out down to 24°N); the provinces of Vietnam start unchanged."
+      },
+      "limits": "This is a hypothetical result of an AI model, not a forecast. Errors grow towards the end of the event.",
+      "empty": "The AI server has no weather event data yet",
+      "loadFailed": "Couldn't load the weather events"
+    },
+    "severeCold": {
+      "title": "Provinces with severe cold by day",
+      "subtitle": "Severe cold: daily mean temperature below {{threshold}} (Decision 18/2021/QĐ-TTg). Only days with all 24 hours are counted.",
+      "count_one": "{{count}} province/city",
+      "count_other": "{{count}} provinces/cities",
+      "empty": "No day has all 24 hours of data",
+      "failed": "Couldn't load the severe cold provinces"
     }
   },
   "data": {

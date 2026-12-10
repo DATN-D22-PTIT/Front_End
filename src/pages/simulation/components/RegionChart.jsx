@@ -20,8 +20,9 @@ import { displayDigits, displayUnit, formatMetric, formatMetricDelta, metricLabe
  *
  * @param time      giờ đang xem (ISO) của thanh thời gian
  * @param onTime    (iso) => void
+ * @param context   ngữ cảnh i18n của phiên (resultContext)
  */
-export default function RegionChart({ sessionId, regionCode, regionName, metric, time, onTime }) {
+export default function RegionChart({ sessionId, regionCode, regionName, metric, time, onTime, context }) {
   const { t } = useTranslation('simulation');
   const { prefs } = usePreferences();
   const meta = metricMeta(metric);
@@ -39,8 +40,8 @@ export default function RegionChart({ sessionId, regionCode, regionName, metric,
     return {
       labels: hours.map((h) => formatAxisDayTime(toDate(h.time))),
       series: [
-        { key: 'baseline', label: t('result.baseline'), color: SIM_CHART_COLORS.BASELINE, dashed: true, values: hours.map((h) => toDisplay(meta, h.baseline?.[metric], prefs)), format: fmt },
-        { key: 'predicted', label: t('result.predicted'), color: SIM_CHART_COLORS.PREDICTED, area: true, values: hours.map((h) => toDisplay(meta, h.predicted?.[metric], prefs)), format: fmt },
+        { key: 'baseline', label: t('result.baseline', { context }), color: SIM_CHART_COLORS.BASELINE, dashed: true, values: hours.map((h) => toDisplay(meta, h.baseline?.[metric], prefs)), format: fmt },
+        { key: 'predicted', label: t('result.predicted', { context }), color: SIM_CHART_COLORS.PREDICTED, area: true, values: hours.map((h) => toDisplay(meta, h.predicted?.[metric], prefs)), format: fmt },
       ],
       directions: hasDir
         ? {
@@ -58,7 +59,7 @@ export default function RegionChart({ sessionId, regionCode, regionName, metric,
           }
         : undefined,
     };
-  }, [hours, isWind, meta, metric, prefs, t]);
+  }, [hours, isWind, meta, metric, prefs, t, context]);
 
   const activeIndex = time ? hours.findIndex((h) => toDate(h.time)?.getTime() === toDate(time)?.getTime()) : -1;
 
@@ -94,7 +95,7 @@ export default function RegionChart({ sessionId, regionCode, regionName, metric,
     <div className="panel">
       <div className="panel__header">
         <div className="stack gap-6px">
-          <h3 className="panel__title">{regionName ? t('chart.title', { name: regionName }) : t('chart.titleEmpty')}</h3>
+          <h3 className="panel__title">{regionName ? t('chart.title', { context, name: regionName }) : t('chart.titleEmpty', { context })}</h3>
           <span className="faint text-12-5">{t('chart.subtitle', { metric: metricLabel(meta), unit: displayUnit(meta, prefs) })}</span>
         </div>
       </div>
@@ -120,11 +121,11 @@ export default function RegionChart({ sessionId, regionCode, regionName, metric,
             {summary && (
               <div className="sim-chart-stats">
                 <div className="sim-stat">
-                  <span className="faint">{t('result.baseline')}</span>
+                  <span className="faint">{t('result.baseline', { context })}</span>
                   <b>{summary.baseline}{summary.bDir ? ` · ${summary.bDir}` : ''}</b>
                 </div>
                 <div className="sim-stat">
-                  <span className="faint">{t('result.predicted')}</span>
+                  <span className="faint">{t('result.predicted', { context })}</span>
                   <b>{summary.predicted}{summary.pDir ? ` · ${summary.pDir}` : ''}</b>
                 </div>
                 <div className="sim-stat">
@@ -147,7 +148,7 @@ export default function RegionChart({ sessionId, regionCode, regionName, metric,
               fineScale
               activeIndex={activeIndex >= 0 ? activeIndex : null}
               onSelect={(i) => hours[i] && onTime(hours[i].time)}
-              ariaLabel={t('chart.title', { name: regionName })}
+              ariaLabel={t('chart.title', { context, name: regionName })}
             />
           </>
         )}

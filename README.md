@@ -80,12 +80,12 @@ src/
 │   │                      hooks/ (useForecast, useAirQuality, useMarine, useStorms, useNow),
 │   │                      constants/ (hourlyMetrics, levels, metricFx, airQuality, marine, storm, sunMoon, agriculture),
 │   │                      utils/ (hourlyChart, levels, metricFx, airQuality, astronomy, marine, storm, agriculture, display)
-│   ├── simulation/        SimulationPage (thẻ "Kịch bản mới" / "Phiên đã lưu", trạng thái trên URL ?tab= ?scenario= ?session=)
-│   │                      + components/ (ScenarioEditor, AreaField, ScenarioMap + DrawLayer, ParamSlider, ParamChips,
+│   ├── simulation/        SimulationPage (thẻ "Đợt thời tiết có thật" / "Tự đặt thông số" / "Phiên đã lưu", trạng thái trên URL ?tab= ?scenario=
+│   │                      ?session=) + components/ (EventRunner, SevereColdPanel, ScenarioEditor, AreaField, ScenarioMap + DrawLayer, ParamSlider, ParamChips,
 │   │                      BaselinePreview, AvailabilityBanner, RunProgress; SavedTab, ScenariosTable, SessionsTable,
 │   │                      StatusPill; SessionDetail, SessionResults, ResultMap, SimTimeline, MetricSwitch, RegionTable,
 │   │                      RegionChart, EvaluationPanel, NotePanel), hooks/ (useSimulationMeta, useAvailability,
-│   │                      useSessionPoll, useResultsAt, usePlayback, useExportJob), utils/ (areaIntersect, scenario, run,
+│   │                      useSessionPoll, useResultsAt, usePlayback, useExportJob), utils/ (areaIntersect, event, scenario, run,
 │   │                      metrics, errors)
 │   ├── data/              DataPage (5 thẻ, thẻ đang mở trên URL ?tab=) + components/ ingestion/ (IngestionTab,
 │   │                      IngestionSummary), observations/ (ObservationsTab, ObservationChart), exports/ (ExportsTab,
@@ -231,7 +231,8 @@ Quản trị (chỉ Quản trị viên; authen-service `/api/v1/auth/admin/**`, 
 tài khoản, người dùng (tìm kiếm, lọc, phân trang phía server, đổi vai trò, khóa / mở khóa kèm lý do, tạo người dùng), vai trò &
 quyền, nhật ký thao tác, gửi thông báo hệ thống.
 Dự báo (service2 `/api/v1/forecast/**`): theo giờ, 7-10 ngày, đối chiếu hôm qua; biển, bão, chất lượng không khí từ service1.
-Mô phỏng (simulation-service `/api/v1/simulation/**`, Nhà nghiên cứu / Quản trị viên): kịch bản theo tỉnh, vùng khí hậu hoặc
+Mô phỏng (simulation-service `/api/v1/simulation/**`, Nhà nghiên cứu / Quản trị viên): đợt không khí lạnh có thật
+(chọn đợt + độ mạnh khối khí, so với diễn biến thực tế, số tỉnh rét hại theo ngày); kịch bản tự đặt theo tỉnh, vùng khí hậu hoặc
 vùng tự vẽ; thông số điều chỉnh và giới hạn lấy từ server; nền so sánh là dự báo Open-Meteo; nút Chạy chỉ bật khi đã có model AI
 mô phỏng được triển khai và ai-engine đang chạy (không có model thì hiện lý do); phiên đã lưu, bản đồ kết quả tua theo giờ, biểu
 đồ theo tỉnh, so sánh với thực đo (MAE / RMSE / bias), xuất Excel.

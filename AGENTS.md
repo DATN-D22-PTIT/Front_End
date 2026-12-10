@@ -7,7 +7,7 @@
 ## 1. Quy tắc riêng của FE
 
 1. **Không tự thiết kế lại giao diện**, nhất là trang **Dự báo** (thiết kế của đồng đội `datlt` / GitHub `luongdat2k4`): giữ đúng
-   bố cục, chỉ sửa dữ liệu / lỗi; thêm phần mới phải hỏi người dùng. Trang Mô phỏng (2 thẻ) và Dữ liệu & AI (5 thẻ) giữ giao diện
+   bố cục, chỉ sửa dữ liệu / lỗi; thêm phần mới phải hỏi người dùng. Trang Mô phỏng (3 thẻ) và Dữ liệu & AI (5 thẻ) giữ giao diện
    hiện tại.
 2. **Không dùng dữ liệu giả**: mọi trang gọi API thật qua `src/services/*Api.js` + `axiosClient`. Thiếu số liệu thì hiện `-`.
    (`src/mocks/weatherData.js` còn sót, không chỗ nào dùng – người dùng chưa quyết xóa.)
@@ -35,7 +35,7 @@ giao diện (API vẫn bị backend từ chối nếu thiếu quyền).
 |---|---|---|
 | `/` | Bản đồ (M1) | service1 `/map/**`, `/geo/**` |
 | `/forecast` | Dự báo (M2) – giao diện datlt, **không dùng AI** (đã bỏ thẻ "Đánh giá từ AI Twin"); bấm thẻ giờ → `HourDetail`, dòng ngày → `DailyDetail`, nút AQI → `AirQualityCard` | service2 `/forecast/**`, `/locations/**`; service1 `/map/air-quality` |
-| `/simulation` | Mô phỏng (M3) – Kịch bản mới / Phiên đã lưu | simulation-service `/simulation/**` (Chạy cần model SIMULATION đã triển khai, chưa có → banner lý do) |
+| `/simulation` | Mô phỏng (M3) – Đợt thời tiết có thật / Tự đặt thông số / Phiên đã lưu | simulation-service `/simulation/**` (Chạy cần model SIMULATION đã triển khai, chưa có → banner lý do) |
 | `/data` | Dữ liệu & AI (M5) – 5 thẻ | simulation-service `/data/**` |
 | `/notifications` | Thông báo | service1 `/notifications/**` |
 | `/account` | Hồ sơ, mật khẩu, tùy chọn (đồng bộ server qua `PreferencesSync`), lịch sử hoạt động | authen `/auth/me/**`, service1 `/preferences` |

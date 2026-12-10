@@ -3,19 +3,22 @@ import { useTranslation } from 'react-i18next';
 import { SelectButton } from 'primereact/selectbutton';
 import { Button } from 'primereact/button';
 import { simulationApi } from '@/services/simulationApi';
-import { DEFAULT_SIM_METRIC, RESULT_MODES, SIM_METRICS } from '@/constants/simulation';
+import { DEFAULT_LOCATION } from '@/constants/location';
+import { DEFAULT_SIM_METRIC, EVENT_START_INDEX, RESULT_MODES, SIM_METRICS } from '@/constants/simulation';
 import { getErrorMessage } from '@/utils/apiError';
 import { toDate } from '@/utils/weatherCode';
 import { usePreferences } from '@/hooks/usePreferences';
 import { useAdminQuery } from '@/pages/admin/hooks/useAdminQuery';
 import { usePlayback } from '../hooks/usePlayback';
 import { useResultsAt } from '../hooks/useResultsAt';
+import { resultContext } from '../utils/event';
 import { isVisibleDelta, metricMeta } from '../utils/metrics';
 import EvaluationPanel from './EvaluationPanel';
 import MetricSwitch from './MetricSwitch';
 import RegionChart from './RegionChart';
 import RegionTable from './RegionTable';
 import ResultMap from './ResultMap';
+import SevereColdPanel from './SevereColdPanel';
 import SimTimeline from './SimTimeline';
 
 /** Chỉ số mở sẵn: chỉ số đầu tiên kịch bản có điều chỉnh. */
@@ -26,14 +29,17 @@ function adjustedMetric(session) {
 /**
  * Kết quả của một phiên đã hoàn tất (UC3.3, UC3.5): chọn chỉ số và chế độ (giá trị mô phỏng / chênh lệch so với nền), bản đồ
  * tô màu các tỉnh của kịch bản + thanh thời gian theo /timeline, bảng theo tỉnh, biểu đồ nền - mô phỏng của tỉnh đang chọn,
- * so sánh với thực tế.
+ * so sánh với thực tế. Phiên theo đợt thời tiết có thật: nền là diễn biến thực tế, kịch bản phủ cả nước (không đánh dấu vùng
+ * kịch bản), thêm số tỉnh rét hại theo ngày.
  */
 export default function SessionResults({ session, geojson, onEvaluated }) {
   const { t } = useTranslation('simulation');
   const { prefs } = usePreferences();
   const [metric, setMetric] = useState(() => adjustedMetric(session));
   const [mode, setMode] = useState(RESULT_MODES.DELTA);
-  const [regionCode, setRegionCode] = useState(null);
+  const context = resultContext(session);
+  const scenarioCodes = context ? null : session.regionCodes;
+  const [regionCode, setRegionCode] = useState(context ? DEFAULT_LOCATION.code : null);
 
   const timeline = useAdminQuery(simulationApi.timeline, session.id);
   const steps = useMemo(
@@ -46,7 +52,7 @@ export default function SessionResults({ session, geojson, onEvaluated }) {
   );
 
   const [readyFlag, setReadyFlag] = useState(false);
-  const playback = usePlayback(steps.length, readyFlag);
+  const playback = usePlayback(steps.length, readyFlag, context ? EVENT_START_INDEX : 0);
   const time = steps[playback.index]?.time ?? null;
   const results = useResultsAt(session.id, time);
   useEffect(() => setReadyFlag(results.ready), [results.ready]);
@@ -74,8 +80,8 @@ export default function SessionResults({ session, geojson, onEvaluated }) {
   const selected = results.rows.find((r) => r.regionCode === regionCode);
   const canEvaluate = steps.length > 0 && steps[0].at.getTime() <= Date.now();
   const modeOptions = [
-    { value: RESULT_MODES.PREDICTED, label: t('result.modes.predicted') },
-    { value: RESULT_MODES.DELTA, label: t('result.modes.delta') },
+    { value: RESULT_MODES.PREDICTED, label: t('result.modes.predicted', { context }) },
+    { value: RESULT_MODES.DELTA, label: t('result.modes.delta', { context }) },
   ];
   const onTime = (iso) => {
     const i = steps.findIndex((s) => s.time === iso || s.at.getTime() === toDate(iso)?.getTime());
@@ -107,10 +113,10 @@ export default function SessionResults({ session, geojson, onEvaluated }) {
           <div className="sim-result-grid__table">
             {results.rows.length > 0 && (
               <div className="sim-impact-note">
-                {changedCount ? t('result.impact', { changed: changedCount, total: results.rows.length }) : t('result.noImpact')}
+                {changedCount ? t('result.impact', { context, changed: changedCount, total: results.rows.length }) : t('result.noImpact', { context })}
               </div>
             )}
-            <RegionTable rows={results.rows} metric={metric} scenarioCodes={session.regionCodes} selectedCode={regionCode} onSelect={setRegionCode} loading={results.loading} />
+            <RegionTable rows={results.rows} metric={metric} scenarioCodes={scenarioCodes} context={context} selectedCode={regionCode} onSelect={setRegionCode} loading={results.loading} />
           </div>
         </div>
         {steps.length > 0 ? (
@@ -129,9 +135,11 @@ export default function SessionResults({ session, geojson, onEvaluated }) {
         )}
       </div>
 
+      {context && <SevereColdPanel sessionId={session.id} context={context} />}
+
       <div className="sim-detail-grid">
-        <RegionChart sessionId={session.id} regionCode={regionCode} regionName={selected?.regionName} metric={metric} time={time} onTime={onTime} />
-        <EvaluationPanel sessionId={session.id} metric={metric} canEvaluate={canEvaluate} onEvaluated={onEvaluated} />
+        <RegionChart sessionId={session.id} regionCode={regionCode} regionName={selected?.regionName} metric={metric} time={time} onTime={onTime} context={context} />
+        <EvaluationPanel sessionId={session.id} metric={metric} canEvaluate={canEvaluate} context={context} onEvaluated={onEvaluated} />
       </div>
     </div>
   );

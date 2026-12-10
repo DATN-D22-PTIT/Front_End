@@ -4,14 +4,23 @@
  */
 
 /** Thẻ của trang (?tab=) và tham số URL riêng của trang. */
-export const SIM_TABS = { NEW: 'new', SAVED: 'saved' };
-export const SIM_TAB_KEYS = [SIM_TABS.NEW, SIM_TABS.SAVED];
+export const SIM_TABS = { EVENTS: 'events', NEW: 'new', SAVED: 'saved' };
+export const SIM_TAB_KEYS = [SIM_TABS.EVENTS, SIM_TABS.NEW, SIM_TABS.SAVED];
 export const SIM_QUERY = {
   /** Mở chi tiết một phiên mô phỏng: ?session=<id>. */
   SESSION: 'session',
   /** Sửa một kịch bản đã lưu ở thẻ Kịch bản mới: ?scenario=<id>. */
   SCENARIO: 'scenario',
 };
+
+/**
+ * Đợt thời tiết có thật: các độ mạnh khối không khí lạnh để chọn (1 = như thật, 0 = không có khối khí); khoảng cho phép lấy từ
+ * backend (/simulation/events strength).
+ */
+export const SIM_AS_REAL = 1;
+export const EVENT_STRENGTHS = [0, 0.5, SIM_AS_REAL, 1.5];
+/** Giờ mở sẵn khi xem kết quả một đợt (không khí lạnh cần thời gian để tràn xuống; giờ đầu chưa có thay đổi). */
+export const EVENT_START_INDEX = 48;
 
 /** Vai trò xem được kịch bản / phiên của mọi người (tham số all=true). */
 export const SIM_ADMIN_ROLE = 'ADMIN';

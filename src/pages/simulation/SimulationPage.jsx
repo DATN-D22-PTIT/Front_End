@@ -13,15 +13,17 @@ import PageHeader from '@/components/ui/PageHeader';
 import PageLoader from '@/components/ui/PageLoader';
 import UnderlineTabs from '@/components/ui/UnderlineTabs';
 import { useSimulationMeta } from './hooks/useSimulationMeta';
+import EventRunner from './components/EventRunner';
 import SavedTab from './components/SavedTab';
 import ScenarioEditor from './components/ScenarioEditor';
 import SessionDetail from './components/SessionDetail';
 import './SimulationPage.css';
 
 /**
- * Mô phỏng giả định "what-if" (Module 3, Nhà nghiên cứu / Quản trị viên; simulation-service). Hai thẻ: "Kịch bản mới" (tạo /
- * sửa kịch bản, chạy mô phỏng bằng model AI đã triển khai) và "Phiên đã lưu" (phiên, kịch bản; mở chi tiết phiên với bản đồ
- * kết quả, so sánh thực tế, xuất Excel). Trạng thái trên URL: ?tab=saved, ?session=<id>, ?scenario=<id>, ?region=<mã tỉnh>.
+ * Mô phỏng giả định "what-if" (Module 3, Nhà nghiên cứu / Quản trị viên; simulation-service). Ba thẻ: "Đợt thời tiết có thật"
+ * (mặc định; đổi độ mạnh khối không khí lạnh của một đợt đã xảy ra), "Tự đặt thông số" (tạo / sửa kịch bản, chạy bằng model AI
+ * đã triển khai) và "Phiên đã lưu" (phiên, kịch bản; mở chi tiết phiên với bản đồ kết quả, so sánh thực tế, xuất Excel). Trạng
+ * thái trên URL: ?tab=events|new|saved, ?session=<id>, ?scenario=<id>, ?region=<mã tỉnh>.
  */
 export default function SimulationPage() {
   const { t } = useTranslation('simulation');
@@ -34,19 +36,22 @@ export default function SimulationPage() {
   const sessionId = searchParams.get(SIM_QUERY.SESSION);
   const scenarioId = searchParams.get(SIM_QUERY.SCENARIO);
   const tabParam = searchParams.get(QUERY_PARAMS.TAB);
-  const tab = sessionId ? SIM_TABS.SAVED : SIM_TAB_KEYS.includes(tabParam) ? tabParam : SIM_TABS.NEW;
+  // Mở sửa kịch bản (?scenario) hoặc từ trang khác kèm tỉnh (?region): thẻ tự đặt thông số.
+  const defaultTab = scenarioId || searchParams.get(QUERY_PARAMS.REGION) ? SIM_TABS.NEW : SIM_TABS.EVENTS;
+  const tab = sessionId ? SIM_TABS.SAVED : SIM_TAB_KEYS.includes(tabParam) ? tabParam : defaultTab;
   const isAdmin = Boolean(user?.roles?.includes(SIM_ADMIN_ROLE));
   const initialRegion = searchParams.get(QUERY_PARAMS.REGION) || prefs.defaultRegion?.code || DEFAULT_LOCATION.code;
 
   const go = (params) => setSearchParams(params, { replace: false });
-  const setTab = (key) => go(key === SIM_TABS.NEW ? {} : { [QUERY_PARAMS.TAB]: key });
+  const setTab = (key) => go(key === SIM_TABS.EVENTS ? {} : { [QUERY_PARAMS.TAB]: key });
   const openSession = (id) => go({ [QUERY_PARAMS.TAB]: SIM_TABS.SAVED, [SIM_QUERY.SESSION]: id });
   const editScenario = (id) => go({ [SIM_QUERY.SCENARIO]: id });
-  const newScenario = () => go({});
+  const newScenario = () => go({ [QUERY_PARAMS.TAB]: SIM_TABS.NEW });
   const savedScenario = (id) => setSearchParams({ [SIM_QUERY.SCENARIO]: id }, { replace: true });
   const backToSaved = () => go({ [QUERY_PARAMS.TAB]: SIM_TABS.SAVED });
 
   const tabs = [
+    { key: SIM_TABS.EVENTS, label: t('tabs.events'), icon: 'pi pi-calendar' },
     { key: SIM_TABS.NEW, label: scenarioId ? t('tabs.edit') : t('tabs.new'), icon: 'pi pi-sliders-h' },
     { key: SIM_TABS.SAVED, label: t('tabs.saved'), icon: 'pi pi-history' },
   ];
@@ -55,7 +60,9 @@ export default function SimulationPage() {
   const catalogLoading = (meta.params.loading && !meta.params.data) || (meta.limits.loading && !meta.limits.data);
 
   let content;
-  if (loading || (tab === SIM_TABS.NEW && catalogLoading)) {
+  if (tab === SIM_TABS.EVENTS) {
+    content = <EventRunner onOpenSession={openSession} />;
+  } else if (loading || (tab === SIM_TABS.NEW && catalogLoading)) {
     content = <PageLoader message={t('page.loading')} />;
   } else if (boundariesError && !geojson) {
     content = (

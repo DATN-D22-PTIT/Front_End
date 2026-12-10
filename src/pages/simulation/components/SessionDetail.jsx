@@ -11,6 +11,7 @@ import { toDate } from '@/utils/weatherCode';
 import { useAdminQuery } from '@/pages/admin/hooks/useAdminQuery';
 import { EXPORT_OUTCOME, useExportJob } from '../hooks/useExportJob';
 import { useSessionPoll } from '../hooks/useSessionPoll';
+import { strengthLabel } from '../utils/event';
 import { scenarioArea, scenarioPeriod } from '../utils/scenario';
 import { isNotFound } from '../utils/errors';
 import { modelLabel } from '../utils/run';
@@ -65,8 +66,8 @@ export default function SessionDetail({ sessionId, meta, geojson, provinces, onB
   const s = scenario.data;
   const area = s ? scenarioArea(s) : null;
   const period = s ? scenarioPeriod(s) : null;
-  let areaText = '-';
-  if (area?.type === AREA_TYPES.PROVINCE) areaText = provinces.find((p) => p.code === area.regionCode)?.name || area.regionCode;
+  let areaText = session.event ? t('event.wholeCountry') : '-';
+  if (!session.event && area?.type === AREA_TYPES.PROVINCE) areaText = provinces.find((p) => p.code === area.regionCode)?.name || area.regionCode;
   if (area?.type === AREA_TYPES.ZONE) areaText = meta.zones.data?.find((z) => z.code === area.zoneCode)?.name || area.zoneCode;
   if (area?.type === AREA_TYPES.CUSTOM) areaText = t('area.customSummary', { count: area.customAreas.length });
 
@@ -133,7 +134,7 @@ export default function SessionDetail({ sessionId, meta, geojson, provinces, onB
               tooltip={exportJob.exporting ? t('export.generating') : undefined}
               tooltipOptions={{ position: 'top' }}
             />
-            {session.scenarioId && (
+            {session.scenarioId && !session.event && (
               <Button label={t('detail.editScenario')} icon="pi pi-pencil" size="small" text onClick={() => onEditScenario(session.scenarioId)} />
             )}
             <Button icon="pi pi-trash" size="small" text severity="danger" onClick={remove} loading={deleting} aria-label={t('common:actions.delete')} tooltip={t('common:actions.delete')} tooltipOptions={{ position: 'top' }} />
@@ -155,8 +156,8 @@ export default function SessionDetail({ sessionId, meta, geojson, provinces, onB
               </dd>
             </div>
             <div>
-              <dt>{t('detail.params')}</dt>
-              <dd>{s ? <ParamChips values={s.adjustedParams} params={meta.params.data} /> : '-'}</dd>
+              <dt>{session.event ? t('event.strengthLabel') : t('detail.params')}</dt>
+              <dd>{session.event ? <b>{strengthLabel(session.event.strength, t)}</b> : s ? <ParamChips values={s.adjustedParams} params={meta.params.data} /> : '-'}</dd>
             </div>
             <div>
               <dt>{t('detail.timing')}</dt>

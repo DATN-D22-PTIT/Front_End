@@ -1507,7 +1507,11 @@
       "mode": "Chế độ hiển thị",
       "modes": {
         "predicted": "Giá trị mô phỏng",
-        "delta": "Chênh lệch so với dự báo gốc"
+        "delta": "Chênh lệch so với dự báo gốc",
+        "predicted_event": "Giá trị kịch bản",
+        "predicted_replay": "Giá trị AI tái hiện",
+        "delta_event": "Chênh lệch so với thực tế",
+        "delta_replay": "Sai lệch so với thực tế"
       },
       "deltaLayer": "Chênh lệch {{metric}}",
       "baseline": "Dự báo gốc",
@@ -1519,19 +1523,28 @@
       "noImpact": "Giờ này chỉ số đang xem không thay đổi ở tỉnh/thành nào.",
       "noRows": "Chưa có kết quả cho giờ này",
       "noTimeline": "Phiên chưa có kết quả",
-      "loadFailed": "Không tải được kết quả mô phỏng"
+      "loadFailed": "Không tải được kết quả mô phỏng",
+      "baseline_event": "Thực tế",
+      "baseline_replay": "Thực tế",
+      "predicted_event": "Kịch bản",
+      "predicted_replay": "AI tái hiện",
+      "impact_event": "Giờ này có {{changed}}/{{total}} tỉnh/thành khác với thực tế.",
+      "impact_replay": "Giờ này AI lệch so với thực tế ở {{changed}}/{{total}} tỉnh/thành.",
+      "noImpact_event": "Giờ này chỉ số đang xem giống thực tế ở mọi tỉnh/thành.",
+      "noImpact_replay": "Giờ này AI khớp thực tế ở mọi tỉnh/thành."
     },
     "page": {
       "title": "Mô phỏng giả định What-if",
-      "subtitle": "Thiết lập kịch bản thay đổi điều kiện khí tượng, chạy bằng model AI và so sánh với dự báo gốc, số liệu thực tế.",
+      "subtitle": "Đổi độ mạnh của một đợt không khí lạnh có thật, hoặc tự đặt thông số, rồi xem AI tính thời tiết các tỉnh thay đổi ra sao.",
       "loading": "Đang tải dữ liệu mô phỏng...",
       "boundariesFailed": "Không tải được ranh giới tỉnh/thành",
       "catalogFailed": "Không tải được cấu hình mô phỏng (tham số, giới hạn)"
     },
     "tabs": {
-      "new": "Kịch bản mới",
+      "new": "Tự đặt thông số",
       "edit": "Sửa kịch bản",
-      "saved": "Phiên đã lưu"
+      "saved": "Phiên đã lưu",
+      "events": "Đợt thời tiết có thật"
     },
     "pageReport": "Hiển thị {first}–{last} của {totalRecords}",
     "area": {
@@ -1672,7 +1685,11 @@
       "failed": "Không tải được chuỗi kết quả của tỉnh",
       "windDir": "Hướng gió",
       "peakDelta": "Đỉnh chênh lệch",
-      "atTime": "lúc {{time}}"
+      "atTime": "lúc {{time}}",
+      "title_event": "Thực tế và kịch bản · {{name}}",
+      "title_replay": "Thực tế và AI tái hiện · {{name}}",
+      "titleEmpty_event": "Thực tế và kịch bản theo giờ",
+      "titleEmpty_replay": "Thực tế và AI tái hiện theo giờ"
     },
     "evaluation": {
       "title": "So sánh với thực tế",
@@ -1699,9 +1716,15 @@
       "source": "Số liệu thực tế: Open-Meteo Archive (số liệu lịch sử từ mô hình / tái phân tích ERA5), không phải số đo trạm. Với các giờ gần đây, số liệu này có thể chưa được cập nhật và gần trùng với dự báo.",
       "groups": {
         "simulation": "Mô phỏng",
-        "baseline": "Dự báo gốc"
+        "baseline": "Dự báo gốc",
+        "simulation_event": "AI tái hiện",
+        "simulation_replay": "AI tái hiện"
       },
-      "nHint": "Số mẫu: mô phỏng / dự báo gốc. Dự báo gốc chỉ tính các giờ có dự báo, bỏ các giờ lấy số liệu thực tế làm điểm xuất phát."
+      "nHint": "Số mẫu: mô phỏng / dự báo gốc. Dự báo gốc chỉ tính các giờ có dự báo, bỏ các giờ lấy số liệu thực tế làm điểm xuất phát.",
+      "subtitle_event": "Cho AI chạy lại đợt này như thật rồi so với diễn biến thực tế, để biết nên tin kết quả đến đâu.",
+      "subtitle_replay": "So bản AI tái hiện với diễn biến thực tế, để biết nên tin kết quả đến đâu.",
+      "source_event": "Số liệu thực tế: Open-Meteo Archive (số liệu lịch sử từ mô hình / tái phân tích ERA5), không phải số đo trạm. Bản đồ ERA5 mà AI dùng lúc bắt đầu đã lệch sẵn so với số này ở một số tỉnh (nhiều nhất là Khánh Hòa, Tuyên Quang), nên không phải mọi sai lệch đều do AI.",
+      "source_replay": "Số liệu thực tế: Open-Meteo Archive (số liệu lịch sử từ mô hình / tái phân tích ERA5), không phải số đo trạm. Bản đồ ERA5 mà AI dùng lúc bắt đầu đã lệch sẵn so với số này ở một số tỉnh (nhiều nhất là Khánh Hòa, Tuyên Quang), nên không phải mọi sai lệch đều do AI."
     },
     "note": {
       "title": "Ghi chú phiên",
@@ -1715,6 +1738,36 @@
       "done": "Đã tải tệp Excel kết quả mô phỏng",
       "failed": "Không xuất được tệp Excel",
       "timeout": "Tệp đang được tạo lâu hơn dự kiến, tải lại sau ở Dữ liệu & AI → Xuất dữ liệu"
+    },
+    "event": {
+      "title": "Nếu đợt không khí lạnh này mạnh hơn hoặc yếu hơn thì sao?",
+      "subtitle": "Chọn một đợt đã xảy ra, đổi độ mạnh của khối không khí lạnh phía Bắc rồi chạy. Kết quả được so với diễn biến thực tế.",
+      "choose": "Đợt không khí lạnh",
+      "strengthLabel": "Độ mạnh khối không khí lạnh",
+      "wholeCountry": "Cả nước",
+      "types": {
+        "COLD_SURGE": "Không khí lạnh"
+      },
+      "strength": {
+        "none": "Không có khối khí lạnh",
+        "weaker": "Yếu hơn {{percent}}%",
+        "asReal": "Như thật",
+        "stronger": "Mạnh hơn {{percent}}%"
+      },
+      "hints": {
+        "asReal": "AI tự tái hiện đợt này từ bản đồ thời tiết lúc bắt đầu; so với thực tế để biết AI đúng đến đâu.",
+        "changed": "Độ lệch của khối khí phía bắc 26°N so với trung bình nhiều năm được nhân theo mức đã chọn (giảm dần tới 24°N), các tỉnh Việt Nam giữ nguyên lúc bắt đầu."
+      },
+      "limits": "Đây là kết quả giả định của mô hình AI, không phải dự báo. Càng về cuối đợt sai số càng lớn.",
+      "empty": "Máy chủ AI chưa có dữ liệu đợt thời tiết nào",
+      "loadFailed": "Không tải được danh sách đợt thời tiết"
+    },
+    "severeCold": {
+      "title": "Số tỉnh rét hại theo ngày",
+      "subtitle": "Rét hại: nhiệt độ trung bình ngày dưới {{threshold}} (Quyết định 18/2021/QĐ-TTg). Chỉ tính các ngày đủ 24 giờ.",
+      "count": "{{count}} tỉnh/thành",
+      "empty": "Không có ngày nào đủ 24 giờ số liệu",
+      "failed": "Không tải được số tỉnh rét hại"
     }
   },
   "data": {

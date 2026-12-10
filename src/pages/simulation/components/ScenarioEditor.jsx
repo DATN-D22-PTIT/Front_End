@@ -52,7 +52,7 @@ const toHour = (d) => {
  * @param onOpenSession  (id) => void, mở chi tiết phiên
  */
 export default function ScenarioEditor({ meta, geojson, provinces, editId, initialRegion, onSaved, onNew, onOpenSession }) {
-  const { t } = useTranslation('simulation');
+  const { t, i18n } = useTranslation('simulation');
   const toast = useToast();
   const params = meta.params.data;
   const limits = meta.limits.data;
@@ -281,6 +281,7 @@ export default function ScenarioEditor({ meta, geojson, provinces, editId, initi
               <FormField id="sim-start" label={t('form.start')} error={errors.start} required>
                 <Calendar
                   inputId="sim-start"
+                  locale={i18n.language}
                   value={form.start}
                   onChange={(e) => patch({ start: toHour(e.value) })}
                   showTime
