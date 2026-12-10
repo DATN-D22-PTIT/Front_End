@@ -46,3 +46,6 @@ export const COMPARE_DIGITS = { PRECIP_TOTAL: 1, WIND_SPEED_AVG: 1, HUMIDITY_AVG
 
 /** Lịch sử khu vực đã tìm: số thẻ tối đa. */
 export const HISTORY_CARD_COUNT = 6;
+
+/** Tự tải lại khi nguồn dự báo tạm lỗi hoặc chưa có số liệu: khoảng cách giữa các lần (ms) và số lần tối đa. */
+export const FORECAST_RETRY = { DELAY_MS: 30_000, MAX: 5 };
