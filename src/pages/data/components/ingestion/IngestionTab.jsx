@@ -30,7 +30,7 @@ const value = (v) => (v === FILTER_ALL ? undefined : v);
  * @param onExportCreated sau khi tạo yêu cầu xuất
  */
 export default function IngestionTab({ provinces, onExportCreated }) {
-  const { t } = useTranslation('data');
+  const { t, i18n } = useTranslation('data');
   const toast = useToast();
   const [draft, setDraft] = useState(EMPTY_FILTERS);
   const [applied, setApplied] = useState(EMPTY_FILTERS);
@@ -123,6 +123,7 @@ export default function IngestionTab({ provinces, onExportCreated }) {
               <label htmlFor="ing-range">{t('filters.range')}</label>
               <Calendar
                 inputId="ing-range"
+                locale={i18n.language}
                 value={draft.range}
                 onChange={(e) => set('range')(e.value)}
                 selectionMode="range"

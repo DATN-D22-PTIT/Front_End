@@ -11,12 +11,15 @@ import '@/styles/theme.css';
 import '@/styles/app.css';
 import '@/styles/components.css';
 
-import '@/locales/i18n';
+import i18n from '@/locales/i18n';
 import App from '@/App';
+
+// Không truyền locale thì PrimeReactProvider đặt lại về 'en' lúc mount, ghi đè ngôn ngữ đã chọn (ngày của Calendar thành mm/dd).
+const primeConfig = { ripple: true, locale: i18n.resolvedLanguage || i18n.language };
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <PrimeReactProvider value={{ ripple: true }}>
+    <PrimeReactProvider value={primeConfig}>
       <BrowserRouter>
         <App />
       </BrowserRouter>

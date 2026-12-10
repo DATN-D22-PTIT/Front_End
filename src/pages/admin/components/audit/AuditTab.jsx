@@ -26,7 +26,7 @@ import AuditDetail from './AuditDetail';
  * @param onClearUser  bỏ lọc theo người dùng
  */
 export default function AuditTab({ user, onClearUser }) {
-  const { t } = useTranslation('admin');
+  const { t, i18n } = useTranslation('admin');
   const [range, setRange] = useState(null);
   const [who, setWho] = useState('');
   const [action, setAction] = useState(FILTER_ALL);
@@ -91,6 +91,7 @@ export default function AuditTab({ user, onClearUser }) {
             <label htmlFor="a-range">{t('audit.filters.range')}</label>
             <Calendar
               inputId="a-range"
+              locale={i18n.language}
               value={range}
               onChange={(e) => filter(setRange)(e.value)}
               selectionMode="range"

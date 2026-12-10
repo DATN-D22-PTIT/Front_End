@@ -20,7 +20,7 @@ const initialForm = () => ({ dataset: EXPORT_FORM_DATASETS[0], regionCodes: [], 
  * @param onCreated  (job) => void sau khi tạo
  */
 export default function ExportForm({ provinces, onCreated }) {
-  const { t } = useTranslation('data');
+  const { t, i18n } = useTranslation('data');
   const toast = useToast();
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
@@ -90,6 +90,7 @@ export default function ExportForm({ provinces, onCreated }) {
         <FormField id="ex-range" label={t('filters.range')} error={errors.from || errors.to} hint={t('exports.rangeHint')}>
           <Calendar
             inputId="ex-range"
+            locale={i18n.language}
             value={form.range}
             onChange={(e) => set('range', e.value)}
             selectionMode="range"

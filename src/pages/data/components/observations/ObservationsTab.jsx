@@ -35,7 +35,7 @@ const fetchSeries = (params, options) => dataApi.observationSeries(params, { ...
  * "Xuất Excel" tạo yêu cầu xuất bộ OBSERVATIONS cùng điều kiện rồi mở thẻ Xuất dữ liệu.
  */
 export default function ObservationsTab({ provinces, onExportCreated }) {
-  const { t } = useTranslation('data');
+  const { t, i18n } = useTranslation('data');
   const toast = useToast();
   const { prefs } = usePreferences();
   // Điều kiện mặc định (lúc mở thẻ / nút Xóa bộ lọc): vị trí mặc định của người dùng nếu là tỉnh / thành, defaultRange().
@@ -103,6 +103,7 @@ export default function ObservationsTab({ provinces, onExportCreated }) {
               <label htmlFor="obs-range">{t('filters.range')}</label>
               <Calendar
                 inputId="obs-range"
+                locale={i18n.language}
                 value={draft.range}
                 onChange={(e) => set('range')(e.value)}
                 selectionMode="range"

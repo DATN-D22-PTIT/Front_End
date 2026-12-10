@@ -26,7 +26,7 @@ const SUMMARY_CHANGES = 2;
  * Nhãn hành động / kết quả / trường dùng chung với nhật ký của trang Quản trị (namespace admin).
  */
 export default function ActivityTab() {
-  const { t } = useTranslation('account');
+  const { t, i18n } = useTranslation('account');
   const [range, setRange] = useState(null);
   const [action, setAction] = useState(FILTER_ALL);
   const [page, setPage] = useState({ first: 0, rows: ACTIVITY_PAGE.SIZE });
@@ -95,6 +95,7 @@ export default function ActivityTab() {
             <label htmlFor="act-range">{t('admin:audit.filters.range')}</label>
             <Calendar
               inputId="act-range"
+              locale={i18n.language}
               value={range}
               onChange={(e) => filter(setRange)(e.value)}
               selectionMode="range"
