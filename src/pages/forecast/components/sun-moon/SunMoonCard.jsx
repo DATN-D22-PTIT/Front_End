@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber, formatTime } from '@/utils/format';
-import { DAYLIGHT_SAME_SEC, MOON_TARGETS } from '../../constants/sunMoon';
+import { DAYLIGHT_SAME_SEC, MOON_TARGETS, STARS_IMAGE } from '../../constants/sunMoon';
 import {
   daysFromToday,
   moonIlluminationOf,
@@ -34,10 +34,10 @@ function deltaText(t, seconds) {
 }
 
 /**
- * Thẻ "Mặt trời & Mặt trăng" của ngày hôm nay tại vị trí đang xem: cung mặt trời (vị trí hiện tại, giờ vàng), giờ mọc /
+ * Thẻ "Mặt trời & Mặt trăng" của ngày hôm nay tại vị trí đang xem: cung mặt trời (vị trí hiện tại), giờ mọc /
  * lặn, độ dài ngày so với hôm qua, giờ nắng dự kiến; pha trăng, % đĩa sáng, ngày trăng tròn / trăng mới kế tiếp.
  * Giờ mọc / lặn, độ dài ngày, pha trăng lấy từ /forecast/daily (service2); API chưa có thì tự tính theo tọa độ.
- * Giờ vàng và chênh lệch với hôm qua luôn tính ở FE (cùng công thức cho hai ngày).
+ * Chênh lệch với hôm qua luôn tính ở FE (cùng công thức cho hai ngày).
  */
 export default function SunMoonCard({ weather, location }) {
   const { t } = useTranslation('forecast');
@@ -136,6 +136,7 @@ export default function SunMoonCard({ weather, location }) {
             <>
               <SunArc
                 fraction={fraction}
+                condition={weather.current?.condition}
                 label={t('sunMoon.arcLabel', { sunrise: formatTime(sunrise), sunset: formatTime(sunset) })}
               />
               <div className="sun-moon__times">
@@ -166,12 +167,12 @@ export default function SunMoonCard({ weather, location }) {
         </div>
 
         <div className="sun-moon__moon">
-          <div className="sun-moon__moon-head">
-            <MoonPhaseIcon phase={moon.phase} size={64} title={moonLabel} />
+          <div className="sun-moon__moon-head" style={{ backgroundImage: `url(${STARS_IMAGE})` }}>
+            <MoonPhaseIcon phase={moon.phase} size={104} title={moonLabel} />
             <div className="stack">
               <b className="sun-moon__moon-name">{moonLabel}</b>
-              <span className="faint text-12">{t('sunMoon.moonAt', { time: formatTime(noonOf(now)) })}</span>
-              {!apiMoon && <span className="faint text-11">{t('sunMoon.estimated')}</span>}
+              <span className="text-12">{t('sunMoon.moonAt', { time: formatTime(noonOf(now)) })}</span>
+              {!apiMoon && <span className="text-11">{t('sunMoon.estimated')}</span>}
             </div>
           </div>
           <FactList items={moonFacts} />

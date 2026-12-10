@@ -3,19 +3,19 @@
 .moon-icon {
   display: inline-block;
   flex: 0 0 auto;
+  overflow: visible;
   vertical-align: middle;
 }
 
-.moon-icon__shadow {
-  fill: var(--moon-shadow, #475569);
+.moon-icon__base {
+  fill: #101826;
+}
+
+/* Phần tối vẫn thấy mờ bề mặt */
+.moon-icon__dark {
+  opacity: 0.26;
 }
 
 .moon-icon__lit {
-  fill: var(--moon-lit, #f6d365);
-}
-
-.moon-icon__rim {
-  fill: none;
-  stroke: var(--border-strong);
-  stroke-width: 0.8;
+  filter: brightness(1.35);
 }

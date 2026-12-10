@@ -113,11 +113,6 @@
   --sea-very-rough: #dc2626;
   --sea-high: #7e22ce;
   /* Thẻ Mặt trời & Mặt trăng: cung đường đi của mặt trời, giờ vàng, đĩa trăng (phần sáng / phần tối) */
-  --sun-arc: #cbd5e1;
-  --sun-disc: #f59e0b;
-  --golden-hour: #f59e0b;
-  --moon-lit: #f6d365;
-  --moon-shadow: #475569;
 }
 
 [data-theme='dark'] {
@@ -197,11 +192,6 @@
   --sea-rough: #f58a30;
   --sea-very-rough: #f87171;
   --sea-high: #b47cf5;
-  --sun-arc: #334155;
-  --sun-disc: #fbbf24;
-  --golden-hour: #fbbf24;
-  --moon-lit: #fde68a;
-  --moon-shadow: #1e293b;
 }
 
 /* ---------- 5 pha bầu trời ----------

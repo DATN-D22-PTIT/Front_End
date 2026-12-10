@@ -26,7 +26,6 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 8px;
-  margin-top: -4px;
 }
 
 .sun-moon__times b {
@@ -48,11 +47,16 @@
 .sun-moon__moon-head {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 8px 0 6px;
+  gap: 18px;
+  min-height: 150px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #0f2450 center / cover;
+  color: #dbe5f5;
 }
 
 .sun-moon__moon-name {
+  color: #fff;
   font-size: 16px;
 }
 
