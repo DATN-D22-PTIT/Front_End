@@ -1071,6 +1071,7 @@
       },
       "tiles": {
         "windMax": "Strongest",
+        "hint": "Select a metric to see its hourly chart.",
         "humidityRange": "Lowest – highest humidity",
         "more": "More metrics",
         "less": "Show less"

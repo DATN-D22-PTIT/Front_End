@@ -52,3 +52,44 @@
   color: var(--text-2);
   overflow-wrap: anywhere;
 }
+
+/* Dòng bấm được: vùng bấm của nút phủ cả dòng. */
+.fact-list__row.is-selectable {
+  position: relative;
+}
+
+.fact-list__pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fact-list__pick::after {
+  content: '';
+  position: absolute;
+  inset: 0 -6px;
+  border-radius: 8px;
+}
+
+.fact-list__pick:focus-visible {
+  outline: none;
+}
+
+.fact-list__pick:focus-visible::after {
+  outline: 2px solid var(--brand);
+}
+
+.fact-list__label .fact-list__pick .pi {
+  margin: 0 0 0 4px;
+  font-size: 11px;
+  color: var(--brand);
+}
+
+.fact-list__row.is-selectable:hover .fact-list__pick::after,
+.fact-list__row.is-active .fact-list__pick::after {
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+}

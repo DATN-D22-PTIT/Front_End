@@ -65,6 +65,53 @@
   color: var(--text);
 }
 
+/* Chỉ số bấm được: vùng bấm của nút phủ cả khối / dòng. */
+.day-pick {
+  position: relative;
+}
+
+.day-pick__btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.day-pick__btn::after {
+  content: '';
+  position: absolute;
+  inset: 0 -6px;
+  border-radius: 8px;
+}
+
+.day-pick__btn:focus-visible {
+  outline: none;
+}
+
+.day-pick__btn:focus-visible::after {
+  outline: 2px solid var(--brand);
+}
+
+.day-pick:hover > .day-pick__btn::after,
+.day-pick:hover > h4 .day-pick__btn::after,
+.day-pick.is-active .day-pick__btn::after {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+
+.daily-detail__chips {
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  overflow: visible;
+}
+
+/* Cuộn tới biểu đồ vừa mở: chừa thanh đầu trang. */
+.daily-detail__charts {
+  scroll-margin: 76px 0 16px;
+}
+
 .day-charts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -72,8 +119,35 @@
   margin-top: 12px;
 }
 
-.day-charts__item h4 {
+.day-charts--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.day-charts__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
   margin-bottom: 8px;
+}
+
+.day-charts__close {
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.day-charts__close:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.day-charts__close .pi {
+  font-size: 12px;
 }
 
 .day-charts__state,
