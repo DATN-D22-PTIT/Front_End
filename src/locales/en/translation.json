@@ -1069,7 +1069,6 @@
       "columns": {
         "day": "Day",
         "weather": "Weather",
-        "confidence": "Confidence",
         "uv": "Max UV",
         "sunMoon": "Sun / Moon"
       },
@@ -1100,11 +1099,6 @@
         "capeMax": "Max CAPE",
         "et0Sum": "Daily ET0"
       }
-    },
-    "confidence": {
-      "HIGH": "High",
-      "MEDIUM": "Medium",
-      "LOW": "Low"
     },
     "compare": {
       "title": "Yesterday vs. today",
@@ -1367,7 +1361,6 @@
         "rain": "Rain",
         "humidity": "Humidity",
         "wind": "Wind",
-        "confidence": "Confidence",
         "yesterday": "Yesterday",
         "today": "Today",
         "trend": "Trend"

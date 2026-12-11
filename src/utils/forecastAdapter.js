@@ -173,7 +173,6 @@ function toDailyItem(d) {
     dayOffset: dayDiff(date),
     dateLabel: `${date.getDate()}/${date.getMonth() + 1}`,
     condition: conditionKey(d.condition?.code, true),
-    confidence: confidenceLevel(d.confidence),
     // Nhiệt độ (°C)
     min: num(d.tempMin),
     max: num(d.tempMax),
@@ -216,14 +215,6 @@ function toDailyItem(d) {
     et0Sum: num(d.et0Sum),
     moon: toMoon(d.moon),
   };
-}
-
-/** model chưa cung cấp độ tin cậy (null) -> coi như trung bình. */
-function confidenceLevel(c) {
-  if (c == null) return 'MEDIUM';
-  if (c >= 0.7) return 'HIGH';
-  if (c >= 0.4) return 'MEDIUM';
-  return 'LOW';
 }
 
 /** Gộp 3 response hourly/daily/compare thành `weather` cho các component. */

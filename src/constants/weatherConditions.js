@@ -14,10 +14,3 @@ export const WEATHER_CONDITIONS = {
   clear_night: { labelKey: 'weather:conditions.clear_night' },
   cloudy_night: { labelKey: 'weather:conditions.cloudy_night' },
 };
-
-/** Độ tin cậy của dự báo theo ngày (HIGH | MEDIUM | LOW); tone: tông màu của Pill. */
-export const FORECAST_CONFIDENCE = {
-  HIGH: { labelKey: 'forecast:confidence.HIGH', tone: 'success' },
-  MEDIUM: { labelKey: 'forecast:confidence.MEDIUM', tone: 'warning' },
-  LOW: { labelKey: 'forecast:confidence.LOW', tone: 'danger' },
-};

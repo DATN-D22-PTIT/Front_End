@@ -1060,7 +1060,6 @@
       "columns": {
         "day": "Ngày",
         "weather": "Thời tiết",
-        "confidence": "Độ tin cậy",
         "uv": "UV cao nhất",
         "sunMoon": "Mặt trời / Trăng"
       },
@@ -1091,11 +1090,6 @@
         "capeMax": "CAPE cao nhất",
         "et0Sum": "ET0 cả ngày"
       }
-    },
-    "confidence": {
-      "HIGH": "Cao",
-      "MEDIUM": "Trung bình",
-      "LOW": "Thấp"
     },
     "compare": {
       "title": "Đối chiếu dữ liệu hôm qua và hôm nay",
@@ -1356,7 +1350,6 @@
         "rain": "Mưa",
         "humidity": "Độ ẩm",
         "wind": "Gió",
-        "confidence": "Độ tin cậy",
         "yesterday": "Hôm qua",
         "today": "Hôm nay",
         "trend": "Xu hướng"

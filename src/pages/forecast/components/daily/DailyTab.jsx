@@ -4,8 +4,7 @@ import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { SelectButton } from 'primereact/selectbutton';
 import WeatherIcon from '@/components/ui/WeatherIcon';
-import Pill from '@/components/ui/Pill';
-import { FORECAST_CONFIDENCE, WEATHER_CONDITIONS } from '@/constants/weatherConditions';
+import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import { currentIntl, formatNumber, formatTemp, formatTime, formatWeekday, formatWind } from '@/utils/format';
 import { windDirectionText } from '@/utils/weatherCode';
 import { mm, pct, shortDate } from '../../utils/display';
@@ -203,10 +202,6 @@ export default function DailyTab({ weather, prefs }) {
               )}
             </div>
           )}
-        />
-        <Column
-          header={t('daily.columns.confidence')}
-          body={(d) => <Pill tone={FORECAST_CONFIDENCE[d.confidence].tone}>{t(FORECAST_CONFIDENCE[d.confidence].labelKey)}</Pill>}
         />
       </DataTable>
       <p className="faint text-12 m-0 daily-table__hint">{t('daily.hint')}</p>

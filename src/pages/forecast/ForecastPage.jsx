@@ -10,7 +10,7 @@ import { useToast } from '@/hooks/useToast';
 import { QUERY_PARAMS } from '@/constants/routes';
 import { forecastApi } from '@/services/forecastApi';
 import { getErrorMessage } from '@/utils/apiError';
-import { WEATHER_CONDITIONS, FORECAST_CONFIDENCE } from '@/constants/weatherConditions';
+import { WEATHER_CONDITIONS } from '@/constants/weatherConditions';
 import {
   formatMeasure, formatNumber, formatTemp, formatWeekday, formatWind, signed, tempUnitLabel, toTempDelta, toTempUnit,
   toWindUnit, windDigits, windUnitLabel,
@@ -408,12 +408,11 @@ function LayoutWeekly({ rows, expandedKey, onToggle, prefs, t }) {
               <th>{t('layout.columns.rain')}</th>
               <th>{t('layout.columns.humidity')}</th>
               <th>{t('layout.columns.wind')}</th>
-              <th>{t('layout.columns.confidence')}</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 && (
-              <tr><td colSpan={7} className="faint">{t('errors.noData')}</td></tr>
+              <tr><td colSpan={6} className="faint">{t('errors.noData')}</td></tr>
             )}
             {rows.map((row) => {
               const expanded = expandedKey === row.key;
@@ -438,11 +437,10 @@ function LayoutWeekly({ rows, expandedKey, onToggle, prefs, t }) {
                     <td className="tone-text-info">{row.rain}</td>
                     <td>{row.humidity}</td>
                     <td>{row.wind}</td>
-                    <td><span className={`forecast-confidence forecast-confidence--${row.confidenceTone}`}>{row.confidence}</span></td>
                   </tr>
                   {expanded && (
                     <tr className="forecast-day-detail-row">
-                      <td colSpan={7}><DailyDetail day={row.raw} prefs={prefs} /></td>
+                      <td colSpan={6}><DailyDetail day={row.raw} prefs={prefs} /></td>
                     </tr>
                   )}
                 </Fragment>
@@ -777,7 +775,6 @@ function dayLabel(d, i, t) {
 
 function buildWeeklyRows(weather, prefs, t) {
   return (weather?.daily || []).slice(0, WEEKLY_DAY_COUNT).map((d, i) => {
-    const confidence = FORECAST_CONFIDENCE[d.confidence] || FORECAST_CONFIDENCE.MEDIUM;
     return {
       key: d.dateLabel || i,
       raw: d,
@@ -789,8 +786,6 @@ function buildWeeklyRows(weather, prefs, t) {
       rain: d.rainChance == null ? '-' : `${d.rainChance}%`,
       humidity: d.humidity == null ? '-' : `${formatNumber(d.humidity, 0)}%`,
       wind: formatWind(d.windSpeed, prefs.windUnit),
-      confidence: t(confidence.labelKey),
-      confidenceTone: confidence.tone,
     };
   });
 }
