@@ -740,7 +740,7 @@ function historySubtitle(item, t) {
 }
 
 const GLYPH_ICON = {
-  sunny: 'pi-sun', partly: 'pi-cloud-sun', rain: 'pi-cloud', storm: 'pi-bolt', clear_night: 'pi-moon', cloudy_night: 'pi-cloud',
+  sunny: 'pi-sun', partly: 'pi-cloud', rain: 'pi-cloud', storm: 'pi-bolt', clear_night: 'pi-moon', cloudy_night: 'pi-cloud',
 };
 
 function WeatherGlyph({ condition, small = false }) {
