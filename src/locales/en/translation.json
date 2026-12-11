@@ -1062,6 +1062,19 @@
       "hint": "Pick an hour card, or hover / tap the chart to see details for each hour."
     },
     "daily": {
+      "charts": {
+        "temp": "Hourly temperature ({{unit}})",
+        "rain": "Hourly rainfall (mm)",
+        "rainTip": "{{amount}} ({{chance}}% chance)",
+        "dry": "No rain forecast for these hours.",
+        "loadFailed": "Could not load the hourly charts."
+      },
+      "tiles": {
+        "windMax": "Strongest",
+        "humidityRange": "Lowest – highest humidity",
+        "more": "More metrics",
+        "less": "Show less"
+      },
       "title_one": "{{count}}-day forecast",
       "title_other": "{{count}}-day forecast",
       "range_one": "{{count}} day",
@@ -1373,7 +1386,7 @@
       "hourDetailHint": "Click to see details for this hour",
       "dayDetailHint": "Click to see details for this day",
       "hourHint": "Click an hour to see every metric (pressure, gusts, visibility, UV...)",
-      "dayHint": "Click a day to see every metric (pressure, sun, moon...)"
+      "dayHint": "Select a day to see hourly charts and all metrics"
     },
     "chart": {
       "kicker": "IN-DEPTH WEATHER ANALYSIS",

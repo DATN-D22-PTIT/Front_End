@@ -4,12 +4,152 @@
   padding: 4px 4px 8px;
 }
 
+.day-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.day-tile,
+.day-charts__item {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.day-tile h4,
+.day-charts__item h4 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.day-tile h4 .pi {
+  margin-right: 4px;
+  font-size: 12px;
+  color: var(--brand);
+}
+
+.day-tile__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.day-tile__value small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.day-tile__line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 8px;
+  padding: 2px 0;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.day-tile__line b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.day-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.day-charts__item h4 {
+  margin-bottom: 8px;
+}
+
+.day-charts__state,
+.day-charts__dry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  margin: 12px 0 0;
+  font-size: 12.5px;
+}
+
+.day-charts__dry {
+  margin: 0;
+}
+
+.daily-detail__more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px auto 0;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.daily-detail__more:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.daily-detail__more .pi {
+  font-size: 10px;
+}
+
+.daily-detail__facts {
+  margin-top: 10px;
+}
+
+.daily-detail__facts .fact-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+}
+
+@media (max-width: 991px) {
+  .day-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .day-charts,
+  .daily-detail__facts .fact-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Màn hẹp: bảng cuộn ngang nhưng phần chi tiết bám mép trái khung nhìn và vừa bề rộng màn hình (390px: trừ đệm trang
-   16px × 2, viền bảng, đệm ô 10px × 2) để không phải cuộn ngang mới đọc được giá trị. */
+   16px × 2, đệm khung bảng 17px × 2, đệm ô 14px × 2) để không phải cuộn ngang mới đọc được giá trị. */
 @media (max-width: 767px) {
+  .day-tile {
+    padding: 10px 12px;
+  }
+
+  .day-tile__value {
+    font-size: 17px;
+  }
+
   .daily-detail {
     position: sticky;
     left: 0;
-    max-width: calc(100vw - 54px);
+    max-width: calc(100vw - 94px);
   }
 }

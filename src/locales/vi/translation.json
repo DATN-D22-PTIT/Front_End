@@ -1055,6 +1055,19 @@
       "hint": "Chọn một thẻ giờ, hoặc rê chuột / chạm vào biểu đồ để xem chi tiết từng giờ."
     },
     "daily": {
+      "charts": {
+        "temp": "Nhiệt độ theo giờ ({{unit}})",
+        "rain": "Lượng mưa theo giờ (mm)",
+        "rainTip": "{{amount}} (khả năng {{chance}}%)",
+        "dry": "Dự báo không có mưa trong các giờ này.",
+        "loadFailed": "Chưa tải được biểu đồ theo giờ."
+      },
+      "tiles": {
+        "windMax": "Mạnh nhất",
+        "humidityRange": "Độ ẩm thấp nhất – cao nhất",
+        "more": "Xem thêm chỉ số",
+        "less": "Thu gọn"
+      },
       "title": "Dự báo {{count}} ngày tới",
       "range": "{{count}} ngày",
       "columns": {
@@ -1362,7 +1375,7 @@
       "hourDetailHint": "Bấm để xem chi tiết giờ này",
       "dayDetailHint": "Bấm để xem chi tiết ngày này",
       "hourHint": "Bấm vào một giờ để xem đủ chỉ số (áp suất, gió giật, tầm nhìn, UV...)",
-      "dayHint": "Bấm vào một ngày để xem đủ chỉ số (áp suất, mặt trời, mặt trăng...)"
+      "dayHint": "Bấm vào một ngày để xem biểu đồ theo giờ và các chỉ số"
     },
     "chart": {
       "kicker": "PHÂN TÍCH CHUYÊN SÂU THEO DÕI KHÍ TƯỢNG",

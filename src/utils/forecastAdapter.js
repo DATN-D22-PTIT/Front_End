@@ -217,6 +217,16 @@ function toDailyItem(d) {
   };
 }
 
+/** Date -> 'yyyy-MM-dd' theo giờ máy (tham số date của API). */
+export const toDateParam = (date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+/** Các giờ thuộc đúng ngày dateParam trong response /forecast/hourly (hôm nay API trả lấn sang sáng hôm sau). Nhiệt độ giữ số lẻ để vẽ đường. */
+export const buildDayHours = (hourly, dateParam) =>
+  (hourly?.items ?? [])
+    .map((h) => ({ ...toHourlyItem(h), temp: num(h.temperature), feelsLike: num(h.feelsLike) }))
+   .filter((h) => toDateParam(h.time) === dateParam);
+
 /** Gộp 3 response hourly/daily/compare thành `weather` cho các component. */
 export function buildWeather(hourly, daily, compare) {
   const items = hourly?.items ?? [];

@@ -37,6 +37,9 @@ export const CHART_METRICS = [
 export const CHART_ALT_COLOR = '#e11d48';
 export const CHART_ARROW_Y = 24;
 
+/** Chiều cao (px) hai biểu đồ theo giờ trong chi tiết một ngày. */
+export const DAY_CHART_HEIGHT = 170;
+
 /** Khả năng mưa (%) từ mức này trở lên thì in đậm trên thẻ giờ. */
 export const RAIN_CHANCE_BOLD = 60;
 

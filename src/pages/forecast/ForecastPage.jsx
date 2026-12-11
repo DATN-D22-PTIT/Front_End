@@ -293,6 +293,7 @@ export default function ForecastPage() {
           <LayoutWeekly
             rows={layoutData.weekly}
             expandedKey={expandedDay}
+            locationId={location?.id}
             onToggle={(key) => setExpandedDay((prev) => (prev === key ? null : key))}
             prefs={prefs}
             t={t}
@@ -391,7 +392,7 @@ function LayoutHourly({ rows, selectedIndex, onSelect, detail, t }) {
   );
 }
 
-function LayoutWeekly({ rows, expandedKey, onToggle, prefs, t }) {
+function LayoutWeekly({ rows, expandedKey, onToggle, locationId, prefs, t }) {
   return (
     <section className="forecast-panel">
       <div className="forecast-panel__head">
@@ -440,7 +441,7 @@ function LayoutWeekly({ rows, expandedKey, onToggle, prefs, t }) {
                   </tr>
                   {expanded && (
                     <tr className="forecast-day-detail-row">
-                      <td colSpan={6}><DailyDetail day={row.raw} prefs={prefs} /></td>
+                      <td colSpan={6}><DailyDetail day={row.raw} prefs={prefs} locationId={locationId} /></td>
                     </tr>
                   )}
                 </Fragment>
