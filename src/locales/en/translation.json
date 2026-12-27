@@ -1556,7 +1556,7 @@
     },
     "page": {
       "title": "What-if simulation",
-      "subtitle": "Change the strength of a real cold surge, or set your own parameters, and see how the AI model says the weather changes in each province.",
+      "subtitle": "Set your own parameters for an area and see how the AI model says the weather changes in each province.",
       "loading": "Loading simulation data...",
       "boundariesFailed": "Couldn't load province/city boundaries",
       "catalogFailed": "Couldn't load the simulation settings (parameters, limits)"
@@ -1564,8 +1564,7 @@
     "tabs": {
       "new": "Set your own",
       "edit": "Edit scenario",
-      "saved": "Saved sessions",
-      "events": "Real weather events"
+      "saved": "Saved sessions"
     },
     "pageReport": "Showing {first}–{last} of {totalRecords}",
     "area": {
@@ -1765,9 +1764,6 @@
       "timeout": "The file is taking longer than expected; download it later in Data & AI → Export data"
     },
     "event": {
-      "title": "What if this cold surge had been stronger or weaker?",
-      "subtitle": "Pick a surge that happened, change the strength of the cold air mass to the north and run it. The result is compared with what actually happened.",
-      "choose": "Cold surge",
       "strengthLabel": "Cold air mass strength",
       "wholeCountry": "Whole country",
       "types": {
@@ -1778,14 +1774,7 @@
         "weaker": "{{percent}}% weaker",
         "asReal": "As it was",
         "stronger": "{{percent}}% stronger"
-      },
-      "hints": {
-        "asReal": "The AI model replays this surge from the weather map at its start; comparing it with the actual data shows how accurate it is.",
-        "changed": "The departure from the long-term mean of the air mass north of 26°N is multiplied by the chosen level (fading out down to 24°N); the provinces of Vietnam start unchanged."
-      },
-      "limits": "This is a hypothetical result of an AI model, not a forecast. Errors grow towards the end of the event.",
-      "empty": "The AI server has no weather event data yet",
-      "loadFailed": "Couldn't load the weather events"
+      }
     },
     "severeCold": {
       "title": "Provinces with severe cold by day",

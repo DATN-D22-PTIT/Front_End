@@ -131,44 +131,11 @@
   grid-template-columns: 1fr 1fr;
 }
 
-/* ---------- Thẻ Đợt thời tiết có thật ---------- */
-.sim-event__title {
-  margin-top: 0;
-}
-
-.sim-event-list,
+/* ---------- Phiên đã lưu của đợt thời tiết có thật: số tỉnh rét hại theo ngày ---------- */
 .sim-cold-days {
   display: grid;
   gap: 12px;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-
-.sim-event-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel-2);
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.sim-event-card:hover {
-  background: var(--panel-hover);
-}
-
-.sim-event-card--on {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-}
-
-.sim-event-card:disabled {
-  cursor: default;
-  opacity: 0.6;
 }
 
 .sim-cold-day__counts {

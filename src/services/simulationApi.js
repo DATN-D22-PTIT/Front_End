@@ -24,15 +24,6 @@ export const simulationApi = {
   zones: (_params, { signal } = {}) => axiosClient.get(`${SIM}/zones`, { signal }).then(unwrap),
 
   /**
-   * Đợt thời tiết có thật mô phỏng được: { strength: { min, max }, items: [{ id, type: 'COLD_SURGE', start, end, hours }] }.
-   * Máy chủ AI không sẵn sàng → 503 simulation.engine.unavailable.
-   */
-  events: (_params, { signal } = {}) => axiosClient.get(`${SIM}/events`, { signal }).then(unwrap),
-
-  /** Chạy một đợt: { strength (1 = như thật), name?, modelVersionId?, note? } → phiên QUEUED (202). */
-  runEvent: (id, payload) => axiosClient.post(`${SIM}/events/${enc(id)}/runs`, payload).then(unwrap),
-
-  /**
    * Số liệu nền theo giờ: { regionCodes: [...], start: ISO, hours } →
    * [{ regionCode, regionName, hours: [{ time, source, temp, humidity, precipitation, windSpeed, pressure, cloudCover }] }]
    */

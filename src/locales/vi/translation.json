@@ -1542,7 +1542,7 @@
     },
     "page": {
       "title": "Mô phỏng giả định What-if",
-      "subtitle": "Đổi độ mạnh của một đợt không khí lạnh có thật, hoặc tự đặt thông số, rồi xem AI tính thời tiết các tỉnh thay đổi ra sao.",
+      "subtitle": "Tự đặt thông số cho một vùng, rồi xem AI tính thời tiết các tỉnh thay đổi ra sao.",
       "loading": "Đang tải dữ liệu mô phỏng...",
       "boundariesFailed": "Không tải được ranh giới tỉnh/thành",
       "catalogFailed": "Không tải được cấu hình mô phỏng (tham số, giới hạn)"
@@ -1550,8 +1550,7 @@
     "tabs": {
       "new": "Tự đặt thông số",
       "edit": "Sửa kịch bản",
-      "saved": "Phiên đã lưu",
-      "events": "Đợt thời tiết có thật"
+      "saved": "Phiên đã lưu"
     },
     "pageReport": "Hiển thị {first}–{last} của {totalRecords}",
     "area": {
@@ -1747,9 +1746,6 @@
       "timeout": "Tệp đang được tạo lâu hơn dự kiến, tải lại sau ở Dữ liệu & AI → Xuất dữ liệu"
     },
     "event": {
-      "title": "Nếu đợt không khí lạnh này mạnh hơn hoặc yếu hơn thì sao?",
-      "subtitle": "Chọn một đợt đã xảy ra, đổi độ mạnh của khối không khí lạnh phía Bắc rồi chạy. Kết quả được so với diễn biến thực tế.",
-      "choose": "Đợt không khí lạnh",
       "strengthLabel": "Độ mạnh khối không khí lạnh",
       "wholeCountry": "Cả nước",
       "types": {
@@ -1760,14 +1756,7 @@
         "weaker": "Yếu hơn {{percent}}%",
         "asReal": "Như thật",
         "stronger": "Mạnh hơn {{percent}}%"
-      },
-      "hints": {
-        "asReal": "AI tự tái hiện đợt này từ bản đồ thời tiết lúc bắt đầu; so với thực tế để biết AI đúng đến đâu.",
-        "changed": "Độ lệch của khối khí phía bắc 26°N so với trung bình nhiều năm được nhân theo mức đã chọn (giảm dần tới 24°N), các tỉnh Việt Nam giữ nguyên lúc bắt đầu."
-      },
-      "limits": "Đây là kết quả giả định của mô hình AI, không phải dự báo. Càng về cuối đợt sai số càng lớn.",
-      "empty": "Máy chủ AI chưa có dữ liệu đợt thời tiết nào",
-      "loadFailed": "Không tải được danh sách đợt thời tiết"
+      }
     },
     "severeCold": {
       "title": "Số tỉnh rét hại theo ngày",
